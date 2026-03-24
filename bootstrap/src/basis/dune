@@ -6,8 +6,5 @@
  (foreign_stubs
   (language c)
   (names entropy errno intnb intw u64))
- (foreign_stubs
-  (language c)
-  (names executor file ioring os) (flags -fPIC))
  (synopsis "Hemlock bootstrap Basis library")
  )
