@@ -1,0 +1,5 @@
+(tests
+ (names
+  test_write_read
+  test_mkdirat)
+ (libraries Hemlock.Os))

@@ -1,0 +1,8 @@
+(library
+ (name Os)
+ (public_name Hemlock.Os)
+ (foreign_stubs
+  (language c)
+  (names executor ioring uring os) (flags -fPIC))
+ (synopsis "Hemlock bootstrap Os library")
+)
