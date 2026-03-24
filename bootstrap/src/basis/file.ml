@@ -1,10 +1,10 @@
 open Rudiments
 
-let error_of_neg_errno neg_errno =
-  Errno.of_uns_hlt (Uns.bits_of_sint (Sint.neg neg_errno))
+let error_of_errno errno =
+  Errno.of_uns_hlt (Int64.of_int errno)
 
 module Flag = struct
-  (* Modifications to Flag.t must be reflected in file.c. *)
+  (* Modifications to Flag.t must be reflected in Hemlock_os.Openat.Flag. *)
   type t =
     | R_O
     | W
@@ -17,9 +17,22 @@ module Flag = struct
     | RW_AO
     | RW_C
     | RW_O
+
+  let to_os = function
+    | R_O   -> Hemlock_os.Openat.Flag.R_O
+    | W     -> Hemlock_os.Openat.Flag.W
+    | W_A   -> Hemlock_os.Openat.Flag.W_A
+    | W_AO  -> Hemlock_os.Openat.Flag.W_AO
+    | W_C   -> Hemlock_os.Openat.Flag.W_C
+    | W_O   -> Hemlock_os.Openat.Flag.W_O
+    | RW    -> Hemlock_os.Openat.Flag.RW
+    | RW_A  -> Hemlock_os.Openat.Flag.RW_A
+    | RW_AO -> Hemlock_os.Openat.Flag.RW_AO
+    | RW_C  -> Hemlock_os.Openat.Flag.RW_C
+    | RW_O  -> Hemlock_os.Openat.Flag.RW_O
 end
 
-type t = uns
+type t = Hemlock_os.Fd.t
 
 let bytes_of_slice slice =
   let base = (Bytes.Cursor.index (Bytes.Slice.base slice)) in
@@ -28,49 +41,23 @@ let bytes_of_slice slice =
     Char.chr (Uns.trunc_to_int (U8.extend_to_uns (Array.get (base + (Int64.of_int i)) container)))
   )
 
-external stdin_inner: unit -> t = "hemlock_basis_file_stdin_inner"
-
-let stdin =
-  stdin_inner ()
-
-external stdout_inner: unit -> t = "hemlock_basis_file_stdout_inner"
-
-let stdout =
-  stdout_inner ()
-
-external stderr_inner: unit -> t = "hemlock_basis_file_stderr_inner"
-
-let stderr =
-  stderr_inner ()
+let stdin = Hemlock_os.Fd.stdin
+let stdout = Hemlock_os.Fd.stdout
+let stderr = Hemlock_os.Fd.stderr
 
 let fd t =
-  t
+  Int64.of_int t
 
-external user_data_decref: uns -> unit = "hemlock_basis_executor_user_data_decref"
-external complete_inner: uns -> sint = "hemlock_basis_executor_complete_inner"
-
-let register_user_data_finalizer user_data =
-  match user_data = 0L with
-  | true -> user_data
-  | false -> begin
-      let () = Stdlib.Gc.finalise user_data_decref user_data in
-      user_data
-    end
-
-module Open = struct
+module Openat = struct
   type file = t
-  type t = uns
-
-  external submit_inner: Flag.t -> uns -> Stdlib.Bytes.t -> (sint * t) =
-    "hemlock_basis_file_open_submit_inner"
+  type t = Hemlock_os.Ioring.completion
 
   let submit ?(flag=Flag.R_O) ?(mode=0o660L) path =
-    let path_bytes = bytes_of_slice (Path.to_bytes path) in
-    let value, t = submit_inner flag mode path_bytes in
-    let t = register_user_data_finalizer t in
-    match Sint.(value < kv 0L) with
-    | true -> Error (error_of_neg_errno value)
-    | false -> Ok t
+    let path_str = Path.to_string_replace path in
+    let mode_int = Int64.to_int mode in
+    match Hemlock_os.Openat.submit ~flags:(Flag.to_os flag) ~mode:mode_int path_str with
+    | Error errno -> Error (error_of_errno errno)
+    | Ok c -> Ok c
 
   let submit_hlt ?(flag=Flag.R_O) ?(mode=0o660L) path =
     match submit ~flag ~mode path with
@@ -78,37 +65,34 @@ module Open = struct
     | Ok t -> t
 
   let complete t =
-    let value = complete_inner t in
-    match Sint.(value < 0L) with
-    | true -> Error (error_of_neg_errno value)
-    | false -> Ok (Uns.bits_of_sint value)
+    match Hemlock_os.Openat.complete t with
+    | Error errno -> Error (error_of_errno errno)
+    | Ok fd -> Ok fd
 
   let complete_hlt t =
     match complete t with
-    | Ok t -> t
+    | Ok fd -> fd
     | Error error -> halt (Errno.to_string error)
 end
 
+module Open = Openat
+
 let of_path ?flag ?mode path =
-  match Open.submit ?flag ?mode path with
+  match Openat.submit ?flag ?mode path with
   | Error error -> Error error
-  | Ok open' -> Open.complete open'
+  | Ok open' -> Openat.complete open'
 
 let of_path_hlt ?flag ?mode path =
-  Open.(submit_hlt ?flag ?mode path |> complete_hlt)
+  Openat.(submit_hlt ?flag ?mode path |> complete_hlt)
 
 module Close = struct
   type file = t
-  type t = uns
-
-  external submit_inner: file -> (sint * t) = "hemlock_basis_file_close_submit_inner"
+  type t = Hemlock_os.Ioring.completion
 
   let submit file =
-    let value, t = submit_inner file in
-    let t = register_user_data_finalizer t in
-    match Sint.(value < kv 0L) with
-    | true -> Error (error_of_neg_errno value)
-    | false -> Ok t
+    match Hemlock_os.Close.submit file with
+    | Error errno -> Error (error_of_errno errno)
+    | Ok c -> Ok c
 
   let submit_hlt file =
     match submit file with
@@ -116,10 +100,9 @@ module Close = struct
     | Ok t -> t
 
   let complete t =
-    let value = complete_inner t in
-    match Sint.(value < kv 0L) with
-    | true -> Some (error_of_neg_errno value)
-    | false -> None
+    match Hemlock_os.Close.complete t with
+    | Ok () -> None
+    | Error errno -> Some (error_of_errno errno)
 
   let complete_hlt t =
     match complete t with
@@ -137,60 +120,40 @@ let close_hlt t =
 
 module Read = struct
   type file = t
-  type inner = uns
-  type t = {
-    inner: inner;
-    buffer: Bytes.Slice.t;
-  }
+  type t = Hemlock_os.Read.t
 
-  let default_n = 1024L
-
-  external submit_inner: uns -> file -> (sint * inner) = "hemlock_basis_file_read_submit_inner"
-
-  let submit ?n ?buffer file =
-    let n, buffer = begin
-      match n with
+  let submit ?offset ?n ?buffer file =
+    let n_int = match n with
       | None -> begin
           match buffer with
-          | None -> default_n, Bytes.Slice.init (Array.init (0L =:< default_n)
-            ~f:(fun _ -> Byte.kv 0L))
-          | Some buffer -> Bytes.Slice.length buffer, buffer
+          | None -> Hemlock_os.Read.default_n
+          | Some b -> Int64.to_int (Bytes.Slice.length b)
         end
       | Some n -> begin
           match buffer with
-          | None -> n, Bytes.Slice.init (Array.init (0L =:< n) ~f:(fun _ -> Byte.kv 0L))
-          | Some buffer -> (Uns.min n (Bytes.Slice.length buffer)), buffer
+          | None -> Int64.to_int n
+          | Some b -> Int64.to_int (Uns.min n (Bytes.Slice.length b))
         end
-    end in
-    let value, inner = submit_inner n file in
-    let inner = register_user_data_finalizer inner in
-    match Sint.(value < kv 0L) with
-    | true -> Error (error_of_neg_errno value)
-    | false -> Ok {inner; buffer}
+    in
+    let offset_int = Option.map ~f:Int64.to_int offset in
+    match Hemlock_os.Read.submit ?offset:offset_int ~n:n_int file with
+    | Error errno -> Error (error_of_errno errno)
+    | Ok os_t -> Ok os_t
 
-  let submit_hlt ?n ?buffer file =
-    match submit ?n ?buffer file with
+  let submit_hlt ?offset ?n ?buffer file =
+    match submit ?offset ?n ?buffer file with
     | Error error -> halt (Errno.to_string error)
     | Ok t -> t
 
-  external complete_inner: Stdlib.Bytes.t -> inner -> sint =
-    "hemlock_basis_file_read_complete_inner"
-
-  let complete t =
-    let base = Bytes.(Cursor.index (Slice.base t.buffer)) in
-    let bytes = Stdlib.Bytes.create (Int64.to_int (Bytes.Slice.length t.buffer)) in
-    let value = complete_inner bytes t.inner in
-    match Sint.(value < kv 0L) with
-    | true -> Error (error_of_neg_errno value)
-    | false -> begin
-        let range = (base =:< (base + (Uns.bits_of_sint value))) in
-        let container = Bytes.Slice.container t.buffer in
-        Range.Uns.iter range ~f:(fun i ->
-          Array.set_inplace i (U8.of_char (Stdlib.Bytes.get bytes (Int64.to_int (i - base))))
-            container
-        );
-        Ok (Bytes.Slice.init ~range (Bytes.Slice.container t.buffer))
-      end
+  let complete os_t =
+    match Hemlock_os.Read.complete os_t with
+    | Error errno -> Error (error_of_errno errno)
+    | Ok (stdlib_bytes, n_read) ->
+      let n_uns = Int64.of_int n_read in
+      let container = Array.init (0L =:< n_uns) ~f:(fun i ->
+        U8.of_char (Stdlib.Bytes.get stdlib_bytes (Int64.to_int i))
+      ) in
+      Ok (Bytes.Slice.init container)
 
   let complete_hlt t =
     match complete t with
@@ -198,48 +161,40 @@ module Read = struct
     | Error error -> halt (Errno.to_string error)
 end
 
-let read ?n ?buffer t =
-  match Read.submit ?n ?buffer t with
+let read ?offset ?n ?buffer t =
+  match Read.submit ?offset ?n ?buffer t with
   | Error error -> Error error
   | Ok read -> Read.complete read
 
-let read_hlt ?n ?buffer t =
-  Read.(submit_hlt ?n ?buffer t |> complete_hlt)
+let read_hlt ?offset ?n ?buffer t =
+  Read.(submit_hlt ?offset ?n ?buffer t |> complete_hlt)
 
 module Write = struct
   type file = t
-  type inner = uns
   type t = {
-    inner: inner;
+    os_t: Hemlock_os.Write.t;
     buffer: Bytes.Slice.t;
   }
 
-  external submit_inner: Stdlib.Bytes.t -> file -> (sint * inner) =
-    "hemlock_basis_file_write_submit_inner"
+  let submit ?offset buffer file =
+    let stdlib_bytes = bytes_of_slice buffer in
+    let offset_int = Option.map ~f:Int64.to_int offset in
+    match Hemlock_os.Write.submit ?offset:offset_int stdlib_bytes file with
+    | Error errno -> Error (error_of_errno errno)
+    | Ok os_t -> Ok { os_t; buffer }
 
-  let submit buffer file =
-    let bytes = bytes_of_slice buffer in
-    let value, inner = submit_inner bytes file in
-    let inner = register_user_data_finalizer inner in
-    match Sint.(value < kv 0L) with
-    | true -> Error (error_of_neg_errno value)
-    | false -> Ok {inner; buffer}
-
-  let submit_hlt buffer file =
-    match submit buffer file with
+  let submit_hlt ?offset buffer file =
+    match submit ?offset buffer file with
     | Error error -> halt (Errno.to_string error)
     | Ok t -> t
 
-  let complete t =
-    let value = complete_inner t.inner in
-    match Sint.(value < kv 0L) with
-    | true -> Error (error_of_neg_errno value)
-    | false -> begin
-        let base = Bytes.(Slice.base t.buffer |> Cursor.seek (Uns.bits_of_sint value)) in
-        let past = Bytes.Slice.past t.buffer in
-        let buffer = Bytes.Slice.of_cursors ~base ~past in
-        Ok buffer
-      end
+  let complete { os_t; buffer } =
+    match Hemlock_os.Write.complete os_t with
+    | Error errno -> Error (error_of_errno errno)
+    | Ok n_written ->
+      let base = Bytes.(Slice.base buffer |> Cursor.seek (Int64.of_int n_written)) in
+      let past = Bytes.Slice.past buffer in
+      Ok (Bytes.Slice.of_cursors ~base ~past)
 
   let complete_hlt t =
     match complete t with
@@ -247,12 +202,12 @@ module Write = struct
     | Error error -> halt (Errno.to_string error)
 end
 
-let write buffer t =
+let write ?offset buffer t =
   let rec f buffer t = begin
     match Bytes.Slice.length buffer = 0L with
     | true -> None
     | false -> begin
-        match Write.submit buffer t with
+        match Write.submit ?offset buffer t with
         | Error error -> Some error
         | Ok write -> begin
             match Write.complete write with
@@ -263,45 +218,13 @@ let write buffer t =
   end in
   f buffer t
 
-let write_hlt buffer t =
+let write_hlt ?offset buffer t =
   let rec f buffer t = begin
     match Bytes.Slice.length buffer = 0L with
     | true -> ()
-    | false -> f Write.(submit_hlt buffer t |> complete_hlt) t
+    | false -> f Write.(submit_hlt ?offset buffer t |> complete_hlt) t
   end in
   f buffer t
-
-let seek_base inner rel_off t =
-  let value = inner rel_off t in
-  match Sint.(value < kv 0L) with
-  | false -> Ok (Uns.bits_of_sint value)
-  | true -> Error (error_of_neg_errno value)
-
-let seek_hlt_base inner rel_off t =
-  match seek_base inner rel_off t with
-  | Ok base_off -> base_off
-  | Error error -> begin
-      let _ = close t in
-      halt (Errno.to_string error)
-    end
-
-external seek_inner: sint -> t -> sint = "hemlock_basis_file_seek_inner"
-
-let seek = seek_base seek_inner
-
-let seek_hlt = seek_hlt_base seek_inner
-
-external seek_hd_inner: sint -> t -> sint = "hemlock_basis_file_seek_hd_inner"
-
-let seek_hd = seek_base seek_hd_inner
-
-let seek_hd_hlt = seek_hlt_base seek_hd_inner
-
-external seek_tl_inner: sint -> t -> sint = "hemlock_basis_file_seek_tl_inner"
-
-let seek_tl = seek_base seek_tl_inner
-
-let seek_tl_hlt = seek_hlt_base seek_tl_inner
 
 module Stream = struct
   type file = t
@@ -458,18 +381,7 @@ module Fmt = struct
     ()
 end
 
-external setup_inner: unit -> sint = "hemlock_basis_executor_setup_inner"
-
-let () = begin
-  match setup_inner () = 0L with
-  | false -> halt "Setup failure"
-  | true -> ()
-end
-
-external teardown_inner: unit -> unit = "hemlock_basis_executor_teardown_inner"
-
 let () = Stdlib.at_exit (fun () ->
   let _ = Fmt.teardown () in
-  let _ = teardown_inner () in
   ()
 )

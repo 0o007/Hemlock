@@ -29,22 +29,21 @@ val stderr: t
 val fd: t -> uns
 (** [fd t] returns the Unix file descriptor corresponding to [t]. *)
 
-module Open: sig
+module Openat: sig
   type file = t
   type t
   (* An internally immutable token backed by an external I/O open completion data structure. *)
 
   val submit: ?flag:Flag.t -> ?mode:uns -> Path.t -> (t, Errno.t) result
-  (** [submit ~flag ~mode path] submits an open operation for a file at [path] with [flag] (default
-      Flag.R_O) Unix file permissions and [mode] (default 0o660) Unix file permissions. This
-      operation does not block. Returns a [t] to the open submission or an [Errno.t] if the open
-      could not be submitted. *)
+  (** [submit ~flag ~mode path] submits an openat operation for a file at [path] with [flag]
+      (default Flag.R_O) and [mode] (default 0o660) Unix file permissions. This operation does not
+      block. Returns a [t] to the open submission or an [Errno.t] if the open could not be
+      submitted. *)
 
   val submit_hlt: ?flag:Flag.t -> ?mode:uns -> Path.t -> t
-  (** [submit ~flag ~mode path] submits an open operation for a file at [path] with [flag] (default
-      Flag.R_O) Unix file permissions and [mode] (default 0o660) Unix file permissions. This
-      operation does not block. Returns a [t] to the open submission or halts if the open could
-      not be submitted. *)
+  (** [submit_hlt ~flag ~mode path] submits an openat operation for a file at [path] with [flag]
+      (default Flag.R_O) and [mode] (default 0o660) Unix file permissions. This operation does not
+      block. Returns a [t] to the open submission or halts if the open could not be submitted. *)
 
   val complete: t -> (file, Errno.t) result
   (** [complete t] blocks until given [t] is complete. Returns a [file] or an [Errno.t] if the file
@@ -54,6 +53,8 @@ module Open: sig
   (** [complete_hlt t] blocks until given [t] is complete. Returns a [file] or halts if the file
       could not be opened. *)
 end
+
+module Open = Openat
 
 val of_path: ?flag:Flag.t -> ?mode:uns -> Path.t -> (t, Errno.t) result
 (** [of_path ~flag ~mode path] opens or creates the file at [path] with [flag] (default Flag.R_O)
@@ -100,19 +101,21 @@ module Read: sig
   type t
   (* An internally immutable token backed by an external I/O read completion data structure. *)
 
-  val submit: ?n:uns -> ?buffer:Bytes.Slice.t -> file -> (t, Errno.t) result
-  (** [submit ?n ?buffer file] submits a read for given [file]. If given, [n] is the maximum read
-      size and 1024 otherwise. If given, [buffer] is where read bytes are stored and the maximum
-      read size is the minumum of [n] and the size of [buffer]. If [buffer] is not given, one will
-      be created with size [n]. This operation does not block. Returns a [t] to the read submission
-      or an [Errno.t] if the read could not be submitted. *)
+  val submit: ?offset:uns -> ?n:uns -> ?buffer:Bytes.Slice.t -> file -> (t, Errno.t) result
+  (** [submit ?offset ?n ?buffer file] submits a read for given [file]. If given, [offset] is the
+      byte offset at which to begin reading; otherwise the file's current position is used. If
+      given, [n] is the maximum read size and 1024 otherwise. If given, [buffer] is where read
+      bytes are stored and the maximum read size is the minimum of [n] and the size of [buffer]. If
+      [buffer] is not given, one will be created with size [n]. This operation does not block.
+      Returns a [t] to the read submission or an [Errno.t] if the read could not be submitted. *)
 
-  val submit_hlt: ?n:uns -> ?buffer:Bytes.Slice.t -> file -> t
-  (** [submit n buffer file] submits a read for given [file]. If given, [n] is the maximum read size
-      and 1024 otherwise. If given, [buffer] is where read bytes are stored and the maximum read
-      size is the minumum of [n] and the size of [buffer]. If [buffer] is not given, one will be
-      created with size [n]. This operation does not block. Returns a [t] to the read submission or
-      halts if the read could not be submitted. *)
+  val submit_hlt: ?offset:uns -> ?n:uns -> ?buffer:Bytes.Slice.t -> file -> t
+  (** [submit_hlt ?offset ?n ?buffer file] submits a read for given [file]. If given, [offset] is
+      the byte offset at which to begin reading; otherwise the file's current position is used. If
+      given, [n] is the maximum read size and 1024 otherwise. If given, [buffer] is where read
+      bytes are stored and the maximum read size is the minimum of [n] and the size of [buffer]. If
+      [buffer] is not given, one will be created with size [n]. This operation does not block.
+      Returns a [t] to the read submission or halts if the read could not be submitted. *)
 
   val complete: t -> (Bytes.Slice.t, Errno.t) result
   (** [complete t] blocks until the given [t] is complete. Returns the buffer into which bytes were
@@ -123,34 +126,38 @@ module Read: sig
       were read or halts if bytes could not be read. *)
 end
 
-val read: ?n:uns -> ?buffer:Bytes.Slice.t -> t -> (Bytes.Slice.t, Errno.t) result
-(** [read ?n ?buffer t] reads from given [t]. If given, [n] is the maximum read size and 1024
-    otherwise. If given, [buffer] is where read bytes are stored and the maximum read size is the
-    minumum of [n] and the size of [buffer]. If [buffer] is not given, one will be created with size
-    [n]. Returns the [Bytes.Slice.t] into which bytes were read or an [Errno.t] if bytes could not
-    be read. *)
+val read: ?offset:uns -> ?n:uns -> ?buffer:Bytes.Slice.t -> t -> (Bytes.Slice.t, Errno.t) result
+(** [read ?offset ?n ?buffer t] reads from given [t]. If given, [offset] is the byte offset at
+    which to begin reading; otherwise the file's current position is used. If given, [n] is the
+    maximum read size and 1024 otherwise. If given, [buffer] is where read bytes are stored and the
+    maximum read size is the minimum of [n] and the size of [buffer]. If [buffer] is not given, one
+    will be created with size [n]. Returns the [Bytes.Slice.t] into which bytes were read or an
+    [Errno.t] if bytes could not be read. *)
 
-val read_hlt: ?n:uns -> ?buffer:Bytes.Slice.t -> t -> Bytes.Slice.t
-(** [read_hlt ?n ?buffer t] reads from given [t]. If given, [n] is the maximum read size and 1024
-    otherwise. If given, [buffer] is where read bytes are stored and the maximum read size is the
-    minumum of [n] and the size of [buffer]. If [buffer] is not given, one will be created with size
-    [n]. Returns the [Bytes.Slice.t] into which bytes were read or halts if bytes could not be read.
-*)
+val read_hlt: ?offset:uns -> ?n:uns -> ?buffer:Bytes.Slice.t -> t -> Bytes.Slice.t
+(** [read_hlt ?offset ?n ?buffer t] reads from given [t]. If given, [offset] is the byte offset at
+    which to begin reading; otherwise the file's current position is used. If given, [n] is the
+    maximum read size and 1024 otherwise. If given, [buffer] is where read bytes are stored and the
+    maximum read size is the minimum of [n] and the size of [buffer]. If [buffer] is not given, one
+    will be created with size [n]. Returns the [Bytes.Slice.t] into which bytes were read or halts
+    if bytes could not be read. *)
 
 module Write: sig
   type file = t
   type t
   (* An internally immutable token backed by an external I/O write completion data structure. *)
 
-  val submit: Bytes.Slice.t -> file -> (t, Errno.t) result
-  (** [submit bytes file] submits a write for of given [bytes] to given [file]. This operation does
-      not block. Returns a [t] to the write submission or an [Errno.t] if the write could not be
-      submitted. *)
+  val submit: ?offset:uns -> Bytes.Slice.t -> file -> (t, Errno.t) result
+  (** [submit ?offset bytes file] submits a write of given [bytes] to given [file]. If given,
+      [offset] is the byte offset at which to begin writing; otherwise the file's current position
+      is used. This operation does not block. Returns a [t] to the write submission or an [Errno.t]
+      if the write could not be submitted. *)
 
-  val submit_hlt: Bytes.Slice.t -> file -> t
-  (** [submit bytes file] submits a write for of given [bytes] to given [file]. This operation
-      does not block. Returns a [t] to the write submission or halts if the write could not be
-      submitted. *)
+  val submit_hlt: ?offset:uns -> Bytes.Slice.t -> file -> t
+  (** [submit_hlt ?offset bytes file] submits a write of given [bytes] to given [file]. If given,
+      [offset] is the byte offset at which to begin writing; otherwise the file's current position
+      is used. This operation does not block. Returns a [t] to the write submission or halts if the
+      write could not be submitted. *)
 
   val complete: t ->  (Bytes.Slice.t, Errno.t) result
   (** [complete t] blocks until the given [t] is complete. Returns a [Bytes.Slice.t] of remaining
@@ -163,43 +170,15 @@ module Write: sig
       written. *)
 end
 
-val write: Bytes.Slice.t -> t -> Errno.t option
-(** [write bytes t] writes [bytes] to [t] and returns [None] or an [Errno.t] if bytes could not be
-    written. *)
+val write: ?offset:uns -> Bytes.Slice.t -> t -> Errno.t option
+(** [write ?offset bytes t] writes [bytes] to [t]. If given, [offset] is the byte offset at which
+    to begin writing; otherwise the file's current position is used. Returns [None] or an [Errno.t]
+    if bytes could not be written. *)
 
-val write_hlt: Bytes.Slice.t -> t -> unit
-(** [write_hlt bytes t] writes [bytes] to [t] and returns a [unit] or halts if bytes could not be
-    written. *)
-
-val seek: sint -> t -> (uns, Errno.t) result
-(** [seek i t] seeks the external mutable Unix file descriptor associated with [t] to point to the
-    [i]th byte relative to the current byte position of the file. Returns an [uns] of the new byte
-    index relative to the beginning of the file or an [Errno.t] if it could not be changed. *)
-
-val seek_hlt: sint -> t -> uns
-(** [seek_hlt i t] seeks the external mutable Unix file descriptor associated with [t] to point to
-    the [i]th byte relative to the current byte position of the file. Returns an [uns] of the new
-    byte index relative to the beginning of the file or halts if it could not be changed. *)
-
-val seek_hd: sint -> t -> (uns, Errno.t) result
-(** [seek_hd i t] seeks the external mutable Unix file descriptor associated with [t] to point to
-    the [i]th byte relative to the head of the file. Returns an [uns] of the new byte index relative
-    to the beginning of the file or an [Errno.t] if it could not be changed. *)
-
-val seek_hd_hlt: sint -> t -> uns
-(** [seek_hd_hlt i t] seeks the external mutable Unix file descriptor associated with [t] to point
-    to the [i]th byte relative to the head of the file. Returns an [uns] of the new byte index
-    relative to the beginning of the file or halts if it could not be changed. *)
-
-val seek_tl: sint -> t -> (uns, Errno.t) result
-(** [seek_tl i t] seeks the external mutable Unix file descriptor associated with [t] to point to
-    the [i]th byte relative to the tail of the file. Returns an [uns] of the new byte index relative
-    to the beginning of the file or an [Errno.t] if it could not be changed. *)
-
-val seek_tl_hlt: sint -> t -> uns
-(** [seek_tl_hlt i t] seeks the external mutable Unix file descriptor associated with [t] to point
-    to the [i]th byte relative to the tail of the file. Returns an [uns] of the new byte index
-    relative to the beginning of the file or halts if it could not be changed. *)
+val write_hlt: ?offset:uns -> Bytes.Slice.t -> t -> unit
+(** [write_hlt ?offset bytes t] writes [bytes] to [t]. If given, [offset] is the byte offset at
+    which to begin writing; otherwise the file's current position is used. Returns a [unit] or
+    halts if bytes could not be written. *)
 
 module Stream : sig
   type file = t

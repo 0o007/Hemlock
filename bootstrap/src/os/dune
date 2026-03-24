@@ -1,5 +1,5 @@
 (library
- (name Os)
+ (name Hemlock_os)
  (public_name Hemlock.Os)
  (foreign_stubs
   (language c)
