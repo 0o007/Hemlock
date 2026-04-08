@@ -1,4 +1,4 @@
-FROM ubuntu AS latest
+FROM ubuntu:26.04 AS latest
 ARG HEMLOCK_BOOTSTRAP_OPAMSWITCH=4.14.2
 ENV OPAMROOTISOK=1
 RUN --mount=type=bind,source=/Hemlock.opam,target=/Hemlock.opam apt-get update \
