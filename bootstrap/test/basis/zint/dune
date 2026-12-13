@@ -20,4 +20,4 @@
   test_rel
   test_to_i64_to_sint
   test_widening)
- (libraries Basis))
+ (libraries Basis Os))

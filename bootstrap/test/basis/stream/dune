@@ -16,4 +16,4 @@
   test_split
   test_take
   test_tl)
- (libraries Basis))
+ (libraries Basis Os))

@@ -25,4 +25,4 @@
   test_stress
   test_stress2
   test_union)
- (libraries Basis))
+ (libraries Basis Os))

@@ -3,4 +3,4 @@
   test_iter
   test_length
   test_mem)
- (libraries Basis))
+ (libraries Basis Os))

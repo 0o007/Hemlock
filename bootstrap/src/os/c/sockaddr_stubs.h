@@ -12,4 +12,4 @@ struct hemlock_sockaddr {
     char      data[];
 };
 
-struct hemlock_sockaddr *hemlock__basis__os__c__sockaddr__of_value(value v);
+struct hemlock_sockaddr *hemlock__os__c__sockaddr__of_value(value v);

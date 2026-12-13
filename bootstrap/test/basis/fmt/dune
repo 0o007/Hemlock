@@ -3,4 +3,4 @@
   test_buffering
   test_fmt
   test_stdout)
- (libraries Basis))
+ (libraries Basis Os))

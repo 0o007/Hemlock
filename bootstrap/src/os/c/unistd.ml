@@ -7,9 +7,9 @@ type buf    = bytes
  * Standard file descriptors (STDIN_FILENO, STDOUT_FILENO, STDERR_FILENO)
  *****************************************************************************)
 
-external stdin_fileno  : unit -> fd = "hemlock__basis__os__c__unistd__stdin_fileno"
-external stdout_fileno : unit -> fd = "hemlock__basis__os__c__unistd__stdout_fileno"
-external stderr_fileno : unit -> fd = "hemlock__basis__os__c__unistd__stderr_fileno"
+external stdin_fileno  : unit -> fd = "hemlock__os__c__unistd__stdin_fileno"
+external stdout_fileno : unit -> fd = "hemlock__os__c__unistd__stdout_fileno"
+external stderr_fileno : unit -> fd = "hemlock__os__c__unistd__stderr_fileno"
 
 let stdin_fileno  = stdin_fileno ()
 let stdout_fileno = stdout_fileno ()
@@ -24,9 +24,9 @@ module Seek = struct
 
   include (Flags_intf.I32 : Flags_intf.S with type t := t)
 
-  external set : unit -> t = "hemlock__basis__os__c__unistd__seek_set"
-  external cur : unit -> t = "hemlock__basis__os__c__unistd__seek_cur"
-  external end_ : unit -> t = "hemlock__basis__os__c__unistd__seek_end"
+  external set : unit -> t = "hemlock__os__c__unistd__seek_set"
+  external cur : unit -> t = "hemlock__os__c__unistd__seek_cur"
+  external end_ : unit -> t = "hemlock__os__c__unistd__seek_end"
 
   let set = set ()
   let cur = cur ()
@@ -38,11 +38,11 @@ end
  *****************************************************************************)
 
 external lseek : offset -> Seek.t -> fd -> (offset, Errno.t) result
-  = "hemlock__basis__os__c__unistd__lseek"
+  = "hemlock__os__c__unistd__lseek"
 
 (*****************************************************************************
  * write (synchronous)
  *****************************************************************************)
 
 external write : buf -> nbytes -> fd -> (nbytes, Errno.t) result
-  = "hemlock__basis__os__c__unistd__write"
+  = "hemlock__os__c__unistd__write"

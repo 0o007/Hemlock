@@ -3,4 +3,4 @@
   test_eq
   test_pp
   test_string)
- (libraries Basis))
+ (libraries Basis Os))

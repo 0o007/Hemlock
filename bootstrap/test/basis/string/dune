@@ -40,4 +40,4 @@
   test_substr_replace
   test_suffix
   test_xfix)
- (libraries Basis))
+ (libraries Basis Os))

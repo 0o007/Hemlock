@@ -5,4 +5,4 @@
   test_of_string_slice
   test_path
   test_pos)
- (libraries Basis))
+ (libraries Basis Os))

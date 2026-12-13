@@ -6,4 +6,4 @@
   test_rel
   test_to_string_escape
   test_utf8)
- (libraries Basis))
+ (libraries Basis Os))

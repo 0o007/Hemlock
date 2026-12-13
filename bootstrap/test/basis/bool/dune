@@ -9,4 +9,4 @@
   test_or
   test_pp
   test_string)
- (libraries Basis))
+ (libraries Basis Os))

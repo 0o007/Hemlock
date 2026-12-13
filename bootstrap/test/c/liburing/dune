@@ -8,4 +8,4 @@
   test_io_uring_peek_cqe
   test_io_uring_mkdirat_unlinkat
   test_io_uring_fsync)
- (libraries Basis))
+ (libraries Basis Os))

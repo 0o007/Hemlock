@@ -1,4 +1,4 @@
 (tests
  (names
   test_line_context)
- (libraries Basis Hmc))
+ (libraries Basis Os Hmc))

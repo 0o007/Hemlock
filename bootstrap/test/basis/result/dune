@@ -9,4 +9,4 @@
   test_merge
   test_ok_opt_error_opt
   test_pp)
- (libraries Basis))
+ (libraries Basis Os))

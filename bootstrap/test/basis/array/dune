@@ -31,4 +31,4 @@
   test_sort
   test_swap_swap_inplace
   test_zip_unzip)
- (libraries Basis))
+ (libraries Basis Os))

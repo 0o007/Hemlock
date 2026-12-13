@@ -1,0 +1,12 @@
+(include_subdirs qualified)
+(library
+ (name Os)
+ (public_name Hemlock.Os)
+ (libraries Basis)
+ (flags (:standard -open Basis))
+ (foreign_stubs
+  (language c)
+  (names c_string_stubs errno_stubs fcntl_stubs file_stubs liburing_stubs os_stubs poll_stubs sockaddr_stubs socket_stubs stat_stubs unistd_stubs) (flags -fPIC))
+ (c_library_flags (-luring))
+ (synopsis "Hemlock bootstrap Os library")
+ )

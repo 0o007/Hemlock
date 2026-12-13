@@ -4,4 +4,4 @@
   test_hash_fold_u128
   test_hash_fold_u64
   test_hash_fold_u8)
- (libraries Basis))
+ (libraries Basis Os))

@@ -16,4 +16,4 @@
   test_value
   test_value_map
   test_value_or_thunk)
- (libraries Basis))
+ (libraries Basis Os))

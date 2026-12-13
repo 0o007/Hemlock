@@ -34,4 +34,4 @@
   test_rev_split_take_drop
   test_rev_split_take_drop_until
   test_zip_unzip)
- (libraries Basis))
+ (libraries Basis Os))

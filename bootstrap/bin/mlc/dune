@@ -1,6 +1,6 @@
 (executables
  (names mlc)
- (libraries Basis Hmc Mlc))
+ (libraries Basis Os Hmc Mlc))
 
 (install
  (section bin)

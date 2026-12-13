@@ -24,4 +24,4 @@
   test_wU_wU
   test_wU_wX
   test_wU_wZ)
- (libraries Basis))
+ (libraries Basis Os))

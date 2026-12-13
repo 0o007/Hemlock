@@ -9,4 +9,4 @@
   test_push
   test_push_back
   test_tl)
- (libraries Basis))
+ (libraries Basis Os))

@@ -3,4 +3,4 @@
   test_file
   test_file2
   test_sink)
- (libraries Basis))
+ (libraries Basis Os))

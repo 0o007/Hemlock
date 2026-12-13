@@ -11,24 +11,24 @@
  * Standard file descriptors (STDIN_FILENO, STDOUT_FILENO, STDERR_FILENO)
  *****************************************************************************/
 
-CAMLprim value hemlock__basis__os__c__unistd__stdin_fileno(value unit)  { (void)unit; return caml_copy_int64(STDIN_FILENO); }
-CAMLprim value hemlock__basis__os__c__unistd__stdout_fileno(value unit) { (void)unit; return caml_copy_int64(STDOUT_FILENO); }
-CAMLprim value hemlock__basis__os__c__unistd__stderr_fileno(value unit) { (void)unit; return caml_copy_int64(STDERR_FILENO); }
+CAMLprim value hemlock__os__c__unistd__stdin_fileno(value unit)  { (void)unit; return caml_copy_int64(STDIN_FILENO); }
+CAMLprim value hemlock__os__c__unistd__stdout_fileno(value unit) { (void)unit; return caml_copy_int64(STDOUT_FILENO); }
+CAMLprim value hemlock__os__c__unistd__stderr_fileno(value unit) { (void)unit; return caml_copy_int64(STDERR_FILENO); }
 
 /*****************************************************************************
  * Seek whence constants (SEEK_SET, SEEK_CUR, SEEK_END)
  *****************************************************************************/
 
-CAMLprim value hemlock__basis__os__c__unistd__seek_set(value unit) { (void)unit; return caml_copy_int64(SEEK_SET); }
-CAMLprim value hemlock__basis__os__c__unistd__seek_cur(value unit) { (void)unit; return caml_copy_int64(SEEK_CUR); }
-CAMLprim value hemlock__basis__os__c__unistd__seek_end(value unit) { (void)unit; return caml_copy_int64(SEEK_END); }
+CAMLprim value hemlock__os__c__unistd__seek_set(value unit) { (void)unit; return caml_copy_int64(SEEK_SET); }
+CAMLprim value hemlock__os__c__unistd__seek_cur(value unit) { (void)unit; return caml_copy_int64(SEEK_CUR); }
+CAMLprim value hemlock__os__c__unistd__seek_end(value unit) { (void)unit; return caml_copy_int64(SEEK_END); }
 
 /*****************************************************************************
  * lseek
  *****************************************************************************/
 
 CAMLprim value
-hemlock__basis__os__c__unistd__lseek(value a_offset, value a_whence, value a_fd) {
+hemlock__os__c__unistd__lseek(value a_offset, value a_whence, value a_fd) {
     off_t offset = (off_t)Int64_val(a_offset);
     int whence = (int)Int64_val(a_whence);
     int fd = (int)Int64_val(a_fd);
@@ -52,7 +52,7 @@ hemlock__basis__os__c__unistd__lseek(value a_offset, value a_whence, value a_fd)
  *****************************************************************************/
 
 CAMLprim value
-hemlock__basis__os__c__unistd__write(value a_bytes, value a_n, value a_fd) {
+hemlock__os__c__unistd__write(value a_bytes, value a_n, value a_fd) {
     const char *bytes = (const char *)Bytes_val(a_bytes);
     size_t n = (size_t)Int64_val(a_n);
     int fd = (int)Int64_val(a_fd);

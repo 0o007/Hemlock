@@ -4,4 +4,4 @@
   test_ops
   test_pp
   test_to_r)
- (libraries Basis Hmc))
+ (libraries Basis Os Hmc))

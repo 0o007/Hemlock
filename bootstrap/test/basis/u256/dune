@@ -19,4 +19,4 @@
   test_of_string
   test_pp
   test_rel)
- (libraries Basis))
+ (libraries Basis Os))

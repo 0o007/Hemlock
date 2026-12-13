@@ -14,4 +14,4 @@
   test_rstring
   test_source_directive
   test_uident)
- (libraries Basis Hmc))
+ (libraries Basis Os Hmc))

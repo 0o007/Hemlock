@@ -25,4 +25,4 @@
   test_rt
   test_trig
   test_trigh)
- (libraries Basis))
+ (libraries Basis Os))

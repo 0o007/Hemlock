@@ -19,4 +19,4 @@
   test_pp
   test_rel
   test_widening)
- (libraries Basis))
+ (libraries Basis Os))
