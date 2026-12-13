@@ -368,6 +368,22 @@ module Ioring : sig
     val pbuf_ring   : t (* IORING_UNREGISTER_PBUF_RING *)
     val napi        : t (* IORING_UNREGISTER_NAPI *)
   end
+
+  module Restriction : sig
+    (*****************************************************************************
+     * Restriction opcodes (IORING_RESTRICTION_*
+     *****************************************************************************)
+
+    type t = U32.t
+
+    include Flags_intf.S with type t := t
+
+    val register_op        : t (* IORING_RESTRICTION_REGISTER_OP *)
+    val sqe_op             : t (* IORING_RESTRICTION_SQE_OP *)
+    val sqe_flags_allowed  : t (* IORING_RESTRICTION_SQE_FLAGS_ALLOWED *)
+    val sqe_flags_required : t (* IORING_RESTRICTION_SQE_FLAGS_REQUIRED *)
+    val last               : t (* IORING_RESTRICTION_LAST *)
+  end
 end
 
 (*****************************************************************************
@@ -438,6 +454,376 @@ module Io_uring : sig
     val res        : t -> (res, Errno.t) result (* io_uring_cqe.res *)
     val flags      : t -> Ioring.Cqe_f.t (* io_uring_cqe.flags *)
     val get_data64 : t -> user_data (* io_uring_cqe_get_data64 *)
+  end
+
+  module Restriction : sig
+    (*****************************************************************************
+     * Restriction (struct io_uring_restriction)
+     *****************************************************************************)
+
+    type t
+
+    val make_register_op        : Ioring.Register.t -> t (* IORING_RESTRICTION_REGISTER_OP *)
+    val make_sqe_op             : Ioring.Op.t -> t (* IORING_RESTRICTION_SQE_OP *)
+    val make_sqe_flags_allowed  : Iosqe.t -> t (* IORING_RESTRICTION_SQE_FLAGS_ALLOWED *)
+    val make_sqe_flags_required : Iosqe.t -> t (* IORING_RESTRICTION_SQE_FLAGS_REQUIRED *)
+    val to_bytes                : t list -> buf * nr_args
+  end
+
+  module Attr_pi : sig
+    (*****************************************************************************
+     * Attr_pi (struct io_uring_attr_pi)
+     *****************************************************************************)
+
+    type t
+
+    val make : unit -> t (* struct io_uring_attr_pi *)
+
+    val set_flags   : U32.t -> t -> unit (* io_uring_attr_pi.flags *)
+    val set_app_tag : U32.t -> t -> unit (* io_uring_attr_pi.app_tag *)
+    val set_len     : U32.t -> t -> unit (* io_uring_attr_pi.len *)
+    val set_addr    : U64.t -> t -> unit (* io_uring_attr_pi.addr *)
+    val set_seed    : U64.t -> t -> unit (* io_uring_attr_pi.seed *)
+  end
+
+  module Files_update : sig
+    (*****************************************************************************
+     * Files_update (struct io_uring_files_update)
+     *****************************************************************************)
+
+    type t
+
+    val make : unit -> t (* struct io_uring_files_update *)
+
+    val set_offset : U32.t -> t -> unit (* io_uring_files_update.offset *)
+    val set_fds    : U64.t -> t -> unit (* io_uring_files_update.fds *)
+  end
+
+  module Rsrc_register : sig
+    (*****************************************************************************
+     * Rsrc_register (struct io_uring_rsrc_register)
+     *****************************************************************************)
+
+    type t
+
+    val make : unit -> t (* struct io_uring_rsrc_register *)
+
+    val set_nr    : U32.t -> t -> unit (* io_uring_rsrc_register.nr *)
+    val set_flags : U32.t -> t -> unit (* io_uring_rsrc_register.flags *)
+    val set_data  : U64.t -> t -> unit (* io_uring_rsrc_register.data *)
+    val set_tags  : U64.t -> t -> unit (* io_uring_rsrc_register.tags *)
+  end
+
+  module Rsrc_update : sig
+    (*****************************************************************************
+     * Rsrc_update (struct io_uring_rsrc_update)
+     *****************************************************************************)
+
+    type t
+
+    val make : unit -> t (* struct io_uring_rsrc_update *)
+
+    val set_offset : U32.t -> t -> unit (* io_uring_rsrc_update.offset *)
+    val set_data   : U64.t -> t -> unit (* io_uring_rsrc_update.data *)
+  end
+
+  module Rsrc_update2 : sig
+    (*****************************************************************************
+     * Rsrc_update2 (struct io_uring_rsrc_update2)
+     *****************************************************************************)
+
+    type t
+
+    val make : unit -> t (* struct io_uring_rsrc_update2 *)
+
+    val set_offset : U32.t -> t -> unit (* io_uring_rsrc_update2.offset *)
+    val set_data   : U64.t -> t -> unit (* io_uring_rsrc_update2.data *)
+    val set_tags   : U64.t -> t -> unit (* io_uring_rsrc_update2.tags *)
+    val set_nr     : U32.t -> t -> unit (* io_uring_rsrc_update2.nr *)
+  end
+
+  module Probe : sig
+    (*****************************************************************************
+     * Probe (struct io_uring_probe)
+     *****************************************************************************)
+
+    type ring = t
+    type t
+
+    val get_probe_ring : ring -> (t, Errno.t) result (* io_uring_get_probe_ring *)
+    val get_probe      : unit -> (t, Errno.t) result (* io_uring_get_probe *)
+
+    val get_last_op  : t -> Ioring.Op.t (* io_uring_probe.last_op *)
+    val get_ops_len  : t -> U32.t       (* io_uring_probe.ops_len *)
+
+    val op_supported : Ioring.Op.t -> t -> bool (* io_uring_opcode_supported *)
+  end
+
+  module Buf_reg : sig
+    (*****************************************************************************
+     * Buf_reg (struct io_uring_buf_reg)
+     *****************************************************************************)
+
+    type t
+
+    val make : unit -> t (* struct io_uring_buf_reg *)
+
+    val set_ring_addr    : U64.t -> t -> unit (* io_uring_buf_reg.ring_addr *)
+    val set_ring_entries : U32.t -> t -> unit (* io_uring_buf_reg.ring_entries *)
+    val set_bgid         : U32.t -> t -> unit (* io_uring_buf_reg.bgid *)
+    val set_flags        : U32.t -> t -> unit (* io_uring_buf_reg.flags *)
+  end
+
+  module Buf_status : sig
+    (*****************************************************************************
+     * Buf_status (struct io_uring_buf_status)
+     *****************************************************************************)
+
+    type t
+
+    val make : unit -> t (* struct io_uring_buf_status *)
+
+    val set_buf_group : U32.t -> t -> unit (* io_uring_buf_status.buf_group *)
+
+    val get_head : t -> U32.t (* io_uring_buf_status.head *)
+  end
+
+  module Buf_ring : sig
+    (*****************************************************************************
+     * Buf_ring (struct io_uring_buf_ring)
+     *****************************************************************************)
+
+    type ring = t
+    type t
+
+    val setup   : U32.t -> U32.t -> U32.t -> ring -> (t, Errno.t) result (* io_uring_setup_buf_ring *)
+    val free    : U32.t -> U32.t -> t -> ring -> (res, Errno.t) result    (* io_uring_free_buf_ring *)
+    val add     : U32.t -> U32.t -> buf -> U32.t -> U32.t -> t -> unit    (* io_uring_buf_ring_add *)
+    val advance : U32.t -> t -> unit                                       (* io_uring_buf_ring_advance *)
+  end
+
+  module Napi : sig
+    (*****************************************************************************
+     * Napi (struct io_uring_napi)
+     *****************************************************************************)
+
+    type t
+
+    val make : unit -> t (* struct io_uring_napi *)
+
+    val set_busy_poll_to     : U32.t -> t -> unit (* io_uring_napi.busy_poll_to *)
+    val set_prefer_busy_poll : bool -> t -> unit  (* io_uring_napi.prefer_busy_poll *)
+
+    val get_busy_poll_to     : t -> U32.t (* io_uring_napi.busy_poll_to *)
+    val get_prefer_busy_poll : t -> bool  (* io_uring_napi.prefer_busy_poll *)
+  end
+
+  module Clock_register : sig
+    (*****************************************************************************
+     * Clock_register (struct io_uring_clock_register)
+     *****************************************************************************)
+
+    type t
+
+    val make : unit -> t (* struct io_uring_clock_register *)
+
+    val set_clockid : U32.t -> t -> unit (* io_uring_clock_register.clockid *)
+  end
+
+  module Clone_buffers : sig
+    (*****************************************************************************
+     * Clone_buffers (struct io_uring_clone_buffers)
+     *****************************************************************************)
+
+    type t
+
+    val make : unit -> t (* struct io_uring_clone_buffers *)
+
+    val set_src_fd  : fd -> t -> unit    (* io_uring_clone_buffers.src_fd *)
+    val set_flags   : U32.t -> t -> unit (* io_uring_clone_buffers.flags *)
+    val set_src_off : U32.t -> t -> unit (* io_uring_clone_buffers.src_off *)
+    val set_dst_off : U32.t -> t -> unit (* io_uring_clone_buffers.dst_off *)
+    val set_nr      : U32.t -> t -> unit (* io_uring_clone_buffers.nr *)
+  end
+
+  module Sync_cancel_reg : sig
+    (*****************************************************************************
+     * Sync_cancel_reg (struct io_uring_sync_cancel_reg)
+     *****************************************************************************)
+
+    type t
+
+    val make : unit -> t (* struct io_uring_sync_cancel_reg *)
+
+    val set_addr             : U64.t -> t -> unit (* io_uring_sync_cancel_reg.addr *)
+    val set_fd               : fd -> t -> unit    (* io_uring_sync_cancel_reg.fd *)
+    val set_flags            : U32.t -> t -> unit (* io_uring_sync_cancel_reg.flags *)
+    val set_timeout_tv_sec   : I64.t -> t -> unit (* io_uring_sync_cancel_reg.timeout.tv_sec *)
+    val set_timeout_tv_nsec  : I64.t -> t -> unit (* io_uring_sync_cancel_reg.timeout.tv_nsec *)
+    val set_opcode           : U32.t -> t -> unit (* io_uring_sync_cancel_reg.opcode *)
+  end
+
+  module File_index_range : sig
+    (*****************************************************************************
+     * File_index_range (struct io_uring_file_index_range)
+     *****************************************************************************)
+
+    type t
+
+    val make : unit -> t (* struct io_uring_file_index_range *)
+
+    val set_off : U32.t -> t -> unit (* io_uring_file_index_range.off *)
+    val set_len : U32.t -> t -> unit (* io_uring_file_index_range.len *)
+  end
+
+  module Region_desc : sig
+    (*****************************************************************************
+     * Region_desc (struct io_uring_region_desc)
+     *****************************************************************************)
+
+    type t
+
+    val make : unit -> t (* struct io_uring_region_desc *)
+
+    val set_user_addr : U64.t -> t -> unit (* io_uring_region_desc.user_addr *)
+    val set_size      : U64.t -> t -> unit (* io_uring_region_desc.size *)
+    val set_flags     : U32.t -> t -> unit (* io_uring_region_desc.flags *)
+
+    val get_id          : t -> U32.t (* io_uring_region_desc.id *)
+    val get_mmap_offset : t -> U64.t (* io_uring_region_desc.mmap_offset *)
+
+    val addr : t -> U64.t (* C address of the struct itself *)
+  end
+
+  module Mem_region_reg : sig
+    (*****************************************************************************
+     * Mem_region_reg (struct io_uring_mem_region_reg)
+     *****************************************************************************)
+
+    type t
+
+    val make : unit -> t (* struct io_uring_mem_region_reg *)
+
+    val set_region_uptr : U64.t -> t -> unit (* io_uring_mem_region_reg.region_uptr *)
+    val set_flags       : U64.t -> t -> unit (* io_uring_mem_region_reg.flags *)
+  end
+
+  module Zcrx_area_reg : sig
+    (*****************************************************************************
+     * Zcrx_area_reg (struct io_uring_zcrx_area_reg)
+     *****************************************************************************)
+
+    type t
+
+    val make : unit -> t (* struct io_uring_zcrx_area_reg *)
+
+    val set_addr     : U64.t -> t -> unit (* io_uring_zcrx_area_reg.addr *)
+    val set_len      : U64.t -> t -> unit (* io_uring_zcrx_area_reg.len *)
+    val set_flags    : U32.t -> t -> unit (* io_uring_zcrx_area_reg.flags *)
+    val set_dmabuf_fd : U32.t -> t -> unit (* io_uring_zcrx_area_reg.dmabuf_fd *)
+
+    val get_rq_area_token : t -> U64.t (* io_uring_zcrx_area_reg.rq_area_token *)
+
+    val addr_of : t -> U64.t (* C address of the struct itself *)
+  end
+
+  module Zcrx_ifq_reg : sig
+    (*****************************************************************************
+     * Zcrx_ifq_reg (struct io_uring_zcrx_ifq_reg)
+     *****************************************************************************)
+
+    type t
+
+    val make : unit -> t (* struct io_uring_zcrx_ifq_reg *)
+
+    val set_if_idx     : U32.t -> t -> unit (* io_uring_zcrx_ifq_reg.if_idx *)
+    val set_if_rxq     : U32.t -> t -> unit (* io_uring_zcrx_ifq_reg.if_rxq *)
+    val set_rq_entries : U32.t -> t -> unit (* io_uring_zcrx_ifq_reg.rq_entries *)
+    val set_flags      : U32.t -> t -> unit (* io_uring_zcrx_ifq_reg.flags *)
+    val set_area_ptr   : U64.t -> t -> unit (* io_uring_zcrx_ifq_reg.area_ptr *)
+    val set_region_ptr : U64.t -> t -> unit (* io_uring_zcrx_ifq_reg.region_ptr *)
+
+    val get_zcrx_id      : t -> U32.t (* io_uring_zcrx_ifq_reg.zcrx_id *)
+    val get_offsets_head : t -> U32.t (* io_uring_zcrx_ifq_reg.offsets.head *)
+    val get_offsets_tail : t -> U32.t (* io_uring_zcrx_ifq_reg.offsets.tail *)
+    val get_offsets_rqes : t -> U32.t (* io_uring_zcrx_ifq_reg.offsets.rqes *)
+  end
+
+  module Getevents_arg : sig
+    (*****************************************************************************
+     * Getevents_arg (struct io_uring_getevents_arg)
+     *****************************************************************************)
+
+    type t
+
+    val make : unit -> t (* struct io_uring_getevents_arg *)
+
+    val set_sigmask      : U64.t -> t -> unit (* io_uring_getevents_arg.sigmask *)
+    val set_sigmask_sz   : U32.t -> t -> unit (* io_uring_getevents_arg.sigmask_sz *)
+    val set_min_wait_usec : U32.t -> t -> unit (* io_uring_getevents_arg.min_wait_usec *)
+    val set_ts           : U64.t -> t -> unit (* io_uring_getevents_arg.ts *)
+  end
+
+  module Reg_wait : sig
+    (*****************************************************************************
+     * Reg_wait (struct io_uring_reg_wait)
+     *****************************************************************************)
+
+    type t
+
+    val make : unit -> t (* struct io_uring_reg_wait *)
+
+    val set_ts_tv_sec    : I64.t -> t -> unit (* io_uring_reg_wait.ts.tv_sec *)
+    val set_ts_tv_nsec   : I64.t -> t -> unit (* io_uring_reg_wait.ts.tv_nsec *)
+    val set_min_wait_usec : U32.t -> t -> unit (* io_uring_reg_wait.min_wait_usec *)
+    val set_flags        : U32.t -> t -> unit (* io_uring_reg_wait.flags *)
+    val set_sigmask      : U64.t -> t -> unit (* io_uring_reg_wait.sigmask *)
+    val set_sigmask_sz   : U32.t -> t -> unit (* io_uring_reg_wait.sigmask_sz *)
+  end
+
+  module Recvmsg_out : sig
+    (*****************************************************************************
+     * Recvmsg_out (struct io_uring_recvmsg_out)
+     *****************************************************************************)
+
+    type t
+
+    val of_buf : buf -> t (* view into buf *)
+
+    val get_namelen    : t -> U32.t (* io_uring_recvmsg_out.namelen *)
+    val get_controllen : t -> U32.t (* io_uring_recvmsg_out.controllen *)
+    val get_payloadlen : t -> U32.t (* io_uring_recvmsg_out.payloadlen *)
+    val get_flags      : t -> U32.t (* io_uring_recvmsg_out.flags *)
+  end
+
+  module Zcrx_rqe : sig
+    (*****************************************************************************
+     * Zcrx_rqe (struct io_uring_zcrx_rqe)
+     *****************************************************************************)
+
+    type t
+
+    val make : unit -> t (* struct io_uring_zcrx_rqe *)
+
+    val set_off : U64.t -> t -> unit (* io_uring_zcrx_rqe.off *)
+    val set_len : U32.t -> t -> unit (* io_uring_zcrx_rqe.len *)
+
+    val get_off : t -> U64.t (* io_uring_zcrx_rqe.off *)
+    val get_len : t -> U32.t (* io_uring_zcrx_rqe.len *)
+  end
+
+  module Zcrx_cqe : sig
+    (*****************************************************************************
+     * Zcrx_cqe (struct io_uring_zcrx_cqe)
+     *****************************************************************************)
+
+    type t
+
+    val make : unit -> t (* struct io_uring_zcrx_cqe *)
+
+    val set_off : U64.t -> t -> unit (* io_uring_zcrx_cqe.off *)
+
+    val get_off : t -> U64.t (* io_uring_zcrx_cqe.off *)
   end
 
   module Params : sig

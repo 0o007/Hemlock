@@ -580,6 +580,28 @@ module Ioring = struct
     let pbuf_ring   = pbuf_ring ()
     let napi        = napi ()
   end
+
+  module Restriction = struct
+    (*****************************************************************************
+     * Restriction opcodes (IORING_RESTRICTION_*
+     *****************************************************************************)
+
+    type t = U32.t
+
+    include (Flags_intf.U32 : Flags_intf.S with type t := t)
+
+    external register_op        : unit -> t = "hemlock__basis__os__c__liburing__ioring__restriction__register_op"
+    external sqe_op             : unit -> t = "hemlock__basis__os__c__liburing__ioring__restriction__sqe_op"
+    external sqe_flags_allowed  : unit -> t = "hemlock__basis__os__c__liburing__ioring__restriction__sqe_flags_allowed"
+    external sqe_flags_required : unit -> t = "hemlock__basis__os__c__liburing__ioring__restriction__sqe_flags_required"
+    external last               : unit -> t = "hemlock__basis__os__c__liburing__ioring__restriction__last"
+
+    let register_op        = register_op ()
+    let sqe_op             = sqe_op ()
+    let sqe_flags_allowed  = sqe_flags_allowed ()
+    let sqe_flags_required = sqe_flags_required ()
+    let last               = last ()
+  end
 end
 
 type entries      = U32.t
@@ -692,6 +714,506 @@ module Io_uring = struct
 
     external get_data64: t -> user_data
       = "hemlock__basis__os__c__liburing__io_uring__cqe__get_data64"
+  end
+
+  module Restriction = struct
+    (*****************************************************************************
+     * Restriction (struct io_uring_restriction)
+     *****************************************************************************)
+
+    type t
+
+    external make_register_op : Ioring.Register.t -> t
+      = "hemlock__basis__os__c__liburing__io_uring__restriction__make_register_op"
+
+    external make_sqe_op : Ioring.Op.t -> t
+      = "hemlock__basis__os__c__liburing__io_uring__restriction__make_sqe_op"
+
+    external make_sqe_flags_allowed : Iosqe.t -> t
+      = "hemlock__basis__os__c__liburing__io_uring__restriction__make_sqe_flags_allowed"
+
+    external make_sqe_flags_required : Iosqe.t -> t
+      = "hemlock__basis__os__c__liburing__io_uring__restriction__make_sqe_flags_required"
+
+    external to_bytes : t list -> buf * nr_args
+      = "hemlock__basis__os__c__liburing__io_uring__restriction__to_bytes"
+  end
+
+  module Attr_pi = struct
+    (*****************************************************************************
+     * Attr_pi (struct io_uring_attr_pi)
+     *****************************************************************************)
+
+    type t
+
+    external make : unit -> t
+      = "hemlock__basis__os__c__liburing__io_uring__attr_pi__make"
+
+    external set_flags   : U32.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__attr_pi__set_flags"
+    external set_app_tag : U32.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__attr_pi__set_app_tag"
+    external set_len     : U32.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__attr_pi__set_len"
+    external set_addr    : U64.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__attr_pi__set_addr"
+    external set_seed    : U64.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__attr_pi__set_seed"
+  end
+
+  module Files_update = struct
+    (*****************************************************************************
+     * Files_update (struct io_uring_files_update)
+     *****************************************************************************)
+
+    type t
+
+    external make : unit -> t
+      = "hemlock__basis__os__c__liburing__io_uring__files_update__make"
+
+    external set_offset : U32.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__files_update__set_offset"
+    external set_fds    : U64.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__files_update__set_fds"
+  end
+
+  module Rsrc_register = struct
+    (*****************************************************************************
+     * Rsrc_register (struct io_uring_rsrc_register)
+     *****************************************************************************)
+
+    type t
+
+    external make : unit -> t
+      = "hemlock__basis__os__c__liburing__io_uring__rsrc_register__make"
+
+    external set_nr    : U32.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__rsrc_register__set_nr"
+    external set_flags : U32.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__rsrc_register__set_flags"
+    external set_data  : U64.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__rsrc_register__set_data"
+    external set_tags  : U64.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__rsrc_register__set_tags"
+  end
+
+  module Rsrc_update = struct
+    (*****************************************************************************
+     * Rsrc_update (struct io_uring_rsrc_update)
+     *****************************************************************************)
+
+    type t
+
+    external make : unit -> t
+      = "hemlock__basis__os__c__liburing__io_uring__rsrc_update__make"
+
+    external set_offset : U32.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__rsrc_update__set_offset"
+    external set_data   : U64.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__rsrc_update__set_data"
+  end
+
+  module Rsrc_update2 = struct
+    (*****************************************************************************
+     * Rsrc_update2 (struct io_uring_rsrc_update2)
+     *****************************************************************************)
+
+    type t
+
+    external make : unit -> t
+      = "hemlock__basis__os__c__liburing__io_uring__rsrc_update2__make"
+
+    external set_offset : U32.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__rsrc_update2__set_offset"
+    external set_data   : U64.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__rsrc_update2__set_data"
+    external set_tags   : U64.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__rsrc_update2__set_tags"
+    external set_nr     : U32.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__rsrc_update2__set_nr"
+  end
+
+  module Probe = struct
+    (*****************************************************************************
+     * Probe (struct io_uring_probe)
+     *****************************************************************************)
+
+    type ring = t
+    type t
+
+    external get_probe_ring : ring -> (t, errno) result
+      = "hemlock__basis__os__c__liburing__io_uring__probe__get_probe_ring"
+
+    external get_probe : unit -> (t, errno) result
+      = "hemlock__basis__os__c__liburing__io_uring__probe__get_probe"
+
+    external get_last_op : t -> Ioring.Op.t
+      = "hemlock__basis__os__c__liburing__io_uring__probe__last_op"
+
+    external get_ops_len : t -> U32.t
+      = "hemlock__basis__os__c__liburing__io_uring__probe__ops_len"
+
+    external op_supported : Ioring.Op.t -> t -> bool
+      = "hemlock__basis__os__c__liburing__io_uring__probe__op_supported"
+  end
+
+  module Buf_reg = struct
+    (*****************************************************************************
+     * Buf_reg (struct io_uring_buf_reg)
+     *****************************************************************************)
+
+    type t
+
+    external make : unit -> t
+      = "hemlock__basis__os__c__liburing__io_uring__buf_reg__make"
+
+    external set_ring_addr    : U64.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__buf_reg__set_ring_addr"
+    external set_ring_entries : U32.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__buf_reg__set_ring_entries"
+    external set_bgid         : U32.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__buf_reg__set_bgid"
+    external set_flags        : U32.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__buf_reg__set_flags"
+  end
+
+  module Buf_status = struct
+    (*****************************************************************************
+     * Buf_status (struct io_uring_buf_status)
+     *****************************************************************************)
+
+    type t
+
+    external make : unit -> t
+      = "hemlock__basis__os__c__liburing__io_uring__buf_status__make"
+
+    external set_buf_group : U32.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__buf_status__set_buf_group"
+
+    external get_head : t -> U32.t
+      = "hemlock__basis__os__c__liburing__io_uring__buf_status__head"
+  end
+
+  module Buf_ring = struct
+    (*****************************************************************************
+     * Buf_ring (struct io_uring_buf_ring)
+     *****************************************************************************)
+
+    type ring = t
+    type t
+
+    external setup : U32.t -> U32.t -> U32.t -> ring -> (t, errno) result
+      = "hemlock__basis__os__c__liburing__io_uring__buf_ring__setup"
+
+    external free : U32.t -> U32.t -> t -> ring -> (res, errno) result
+      = "hemlock__basis__os__c__liburing__io_uring__buf_ring__free"
+
+    external add : U32.t -> U32.t -> buf -> U32.t -> U32.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__buf_ring__add"
+        "hemlock__basis__os__c__liburing__io_uring__buf_ring__add_native"
+
+    external advance : U32.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__buf_ring__advance"
+  end
+
+  module Napi = struct
+    (*****************************************************************************
+     * Napi (struct io_uring_napi)
+     *****************************************************************************)
+
+    type t
+
+    external make : unit -> t
+      = "hemlock__basis__os__c__liburing__io_uring__napi__make"
+
+    external set_busy_poll_to     : U32.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__napi__set_busy_poll_to"
+    external set_prefer_busy_poll : bool -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__napi__set_prefer_busy_poll"
+
+    external get_busy_poll_to     : t -> U32.t
+      = "hemlock__basis__os__c__liburing__io_uring__napi__busy_poll_to"
+    external get_prefer_busy_poll : t -> bool
+      = "hemlock__basis__os__c__liburing__io_uring__napi__prefer_busy_poll"
+  end
+
+  module Clock_register = struct
+    (*****************************************************************************
+     * Clock_register (struct io_uring_clock_register)
+     *****************************************************************************)
+
+    type t
+
+    external make : unit -> t
+      = "hemlock__basis__os__c__liburing__io_uring__clock_register__make"
+
+    external set_clockid : U32.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__clock_register__set_clockid"
+  end
+
+  module Clone_buffers = struct
+    (*****************************************************************************
+     * Clone_buffers (struct io_uring_clone_buffers)
+     *****************************************************************************)
+
+    type t
+
+    external make : unit -> t
+      = "hemlock__basis__os__c__liburing__io_uring__clone_buffers__make"
+
+    external set_src_fd  : fd -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__clone_buffers__set_src_fd"
+    external set_flags   : U32.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__clone_buffers__set_flags"
+    external set_src_off : U32.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__clone_buffers__set_src_off"
+    external set_dst_off : U32.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__clone_buffers__set_dst_off"
+    external set_nr      : U32.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__clone_buffers__set_nr"
+  end
+
+  module Sync_cancel_reg = struct
+    (*****************************************************************************
+     * Sync_cancel_reg (struct io_uring_sync_cancel_reg)
+     *****************************************************************************)
+
+    type t
+
+    external make : unit -> t
+      = "hemlock__basis__os__c__liburing__io_uring__sync_cancel_reg__make"
+
+    external set_addr            : U64.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__sync_cancel_reg__set_addr"
+    external set_fd              : fd -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__sync_cancel_reg__set_fd"
+    external set_flags           : U32.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__sync_cancel_reg__set_flags"
+    external set_timeout_tv_sec  : I64.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__sync_cancel_reg__set_timeout_tv_sec"
+    external set_timeout_tv_nsec : I64.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__sync_cancel_reg__set_timeout_tv_nsec"
+    external set_opcode          : U32.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__sync_cancel_reg__set_opcode"
+  end
+
+  module File_index_range = struct
+    (*****************************************************************************
+     * File_index_range (struct io_uring_file_index_range)
+     *****************************************************************************)
+
+    type t
+
+    external make : unit -> t
+      = "hemlock__basis__os__c__liburing__io_uring__file_index_range__make"
+
+    external set_off : U32.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__file_index_range__set_off"
+    external set_len : U32.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__file_index_range__set_len"
+  end
+
+  module Region_desc = struct
+    (*****************************************************************************
+     * Region_desc (struct io_uring_region_desc)
+     *****************************************************************************)
+
+    type t
+
+    external make : unit -> t
+      = "hemlock__basis__os__c__liburing__io_uring__region_desc__make"
+
+    external set_user_addr : U64.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__region_desc__set_user_addr"
+    external set_size      : U64.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__region_desc__set_size"
+    external set_flags     : U32.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__region_desc__set_flags"
+
+    external get_id          : t -> U32.t
+      = "hemlock__basis__os__c__liburing__io_uring__region_desc__id"
+    external get_mmap_offset : t -> U64.t
+      = "hemlock__basis__os__c__liburing__io_uring__region_desc__mmap_offset"
+
+    external addr : t -> U64.t
+      = "hemlock__basis__os__c__liburing__io_uring__region_desc__addr"
+  end
+
+  module Mem_region_reg = struct
+    (*****************************************************************************
+     * Mem_region_reg (struct io_uring_mem_region_reg)
+     *****************************************************************************)
+
+    type t
+
+    external make : unit -> t
+      = "hemlock__basis__os__c__liburing__io_uring__mem_region_reg__make"
+
+    external set_region_uptr : U64.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__mem_region_reg__set_region_uptr"
+    external set_flags       : U64.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__mem_region_reg__set_flags"
+  end
+
+  module Zcrx_area_reg = struct
+    (*****************************************************************************
+     * Zcrx_area_reg (struct io_uring_zcrx_area_reg)
+     *****************************************************************************)
+
+    type t
+
+    external make : unit -> t
+      = "hemlock__basis__os__c__liburing__io_uring__zcrx_area_reg__make"
+
+    external set_addr      : U64.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__zcrx_area_reg__set_addr"
+    external set_len       : U64.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__zcrx_area_reg__set_len"
+    external set_flags     : U32.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__zcrx_area_reg__set_flags"
+    external set_dmabuf_fd : U32.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__zcrx_area_reg__set_dmabuf_fd"
+
+    external get_rq_area_token : t -> U64.t
+      = "hemlock__basis__os__c__liburing__io_uring__zcrx_area_reg__rq_area_token"
+
+    external addr_of : t -> U64.t
+      = "hemlock__basis__os__c__liburing__io_uring__zcrx_area_reg__addr_of"
+  end
+
+  module Zcrx_ifq_reg = struct
+    (*****************************************************************************
+     * Zcrx_ifq_reg (struct io_uring_zcrx_ifq_reg)
+     *****************************************************************************)
+
+    type t
+
+    external make : unit -> t
+      = "hemlock__basis__os__c__liburing__io_uring__zcrx_ifq_reg__make"
+
+    external set_if_idx     : U32.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__zcrx_ifq_reg__set_if_idx"
+    external set_if_rxq     : U32.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__zcrx_ifq_reg__set_if_rxq"
+    external set_rq_entries : U32.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__zcrx_ifq_reg__set_rq_entries"
+    external set_flags      : U32.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__zcrx_ifq_reg__set_flags"
+    external set_area_ptr   : U64.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__zcrx_ifq_reg__set_area_ptr"
+    external set_region_ptr : U64.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__zcrx_ifq_reg__set_region_ptr"
+
+    external get_zcrx_id      : t -> U32.t
+      = "hemlock__basis__os__c__liburing__io_uring__zcrx_ifq_reg__zcrx_id"
+    external get_offsets_head : t -> U32.t
+      = "hemlock__basis__os__c__liburing__io_uring__zcrx_ifq_reg__offsets_head"
+    external get_offsets_tail : t -> U32.t
+      = "hemlock__basis__os__c__liburing__io_uring__zcrx_ifq_reg__offsets_tail"
+    external get_offsets_rqes : t -> U32.t
+      = "hemlock__basis__os__c__liburing__io_uring__zcrx_ifq_reg__offsets_rqes"
+  end
+
+  module Getevents_arg = struct
+    (*****************************************************************************
+     * Getevents_arg (struct io_uring_getevents_arg)
+     *****************************************************************************)
+
+    type t
+
+    external make : unit -> t
+      = "hemlock__basis__os__c__liburing__io_uring__getevents_arg__make"
+
+    external set_sigmask       : U64.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__getevents_arg__set_sigmask"
+    external set_sigmask_sz    : U32.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__getevents_arg__set_sigmask_sz"
+    external set_min_wait_usec : U32.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__getevents_arg__set_min_wait_usec"
+    external set_ts            : U64.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__getevents_arg__set_ts"
+  end
+
+  module Reg_wait = struct
+    (*****************************************************************************
+     * Reg_wait (struct io_uring_reg_wait)
+     *****************************************************************************)
+
+    type t
+
+    external make : unit -> t
+      = "hemlock__basis__os__c__liburing__io_uring__reg_wait__make"
+
+    external set_ts_tv_sec     : I64.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__reg_wait__set_ts_tv_sec"
+    external set_ts_tv_nsec    : I64.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__reg_wait__set_ts_tv_nsec"
+    external set_min_wait_usec : U32.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__reg_wait__set_min_wait_usec"
+    external set_flags         : U32.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__reg_wait__set_flags"
+    external set_sigmask       : U64.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__reg_wait__set_sigmask"
+    external set_sigmask_sz    : U32.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__reg_wait__set_sigmask_sz"
+  end
+
+  module Recvmsg_out = struct
+    (*****************************************************************************
+     * Recvmsg_out (struct io_uring_recvmsg_out)
+     *****************************************************************************)
+
+    type t
+
+    external of_buf : buf -> t
+      = "hemlock__basis__os__c__liburing__io_uring__recvmsg_out__of_buf"
+
+    external get_namelen    : t -> U32.t
+      = "hemlock__basis__os__c__liburing__io_uring__recvmsg_out__namelen"
+    external get_controllen : t -> U32.t
+      = "hemlock__basis__os__c__liburing__io_uring__recvmsg_out__controllen"
+    external get_payloadlen : t -> U32.t
+      = "hemlock__basis__os__c__liburing__io_uring__recvmsg_out__payloadlen"
+    external get_flags      : t -> U32.t
+      = "hemlock__basis__os__c__liburing__io_uring__recvmsg_out__flags"
+  end
+
+  module Zcrx_rqe = struct
+    (*****************************************************************************
+     * Zcrx_rqe (struct io_uring_zcrx_rqe)
+     *****************************************************************************)
+
+    type t
+
+    external make : unit -> t
+      = "hemlock__basis__os__c__liburing__io_uring__zcrx_rqe__make"
+
+    external set_off : U64.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__zcrx_rqe__set_off"
+    external set_len : U32.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__zcrx_rqe__set_len"
+
+    external get_off : t -> U64.t
+      = "hemlock__basis__os__c__liburing__io_uring__zcrx_rqe__off"
+    external get_len : t -> U32.t
+      = "hemlock__basis__os__c__liburing__io_uring__zcrx_rqe__len"
+  end
+
+  module Zcrx_cqe = struct
+    (*****************************************************************************
+     * Zcrx_cqe (struct io_uring_zcrx_cqe)
+     *****************************************************************************)
+
+    type t
+
+    external make : unit -> t
+      = "hemlock__basis__os__c__liburing__io_uring__zcrx_cqe__make"
+
+    external set_off : U64.t -> t -> unit
+      = "hemlock__basis__os__c__liburing__io_uring__zcrx_cqe__set_off"
+
+    external get_off : t -> U64.t
+      = "hemlock__basis__os__c__liburing__io_uring__zcrx_cqe__off"
   end
 
   module Params = struct

@@ -14,10 +14,6 @@
 #include <string.h>
 #include "sockaddr_stubs.h"
 
-_Static_assert(IORING_OP_LAST == 65,
-    "New IORING_OP_* opcode(s) added to liburing — expose them in Ioring.Op and update this count");
-_Static_assert(IORING_REGISTER_LAST == 36,
-    "New IORING_REGISTER_* opcode(s) added to liburing — expose them in Ioring.Register and update this count");
 
 /*****************************************************************************
  * Io_uring_sqe (struct io_uring_sqe)
@@ -403,6 +399,9 @@ CAMLprim value hemlock__basis__os__c__liburing__ioring__enter__no_iowait(value u
  * Register opcodes (IORING_REGISTER_*)
  *****************************************************************************/
 
+_Static_assert(IORING_REGISTER_LAST == 36,
+    "New IORING_REGISTER_* opcode(s) added to liburing — expose them in Ioring.Register and update this count");
+
 CAMLprim value hemlock__basis__os__c__liburing__ioring__register__buffers(value unit)           { (void)unit; return caml_copy_int64(IORING_REGISTER_BUFFERS); }
 CAMLprim value hemlock__basis__os__c__liburing__ioring__unregister__buffers(value unit)         { (void)unit; return caml_copy_int64(IORING_UNREGISTER_BUFFERS); }
 CAMLprim value hemlock__basis__os__c__liburing__ioring__register__files(value unit)             { (void)unit; return caml_copy_int64(IORING_REGISTER_FILES); }
@@ -445,6 +444,9 @@ CAMLprim value hemlock__basis__os__c__liburing__ioring__register__use_registered
 /*****************************************************************************
  * Opcodes (IORING_OP_*)
  *****************************************************************************/
+
+_Static_assert(IORING_OP_LAST == 65,
+    "New IORING_OP_* opcode(s) added to liburing — expose them in Ioring.Op and update this count");
 
 CAMLprim value hemlock__basis__os__c__liburing__ioring__op__nop(value unit)              { (void)unit; return caml_copy_int64(IORING_OP_NOP); }
 CAMLprim value hemlock__basis__os__c__liburing__ioring__op__readv(value unit)            { (void)unit; return caml_copy_int64(IORING_OP_READV); }
@@ -580,6 +582,1414 @@ CAMLprim value hemlock__basis__os__c__liburing__ioring__msg_ring__flags_pass(val
  *****************************************************************************/
 
 CAMLprim value hemlock__basis__os__c__liburing__ioring__send_zc__report_usage(value unit) { (void)unit; return caml_copy_int64(IORING_SEND_ZC_REPORT_USAGE); }
+
+/*****************************************************************************
+ * Restriction opcodes (IORING_RESTRICTION_*)
+ *****************************************************************************/
+
+_Static_assert(IORING_RESTRICTION_LAST == 4,
+    "New IORING_RESTRICTION_* opcode(s) added to liburing — expose them in Ioring.Restriction and update this count");
+
+CAMLprim value hemlock__basis__os__c__liburing__ioring__restriction__register_op(value unit)        { (void)unit; return caml_copy_int64(IORING_RESTRICTION_REGISTER_OP); }
+CAMLprim value hemlock__basis__os__c__liburing__ioring__restriction__sqe_op(value unit)             { (void)unit; return caml_copy_int64(IORING_RESTRICTION_SQE_OP); }
+CAMLprim value hemlock__basis__os__c__liburing__ioring__restriction__sqe_flags_allowed(value unit)  { (void)unit; return caml_copy_int64(IORING_RESTRICTION_SQE_FLAGS_ALLOWED); }
+CAMLprim value hemlock__basis__os__c__liburing__ioring__restriction__sqe_flags_required(value unit) { (void)unit; return caml_copy_int64(IORING_RESTRICTION_SQE_FLAGS_REQUIRED); }
+CAMLprim value hemlock__basis__os__c__liburing__ioring__restriction__last(value unit)               { (void)unit; return caml_copy_int64(IORING_RESTRICTION_LAST); }
+
+/*****************************************************************************
+ * Io_uring_restriction (struct io_uring_restriction)
+ *****************************************************************************/
+
+static struct custom_operations hemlock__basis__os__c__liburing__io_uring__restriction__ops = {
+    "hemlock__basis__os__c__liburing__io_uring__restriction",
+    custom_finalize_default,
+    custom_compare_default,
+    custom_hash_default,
+    custom_serialize_default,
+    custom_deserialize_default,
+    custom_compare_ext_default,
+    custom_fixed_length_default
+};
+
+static struct io_uring_restriction *hemlock__basis__os__c__liburing__io_uring__restriction__of_value(value v) {
+    return (struct io_uring_restriction *)Data_custom_val(v);
+}
+
+static value hemlock__basis__os__c__liburing__io_uring__restriction__make(__u16 opcode, __u8 op_val) {
+    value v = caml_alloc_custom(
+        &hemlock__basis__os__c__liburing__io_uring__restriction__ops,
+        sizeof(struct io_uring_restriction), 0, 1);
+    struct io_uring_restriction *r = (struct io_uring_restriction *)Data_custom_val(v);
+    memset(r, 0, sizeof(struct io_uring_restriction));
+    r->opcode = opcode;
+    r->register_op = op_val; /* all union members share the same storage */
+    return v;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__restriction__make_register_op(value a_op) {
+    CAMLparam1(a_op);
+    CAMLreturn(hemlock__basis__os__c__liburing__io_uring__restriction__make(
+        IORING_RESTRICTION_REGISTER_OP, (__u8)Int64_val(a_op)));
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__restriction__make_sqe_op(value a_op) {
+    CAMLparam1(a_op);
+    CAMLreturn(hemlock__basis__os__c__liburing__io_uring__restriction__make(
+        IORING_RESTRICTION_SQE_OP, (__u8)Int64_val(a_op)));
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__restriction__make_sqe_flags_allowed(value a_flags) {
+    CAMLparam1(a_flags);
+    CAMLreturn(hemlock__basis__os__c__liburing__io_uring__restriction__make(
+        IORING_RESTRICTION_SQE_FLAGS_ALLOWED, (__u8)Int64_val(a_flags)));
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__restriction__make_sqe_flags_required(value a_flags) {
+    CAMLparam1(a_flags);
+    CAMLreturn(hemlock__basis__os__c__liburing__io_uring__restriction__make(
+        IORING_RESTRICTION_SQE_FLAGS_REQUIRED, (__u8)Int64_val(a_flags)));
+}
+
+/* val to_bytes: t list -> bytes * nr_args */
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__restriction__to_bytes(value a_list) {
+    CAMLparam1(a_list);
+    CAMLlocal3(v_lst, v_bytes, v_result);
+
+    size_t n = 0;
+    v_lst = a_list;
+    while (v_lst != Val_int(0)) {
+        n++;
+        v_lst = Field(v_lst, 1);
+    }
+
+    v_bytes = caml_alloc_string(n * sizeof(struct io_uring_restriction));
+    struct io_uring_restriction *dst = (struct io_uring_restriction *)Bytes_val(v_bytes);
+
+    v_lst = a_list;
+    for (size_t i = 0; i < n; i++) {
+        struct io_uring_restriction *src =
+            hemlock__basis__os__c__liburing__io_uring__restriction__of_value(Field(v_lst, 0));
+        memcpy(&dst[i], src, sizeof(struct io_uring_restriction));
+        v_lst = Field(v_lst, 1);
+    }
+
+    v_result = caml_alloc(2, 0);
+    Store_field(v_result, 0, v_bytes);
+    Store_field(v_result, 1, caml_copy_int64(n));
+    CAMLreturn(v_result);
+}
+
+/*****************************************************************************
+ * Io_uring_attr_pi (struct io_uring_attr_pi)
+ *****************************************************************************/
+
+static struct custom_operations hemlock__basis__os__c__liburing__io_uring__attr_pi__ops = {
+    "hemlock__basis__os__c__liburing__io_uring__attr_pi",
+    custom_finalize_default,
+    custom_compare_default,
+    custom_hash_default,
+    custom_serialize_default,
+    custom_deserialize_default,
+    custom_compare_ext_default,
+    custom_fixed_length_default
+};
+
+static struct io_uring_attr_pi *hemlock__basis__os__c__liburing__io_uring__attr_pi__of_value(value v) {
+    return (struct io_uring_attr_pi *)Data_custom_val(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__attr_pi__make(value unit) {
+    CAMLparam1(unit);
+    value v = caml_alloc_custom(
+        &hemlock__basis__os__c__liburing__io_uring__attr_pi__ops,
+        sizeof(struct io_uring_attr_pi), 0, 1);
+    memset(Data_custom_val(v), 0, sizeof(struct io_uring_attr_pi));
+    CAMLreturn(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__attr_pi__set_flags(value a_flags, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__attr_pi__of_value(a_s)->flags = (__u16)Int64_val(a_flags);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__attr_pi__set_app_tag(value a_app_tag, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__attr_pi__of_value(a_s)->app_tag = (__u16)Int64_val(a_app_tag);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__attr_pi__set_len(value a_len, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__attr_pi__of_value(a_s)->len = (__u32)Int64_val(a_len);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__attr_pi__set_addr(value a_addr, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__attr_pi__of_value(a_s)->addr = (__u64)Int64_val(a_addr);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__attr_pi__set_seed(value a_seed, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__attr_pi__of_value(a_s)->seed = (__u64)Int64_val(a_seed);
+    return Val_unit;
+}
+
+/*****************************************************************************
+ * Io_uring_files_update (struct io_uring_files_update)
+ *****************************************************************************/
+
+static struct custom_operations hemlock__basis__os__c__liburing__io_uring__files_update__ops = {
+    "hemlock__basis__os__c__liburing__io_uring__files_update",
+    custom_finalize_default,
+    custom_compare_default,
+    custom_hash_default,
+    custom_serialize_default,
+    custom_deserialize_default,
+    custom_compare_ext_default,
+    custom_fixed_length_default
+};
+
+static struct io_uring_files_update *hemlock__basis__os__c__liburing__io_uring__files_update__of_value(value v) {
+    return (struct io_uring_files_update *)Data_custom_val(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__files_update__make(value unit) {
+    CAMLparam1(unit);
+    value v = caml_alloc_custom(
+        &hemlock__basis__os__c__liburing__io_uring__files_update__ops,
+        sizeof(struct io_uring_files_update), 0, 1);
+    memset(Data_custom_val(v), 0, sizeof(struct io_uring_files_update));
+    CAMLreturn(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__files_update__set_offset(value a_offset, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__files_update__of_value(a_s)->offset = (__u32)Int64_val(a_offset);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__files_update__set_fds(value a_fds, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__files_update__of_value(a_s)->fds = (__u64)Int64_val(a_fds);
+    return Val_unit;
+}
+
+/*****************************************************************************
+ * Io_uring_rsrc_register (struct io_uring_rsrc_register)
+ *****************************************************************************/
+
+static struct custom_operations hemlock__basis__os__c__liburing__io_uring__rsrc_register__ops = {
+    "hemlock__basis__os__c__liburing__io_uring__rsrc_register",
+    custom_finalize_default,
+    custom_compare_default,
+    custom_hash_default,
+    custom_serialize_default,
+    custom_deserialize_default,
+    custom_compare_ext_default,
+    custom_fixed_length_default
+};
+
+static struct io_uring_rsrc_register *hemlock__basis__os__c__liburing__io_uring__rsrc_register__of_value(value v) {
+    return (struct io_uring_rsrc_register *)Data_custom_val(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__rsrc_register__make(value unit) {
+    CAMLparam1(unit);
+    value v = caml_alloc_custom(
+        &hemlock__basis__os__c__liburing__io_uring__rsrc_register__ops,
+        sizeof(struct io_uring_rsrc_register), 0, 1);
+    memset(Data_custom_val(v), 0, sizeof(struct io_uring_rsrc_register));
+    CAMLreturn(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__rsrc_register__set_nr(value a_nr, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__rsrc_register__of_value(a_s)->nr = (__u32)Int64_val(a_nr);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__rsrc_register__set_flags(value a_flags, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__rsrc_register__of_value(a_s)->flags = (__u32)Int64_val(a_flags);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__rsrc_register__set_data(value a_data, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__rsrc_register__of_value(a_s)->data = (__u64)Int64_val(a_data);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__rsrc_register__set_tags(value a_tags, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__rsrc_register__of_value(a_s)->tags = (__u64)Int64_val(a_tags);
+    return Val_unit;
+}
+
+/*****************************************************************************
+ * Io_uring_rsrc_update (struct io_uring_rsrc_update)
+ *****************************************************************************/
+
+static struct custom_operations hemlock__basis__os__c__liburing__io_uring__rsrc_update__ops = {
+    "hemlock__basis__os__c__liburing__io_uring__rsrc_update",
+    custom_finalize_default,
+    custom_compare_default,
+    custom_hash_default,
+    custom_serialize_default,
+    custom_deserialize_default,
+    custom_compare_ext_default,
+    custom_fixed_length_default
+};
+
+static struct io_uring_rsrc_update *hemlock__basis__os__c__liburing__io_uring__rsrc_update__of_value(value v) {
+    return (struct io_uring_rsrc_update *)Data_custom_val(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__rsrc_update__make(value unit) {
+    CAMLparam1(unit);
+    value v = caml_alloc_custom(
+        &hemlock__basis__os__c__liburing__io_uring__rsrc_update__ops,
+        sizeof(struct io_uring_rsrc_update), 0, 1);
+    memset(Data_custom_val(v), 0, sizeof(struct io_uring_rsrc_update));
+    CAMLreturn(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__rsrc_update__set_offset(value a_offset, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__rsrc_update__of_value(a_s)->offset = (__u32)Int64_val(a_offset);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__rsrc_update__set_data(value a_data, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__rsrc_update__of_value(a_s)->data = (__u64)Int64_val(a_data);
+    return Val_unit;
+}
+
+/*****************************************************************************
+ * Io_uring_rsrc_update2 (struct io_uring_rsrc_update2)
+ *****************************************************************************/
+
+static struct custom_operations hemlock__basis__os__c__liburing__io_uring__rsrc_update2__ops = {
+    "hemlock__basis__os__c__liburing__io_uring__rsrc_update2",
+    custom_finalize_default,
+    custom_compare_default,
+    custom_hash_default,
+    custom_serialize_default,
+    custom_deserialize_default,
+    custom_compare_ext_default,
+    custom_fixed_length_default
+};
+
+static struct io_uring_rsrc_update2 *hemlock__basis__os__c__liburing__io_uring__rsrc_update2__of_value(value v) {
+    return (struct io_uring_rsrc_update2 *)Data_custom_val(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__rsrc_update2__make(value unit) {
+    CAMLparam1(unit);
+    value v = caml_alloc_custom(
+        &hemlock__basis__os__c__liburing__io_uring__rsrc_update2__ops,
+        sizeof(struct io_uring_rsrc_update2), 0, 1);
+    memset(Data_custom_val(v), 0, sizeof(struct io_uring_rsrc_update2));
+    CAMLreturn(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__rsrc_update2__set_offset(value a_offset, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__rsrc_update2__of_value(a_s)->offset = (__u32)Int64_val(a_offset);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__rsrc_update2__set_data(value a_data, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__rsrc_update2__of_value(a_s)->data = (__u64)Int64_val(a_data);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__rsrc_update2__set_tags(value a_tags, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__rsrc_update2__of_value(a_s)->tags = (__u64)Int64_val(a_tags);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__rsrc_update2__set_nr(value a_nr, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__rsrc_update2__of_value(a_s)->nr = (__u32)Int64_val(a_nr);
+    return Val_unit;
+}
+
+/*****************************************************************************
+ * Io_uring_probe (struct io_uring_probe)
+ *****************************************************************************/
+
+static void hemlock__basis__os__c__liburing__io_uring__probe__finalize(value v) {
+    struct io_uring_probe *p = *((struct io_uring_probe **)Data_custom_val(v));
+    if (p != NULL) {
+        io_uring_free_probe(p);
+        *((struct io_uring_probe **)Data_custom_val(v)) = NULL;
+    }
+}
+
+static struct custom_operations hemlock__basis__os__c__liburing__io_uring__probe__ops = {
+    "hemlock__basis__os__c__liburing__io_uring__probe",
+    hemlock__basis__os__c__liburing__io_uring__probe__finalize,
+    custom_compare_default,
+    custom_hash_default,
+    custom_serialize_default,
+    custom_deserialize_default,
+    custom_compare_ext_default,
+    custom_fixed_length_default
+};
+
+static struct io_uring_probe *hemlock__basis__os__c__liburing__io_uring__probe__of_value(value v) {
+    return *((struct io_uring_probe **)Data_custom_val(v));
+}
+
+static value hemlock__basis__os__c__liburing__io_uring__probe__alloc(struct io_uring_probe *p) {
+    value v = caml_alloc_custom(
+        &hemlock__basis__os__c__liburing__io_uring__probe__ops,
+        sizeof(struct io_uring_probe *), 0, 1);
+    *((struct io_uring_probe **)Data_custom_val(v)) = p;
+    return v;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__probe__get_probe_ring(value a_ring) {
+    CAMLparam1(a_ring);
+    CAMLlocal2(v_probe, v_result);
+    struct io_uring *ring = *((struct io_uring **)Data_custom_val(a_ring));
+    struct io_uring_probe *p = io_uring_get_probe_ring(ring);
+    if (p == NULL) {
+        v_result = caml_alloc(1, 1);
+        Store_field(v_result, 0, Val_int(12 /* ENOMEM */));
+    } else {
+        v_probe = hemlock__basis__os__c__liburing__io_uring__probe__alloc(p);
+        v_result = caml_alloc(1, 0);
+        Store_field(v_result, 0, v_probe);
+    }
+    CAMLreturn(v_result);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__probe__get_probe(value unit) {
+    CAMLparam1(unit);
+    CAMLlocal2(v_probe, v_result);
+    struct io_uring_probe *p = io_uring_get_probe();
+    if (p == NULL) {
+        v_result = caml_alloc(1, 1);
+        Store_field(v_result, 0, Val_int(12 /* ENOMEM */));
+    } else {
+        v_probe = hemlock__basis__os__c__liburing__io_uring__probe__alloc(p);
+        v_result = caml_alloc(1, 0);
+        Store_field(v_result, 0, v_probe);
+    }
+    CAMLreturn(v_result);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__probe__last_op(value a_probe) {
+    __u8 v = hemlock__basis__os__c__liburing__io_uring__probe__of_value(a_probe)->last_op;
+    return caml_copy_int64(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__probe__ops_len(value a_probe) {
+    __u8 v = hemlock__basis__os__c__liburing__io_uring__probe__of_value(a_probe)->ops_len;
+    return caml_copy_int64(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__probe__op_supported(value a_op, value a_probe) {
+    struct io_uring_probe *p = hemlock__basis__os__c__liburing__io_uring__probe__of_value(a_probe);
+    int r = io_uring_opcode_supported(p, (int)Int64_val(a_op));
+    return Val_int(r ? 1 : 0);
+}
+
+/*****************************************************************************
+ * Io_uring_buf_reg (struct io_uring_buf_reg)
+ *****************************************************************************/
+
+static struct custom_operations hemlock__basis__os__c__liburing__io_uring__buf_reg__ops = {
+    "hemlock__basis__os__c__liburing__io_uring__buf_reg",
+    custom_finalize_default,
+    custom_compare_default,
+    custom_hash_default,
+    custom_serialize_default,
+    custom_deserialize_default,
+    custom_compare_ext_default,
+    custom_fixed_length_default
+};
+
+static struct io_uring_buf_reg *hemlock__basis__os__c__liburing__io_uring__buf_reg__of_value(value v) {
+    return (struct io_uring_buf_reg *)Data_custom_val(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__buf_reg__make(value unit) {
+    CAMLparam1(unit);
+    value v = caml_alloc_custom(
+        &hemlock__basis__os__c__liburing__io_uring__buf_reg__ops,
+        sizeof(struct io_uring_buf_reg), 0, 1);
+    memset(Data_custom_val(v), 0, sizeof(struct io_uring_buf_reg));
+    CAMLreturn(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__buf_reg__set_ring_addr(value a_ring_addr, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__buf_reg__of_value(a_s)->ring_addr = (__u64)Int64_val(a_ring_addr);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__buf_reg__set_ring_entries(value a_ring_entries, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__buf_reg__of_value(a_s)->ring_entries = (__u32)Int64_val(a_ring_entries);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__buf_reg__set_bgid(value a_bgid, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__buf_reg__of_value(a_s)->bgid = (__u16)Int64_val(a_bgid);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__buf_reg__set_flags(value a_flags, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__buf_reg__of_value(a_s)->flags = (__u16)Int64_val(a_flags);
+    return Val_unit;
+}
+
+/*****************************************************************************
+ * Io_uring_buf_status (struct io_uring_buf_status)
+ *****************************************************************************/
+
+static struct custom_operations hemlock__basis__os__c__liburing__io_uring__buf_status__ops = {
+    "hemlock__basis__os__c__liburing__io_uring__buf_status",
+    custom_finalize_default,
+    custom_compare_default,
+    custom_hash_default,
+    custom_serialize_default,
+    custom_deserialize_default,
+    custom_compare_ext_default,
+    custom_fixed_length_default
+};
+
+static struct io_uring_buf_status *hemlock__basis__os__c__liburing__io_uring__buf_status__of_value(value v) {
+    return (struct io_uring_buf_status *)Data_custom_val(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__buf_status__make(value unit) {
+    CAMLparam1(unit);
+    value v = caml_alloc_custom(
+        &hemlock__basis__os__c__liburing__io_uring__buf_status__ops,
+        sizeof(struct io_uring_buf_status), 0, 1);
+    memset(Data_custom_val(v), 0, sizeof(struct io_uring_buf_status));
+    CAMLreturn(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__buf_status__set_buf_group(value a_buf_group, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__buf_status__of_value(a_s)->buf_group = (__u32)Int64_val(a_buf_group);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__buf_status__head(value a_s) {
+    __u32 v = hemlock__basis__os__c__liburing__io_uring__buf_status__of_value(a_s)->head;
+    return caml_copy_int64(v);
+}
+
+/*****************************************************************************
+ * Io_uring_buf_ring (struct io_uring_buf_ring)
+ *****************************************************************************/
+
+static struct custom_operations hemlock__basis__os__c__liburing__io_uring__buf_ring__ops = {
+    "hemlock__basis__os__c__liburing__io_uring__buf_ring",
+    custom_finalize_default,
+    custom_compare_default,
+    custom_hash_default,
+    custom_serialize_default,
+    custom_deserialize_default,
+    custom_compare_ext_default,
+    custom_fixed_length_default
+};
+
+static struct io_uring_buf_ring *hemlock__basis__os__c__liburing__io_uring__buf_ring__of_value(value v) {
+    return *((struct io_uring_buf_ring **)Data_custom_val(v));
+}
+
+static value hemlock__basis__os__c__liburing__io_uring__buf_ring__alloc(struct io_uring_buf_ring *br) {
+    value v = caml_alloc_custom(
+        &hemlock__basis__os__c__liburing__io_uring__buf_ring__ops,
+        sizeof(struct io_uring_buf_ring *), 0, 1);
+    *((struct io_uring_buf_ring **)Data_custom_val(v)) = br;
+    return v;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__buf_ring__setup(
+    value a_nentries, value a_bgid, value a_flags, value a_ring) {
+    CAMLparam4(a_nentries, a_bgid, a_flags, a_ring);
+    CAMLlocal2(v_br, v_result);
+    struct io_uring *ring = *((struct io_uring **)Data_custom_val(a_ring));
+    int ret = 0;
+    struct io_uring_buf_ring *br = io_uring_setup_buf_ring(
+        ring,
+        (unsigned int)Int64_val(a_nentries),
+        (int)Int64_val(a_bgid),
+        (unsigned int)Int64_val(a_flags),
+        &ret);
+    if (br == NULL) {
+        v_result = caml_alloc(1, 1);
+        Store_field(v_result, 0, Val_int(-ret));
+    } else {
+        v_br = hemlock__basis__os__c__liburing__io_uring__buf_ring__alloc(br);
+        v_result = caml_alloc(1, 0);
+        Store_field(v_result, 0, v_br);
+    }
+    CAMLreturn(v_result);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__buf_ring__free(
+    value a_nentries, value a_bgid, value a_br, value a_ring) {
+    CAMLparam4(a_nentries, a_bgid, a_br, a_ring);
+    CAMLlocal1(v_result);
+    struct io_uring *ring = *((struct io_uring **)Data_custom_val(a_ring));
+    struct io_uring_buf_ring *br = hemlock__basis__os__c__liburing__io_uring__buf_ring__of_value(a_br);
+    int ret = io_uring_free_buf_ring(
+        ring, br,
+        (unsigned int)Int64_val(a_nentries),
+        (int)Int64_val(a_bgid));
+    if (ret < 0) {
+        v_result = caml_alloc(1, 1);
+        Store_field(v_result, 0, Val_int(-ret));
+    } else {
+        v_result = caml_alloc(1, 0);
+        Store_field(v_result, 0, caml_copy_int64(ret));
+    }
+    CAMLreturn(v_result);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__buf_ring__add_native(
+    value a_bid, value a_len, value a_buf, value a_mask, value a_buf_offset, value a_br) {
+    CAMLparam5(a_bid, a_len, a_buf, a_mask, a_buf_offset);
+    CAMLxparam1(a_br);
+    struct io_uring_buf_ring *br = hemlock__basis__os__c__liburing__io_uring__buf_ring__of_value(a_br);
+    io_uring_buf_ring_add(
+        br,
+        (void *)Bytes_val(a_buf),
+        (unsigned int)Int64_val(a_len),
+        (unsigned short)Int64_val(a_bid),
+        (int)Int64_val(a_mask),
+        (int)Int64_val(a_buf_offset));
+    CAMLreturn(Val_unit);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__buf_ring__add(value *argv, int argn) {
+    (void)argn;
+    return hemlock__basis__os__c__liburing__io_uring__buf_ring__add_native(
+        argv[0], argv[1], argv[2], argv[3], argv[4], argv[5]);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__buf_ring__advance(value a_count, value a_br) {
+    struct io_uring_buf_ring *br = hemlock__basis__os__c__liburing__io_uring__buf_ring__of_value(a_br);
+    io_uring_buf_ring_advance(br, (int)Int64_val(a_count));
+    return Val_unit;
+}
+
+/*****************************************************************************
+ * Io_uring_napi (struct io_uring_napi)
+ *****************************************************************************/
+
+static struct custom_operations hemlock__basis__os__c__liburing__io_uring__napi__ops = {
+    "hemlock__basis__os__c__liburing__io_uring__napi",
+    custom_finalize_default,
+    custom_compare_default,
+    custom_hash_default,
+    custom_serialize_default,
+    custom_deserialize_default,
+    custom_compare_ext_default,
+    custom_fixed_length_default
+};
+
+static struct io_uring_napi *hemlock__basis__os__c__liburing__io_uring__napi__of_value(value v) {
+    return (struct io_uring_napi *)Data_custom_val(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__napi__make(value unit) {
+    CAMLparam1(unit);
+    value v = caml_alloc_custom(
+        &hemlock__basis__os__c__liburing__io_uring__napi__ops,
+        sizeof(struct io_uring_napi), 0, 1);
+    memset(Data_custom_val(v), 0, sizeof(struct io_uring_napi));
+    CAMLreturn(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__napi__set_busy_poll_to(value a_val, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__napi__of_value(a_s)->busy_poll_to = (__u32)Int64_val(a_val);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__napi__set_prefer_busy_poll(value a_val, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__napi__of_value(a_s)->prefer_busy_poll = (__u8)(Int_val(a_val) != 0);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__napi__busy_poll_to(value a_s) {
+    __u32 v = hemlock__basis__os__c__liburing__io_uring__napi__of_value(a_s)->busy_poll_to;
+    return caml_copy_int64(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__napi__prefer_busy_poll(value a_s) {
+    __u8 v = hemlock__basis__os__c__liburing__io_uring__napi__of_value(a_s)->prefer_busy_poll;
+    return Val_int(v ? 1 : 0);
+}
+
+/*****************************************************************************
+ * Io_uring_clock_register (struct io_uring_clock_register)
+ *****************************************************************************/
+
+static struct custom_operations hemlock__basis__os__c__liburing__io_uring__clock_register__ops = {
+    "hemlock__basis__os__c__liburing__io_uring__clock_register",
+    custom_finalize_default,
+    custom_compare_default,
+    custom_hash_default,
+    custom_serialize_default,
+    custom_deserialize_default,
+    custom_compare_ext_default,
+    custom_fixed_length_default
+};
+
+static struct io_uring_clock_register *hemlock__basis__os__c__liburing__io_uring__clock_register__of_value(value v) {
+    return (struct io_uring_clock_register *)Data_custom_val(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__clock_register__make(value unit) {
+    CAMLparam1(unit);
+    value v = caml_alloc_custom(
+        &hemlock__basis__os__c__liburing__io_uring__clock_register__ops,
+        sizeof(struct io_uring_clock_register), 0, 1);
+    memset(Data_custom_val(v), 0, sizeof(struct io_uring_clock_register));
+    CAMLreturn(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__clock_register__set_clockid(value a_clockid, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__clock_register__of_value(a_s)->clockid = (__u32)Int64_val(a_clockid);
+    return Val_unit;
+}
+
+/*****************************************************************************
+ * Io_uring_clone_buffers (struct io_uring_clone_buffers)
+ *****************************************************************************/
+
+static struct custom_operations hemlock__basis__os__c__liburing__io_uring__clone_buffers__ops = {
+    "hemlock__basis__os__c__liburing__io_uring__clone_buffers",
+    custom_finalize_default,
+    custom_compare_default,
+    custom_hash_default,
+    custom_serialize_default,
+    custom_deserialize_default,
+    custom_compare_ext_default,
+    custom_fixed_length_default
+};
+
+static struct io_uring_clone_buffers *hemlock__basis__os__c__liburing__io_uring__clone_buffers__of_value(value v) {
+    return (struct io_uring_clone_buffers *)Data_custom_val(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__clone_buffers__make(value unit) {
+    CAMLparam1(unit);
+    value v = caml_alloc_custom(
+        &hemlock__basis__os__c__liburing__io_uring__clone_buffers__ops,
+        sizeof(struct io_uring_clone_buffers), 0, 1);
+    memset(Data_custom_val(v), 0, sizeof(struct io_uring_clone_buffers));
+    CAMLreturn(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__clone_buffers__set_src_fd(value a_src_fd, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__clone_buffers__of_value(a_s)->src_fd = (__u32)Int64_val(a_src_fd);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__clone_buffers__set_flags(value a_flags, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__clone_buffers__of_value(a_s)->flags = (__u32)Int64_val(a_flags);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__clone_buffers__set_src_off(value a_src_off, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__clone_buffers__of_value(a_s)->src_off = (__u32)Int64_val(a_src_off);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__clone_buffers__set_dst_off(value a_dst_off, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__clone_buffers__of_value(a_s)->dst_off = (__u32)Int64_val(a_dst_off);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__clone_buffers__set_nr(value a_nr, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__clone_buffers__of_value(a_s)->nr = (__u32)Int64_val(a_nr);
+    return Val_unit;
+}
+
+/*****************************************************************************
+ * Io_uring_sync_cancel_reg (struct io_uring_sync_cancel_reg)
+ *****************************************************************************/
+
+static struct custom_operations hemlock__basis__os__c__liburing__io_uring__sync_cancel_reg__ops = {
+    "hemlock__basis__os__c__liburing__io_uring__sync_cancel_reg",
+    custom_finalize_default,
+    custom_compare_default,
+    custom_hash_default,
+    custom_serialize_default,
+    custom_deserialize_default,
+    custom_compare_ext_default,
+    custom_fixed_length_default
+};
+
+static struct io_uring_sync_cancel_reg *hemlock__basis__os__c__liburing__io_uring__sync_cancel_reg__of_value(value v) {
+    return (struct io_uring_sync_cancel_reg *)Data_custom_val(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__sync_cancel_reg__make(value unit) {
+    CAMLparam1(unit);
+    value v = caml_alloc_custom(
+        &hemlock__basis__os__c__liburing__io_uring__sync_cancel_reg__ops,
+        sizeof(struct io_uring_sync_cancel_reg), 0, 1);
+    memset(Data_custom_val(v), 0, sizeof(struct io_uring_sync_cancel_reg));
+    CAMLreturn(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__sync_cancel_reg__set_addr(value a_addr, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__sync_cancel_reg__of_value(a_s)->addr = (__u64)Int64_val(a_addr);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__sync_cancel_reg__set_fd(value a_fd, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__sync_cancel_reg__of_value(a_s)->fd = (__s32)Int64_val(a_fd);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__sync_cancel_reg__set_flags(value a_flags, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__sync_cancel_reg__of_value(a_s)->flags = (__u32)Int64_val(a_flags);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__sync_cancel_reg__set_timeout_tv_sec(value a_tv_sec, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__sync_cancel_reg__of_value(a_s)->timeout.tv_sec = (__s64)Int64_val(a_tv_sec);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__sync_cancel_reg__set_timeout_tv_nsec(value a_tv_nsec, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__sync_cancel_reg__of_value(a_s)->timeout.tv_nsec = (__s64)Int64_val(a_tv_nsec);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__sync_cancel_reg__set_opcode(value a_opcode, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__sync_cancel_reg__of_value(a_s)->opcode = (__u8)Int64_val(a_opcode);
+    return Val_unit;
+}
+
+/*****************************************************************************
+ * Io_uring_file_index_range (struct io_uring_file_index_range)
+ *****************************************************************************/
+
+static struct custom_operations hemlock__basis__os__c__liburing__io_uring__file_index_range__ops = {
+    "hemlock__basis__os__c__liburing__io_uring__file_index_range",
+    custom_finalize_default,
+    custom_compare_default,
+    custom_hash_default,
+    custom_serialize_default,
+    custom_deserialize_default,
+    custom_compare_ext_default,
+    custom_fixed_length_default
+};
+
+static struct io_uring_file_index_range *hemlock__basis__os__c__liburing__io_uring__file_index_range__of_value(value v) {
+    return (struct io_uring_file_index_range *)Data_custom_val(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__file_index_range__make(value unit) {
+    CAMLparam1(unit);
+    value v = caml_alloc_custom(
+        &hemlock__basis__os__c__liburing__io_uring__file_index_range__ops,
+        sizeof(struct io_uring_file_index_range), 0, 1);
+    memset(Data_custom_val(v), 0, sizeof(struct io_uring_file_index_range));
+    CAMLreturn(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__file_index_range__set_off(value a_off, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__file_index_range__of_value(a_s)->off = (__u32)Int64_val(a_off);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__file_index_range__set_len(value a_len, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__file_index_range__of_value(a_s)->len = (__u32)Int64_val(a_len);
+    return Val_unit;
+}
+
+/*****************************************************************************
+ * Io_uring_region_desc (struct io_uring_region_desc)
+ *****************************************************************************/
+
+static struct custom_operations hemlock__basis__os__c__liburing__io_uring__region_desc__ops = {
+    "hemlock__basis__os__c__liburing__io_uring__region_desc",
+    custom_finalize_default,
+    custom_compare_default,
+    custom_hash_default,
+    custom_serialize_default,
+    custom_deserialize_default,
+    custom_compare_ext_default,
+    custom_fixed_length_default
+};
+
+static struct io_uring_region_desc *hemlock__basis__os__c__liburing__io_uring__region_desc__of_value(value v) {
+    return (struct io_uring_region_desc *)Data_custom_val(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__region_desc__make(value unit) {
+    CAMLparam1(unit);
+    value v = caml_alloc_custom(
+        &hemlock__basis__os__c__liburing__io_uring__region_desc__ops,
+        sizeof(struct io_uring_region_desc), 0, 1);
+    memset(Data_custom_val(v), 0, sizeof(struct io_uring_region_desc));
+    CAMLreturn(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__region_desc__set_user_addr(value a_user_addr, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__region_desc__of_value(a_s)->user_addr = (__u64)Int64_val(a_user_addr);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__region_desc__set_size(value a_size, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__region_desc__of_value(a_s)->size = (__u64)Int64_val(a_size);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__region_desc__set_flags(value a_flags, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__region_desc__of_value(a_s)->flags = (__u32)Int64_val(a_flags);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__region_desc__id(value a_s) {
+    __u32 v = hemlock__basis__os__c__liburing__io_uring__region_desc__of_value(a_s)->id;
+    return caml_copy_int64(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__region_desc__mmap_offset(value a_s) {
+    __u64 v = hemlock__basis__os__c__liburing__io_uring__region_desc__of_value(a_s)->mmap_offset;
+    return caml_copy_int64(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__region_desc__addr(value a_s) {
+    return caml_copy_int64((uint64_t)(uintptr_t)Data_custom_val(a_s));
+}
+
+/*****************************************************************************
+ * Io_uring_mem_region_reg (struct io_uring_mem_region_reg)
+ *****************************************************************************/
+
+static struct custom_operations hemlock__basis__os__c__liburing__io_uring__mem_region_reg__ops = {
+    "hemlock__basis__os__c__liburing__io_uring__mem_region_reg",
+    custom_finalize_default,
+    custom_compare_default,
+    custom_hash_default,
+    custom_serialize_default,
+    custom_deserialize_default,
+    custom_compare_ext_default,
+    custom_fixed_length_default
+};
+
+static struct io_uring_mem_region_reg *hemlock__basis__os__c__liburing__io_uring__mem_region_reg__of_value(value v) {
+    return (struct io_uring_mem_region_reg *)Data_custom_val(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__mem_region_reg__make(value unit) {
+    CAMLparam1(unit);
+    value v = caml_alloc_custom(
+        &hemlock__basis__os__c__liburing__io_uring__mem_region_reg__ops,
+        sizeof(struct io_uring_mem_region_reg), 0, 1);
+    memset(Data_custom_val(v), 0, sizeof(struct io_uring_mem_region_reg));
+    CAMLreturn(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__mem_region_reg__set_region_uptr(value a_region_uptr, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__mem_region_reg__of_value(a_s)->region_uptr = (__u64)Int64_val(a_region_uptr);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__mem_region_reg__set_flags(value a_flags, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__mem_region_reg__of_value(a_s)->flags = (__u64)Int64_val(a_flags);
+    return Val_unit;
+}
+
+/*****************************************************************************
+ * Io_uring_zcrx_area_reg (struct io_uring_zcrx_area_reg)
+ *****************************************************************************/
+
+static struct custom_operations hemlock__basis__os__c__liburing__io_uring__zcrx_area_reg__ops = {
+    "hemlock__basis__os__c__liburing__io_uring__zcrx_area_reg",
+    custom_finalize_default,
+    custom_compare_default,
+    custom_hash_default,
+    custom_serialize_default,
+    custom_deserialize_default,
+    custom_compare_ext_default,
+    custom_fixed_length_default
+};
+
+static struct io_uring_zcrx_area_reg *hemlock__basis__os__c__liburing__io_uring__zcrx_area_reg__of_value(value v) {
+    return (struct io_uring_zcrx_area_reg *)Data_custom_val(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__zcrx_area_reg__make(value unit) {
+    CAMLparam1(unit);
+    value v = caml_alloc_custom(
+        &hemlock__basis__os__c__liburing__io_uring__zcrx_area_reg__ops,
+        sizeof(struct io_uring_zcrx_area_reg), 0, 1);
+    memset(Data_custom_val(v), 0, sizeof(struct io_uring_zcrx_area_reg));
+    CAMLreturn(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__zcrx_area_reg__set_addr(value a_addr, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__zcrx_area_reg__of_value(a_s)->addr = (__u64)Int64_val(a_addr);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__zcrx_area_reg__set_len(value a_len, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__zcrx_area_reg__of_value(a_s)->len = (__u64)Int64_val(a_len);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__zcrx_area_reg__set_flags(value a_flags, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__zcrx_area_reg__of_value(a_s)->flags = (__u32)Int64_val(a_flags);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__zcrx_area_reg__set_dmabuf_fd(value a_dmabuf_fd, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__zcrx_area_reg__of_value(a_s)->dmabuf_fd = (__u32)Int64_val(a_dmabuf_fd);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__zcrx_area_reg__rq_area_token(value a_s) {
+    __u64 v = hemlock__basis__os__c__liburing__io_uring__zcrx_area_reg__of_value(a_s)->rq_area_token;
+    return caml_copy_int64(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__zcrx_area_reg__addr_of(value a_s) {
+    return caml_copy_int64((uint64_t)(uintptr_t)Data_custom_val(a_s));
+}
+
+/*****************************************************************************
+ * Io_uring_zcrx_ifq_reg (struct io_uring_zcrx_ifq_reg)
+ *****************************************************************************/
+
+static struct custom_operations hemlock__basis__os__c__liburing__io_uring__zcrx_ifq_reg__ops = {
+    "hemlock__basis__os__c__liburing__io_uring__zcrx_ifq_reg",
+    custom_finalize_default,
+    custom_compare_default,
+    custom_hash_default,
+    custom_serialize_default,
+    custom_deserialize_default,
+    custom_compare_ext_default,
+    custom_fixed_length_default
+};
+
+static struct io_uring_zcrx_ifq_reg *hemlock__basis__os__c__liburing__io_uring__zcrx_ifq_reg__of_value(value v) {
+    return (struct io_uring_zcrx_ifq_reg *)Data_custom_val(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__zcrx_ifq_reg__make(value unit) {
+    CAMLparam1(unit);
+    value v = caml_alloc_custom(
+        &hemlock__basis__os__c__liburing__io_uring__zcrx_ifq_reg__ops,
+        sizeof(struct io_uring_zcrx_ifq_reg), 0, 1);
+    memset(Data_custom_val(v), 0, sizeof(struct io_uring_zcrx_ifq_reg));
+    CAMLreturn(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__zcrx_ifq_reg__set_if_idx(value a_if_idx, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__zcrx_ifq_reg__of_value(a_s)->if_idx = (__u32)Int64_val(a_if_idx);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__zcrx_ifq_reg__set_if_rxq(value a_if_rxq, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__zcrx_ifq_reg__of_value(a_s)->if_rxq = (__u32)Int64_val(a_if_rxq);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__zcrx_ifq_reg__set_rq_entries(value a_rq_entries, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__zcrx_ifq_reg__of_value(a_s)->rq_entries = (__u32)Int64_val(a_rq_entries);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__zcrx_ifq_reg__set_flags(value a_flags, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__zcrx_ifq_reg__of_value(a_s)->flags = (__u32)Int64_val(a_flags);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__zcrx_ifq_reg__set_area_ptr(value a_area_ptr, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__zcrx_ifq_reg__of_value(a_s)->area_ptr = (__u64)Int64_val(a_area_ptr);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__zcrx_ifq_reg__set_region_ptr(value a_region_ptr, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__zcrx_ifq_reg__of_value(a_s)->region_ptr = (__u64)Int64_val(a_region_ptr);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__zcrx_ifq_reg__zcrx_id(value a_s) {
+    __u32 v = hemlock__basis__os__c__liburing__io_uring__zcrx_ifq_reg__of_value(a_s)->zcrx_id;
+    return caml_copy_int64(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__zcrx_ifq_reg__offsets_head(value a_s) {
+    __u32 v = hemlock__basis__os__c__liburing__io_uring__zcrx_ifq_reg__of_value(a_s)->offsets.head;
+    return caml_copy_int64(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__zcrx_ifq_reg__offsets_tail(value a_s) {
+    __u32 v = hemlock__basis__os__c__liburing__io_uring__zcrx_ifq_reg__of_value(a_s)->offsets.tail;
+    return caml_copy_int64(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__zcrx_ifq_reg__offsets_rqes(value a_s) {
+    __u32 v = hemlock__basis__os__c__liburing__io_uring__zcrx_ifq_reg__of_value(a_s)->offsets.rqes;
+    return caml_copy_int64(v);
+}
+
+/*****************************************************************************
+ * Io_uring_getevents_arg (struct io_uring_getevents_arg)
+ *****************************************************************************/
+
+static struct custom_operations hemlock__basis__os__c__liburing__io_uring__getevents_arg__ops = {
+    "hemlock__basis__os__c__liburing__io_uring__getevents_arg",
+    custom_finalize_default,
+    custom_compare_default,
+    custom_hash_default,
+    custom_serialize_default,
+    custom_deserialize_default,
+    custom_compare_ext_default,
+    custom_fixed_length_default
+};
+
+static struct io_uring_getevents_arg *hemlock__basis__os__c__liburing__io_uring__getevents_arg__of_value(value v) {
+    return (struct io_uring_getevents_arg *)Data_custom_val(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__getevents_arg__make(value unit) {
+    CAMLparam1(unit);
+    value v = caml_alloc_custom(
+        &hemlock__basis__os__c__liburing__io_uring__getevents_arg__ops,
+        sizeof(struct io_uring_getevents_arg), 0, 1);
+    memset(Data_custom_val(v), 0, sizeof(struct io_uring_getevents_arg));
+    CAMLreturn(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__getevents_arg__set_sigmask(value a_sigmask, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__getevents_arg__of_value(a_s)->sigmask = (__u64)Int64_val(a_sigmask);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__getevents_arg__set_sigmask_sz(value a_sigmask_sz, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__getevents_arg__of_value(a_s)->sigmask_sz = (__u32)Int64_val(a_sigmask_sz);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__getevents_arg__set_min_wait_usec(value a_min_wait_usec, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__getevents_arg__of_value(a_s)->min_wait_usec = (__u32)Int64_val(a_min_wait_usec);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__getevents_arg__set_ts(value a_ts, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__getevents_arg__of_value(a_s)->ts = (__u64)Int64_val(a_ts);
+    return Val_unit;
+}
+
+/*****************************************************************************
+ * Io_uring_reg_wait (struct io_uring_reg_wait)
+ *****************************************************************************/
+
+static struct custom_operations hemlock__basis__os__c__liburing__io_uring__reg_wait__ops = {
+    "hemlock__basis__os__c__liburing__io_uring__reg_wait",
+    custom_finalize_default,
+    custom_compare_default,
+    custom_hash_default,
+    custom_serialize_default,
+    custom_deserialize_default,
+    custom_compare_ext_default,
+    custom_fixed_length_default
+};
+
+static struct io_uring_reg_wait *hemlock__basis__os__c__liburing__io_uring__reg_wait__of_value(value v) {
+    return (struct io_uring_reg_wait *)Data_custom_val(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__reg_wait__make(value unit) {
+    CAMLparam1(unit);
+    value v = caml_alloc_custom(
+        &hemlock__basis__os__c__liburing__io_uring__reg_wait__ops,
+        sizeof(struct io_uring_reg_wait), 0, 1);
+    memset(Data_custom_val(v), 0, sizeof(struct io_uring_reg_wait));
+    CAMLreturn(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__reg_wait__set_ts_tv_sec(value a_tv_sec, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__reg_wait__of_value(a_s)->ts.tv_sec = (__s64)Int64_val(a_tv_sec);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__reg_wait__set_ts_tv_nsec(value a_tv_nsec, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__reg_wait__of_value(a_s)->ts.tv_nsec = (__s64)Int64_val(a_tv_nsec);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__reg_wait__set_min_wait_usec(value a_min_wait_usec, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__reg_wait__of_value(a_s)->min_wait_usec = (__u32)Int64_val(a_min_wait_usec);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__reg_wait__set_flags(value a_flags, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__reg_wait__of_value(a_s)->flags = (__u32)Int64_val(a_flags);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__reg_wait__set_sigmask(value a_sigmask, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__reg_wait__of_value(a_s)->sigmask = (__u64)Int64_val(a_sigmask);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__reg_wait__set_sigmask_sz(value a_sigmask_sz, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__reg_wait__of_value(a_s)->sigmask_sz = (__u32)Int64_val(a_sigmask_sz);
+    return Val_unit;
+}
+
+/*****************************************************************************
+ * Io_uring_recvmsg_out (struct io_uring_recvmsg_out)
+ *****************************************************************************/
+
+static struct custom_operations hemlock__basis__os__c__liburing__io_uring__recvmsg_out__ops = {
+    "hemlock__basis__os__c__liburing__io_uring__recvmsg_out",
+    custom_finalize_default,
+    custom_compare_default,
+    custom_hash_default,
+    custom_serialize_default,
+    custom_deserialize_default,
+    custom_compare_ext_default,
+    custom_fixed_length_default
+};
+
+static struct io_uring_recvmsg_out *hemlock__basis__os__c__liburing__io_uring__recvmsg_out__of_value(value v) {
+    return *((struct io_uring_recvmsg_out **)Data_custom_val(v));
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__recvmsg_out__of_buf(value a_buf) {
+    CAMLparam1(a_buf);
+    value v = caml_alloc_custom(
+        &hemlock__basis__os__c__liburing__io_uring__recvmsg_out__ops,
+        sizeof(struct io_uring_recvmsg_out *), 0, 1);
+    *((struct io_uring_recvmsg_out **)Data_custom_val(v)) =
+        (struct io_uring_recvmsg_out *)Bytes_val(a_buf);
+    CAMLreturn(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__recvmsg_out__namelen(value a_s) {
+    __u32 v = hemlock__basis__os__c__liburing__io_uring__recvmsg_out__of_value(a_s)->namelen;
+    return caml_copy_int64(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__recvmsg_out__controllen(value a_s) {
+    __u32 v = hemlock__basis__os__c__liburing__io_uring__recvmsg_out__of_value(a_s)->controllen;
+    return caml_copy_int64(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__recvmsg_out__payloadlen(value a_s) {
+    __u32 v = hemlock__basis__os__c__liburing__io_uring__recvmsg_out__of_value(a_s)->payloadlen;
+    return caml_copy_int64(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__recvmsg_out__flags(value a_s) {
+    __u32 v = hemlock__basis__os__c__liburing__io_uring__recvmsg_out__of_value(a_s)->flags;
+    return caml_copy_int64(v);
+}
+
+/*****************************************************************************
+ * Io_uring_zcrx_rqe (struct io_uring_zcrx_rqe)
+ *****************************************************************************/
+
+static struct custom_operations hemlock__basis__os__c__liburing__io_uring__zcrx_rqe__ops = {
+    "hemlock__basis__os__c__liburing__io_uring__zcrx_rqe",
+    custom_finalize_default,
+    custom_compare_default,
+    custom_hash_default,
+    custom_serialize_default,
+    custom_deserialize_default,
+    custom_compare_ext_default,
+    custom_fixed_length_default
+};
+
+static struct io_uring_zcrx_rqe *hemlock__basis__os__c__liburing__io_uring__zcrx_rqe__of_value(value v) {
+    return (struct io_uring_zcrx_rqe *)Data_custom_val(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__zcrx_rqe__make(value unit) {
+    CAMLparam1(unit);
+    value v = caml_alloc_custom(
+        &hemlock__basis__os__c__liburing__io_uring__zcrx_rqe__ops,
+        sizeof(struct io_uring_zcrx_rqe), 0, 1);
+    memset(Data_custom_val(v), 0, sizeof(struct io_uring_zcrx_rqe));
+    CAMLreturn(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__zcrx_rqe__set_off(value a_off, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__zcrx_rqe__of_value(a_s)->off = (__u64)Int64_val(a_off);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__zcrx_rqe__set_len(value a_len, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__zcrx_rqe__of_value(a_s)->len = (__u32)Int64_val(a_len);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__zcrx_rqe__off(value a_s) {
+    __u64 v = hemlock__basis__os__c__liburing__io_uring__zcrx_rqe__of_value(a_s)->off;
+    return caml_copy_int64(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__zcrx_rqe__len(value a_s) {
+    __u32 v = hemlock__basis__os__c__liburing__io_uring__zcrx_rqe__of_value(a_s)->len;
+    return caml_copy_int64(v);
+}
+
+/*****************************************************************************
+ * Io_uring_zcrx_cqe (struct io_uring_zcrx_cqe)
+ *****************************************************************************/
+
+static struct custom_operations hemlock__basis__os__c__liburing__io_uring__zcrx_cqe__ops = {
+    "hemlock__basis__os__c__liburing__io_uring__zcrx_cqe",
+    custom_finalize_default,
+    custom_compare_default,
+    custom_hash_default,
+    custom_serialize_default,
+    custom_deserialize_default,
+    custom_compare_ext_default,
+    custom_fixed_length_default
+};
+
+static struct io_uring_zcrx_cqe *hemlock__basis__os__c__liburing__io_uring__zcrx_cqe__of_value(value v) {
+    return (struct io_uring_zcrx_cqe *)Data_custom_val(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__zcrx_cqe__make(value unit) {
+    CAMLparam1(unit);
+    value v = caml_alloc_custom(
+        &hemlock__basis__os__c__liburing__io_uring__zcrx_cqe__ops,
+        sizeof(struct io_uring_zcrx_cqe), 0, 1);
+    memset(Data_custom_val(v), 0, sizeof(struct io_uring_zcrx_cqe));
+    CAMLreturn(v);
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__zcrx_cqe__set_off(value a_off, value a_s) {
+    hemlock__basis__os__c__liburing__io_uring__zcrx_cqe__of_value(a_s)->off = (__u64)Int64_val(a_off);
+    return Val_unit;
+}
+
+CAMLprim value
+hemlock__basis__os__c__liburing__io_uring__zcrx_cqe__off(value a_s) {
+    __u64 v = hemlock__basis__os__c__liburing__io_uring__zcrx_cqe__of_value(a_s)->off;
+    return caml_copy_int64(v);
+}
 
 /*****************************************************************************
  * Io_uring (struct io_uring)
