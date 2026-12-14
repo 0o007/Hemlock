@@ -1,0 +1,24 @@
+load("//build_defs:ocaml.bzl", "ocaml_tests")
+
+ocaml_tests(
+    names = [
+        "test_cident",
+        "test_codepoint",
+        "test_comment",
+        "test_dentation",
+        "test_fstring",
+        "test_integer",
+        "test_istring",
+        "test_operators",
+        "test_punctuation",
+        "test_qstring",
+        "test_real",
+        "test_rstring",
+        "test_source_directive",
+        "test_uident",
+    ],
+    deps = [
+        "//src/basis:basis",
+        "//src/hmc:hmc",
+    ],
+)
