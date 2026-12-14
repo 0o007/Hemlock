@@ -1,0 +1,25 @@
+load("//build_defs:ocaml.bzl", "ocaml_exe")
+load("//build_defs:run_in_dir.bzl", "run_in_dir")
+
+ocaml_exe(
+    name = "hocc",
+    srcs = glob(["*.ml", "*.mli"]) + [":version[Version.ml]"],
+    visibility = ["PUBLIC"],
+    deps = [
+        "//src/basis:basis",
+        "//src/hmc:hmc",
+    ],
+)
+
+# `Version.ml` reports `git describe` output for `hocc -version`. Dune regenerated it on every build,
+# but Buck2 caches actions by their inputs, so it is regenerated only when `hocc_version` or the
+# `hemlock.version_stamp` config value changes, e.g.
+# `buck2 build -c hemlock.version_stamp="$(git rev-parse HEAD)" //bin/hocc:hocc`.
+run_in_dir(
+    name = "version",
+    srcs = ["hocc_version"],
+    cmd = ["./hocc_version"],
+    env = {"HEMLOCK_VERSION_STAMP": read_config("hemlock", "version_stamp", "")},
+    local_only = True,
+    stdout = "Version.ml",
+)

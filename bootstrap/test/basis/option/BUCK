@@ -1,0 +1,23 @@
+load("//build_defs:ocaml.bzl", "ocaml_tests")
+
+ocaml_tests(
+    names = [
+        "test_both",
+        "test_filter",
+        "test_first_some",
+        "test_fmt",
+        "test_hash_fold",
+        "test_hash_fold_empty",
+        "test_is_some_is_none",
+        "test_map",
+        "test_map2",
+        "test_merge",
+        "test_pp",
+        "test_some_if",
+        "test_some_or_thunk",
+        "test_value",
+        "test_value_map",
+        "test_value_or_thunk",
+    ],
+    deps = ["//src/basis:basis"],
+)

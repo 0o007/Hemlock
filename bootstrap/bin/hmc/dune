@@ -1,7 +1,0 @@
-(executables
- (names hmc)
- (libraries Basis Hmc))
-
-(install
- (section bin)
-  (files (hmc.exe as hmc)))

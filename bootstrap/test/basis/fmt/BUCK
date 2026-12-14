@@ -1,0 +1,10 @@
+load("//build_defs:ocaml.bzl", "ocaml_tests")
+
+ocaml_tests(
+    names = [
+        "test_buffering",
+        "test_fmt",
+        "test_stdout",
+    ],
+    deps = ["//src/basis:basis"],
+)
