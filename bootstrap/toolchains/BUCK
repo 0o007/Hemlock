@@ -1,0 +1,43 @@
+load("@root//build_defs:ocaml_toolchain.bzl", "ocaml_toolchain")
+
+# Flags for every OCaml compilation, matching what dune used for this project (`dune printenv`).
+_OCAML_FLAGS = [
+    "-w",
+    "@1..3@5..28@30..39@43@46..47@49..57@61..62@67@69-40",
+    "-strict-sequence",
+    "-strict-formats",
+    "-short-paths",
+    "-keep-locs",
+    "-g",
+]
+
+# Build profiles, selected with e.g. `buck2 build -c hemlock.profile=release //...`. They mirror the dune
+# profiles that the former top-level `dune` file configured.
+_PROFILES = {
+    "dev": {
+        "c_flags": ["-O0", "-g"],
+        "ocamlopt_flags": [],
+        "opaque": True,
+    },
+    "release": {
+        "c_flags": [":standard", "-O3", "-g", "-DNDEBUG"],
+        "ocamlopt_flags": ["-O3", "-noassert"],
+        "opaque": False,
+    },
+}
+
+_PROFILE = read_root_config("hemlock", "profile", "dev")
+
+_FLAGS = _PROFILES.get(_PROFILE) or fail("Unknown `hemlock.profile`: {}; expected one of {}".format(
+    repr(_PROFILE),
+    sorted(_PROFILES.keys()),
+))
+
+ocaml_toolchain(
+    name = "ocaml",
+    c_flags = _FLAGS["c_flags"],
+    ocaml_flags = _OCAML_FLAGS,
+    ocamlopt_flags = _FLAGS["ocamlopt_flags"],
+    opaque = _FLAGS["opaque"],
+    visibility = ["PUBLIC"],
+)

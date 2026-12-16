@@ -1,0 +1,14 @@
+# Scripts that the rules in this package run.
+[
+    export_file(
+        name = script,
+        src = script,
+        visibility = ["PUBLIC"],
+    )
+    for script in [
+        "cc.sh",
+        "diff_test.sh",
+        "run_in_dir.sh",
+        "run_test.sh",
+    ]
+]
