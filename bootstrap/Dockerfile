@@ -9,7 +9,7 @@ RUN --mount=type=bind,source=/Hemlock.opam,target=/Hemlock.opam \
     && apt-get clean \
     && opam init -a -y --disable-sandboxing --compiler="${HEMLOCK_BOOTSTRAP_OPAMSWITCH}" \
     && test "$(opam exec -- ocamlopt -version)" = "${HEMLOCK_BOOTSTRAP_OPAMSWITCH}" \
-    && opam install -y ocp-indent \
+    && opam install -y ocp-indent.1.10.0 \
     && opam install -y --deps-only . \
     && sh /install_buck2.sh
 
