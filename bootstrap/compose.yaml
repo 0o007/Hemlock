@@ -17,11 +17,17 @@ services:
     entrypoint: ./script/ocp_indent.sh
     extends: latest
 
+  # Builds the targets given as arguments, or all targets by default, e.g.
+  # `docker compose run build //bin/hocc:hocc`.
   build:
-    entrypoint: opam exec -- dune build
+    command: //...
+    entrypoint: buck2 build
     extends: latest
 
+  # Runs the tests given as arguments, or all tests by default, e.g.
+  # `docker compose run runtest //test/hocc/...`.
   runtest:
-    entrypoint: opam exec -- dune runtest
+    command: //...
+    entrypoint: buck2 test
     extends: latest
 
