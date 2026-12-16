@@ -1,0 +1,46 @@
+load("//build_defs:ocaml.bzl", "OCAML_ALIAS_WARNINGS", "OCAML_FLAGS", "OCAML_WARNINGS")
+
+# Module `M` is in file `hmc__M.ml`, so it compiles as `Hmc__M`. Alias module `Hmc` (`hmc.ml`), in
+# target `:hmc__`, exposes it as `Hmc.M`, and the library's modules are compiled with `-open Hmc`,
+# so they can refer to each other as `M`. Keep `hmc.ml` and `hmc.mli` in sync with the modules.
+
+export_file(
+    name = "hmc.mli",
+    src = "hmc.mli",
+    visibility = [
+        ":hmc",
+        ":hmc__",
+    ],
+)
+
+ocaml_library(
+    name = "hmc__",
+    srcs = [
+        "hmc.ml",
+        ":hmc.mli",
+    ],
+    compiler_flags = OCAML_FLAGS + ["-no-alias-deps"],
+    visibility = [":hmc"],
+    warnings_flags = OCAML_ALIAS_WARNINGS,
+)
+
+ocaml_library(
+    name = "hmc",
+    srcs = glob(["hmc__*.ml*"]),
+    compiler_flags = OCAML_FLAGS + [
+        "-no-alias-deps",
+        "-open",
+        "Hmc",
+    ],
+    ocamldep_flags = [
+        "-open",
+        "Hmc",
+        "-map",
+        "$(location :hmc.mli)",
+    ],
+    visibility = ["PUBLIC"],
+    warnings_flags = OCAML_WARNINGS,
+    deps = [":hmc__"] + [
+        "//src/basis:basis",
+    ],
+)

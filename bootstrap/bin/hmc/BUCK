@@ -1,0 +1,15 @@
+load("//build_defs:ocaml.bzl", "OCAML_FLAGS", "OCAML_WARNINGS")
+
+# The main module is `Main` (`main.ml`), because a module named `Hmc` would collide with library
+# `Hmc`'s alias module.
+ocaml_binary(
+    name = "hmc",
+    srcs = glob(["*.ml", "*.mli"]),
+    compiler_flags = OCAML_FLAGS,
+    visibility = ["PUBLIC"],
+    warnings_flags = OCAML_WARNINGS,
+    deps = [
+        "//src/basis:basis",
+        "//src/hmc:hmc",
+    ],
+)

@@ -1,0 +1,723 @@
+load("//build_defs:ocaml.bzl", "ocaml_test")
+load(":hocc_test.bzl", "hocc_test")
+
+hocc_test(
+    name = "Binding_error",
+    src = "Binding_error",
+    args = ["-v", "-w"],
+    exit_code = 1,
+    compare = {
+        "Binding_error.expected": "Binding_error.out",
+    },
+)
+
+hocc_test(
+    name = "Binding_error_b",
+    src = "Binding_error_b",
+    args = ["-v", "-w"],
+    exit_code = 1,
+    compare = {
+        "Binding_error_b.expected": "Binding_error_b.out",
+    },
+)
+
+hocc_test(
+    name = "Binding_error_c",
+    src = "Binding_error_c",
+    args = ["-v", "-w"],
+    exit_code = 1,
+    compare = {
+        "Binding_error_c.expected": "Binding_error_c.out",
+    },
+)
+
+hocc_test(
+    name = "Conflict",
+    src = "Conflict",
+    args = ["-v", "-w", "-hm"],
+    exit_code = 1,
+    compare = {
+        "Conflict.expected": "Conflict.out",
+    },
+)
+
+hocc_test(
+    name = "Example",
+    src = "Example",
+    args = ["-v", "-w", "-txt", "-hm"],
+    compare = {
+        "Example.expected": "Example.out",
+        "Example.expected.txt": "Example.out.txt",
+        "Example.expected.hmi": "Example.hmi",
+        "Example.expected.hm": "Example.hm",
+    },
+)
+
+hocc_test(
+    name = "Example_b",
+    src = "Example_b",
+    args = ["-v", "-w", "-hm"],
+    compare = {
+        "Example_b.expected": "Example_b.out",
+        "Example_b.expected.hmi": "Example_b.hmi",
+        "Example_b.expected.hm": "Example_b.hm",
+    },
+)
+
+hocc_test(
+    name = "Example_c",
+    src = "Example_c",
+    args = ["-v", "-w", "-hm"],
+    compare = {
+        "Example_c.expected": "Example_c.out",
+        "Example_c.expected.hmi": "Example_c.hmi",
+        "Example_c.expected.hm": "Example_c.hm",
+    },
+)
+
+hocc_test(
+    name = "Example_rno",
+    src = "Example",
+    args = ["-resolve", "no", "-v", "-w", "-txt"],
+    compare = {
+        "Example_rno.expected": "Example_rno.out",
+        "Example_rno.expected.txt": "Example_rno.out.txt",
+    },
+)
+
+hocc_test(
+    name = "Example_ml",
+    src = "Example_ml",
+    args = ["-txt", "-ml"],
+    compare = {
+        "Example_ml.expected.txt": "Example_ml.out.txt",
+        "Example_ml.expected.mli": "Example_ml.mli",
+        "Example_ml.expected.ml": "Example_ml.ml",
+    },
+)
+
+# Builds and runs the parser that `:Example_ml.gen` generates.
+ocaml_test(
+    name = "Example_ml.parser",
+    srcs = [
+        ":Example_ml.gen[Example_ml.ml]",
+        ":Example_ml.gen[Example_ml.mli]",
+    ],
+    expected = "Example_ml.expected",
+    deps = ["//src/basis:basis"],
+)
+
+hocc_test(
+    name = "Example_introspect",
+    src = "Example_introspect",
+    args = ["-txt", "-ml"],
+    compare = {
+        "Example_introspect.expected.txt": "Example_introspect.out.txt",
+        "Example_introspect.expected.mli": "Example_introspect.mli",
+        "Example_introspect.expected.ml": "Example_introspect.ml",
+    },
+)
+
+# Builds and runs the parser that `:Example_introspect.gen` generates.
+ocaml_test(
+    name = "Example_introspect.parser",
+    srcs = [
+        ":Example_introspect.gen[Example_introspect.ml]",
+        ":Example_introspect.gen[Example_introspect.mli]",
+    ],
+    expected = "Example_introspect.expected",
+    deps = ["//src/basis:basis"],
+)
+
+hocc_test(
+    name = "Gawk_aaplr",
+    src = "Gawk",
+    args = ["-algorithm", "aplr", "-v", "-w"],
+    compare = {
+        "Gawk_aaplr.expected": "Gawk_aaplr.out",
+    },
+)
+
+hocc_test(
+    name = "Gawk_aielr_myes",
+    src = "Gawk",
+    args = ["-algorithm", "ielr", "-remerge", "yes", "-v", "-w"],
+    compare = {
+        "Gawk_aielr_myes.expected": "Gawk_aielr_myes.out",
+    },
+)
+
+hocc_test(
+    name = "Gpic_aaplr",
+    src = "Gpic",
+    args = ["-algorithm", "aplr", "-v", "-w"],
+    compare = {
+        "Gpic_aaplr.expected": "Gpic_aaplr.out",
+    },
+)
+
+hocc_test(
+    name = "Gpic_aielr",
+    src = "Gpic",
+    args = ["-algorithm", "ielr", "-v", "-w"],
+    compare = {
+        "Gpic_aielr.expected": "Gpic_aielr.out",
+    },
+)
+
+hocc_test(
+    name = "Gpic_aielr_myes",
+    src = "Gpic",
+    args = ["-algorithm", "ielr", "-remerge", "yes", "-v", "-w"],
+    compare = {
+        "Gpic_aielr_myes.expected": "Gpic_aielr_myes.out",
+    },
+)
+
+hocc_test(
+    name = "help_a",
+    args = ["-v", "-verbose", "-w", "-warn", "-txt", "-text", "-hmh", "-hocc", "-y", "-yacc", "-a", "aplr", "-algorithm", "aplr", "-hm", "-hemlock", "-ml", "-ocaml", "-s", "Foo", "-src", "Foo", "-d", "bar", "-dstdir", "bar", "-h"],
+    compare = {
+        "help_a.expected": "help_a.out",
+    },
+)
+
+hocc_test(
+    name = "help_b",
+    args = ["-v", "-verbose", "-w", "-warn", "-txt", "-text", "-hmh", "-hocc", "-y", "-yacc", "-a", "aplr", "-algorithm", "aplr", "-hm", "-hemlock", "-ml", "-ocaml", "-s", "Foo", "-src", "Foo", "-d", "bar", "-dstdir", "bar", "-no-such-option"],
+    exit_code = 1,
+    compare = {
+        "help_b.expected": "help_b.out",
+    },
+)
+
+hocc_test(
+    name = "Hocc",
+    src = "Hocc",
+    args = ["-v", "-w", "-txt", "-hmh", "-yacc"],
+    compare = {
+        "Hocc.expected": "Hocc.out",
+        "Hocc.expected.txt": "Hocc.out.txt",
+        "Hocc.expected.hmh": "Hocc.out.hmh",
+        "Hocc.expected.y": "Hocc.out.y",
+    },
+)
+
+hocc_test(
+    name = "IelrFig1_rno",
+    src = "IelrFig1",
+    args = ["-resolve", "no", "-v", "-w", "-a", "ielr", "-txt", "-hmh"],
+    compare = {
+        "IelrFig1_rno.expected": "IelrFig1_rno.out",
+        "IelrFig1_rno.expected.txt": "IelrFig1_rno.out.txt",
+        "IelrFig1_rno.expected.hmh": "IelrFig1_rno.out.hmh",
+    },
+)
+
+hocc_test(
+    name = "IelrFig1",
+    src = "IelrFig1",
+    args = ["-v", "-w", "-a", "ielr", "-txt", "-hmh"],
+    compare = {
+        "IelrFig1.expected": "IelrFig1.out",
+        "IelrFig1.expected.txt": "IelrFig1.out.txt",
+        "IelrFig1.expected.hmh": "IelrFig1.out.hmh",
+    },
+)
+
+hocc_test(
+    name = "IelrFig2_rno",
+    src = "IelrFig2",
+    args = ["-resolve", "no", "-v", "-w", "-a", "ielr", "-txt", "-hmh"],
+    compare = {
+        "IelrFig2_rno.expected": "IelrFig2_rno.out",
+        "IelrFig2_rno.expected.txt": "IelrFig2_rno.out.txt",
+        "IelrFig2_rno.expected.hmh": "IelrFig2_rno.out.hmh",
+    },
+)
+
+hocc_test(
+    name = "IelrFig2",
+    src = "IelrFig2",
+    args = ["-v", "-w", "-a", "ielr", "-txt", "-hmh"],
+    compare = {
+        "IelrFig2.expected": "IelrFig2.out",
+        "IelrFig2.expected.txt": "IelrFig2.out.txt",
+        "IelrFig2.expected.hmh": "IelrFig2.out.hmh",
+    },
+)
+
+hocc_test(
+    name = "IelrFig3_apgm",
+    src = "IelrFig3",
+    args = ["-algorithm", "pgm", "-v", "-w", "-r", "yes", "-txt", "-hmh"],
+    compare = {
+        "IelrFig3_apgm.expected": "IelrFig3_apgm.out",
+        "IelrFig3_apgm.expected.txt": "IelrFig3_apgm.out.txt",
+        "IelrFig3_apgm.expected.hmh": "IelrFig3_apgm.out.hmh",
+    },
+)
+
+hocc_test(
+    name = "IelrFig3_rno",
+    src = "IelrFig3",
+    args = ["-resolve", "no", "-v", "-w", "-a", "ielr", "-txt", "-hmh"],
+    compare = {
+        "IelrFig3_rno.expected": "IelrFig3_rno.out",
+        "IelrFig3_rno.expected.txt": "IelrFig3_rno.out.txt",
+        "IelrFig3_rno.expected.hmh": "IelrFig3_rno.out.hmh",
+    },
+)
+
+hocc_test(
+    name = "IelrFig3",
+    src = "IelrFig3",
+    args = ["-v", "-w", "-a", "ielr", "-txt", "-hmh"],
+    compare = {
+        "IelrFig3.expected": "IelrFig3.out",
+        "IelrFig3.expected.txt": "IelrFig3.out.txt",
+        "IelrFig3.expected.hmh": "IelrFig3.out.hmh",
+    },
+)
+
+hocc_test(
+    name = "IelrFig4_rno",
+    src = "IelrFig4",
+    args = ["-resolve", "no", "-v", "-w", "-a", "ielr", "-txt", "-hmh"],
+    compare = {
+        "IelrFig4_rno.expected": "IelrFig4_rno.out",
+        "IelrFig4_rno.expected.txt": "IelrFig4_rno.out.txt",
+        "IelrFig4_rno.expected.hmh": "IelrFig4_rno.out.hmh",
+    },
+)
+
+hocc_test(
+    name = "IelrFig5_rno",
+    src = "IelrFig5",
+    args = ["-resolve", "no", "-v", "-w", "-a", "ielr", "-txt", "-hmh"],
+    compare = {
+        "IelrFig5_rno.expected": "IelrFig5_rno.out",
+        "IelrFig5_rno.expected.txt": "IelrFig5_rno.out.txt",
+        "IelrFig5_rno.expected.hmh": "IelrFig5_rno.out.hmh",
+    },
+)
+
+hocc_test(
+    name = "IelrFig5",
+    src = "IelrFig5",
+    args = ["-v", "-w", "-a", "ielr", "-txt", "-hmh"],
+    compare = {
+        "IelrFig5.expected": "IelrFig5.out",
+        "IelrFig5.expected.txt": "IelrFig5.out.txt",
+        "IelrFig5.expected.hmh": "IelrFig5.out.hmh",
+    },
+)
+
+hocc_test(
+    name = "IelrFig5Diamond",
+    src = "IelrFig5Diamond",
+    args = ["-v", "-w", "-a", "ielr", "-txt", "-hmh"],
+    compare = {
+        "IelrFig5Diamond.expected": "IelrFig5Diamond.out",
+        "IelrFig5Diamond.expected.txt": "IelrFig5Diamond.out.txt",
+        "IelrFig5Diamond.expected.hmh": "IelrFig5Diamond.out.hmh",
+    },
+)
+
+hocc_test(
+    name = "IelrFig5Diamonds",
+    src = "IelrFig5Diamonds",
+    args = ["-v", "-w", "-a", "ielr", "-txt", "-hmh"],
+    compare = {
+        "IelrFig5Diamonds.expected": "IelrFig5Diamonds.out",
+        "IelrFig5Diamonds.expected.txt": "IelrFig5Diamonds.out.txt",
+        "IelrFig5Diamonds.expected.hmh": "IelrFig5Diamonds.out.hmh",
+    },
+)
+
+hocc_test(
+    name = "IelrFig6",
+    src = "IelrFig6",
+    args = ["-v", "-w", "-a", "ielr", "-txt", "-hmh"],
+    compare = {
+        "IelrFig6.expected": "IelrFig6.out",
+        "IelrFig6.expected.txt": "IelrFig6.out.txt",
+        "IelrFig6.expected.hmh": "IelrFig6.out.hmh",
+    },
+)
+
+hocc_test(
+    name = "IelrRemergeable_aaplr_gpre",
+    src = "IelrRemergeable",
+    args = ["-algorithm", "aplr", "-gc", "pre", "-v", "-w", "-txt"],
+    compare = {
+        "IelrRemergeable_aaplr_gpre.expected": "IelrRemergeable_aaplr_gpre.out",
+        "IelrRemergeable_aaplr_gpre.expected.txt": "IelrRemergeable_aaplr_gpre.out.txt",
+    },
+)
+
+hocc_test(
+    name = "IelrRemergeable_aaplr_gpost",
+    src = "IelrRemergeable",
+    args = ["-algorithm", "aplr", "-gc", "post", "-v", "-w", "-txt"],
+    compare = {
+        "IelrRemergeable_aaplr_gpost.expected": "IelrRemergeable_aaplr_gpost.out",
+        "IelrRemergeable_aaplr_gpost.expected.txt": "IelrRemergeable_aaplr_gpost.out.txt",
+    },
+)
+
+hocc_test(
+    name = "IelrRemergeable_aielr_gno",
+    src = "IelrRemergeable",
+    args = ["-algorithm", "ielr", "-gc", "no", "-v", "-w", "-txt"],
+    compare = {
+        "IelrRemergeable_aielr_gno.expected": "IelrRemergeable_aielr_gno.out",
+        "IelrRemergeable_aielr_gno.expected.txt": "IelrRemergeable_aielr_gno.out.txt",
+    },
+)
+
+hocc_test(
+    name = "IelrRemergeable_aielr_mno",
+    src = "IelrRemergeable",
+    args = ["-algorithm", "ielr", "-remerge", "no", "-v", "-w", "-txt"],
+    compare = {
+        "IelrRemergeable_aielr_mno.expected": "IelrRemergeable_aielr_mno.out",
+        "IelrRemergeable_aielr_mno.expected.txt": "IelrRemergeable_aielr_mno.out.txt",
+    },
+)
+
+hocc_test(
+    name = "IelrRemergeable_alalr_rno",
+    src = "IelrRemergeable",
+    args = ["-algorithm", "lalr", "-resolve", "no", "-v", "-w", "-txt"],
+    compare = {
+        "IelrRemergeable_alalr_rno.expected": "IelrRemergeable_alalr_rno.out",
+        "IelrRemergeable_alalr_rno.expected.txt": "IelrRemergeable_alalr_rno.out.txt",
+    },
+)
+
+hocc_test(
+    name = "Lyken",
+    src = "Lyken",
+    args = ["-v", "-w", "-a", "pgm", "-r", "yes"],
+    compare = {
+        "Lyken.expected": "Lyken.out",
+    },
+)
+
+hocc_test(
+    name = "Menhir21Longer",
+    src = "Menhir21Longer",
+    args = ["-v", "-w", "-a", "pgm", "-txt", "-hmh"],
+    compare = {
+        "Menhir21Longer.expected": "Menhir21Longer.out",
+        "Menhir21Longer.expected.txt": "Menhir21Longer.out.txt",
+        "Menhir21Longer.expected.hmh": "Menhir21Longer.out.hmh",
+    },
+)
+
+hocc_test(
+    name = "Menhir21Shorter",
+    src = "Menhir21Shorter",
+    args = ["-v", "-w", "-a", "pgm", "-txt", "-hmh"],
+    compare = {
+        "Menhir21Shorter.expected": "Menhir21Shorter.out",
+        "Menhir21Shorter.expected.txt": "Menhir21Shorter.out.txt",
+        "Menhir21Shorter.expected.hmh": "Menhir21Shorter.out.hmh",
+    },
+)
+
+hocc_test(
+    name = "MulAddParen",
+    src = "MulAddParen",
+    args = ["-v", "-w", "-a", "pgm", "-txt", "-hmh"],
+    compare = {
+        "MulAddParen.expected": "MulAddParen.out",
+        "MulAddParen.expected.txt": "MulAddParen.out.txt",
+        "MulAddParen.expected.hmh": "MulAddParen.out.hmh",
+    },
+)
+
+hocc_test(
+    name = "MulAddParenPrec",
+    src = "MulAddParenPrec",
+    args = ["-v", "-w", "-txt", "-hmh"],
+    compare = {
+        "MulAddParenPrec.expected": "MulAddParenPrec.out",
+        "MulAddParenPrec.expected.txt": "MulAddParenPrec.out.txt",
+        "MulAddParenPrec.expected.hmh": "MulAddParenPrec.out.hmh",
+    },
+)
+
+hocc_test(
+    name = "NestedEpsilon",
+    src = "NestedEpsilon",
+    args = ["-v", "-w", "-txt"],
+    compare = {
+        "NestedEpsilon.expected": "NestedEpsilon.out",
+        "NestedEpsilon.expected.txt": "NestedEpsilon.out.txt",
+    },
+)
+
+hocc_test(
+    name = "OCaml",
+    src = "OCaml",
+    args = ["-v", "-w", "-a", "lalr", "-r", "yes", "-g", "no"],
+    compare = {
+        "OCaml.expected": "OCaml.out",
+    },
+)
+
+hocc_test(
+    name = "PagerG2",
+    src = "PagerG2",
+    args = ["-v", "-w", "-a", "pgm", "-txt", "-hmh"],
+    compare = {
+        "PagerG2.expected": "PagerG2.out",
+        "PagerG2.expected.txt": "PagerG2.out.txt",
+        "PagerG2.expected.hmh": "PagerG2.out.hmh",
+    },
+)
+
+hocc_test(
+    name = "PagerG2_gno",
+    src = "PagerG2",
+    args = ["-gc", "no", "-v", "-w", "-a", "pgm", "-txt"],
+    compare = {
+        "PagerG2_gno.expected": "PagerG2_gno.out",
+        "PagerG2_gno.expected.txt": "PagerG2_gno.out.txt",
+    },
+)
+
+hocc_test(
+    name = "PagerG2_aielr",
+    src = "PagerG2",
+    args = ["-algorithm", "ielr", "-v", "-w", "-txt", "-hmh"],
+    compare = {
+        "PagerG2_aielr.expected": "PagerG2_aielr.out",
+        "PagerG2_aielr.expected.txt": "PagerG2_aielr.out.txt",
+        "PagerG2_aielr.expected.hmh": "PagerG2_aielr.out.hmh",
+    },
+)
+
+hocc_test(
+    name = "PagerG3",
+    src = "PagerG3",
+    args = ["-v", "-w", "-a", "pgm", "-txt", "-hmh"],
+    compare = {
+        "PagerG3.expected": "PagerG3.out",
+        "PagerG3.expected.txt": "PagerG3.out.txt",
+        "PagerG3.expected.hmh": "PagerG3.out.hmh",
+    },
+)
+
+hocc_test(
+    name = "Parse_error_cident",
+    src = "Parse_error_cident",
+    args = ["-v", "-w"],
+    exit_code = 1,
+    compare = {
+        "Parse_error_cident.expected": "Parse_error_cident.out",
+    },
+)
+
+hocc_test(
+    name = "Parse_error_code",
+    src = "Parse_error_code",
+    args = ["-v", "-w"],
+    exit_code = 1,
+    compare = {
+        "Parse_error_code.expected": "Parse_error_code.out",
+    },
+)
+
+hocc_test(
+    name = "Parse_error_delimited_rarray",
+    src = "Parse_error_delimited_rarray",
+    args = ["-v", "-w"],
+    exit_code = 1,
+    compare = {
+        "Parse_error_delimited_rarray.expected": "Parse_error_delimited_rarray.out",
+    },
+)
+
+hocc_test(
+    name = "Parse_error_delimited_rbrack",
+    src = "Parse_error_delimited_rbrack",
+    args = ["-v", "-w"],
+    exit_code = 1,
+    compare = {
+        "Parse_error_delimited_rbrack.expected": "Parse_error_delimited_rbrack.out",
+    },
+)
+
+hocc_test(
+    name = "Parse_error_delimited_rcurly",
+    src = "Parse_error_delimited_rcurly",
+    args = ["-v", "-w"],
+    exit_code = 1,
+    compare = {
+        "Parse_error_delimited_rcurly.expected": "Parse_error_delimited_rcurly.out",
+    },
+)
+
+hocc_test(
+    name = "Parse_error_delimited_rcapture",
+    src = "Parse_error_delimited_rcapture",
+    args = ["-v", "-w"],
+    exit_code = 1,
+    compare = {
+        "Parse_error_delimited_rcapture.expected": "Parse_error_delimited_rcapture.out",
+    },
+)
+
+hocc_test(
+    name = "Parse_error_delimited_rparen",
+    src = "Parse_error_delimited_rparen",
+    args = ["-v", "-w"],
+    exit_code = 1,
+    compare = {
+        "Parse_error_delimited_rparen.expected": "Parse_error_delimited_rparen.out",
+    },
+)
+
+hocc_test(
+    name = "Parse_error_hmhi",
+    src = "Parse_error_hmhi",
+    args = ["-v", "-w"],
+    exit_code = 1,
+    compare = {
+        "Parse_error_hmhi.expected": "Parse_error_hmhi.out",
+    },
+)
+
+hocc_test(
+    name = "Parse_error_hocc",
+    src = "Parse_error_hocc",
+    args = ["-v", "-w"],
+    exit_code = 1,
+    compare = {
+        "Parse_error_hocc.expected": "Parse_error_hocc.out",
+    },
+)
+
+hocc_test(
+    name = "Parse_error_malformed",
+    src = "Parse_error_malformed",
+    args = ["-v", "-w"],
+    exit_code = 1,
+    compare = {
+        "Parse_error_malformed.expected": "Parse_error_malformed.out",
+    },
+)
+
+hocc_test(
+    name = "Parse_error_nonterm_cce",
+    src = "Parse_error_nonterm_cce",
+    args = ["-v", "-w"],
+    exit_code = 1,
+    compare = {
+        "Parse_error_nonterm_cce.expected": "Parse_error_nonterm_cce.out",
+    },
+)
+
+hocc_test(
+    name = "Parse_error_of_type_dot",
+    src = "Parse_error_of_type_dot",
+    args = ["-v", "-w"],
+    exit_code = 1,
+    compare = {
+        "Parse_error_of_type_dot.expected": "Parse_error_of_type_dot.out",
+    },
+)
+
+hocc_test(
+    name = "Parse_error_precs",
+    src = "Parse_error_precs",
+    args = ["-v", "-w"],
+    exit_code = 1,
+    compare = {
+        "Parse_error_precs.expected": "Parse_error_precs.out",
+    },
+)
+
+hocc_test(
+    name = "Parse_error_precs_lt",
+    src = "Parse_error_precs_lt",
+    args = ["-v", "-w"],
+    exit_code = 1,
+    compare = {
+        "Parse_error_precs_lt.expected": "Parse_error_precs_lt.out",
+    },
+)
+
+hocc_test(
+    name = "Parse_error_prod_param_type",
+    src = "Parse_error_prod_param_type",
+    args = ["-v", "-w"],
+    exit_code = 1,
+    compare = {
+        "Parse_error_prod_param_type.expected": "Parse_error_prod_param_type.out",
+    },
+)
+
+hocc_test(
+    name = "Parse_error_reduction_arrow",
+    src = "Parse_error_reduction_arrow",
+    args = ["-v", "-w"],
+    exit_code = 1,
+    compare = {
+        "Parse_error_reduction_arrow.expected": "Parse_error_reduction_arrow.out",
+    },
+)
+
+hocc_test(
+    name = "Parse_error_uident",
+    src = "Parse_error_uident",
+    args = ["-v", "-w"],
+    exit_code = 1,
+    compare = {
+        "Parse_error_uident.expected": "Parse_error_uident.out",
+    },
+)
+
+hocc_test(
+    name = "PSEUDO_END_conflict",
+    src = "PSEUDO_END_conflict",
+    args = ["-v", "-w", "-txt", "-hmh"],
+    compare = {
+        "PSEUDO_END_conflict.expected": "PSEUDO_END_conflict.out",
+        "PSEUDO_END_conflict.expected.txt": "PSEUDO_END_conflict.out.txt",
+        "PSEUDO_END_conflict.expected.hmh": "PSEUDO_END_conflict.out.hmh",
+    },
+)
+
+hocc_test(
+    name = "TokenCoverage",
+    src = "TokenCoverage",
+    args = ["-v"],
+    compare = {
+        "TokenCoverage.expected": "TokenCoverage.out",
+    },
+)
+
+hocc_test(
+    name = "Unused",
+    src = "Unused",
+    args = ["-v", "-w", "-txt", "-hmh"],
+    compare = {
+        "Unused.expected": "Unused.out",
+        "Unused.expected.txt": "Unused.out.txt",
+        "Unused.expected.hmh": "Unused.out.hmh",
+    },
+)
+
+hocc_test(
+    name = "V",
+    args = ["-V"],
+)
+
+hocc_test(
+    name = "version",
+    args = ["-version"],
+)
