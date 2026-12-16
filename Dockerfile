@@ -6,7 +6,8 @@ ARG HEMLOCK_UID
 ARG HEMLOCK_OPAMSWITCH=4.14.2
 # `opam init` adds its shell setup to the system-wide bashrc, which bash reads in both login and
 # non-login interactive shells; `docker compose run dev` starts a non-login one. `opam init` runs as
-# `hemlock`, so `hemlock` owns that file until `opam init` is done.
+# `hemlock`, so `hemlock` owns that file until `opam init` is done. ocp-indent is pinned to the
+# version that `bootstrap/Dockerfile` installs, which `bootstrap/script/ocp_indent.sh` checks.
 RUN --mount=type=bind,source=/bootstrap/Hemlock.opam,target=/Hemlock.opam \
     userdel -r ubuntu \
     && groupadd -g "${HEMLOCK_GID}" hemlock \
@@ -19,7 +20,7 @@ RUN --mount=type=bind,source=/bootstrap/Hemlock.opam,target=/Hemlock.opam \
     && sudo -u hemlock opam init -a -y --disable-sandboxing --dot-profile=/etc/bash.bashrc \
         --switch="${HEMLOCK_OPAMSWITCH}" \
     && chown root /etc/bash.bashrc \
-    && sudo -u hemlock opam install -y ocp-indent ${HEMLOCK_EXTRA_OPAM_PACKAGES} \
+    && sudo -u hemlock opam install -y ocp-indent.1.10.0 ${HEMLOCK_EXTRA_OPAM_PACKAGES} \
     && sudo -u hemlock opam install -y --deps-only . \
     && sudo -u hemlock mkdir -p /home/hemlock/Hemlock
 # Put the opam switch first on `PATH`, as `opam exec` would, for commands that don't run in an
