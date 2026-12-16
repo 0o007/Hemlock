@@ -1,0 +1,47 @@
+load("//build_defs:ocaml.bzl", "OCAML_ALIAS_WARNINGS", "OCAML_FLAGS", "OCAML_WARNINGS")
+
+# Module `M` is in file `mlc__M.ml`, so it compiles as `Mlc__M`. Alias module `Mlc` (`mlc.ml`), in
+# target `:mlc__`, exposes it as `Mlc.M`, and the library's modules are compiled with `-open Mlc`,
+# so they can refer to each other as `M`. Keep `mlc.ml` and `mlc.mli` in sync with the modules.
+
+export_file(
+    name = "mlc.mli",
+    src = "mlc.mli",
+    visibility = [
+        ":mlc",
+        ":mlc__",
+    ],
+)
+
+ocaml_library(
+    name = "mlc__",
+    srcs = [
+        "mlc.ml",
+        ":mlc.mli",
+    ],
+    compiler_flags = OCAML_FLAGS + ["-no-alias-deps"],
+    visibility = [":mlc"],
+    warnings_flags = OCAML_ALIAS_WARNINGS,
+)
+
+ocaml_library(
+    name = "mlc",
+    srcs = glob(["mlc__*.ml*"]),
+    compiler_flags = OCAML_FLAGS + [
+        "-no-alias-deps",
+        "-open",
+        "Mlc",
+    ],
+    ocamldep_flags = [
+        "-open",
+        "Mlc",
+        "-map",
+        "$(location :mlc.mli)",
+    ],
+    visibility = ["PUBLIC"],
+    warnings_flags = OCAML_WARNINGS,
+    deps = [":mlc__"] + [
+        "//src/basis:basis",
+        "//src/hmc:hmc",
+    ],
+)
