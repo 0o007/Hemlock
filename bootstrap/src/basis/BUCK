@@ -1,0 +1,15 @@
+load("//build_defs:ocaml.bzl", "ocaml_wrapped_library")
+
+ocaml_wrapped_library(
+    name = "basis",
+    srcs = glob([
+        "*.ml",
+        "*.mli",
+        "*.c",
+        "*.h",
+    ]),
+    private_modules = [
+        "Convert",
+        "ConvertIntf",
+    ],
+)

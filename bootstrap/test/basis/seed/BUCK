@@ -1,0 +1,19 @@
+load("//build_defs:ocaml.bzl", "ocaml_test")
+
+ocaml_test(
+    name = "test_seed0",
+    srcs = ["test_seed0.ml"],
+    args = ["-e"],
+    env = {"HEMLOCK_ENTROPY": "0"},
+    expected = "test_seed0.expected",
+    deps = ["//src/basis:basis"],
+)
+
+ocaml_test(
+    name = "test_seed42",
+    srcs = ["test_seed42.ml"],
+    args = ["-e"],
+    env = {"HEMLOCK_ENTROPY": "42"},
+    expected = "test_seed42.expected",
+    deps = ["//src/basis:basis"],
+)

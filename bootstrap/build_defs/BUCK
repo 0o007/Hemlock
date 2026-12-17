@@ -1,0 +1,12 @@
+# Scripts that tests run.
+[
+    export_file(
+        name = script,
+        src = script,
+        visibility = ["PUBLIC"],
+    )
+    for script in [
+        "diff_test.sh",
+        "run_test.sh",
+    ]
+]

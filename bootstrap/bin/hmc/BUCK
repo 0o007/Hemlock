@@ -1,0 +1,14 @@
+load("//build_defs:ocaml.bzl", "ocaml_wrapped_binary")
+
+# Module `Hmc` (`hmc.ml`) compiles as `Exe__Hmc`, so that it doesn't collide with library `Hmc`.
+ocaml_wrapped_binary(
+    name = "hmc",
+    srcs = glob([
+        "*.ml",
+        "*.mli",
+    ]),
+    deps = [
+        "//src/basis:basis",
+        "//src/hmc:hmc",
+    ],
+)

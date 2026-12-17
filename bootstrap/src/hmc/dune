@@ -1,6 +1,0 @@
-(library
- (name Hmc)
- (public_name Hemlock.Hmc)
- (libraries Basis)
- (synopsis "Hemlock bootstrap compiler library")
- )
