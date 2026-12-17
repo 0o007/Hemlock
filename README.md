@@ -77,12 +77,13 @@ For example, `buck2 run //bin/hocc:hocc -- -h` builds and runs `hocc`, `buck2 bu
 `hocc` tests. See the [Buck2 documentation](https://buck2.build/docs/) for more details on building
 and interacting with `hmc` via the build system.
 
-The build uses Buck2's built-in OCaml rules, and wraps libraries the way dune does by naming
-files: module `M` of library `Lib` is in file `lib__M.ml`, and alias module `Lib` (`lib.ml` and
-`lib.mli`) exposes it as `Lib.M`. For example, `bootstrap/src/hmc/hmc__Scan.ml` is `Hmc.Scan`.
-Adding, removing or renaming a library module requires updating the library's alias module (for
-`Basis`, both `basis.ml` and `basis__.ml`). See [bootstrap/src/basis/BUCK](bootstrap/src/basis/BUCK)
-and [bootstrap/build_defs/ocaml.bzl](bootstrap/build_defs/ocaml.bzl).
+The build uses Buck2's built-in OCaml rules, and wraps libraries the way dune does: module `M` of
+library `Lib` compiles as `Lib__M`, and a generated alias module `Lib` exposes it as `Lib.M`. For
+example, `bootstrap/src/hmc/scan.ml` is `Hmc.Scan`. The built-in rules name a module after its
+file, so macro `ocaml_wrapped_library` in
+[bootstrap/build_defs/ocaml.bzl](bootstrap/build_defs/ocaml.bzl) compiles renamed copies of the
+sources (`hmc__Scan.ml`), whose line directives keep compiler messages pointing at the original
+files.
 
 The Buck2 build does not yet generate the bootstrap standard library's odoc documentation, which
 `dune build @doc` used to.

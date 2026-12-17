@@ -1,13 +1,12 @@
-load("//build_defs:ocaml.bzl", "OCAML_FLAGS", "OCAML_WARNINGS")
+load("//build_defs:ocaml.bzl", "ocaml_wrapped_binary")
 
-# The main module is `Main` (`main.ml`), because a module named `Hmc` would collide with library
-# `Hmc`'s alias module.
-ocaml_binary(
+# Module `Hmc` (`hmc.ml`) compiles as `Exe__Hmc`, so that it doesn't collide with library `Hmc`.
+ocaml_wrapped_binary(
     name = "hmc",
-    srcs = glob(["*.ml", "*.mli"]),
-    compiler_flags = OCAML_FLAGS,
-    visibility = ["PUBLIC"],
-    warnings_flags = OCAML_WARNINGS,
+    srcs = glob([
+        "*.ml",
+        "*.mli",
+    ]),
     deps = [
         "//src/basis:basis",
         "//src/hmc:hmc",
