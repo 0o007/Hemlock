@@ -126,9 +126,11 @@ module T = struct
 
   let ( * ) = U64.( * )
 
-  let ( / ) = U64.( / )
+  let ( / ) t0 t1 =
+    Int64.div t0 t1
 
-  let ( % ) = U64.( % )
+  let ( % ) t0 t1 =
+    Int64.rem t0 t1
 
   let ( ** ) t0 t1 =
     (* Decompose the exponent to limit algorithmic complexity. *)
