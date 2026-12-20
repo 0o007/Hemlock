@@ -41,7 +41,7 @@ let submit ?(flags=Flag.R_O) ?(mode=0o660) ?dir path =
 let submit_hlt ?flags ?mode ?dir path =
   match submit ?flags ?mode ?dir path with
   | Ok t -> t
-  | Error errno -> failwith (Printf.sprintf "Os.Openat.submit_hlt: errno %d" errno)
+  | Error errno -> failwith (Printf.sprintf "Linux.Openat.submit_hlt: errno %d" errno)
 
 let complete t =
   Ioring.complete t
@@ -49,4 +49,4 @@ let complete t =
 let complete_hlt t =
   match complete t with
   | Ok fd -> fd
-  | Error errno -> failwith (Printf.sprintf "Os.Openat.complete_hlt: errno %d" errno)
+  | Error errno -> failwith (Printf.sprintf "Linux.Openat.complete_hlt: errno %d" errno)

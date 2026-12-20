@@ -4,7 +4,7 @@ let error_of_errno errno =
   Errno.of_uns_hlt (Int64.of_int errno)
 
 module Flag = struct
-  (* Modifications to Flag.t must be reflected in Hemlock_os.Openat.Flag. *)
+  (* Modifications to Flag.t must be reflected in Linux.Openat.Flag. *)
   type t =
     | R_O
     | W
@@ -19,20 +19,20 @@ module Flag = struct
     | RW_O
 
   let to_os = function
-    | R_O   -> Hemlock_os.Openat.Flag.R_O
-    | W     -> Hemlock_os.Openat.Flag.W
-    | W_A   -> Hemlock_os.Openat.Flag.W_A
-    | W_AO  -> Hemlock_os.Openat.Flag.W_AO
-    | W_C   -> Hemlock_os.Openat.Flag.W_C
-    | W_O   -> Hemlock_os.Openat.Flag.W_O
-    | RW    -> Hemlock_os.Openat.Flag.RW
-    | RW_A  -> Hemlock_os.Openat.Flag.RW_A
-    | RW_AO -> Hemlock_os.Openat.Flag.RW_AO
-    | RW_C  -> Hemlock_os.Openat.Flag.RW_C
-    | RW_O  -> Hemlock_os.Openat.Flag.RW_O
+    | R_O   -> Linux.Openat.Flag.R_O
+    | W     -> Linux.Openat.Flag.W
+    | W_A   -> Linux.Openat.Flag.W_A
+    | W_AO  -> Linux.Openat.Flag.W_AO
+    | W_C   -> Linux.Openat.Flag.W_C
+    | W_O   -> Linux.Openat.Flag.W_O
+    | RW    -> Linux.Openat.Flag.RW
+    | RW_A  -> Linux.Openat.Flag.RW_A
+    | RW_AO -> Linux.Openat.Flag.RW_AO
+    | RW_C  -> Linux.Openat.Flag.RW_C
+    | RW_O  -> Linux.Openat.Flag.RW_O
 end
 
-type t = Hemlock_os.Fd.t
+type t = Linux.Fd.t
 
 let bytes_of_slice slice =
   let base = (Bytes.Cursor.index (Bytes.Slice.base slice)) in
@@ -41,21 +41,21 @@ let bytes_of_slice slice =
     Char.chr (Uns.trunc_to_int (U8.extend_to_uns (Array.get (base + (Int64.of_int i)) container)))
   )
 
-let stdin = Hemlock_os.Fd.stdin
-let stdout = Hemlock_os.Fd.stdout
-let stderr = Hemlock_os.Fd.stderr
+let stdin = Linux.Fd.stdin
+let stdout = Linux.Fd.stdout
+let stderr = Linux.Fd.stderr
 
 let fd t =
   Int64.of_int t
 
 module Openat = struct
   type file = t
-  type t = Hemlock_os.Ioring.completion
+  type t = Linux.Ioring.completion
 
   let submit ?(flag=Flag.R_O) ?(mode=0o660L) path =
     let path_str = Path.to_string_replace path in
     let mode_int = Int64.to_int mode in
-    match Hemlock_os.Openat.submit ~flags:(Flag.to_os flag) ~mode:mode_int path_str with
+    match Linux.Openat.submit ~flags:(Flag.to_os flag) ~mode:mode_int path_str with
     | Error errno -> Error (error_of_errno errno)
     | Ok c -> Ok c
 
@@ -65,7 +65,7 @@ module Openat = struct
     | Ok t -> t
 
   let complete t =
-    match Hemlock_os.Openat.complete t with
+    match Linux.Openat.complete t with
     | Error errno -> Error (error_of_errno errno)
     | Ok fd -> Ok fd
 
@@ -87,10 +87,10 @@ let of_path_hlt ?flag ?mode path =
 
 module Close = struct
   type file = t
-  type t = Hemlock_os.Ioring.completion
+  type t = Linux.Ioring.completion
 
   let submit file =
-    match Hemlock_os.Close.submit file with
+    match Linux.Close.submit file with
     | Error errno -> Error (error_of_errno errno)
     | Ok c -> Ok c
 
@@ -100,7 +100,7 @@ module Close = struct
     | Ok t -> t
 
   let complete t =
-    match Hemlock_os.Close.complete t with
+    match Linux.Close.complete t with
     | Ok () -> None
     | Error errno -> Some (error_of_errno errno)
 
@@ -120,13 +120,13 @@ let close_hlt t =
 
 module Read = struct
   type file = t
-  type t = Hemlock_os.Read.t
+  type t = Linux.Read.t
 
   let submit ?offset ?n ?buffer file =
     let n_int = match n with
       | None -> begin
           match buffer with
-          | None -> Hemlock_os.Read.default_n
+          | None -> Linux.Read.default_n
           | Some b -> Int64.to_int (Bytes.Slice.length b)
         end
       | Some n -> begin
@@ -136,7 +136,7 @@ module Read = struct
         end
     in
     let offset_int = Option.map ~f:Int64.to_int offset in
-    match Hemlock_os.Read.submit ?offset:offset_int ~n:n_int file with
+    match Linux.Read.submit ?offset:offset_int ~n:n_int file with
     | Error errno -> Error (error_of_errno errno)
     | Ok os_t -> Ok os_t
 
@@ -146,7 +146,7 @@ module Read = struct
     | Ok t -> t
 
   let complete os_t =
-    match Hemlock_os.Read.complete os_t with
+    match Linux.Read.complete os_t with
     | Error errno -> Error (error_of_errno errno)
     | Ok (stdlib_bytes, n_read) ->
       let n_uns = Int64.of_int n_read in
@@ -172,14 +172,14 @@ let read_hlt ?offset ?n ?buffer t =
 module Write = struct
   type file = t
   type t = {
-    os_t: Hemlock_os.Write.t;
+    os_t: Linux.Write.t;
     buffer: Bytes.Slice.t;
   }
 
   let submit ?offset buffer file =
     let stdlib_bytes = bytes_of_slice buffer in
     let offset_int = Option.map ~f:Int64.to_int offset in
-    match Hemlock_os.Write.submit ?offset:offset_int stdlib_bytes file with
+    match Linux.Write.submit ?offset:offset_int stdlib_bytes file with
     | Error errno -> Error (error_of_errno errno)
     | Ok os_t -> Ok { os_t; buffer }
 
@@ -189,7 +189,7 @@ module Write = struct
     | Ok t -> t
 
   let complete { os_t; buffer } =
-    match Hemlock_os.Write.complete os_t with
+    match Linux.Write.complete os_t with
     | Error errno -> Error (error_of_errno errno)
     | Ok n_written ->
       let base = Bytes.(Slice.base buffer |> Cursor.seek (Int64.of_int n_written)) in

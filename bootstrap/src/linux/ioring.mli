@@ -7,7 +7,7 @@ type op =
   | Openat of {
       dirfd: Fd.t option; (** Directory fd for relative path resolution; [None] = AT_FDCWD. *)
       path: string;
-      flags: int;         (** Os.Openat.Flag.to_int value. *)
+      flags: int;         (** Linux.Openat.Flag.to_int value. *)
       mode: int;          (** Unix file permission bits. *)
     }
   | Close of {

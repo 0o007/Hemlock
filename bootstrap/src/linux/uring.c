@@ -15,7 +15,7 @@
 #include "ioring.h"
 #include "uring.h"
 
-// Mapping from Os.Openat.Flag.t enum index to Unix open(2) flags.
+// Mapping from Linux.Openat.Flag.t enum index to Unix open(2) flags.
 // Order must match the OCaml Flag.t constructor order in openat.ml.
 static int flags_of_hemlock_openat_flag[] = {
     /* R_O   */ O_RDONLY,
@@ -133,7 +133,7 @@ LABEL_OUT:
     CAMLreturn(hemlock_os_executor_submit_out(oe, user_data));
 }
 
-// hemlock_os_read_complete_inner: Stdlib.Bytes.t -> Os.Ioring.completion >{os}-> int64
+// hemlock_os_read_complete_inner: Stdlib.Bytes.t -> Linux.Ioring.completion >{os}-> int64
 // Blocks until the read completes, then copies data into the OCaml bytes buffer.
 // Returns bytes read (>= 0) or negative errno on error.
 CAMLprim value

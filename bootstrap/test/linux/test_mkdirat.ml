@@ -1,4 +1,4 @@
-open Hemlock_os
+open Linux
 
 let () =
   (match Mkdirat.mkdirat "testdir" with

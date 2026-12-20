@@ -28,14 +28,14 @@ hemlock_os_executor_get(void) {
     return &executor;
 }
 
-// hemlock_os_executor_user_data_decref: !&Os.Ioring.completion >{os}-> unit
+// hemlock_os_executor_user_data_decref: !&Linux.Ioring.completion >{os}-> unit
 CAMLprim value
 hemlock_os_executor_user_data_decref(value a_user_data) {
     hemlock_user_data_decref((hemlock_user_data_t *)Int64_val(a_user_data));
     return Val_unit;
 }
 
-// hemlock_os_executor_user_data_pp: Os.Fd.t -> &Os.Ioring.completion >{os}-> unit
+// hemlock_os_executor_user_data_pp: Linux.Fd.t -> &Linux.Ioring.completion >{os}-> unit
 CAMLprim value
 hemlock_os_executor_user_data_pp(value a_fd, value a_user_data) {
     hemlock_user_data_t *user_data = (hemlock_user_data_t *)Int64_val(a_user_data);
@@ -44,7 +44,7 @@ hemlock_os_executor_user_data_pp(value a_fd, value a_user_data) {
     return Val_unit;
 }
 
-// hemlock_os_executor_complete_inner: !&Os.Ioring.completion >{os}-> int64
+// hemlock_os_executor_complete_inner: !&Linux.Ioring.completion >{os}-> int64
 CAMLprim value
 hemlock_os_executor_complete_inner(value a_user_data) {
     hemlock_user_data_t *user_data = (hemlock_user_data_t *)Int64_val(a_user_data);
@@ -97,7 +97,7 @@ hemlock_os_executor_teardown_inner(value a_unit) {
     return Val_unit;
 }
 
-// hemlock_os_executor_cqring_pp: Os.Fd.t >{os}-> unit
+// hemlock_os_executor_cqring_pp: Linux.Fd.t >{os}-> unit
 CAMLprim value
 hemlock_os_executor_cqring_pp(value a_fd) {
     int fd = Int_val(a_fd);
@@ -105,7 +105,7 @@ hemlock_os_executor_cqring_pp(value a_fd) {
     return Val_unit;
 }
 
-// hemlock_os_executor_sqring_pp: Os.Fd.t >{os}-> unit
+// hemlock_os_executor_sqring_pp: Linux.Fd.t >{os}-> unit
 CAMLprim value
 hemlock_os_executor_sqring_pp(value a_fd) {
     int fd = Int_val(a_fd);
@@ -113,7 +113,7 @@ hemlock_os_executor_sqring_pp(value a_fd) {
     return Val_unit;
 }
 
-// hemlock_os_executor_ioring_pp: Os.Fd.t >{os}-> unit
+// hemlock_os_executor_ioring_pp: Linux.Fd.t >{os}-> unit
 CAMLprim value
 hemlock_os_executor_ioring_pp(value a_fd) {
     int fd = Int_val(a_fd);

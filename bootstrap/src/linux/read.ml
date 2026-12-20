@@ -26,7 +26,7 @@ let submit ?offset ?n ?buf fd =
 let submit_hlt ?offset ?n ?buf fd =
   match submit ?offset ?n ?buf fd with
   | Ok t -> t
-  | Error errno -> failwith (Printf.sprintf "Os.Read.submit_hlt: errno %d" errno)
+  | Error errno -> failwith (Printf.sprintf "Linux.Read.submit_hlt: errno %d" errno)
 
 let complete { completion; buffer } =
   match Ioring.read_complete buffer completion with
@@ -36,4 +36,4 @@ let complete { completion; buffer } =
 let complete_hlt t =
   match complete t with
   | Ok result -> result
-  | Error errno -> failwith (Printf.sprintf "Os.Read.complete_hlt: errno %d" errno)
+  | Error errno -> failwith (Printf.sprintf "Linux.Read.complete_hlt: errno %d" errno)

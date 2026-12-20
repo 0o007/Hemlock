@@ -18,6 +18,6 @@ let to_int fd = fd
 
 let () =
   if setup_inner () <> 0 then
-    failwith "Os.Fd: executor setup failure"
+    failwith "Linux.Fd: executor setup failure"
 
 let () = Stdlib.at_exit teardown_inner

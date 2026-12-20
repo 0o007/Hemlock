@@ -7,7 +7,7 @@ let submit fd =
 let submit_hlt fd =
   match submit fd with
   | Ok t -> t
-  | Error errno -> failwith (Printf.sprintf "Os.Close.submit_hlt: errno %d" errno)
+  | Error errno -> failwith (Printf.sprintf "Linux.Close.submit_hlt: errno %d" errno)
 
 let complete t =
   match Ioring.complete t with
@@ -17,4 +17,4 @@ let complete t =
 let complete_hlt t =
   match complete t with
   | Ok () -> ()
-  | Error errno -> failwith (Printf.sprintf "Os.Close.complete_hlt: errno %d" errno)
+  | Error errno -> failwith (Printf.sprintf "Linux.Close.complete_hlt: errno %d" errno)

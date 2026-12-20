@@ -8,6 +8,6 @@ let mkdirat ?dir ?(mode=0o755L) path =
     | None -> None
     | Some dir -> Some (Int64.to_int (File.fd dir))
   in
-  match Hemlock_os.Mkdirat.mkdirat ?dir:dir_fd ~mode:mode_int path_str with
+  match Linux.Mkdirat.mkdirat ?dir:dir_fd ~mode:mode_int path_str with
   | None -> None
   | Some errno -> Some (Errno.of_uns_hlt (Int64.of_int errno))

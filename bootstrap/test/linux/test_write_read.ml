@@ -1,4 +1,4 @@
-open Hemlock_os
+open Linux
 
 let () =
   let content = Bytes.of_string "hello, world\n" in

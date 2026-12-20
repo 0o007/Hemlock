@@ -1,8 +1,8 @@
 (library
- (name Hemlock_os)
- (public_name Hemlock.Os)
+ (name Linux)
+ (public_name Hemlock.Linux)
  (foreign_stubs
   (language c)
   (names executor ioring uring os) (flags -fPIC))
- (synopsis "Hemlock bootstrap Os library")
+ (synopsis "Hemlock bootstrap Linux library")
 )
