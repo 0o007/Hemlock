@@ -9,10 +9,13 @@ module T = struct
       Hash.State.hash_u64 (Int64.of_int t) state
 
     let cmp (t0:t) (t1:t) =
-      match Stdlib.(t0 < t1), Stdlib.(t0 = t1) with
-      | true, _ -> Cmp.Lt
-      | false, true -> Cmp.Eq
-      | false, false -> Cmp.Gt
+      match Stdlib.(t0 = t1) with
+      | true -> Cmp.Eq
+      | false -> begin
+          match Stdlib.(t0 < t1) with
+          | true -> Cmp.Lt
+          | false -> Cmp.Gt
+        end
 
     let zero = 0
 

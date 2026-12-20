@@ -9,13 +9,14 @@ module T = struct
       Hash.State.hash_u64 (Intnb.native_uzext t) state
 
     let cmp (t0:t) (t1:t) =
-      (* Unsigned comparison via sign bit inversion. *)
-      let t0' = Stdlib.(t0 lxor min_int) in
-      let t1' = Stdlib.(t1 lxor min_int) in
-      match Stdlib.(t0' < t1'), Stdlib.(t0 = t1) with
-      | true, _ -> Cmp.Lt
-      | false, true -> Cmp.Eq
-      | false, false -> Cmp.Gt
+      match Stdlib.(t0 = t1) with
+      | true -> Cmp.Eq
+      | false -> begin
+          (* Unsigned comparison via sign bit inversion. *)
+          match Stdlib.((t0 lxor min_int) < (t1 lxor min_int)) with
+          | true -> Cmp.Lt
+          | false -> Cmp.Gt
+        end
 
     let zero = 0
 
