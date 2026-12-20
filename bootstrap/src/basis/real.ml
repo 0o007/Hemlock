@@ -1091,7 +1091,8 @@ module T = struct
                * exponent. This transformation allows all subsequent operations on
                * {Normal,Subnormal} inputs to be coded identically. *)
               let m_subnormal = mantissa t in
-              let shift = Uns.(bit_clz m_subnormal - 11L) in
+              (* Shift the leading 1 bit to bit 52, the position of the implicit leading bit. *)
+              let shift = Uns.(sig_bits - floor_lg m_subnormal) in
               let mask = pred (bit_sl ~shift:sig_bits 1L) in
               let m = bit_and (bit_sl ~shift m_subnormal) mask in
               let e = Sint.((-1022L) - shift) in
