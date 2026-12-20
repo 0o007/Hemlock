@@ -4,7 +4,7 @@ open! Basis
 let test () =
   File.Fmt.stdout
   |> (fun formatter ->
-    List.fold U8.([kv 0L; kv 1L; kv 127L; kv 128L; kv 255L]) ~init:formatter ~f:(fun formatter u ->
+    List.fold U8.([kv 0; kv 1; kv 127; kv 128; kv 255]) ~init:formatter ~f:(fun formatter u ->
       formatter
       |> Fmt.fmt "extend_to_uns "
       |> U8.pp u
@@ -15,7 +15,7 @@ let test () =
   )
   |> Fmt.fmt "\n"
   |> (fun formatter ->
-    List.fold [0L; 1L; 255L; 256L; 511L] ~init:formatter ~f:(fun formatter u ->
+    List.fold [0; 1; 255; 256; 511] ~init:formatter ~f:(fun formatter u ->
       formatter
       |> Fmt.fmt "trunc_of_uns/narrow_of_uns_opt "
       |> Uns.pp u
@@ -28,7 +28,7 @@ let test () =
   )
   |> Fmt.fmt "\n"
   |> (fun formatter ->
-    List.fold U8.([kv 0L; kv 1L; kv 127L; kv 128L; kv 255L]) ~init:formatter ~f:(fun formatter u ->
+    List.fold U8.([kv 0; kv 1; kv 127; kv 128; kv 255]) ~init:formatter ~f:(fun formatter u ->
       formatter
       |> Fmt.fmt "extend_to_sint "
       |> U8.pp u
@@ -39,7 +39,7 @@ let test () =
   )
   |> Fmt.fmt "\n"
   |> (fun formatter ->
-    List.fold Sint.([kv (-1L); kv 0L; kv 1L; kv 255L; kv 256L; kv 511L]) ~init:formatter
+    List.fold Sint.([kv (-1); kv 0; kv 1; kv 255; kv 256; kv 511]) ~init:formatter
       ~f:(fun formatter i ->
         formatter
         |> Fmt.fmt "trunc_of_sint/narrow_of_sint_opt "

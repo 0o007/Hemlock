@@ -335,11 +335,11 @@ include struct
                   | Lalr
 
                 let index = function
-                  | Aplr -> 0L
-                  | Ielr -> 1L
-                  | Lr -> 2L
-                  | Pgm -> 3L
-                  | Lalr -> 4L
+                  | Aplr -> 0
+                  | Ielr -> 1
+                  | Lr -> 2
+                  | Pgm -> 3
+                  | Lalr -> 4
 
                 let hash_fold t state =
                     state |> Uns.hash_fold (index t)
@@ -371,9 +371,9 @@ include struct
                   | Nonassoc
 
                 let index = function
-                  | Left -> 0L
-                  | Right -> 1L
-                  | Nonassoc -> 2L
+                  | Left -> 0
+                  | Right -> 1
+                  | Nonassoc -> 2
 
                 let hash_fold t state =
                     state |> Uns.hash_fold (index t)
@@ -427,13 +427,13 @@ include struct
           end
 
         let prec_sets = [|
-            PrecSet.init ~index:0L ~names:[|"pCodeTlEpsilon"|] ~assoc:None ~doms:(Bitset.empty);
-            PrecSet.init ~index:1L ~names:[|"pPrec"|] ~assoc:None ~doms:(Bitset.singleton 0L);
-            PrecSet.init ~index:2L ~names:[|"pCIDENT"|] ~assoc:None ~doms:(Bitset.empty);
-            PrecSet.init ~index:3L ~names:[|"pDOT"|] ~assoc:(Some Left) ~doms:(Bitset.empty);
-            PrecSet.init ~index:4L ~names:[|"pCOMMA"|] ~assoc:(Some Left) ~doms:(Bitset.singleton 2L);
-            PrecSet.init ~index:5L ~names:[|"pSEMI"|] ~assoc:(Some Right) ~doms:(Bitset.empty);
-            PrecSet.init ~index:6L ~names:[|"pAS"|] ~assoc:None ~doms:(Bitset.of_list [2L; 4L])
+            PrecSet.init ~index:0 ~names:[|"pCodeTlEpsilon"|] ~assoc:None ~doms:(Bitset.empty);
+            PrecSet.init ~index:1 ~names:[|"pPrec"|] ~assoc:None ~doms:(Bitset.singleton 0);
+            PrecSet.init ~index:2 ~names:[|"pCIDENT"|] ~assoc:None ~doms:(Bitset.empty);
+            PrecSet.init ~index:3 ~names:[|"pDOT"|] ~assoc:(Some Left) ~doms:(Bitset.empty);
+            PrecSet.init ~index:4 ~names:[|"pCOMMA"|] ~assoc:(Some Left) ~doms:(Bitset.singleton 2);
+            PrecSet.init ~index:5 ~names:[|"pSEMI"|] ~assoc:(Some Right) ~doms:(Bitset.empty);
+            PrecSet.init ~index:6 ~names:[|"pAS"|] ~assoc:None ~doms:(Bitset.of_list [2; 4])
           |]
 
         module Prec = struct
@@ -498,322 +498,322 @@ include struct
           end
 
         let prods = [|
-            Prod.init ~index:0L ~lhs_index:42L ~rhs_indexes:[|2L|]
-              ~prec:None ~callback:0L;
-            Prod.init ~index:1L ~lhs_index:42L ~rhs_indexes:[|3L|]
-              ~prec:None ~callback:1L;
-            Prod.init ~index:2L ~lhs_index:42L ~rhs_indexes:[|4L|]
-              ~prec:None ~callback:2L;
-            Prod.init ~index:3L ~lhs_index:42L ~rhs_indexes:[|5L|]
-              ~prec:None ~callback:3L;
-            Prod.init ~index:4L ~lhs_index:42L ~rhs_indexes:[|6L|]
-              ~prec:None ~callback:4L;
-            Prod.init ~index:5L ~lhs_index:42L ~rhs_indexes:[|7L|]
-              ~prec:None ~callback:5L;
-            Prod.init ~index:6L ~lhs_index:42L ~rhs_indexes:[|8L|]
-              ~prec:None ~callback:6L;
-            Prod.init ~index:7L ~lhs_index:42L ~rhs_indexes:[|9L|]
-              ~prec:None ~callback:7L;
-            Prod.init ~index:8L ~lhs_index:42L ~rhs_indexes:[|10L|]
-              ~prec:None ~callback:8L;
-            Prod.init ~index:9L ~lhs_index:42L ~rhs_indexes:[|11L|]
-              ~prec:None ~callback:9L;
-            Prod.init ~index:10L ~lhs_index:42L ~rhs_indexes:[|12L|]
-              ~prec:None ~callback:10L;
-            Prod.init ~index:11L ~lhs_index:43L ~rhs_indexes:[|24L; 42L; 43L|]
-              ~prec:None ~callback:11L;
-            Prod.init ~index:12L ~lhs_index:43L ~rhs_indexes:[||]
-              ~prec:None ~callback:12L;
-            Prod.init ~index:13L ~lhs_index:44L ~rhs_indexes:[|42L; 43L|]
-              ~prec:None ~callback:13L;
-            Prod.init ~index:14L ~lhs_index:45L ~rhs_indexes:[|22L; 44L|]
-              ~prec:None ~callback:14L;
-            Prod.init ~index:15L ~lhs_index:45L ~rhs_indexes:[||]
-              ~prec:None ~callback:15L;
-            Prod.init ~index:16L ~lhs_index:46L ~rhs_indexes:[|7L|]
-              ~prec:None ~callback:16L;
-            Prod.init ~index:17L ~lhs_index:46L ~rhs_indexes:[|8L|]
-              ~prec:None ~callback:17L;
-            Prod.init ~index:18L ~lhs_index:46L ~rhs_indexes:[|9L|]
-              ~prec:None ~callback:18L;
-            Prod.init ~index:19L ~lhs_index:46L ~rhs_indexes:[|10L|]
-              ~prec:None ~callback:19L;
-            Prod.init ~index:20L ~lhs_index:47L ~rhs_indexes:[|46L; 44L; 45L|]
-              ~prec:None ~callback:20L;
-            Prod.init ~index:21L ~lhs_index:48L ~rhs_indexes:[|13L; 19L; 48L|]
-              ~prec:None ~callback:21L;
-            Prod.init ~index:22L ~lhs_index:48L ~rhs_indexes:[||]
-              ~prec:None ~callback:22L;
-            Prod.init ~index:23L ~lhs_index:49L ~rhs_indexes:[|17L; 48L; 42L|]
-              ~prec:None ~callback:23L;
-            Prod.init ~index:24L ~lhs_index:50L ~rhs_indexes:[|11L; 42L|]
-              ~prec:None ~callback:24L;
-            Prod.init ~index:25L ~lhs_index:50L ~rhs_indexes:[||]
-              ~prec:None ~callback:25L;
-            Prod.init ~index:26L ~lhs_index:51L ~rhs_indexes:[|15L|]
-              ~prec:None ~callback:26L;
-            Prod.init ~index:27L ~lhs_index:51L ~rhs_indexes:[||]
-              ~prec:None ~callback:27L;
-            Prod.init ~index:28L ~lhs_index:52L ~rhs_indexes:[|49L; 61L|]
-              ~prec:None ~callback:28L;
-            Prod.init ~index:29L ~lhs_index:52L ~rhs_indexes:[||]
-              ~prec:None ~callback:29L;
-            Prod.init ~index:30L ~lhs_index:53L ~rhs_indexes:[|6L; 13L; 51L; 52L; 50L|]
-              ~prec:None ~callback:30L;
-            Prod.init ~index:31L ~lhs_index:54L ~rhs_indexes:[|27L|]
-              ~prec:None ~callback:31L;
-            Prod.init ~index:32L ~lhs_index:54L ~rhs_indexes:[|25L|]
-              ~prec:None ~callback:32L;
-            Prod.init ~index:33L ~lhs_index:54L ~rhs_indexes:[|21L|]
-              ~prec:None ~callback:33L;
-            Prod.init ~index:34L ~lhs_index:55L ~rhs_indexes:[|54L; 61L; 55L|]
-              ~prec:None ~callback:34L;
-            Prod.init ~index:35L ~lhs_index:55L ~rhs_indexes:[||]
-              ~prec:None ~callback:35L;
-            Prod.init ~index:36L ~lhs_index:56L ~rhs_indexes:[|61L; 55L|]
-              ~prec:None ~callback:36L;
-            Prod.init ~index:37L ~lhs_index:57L ~rhs_indexes:[|56L|]
-              ~prec:None ~callback:37L;
-            Prod.init ~index:38L ~lhs_index:57L ~rhs_indexes:[||]
-              ~prec:None ~callback:38L;
-            Prod.init ~index:39L ~lhs_index:58L ~rhs_indexes:[|28L; 56L; 29L|]
-              ~prec:None ~callback:39L;
-            Prod.init ~index:40L ~lhs_index:58L ~rhs_indexes:[|30L; 57L; 31L|]
-              ~prec:None ~callback:40L;
-            Prod.init ~index:41L ~lhs_index:58L ~rhs_indexes:[|32L; 57L; 33L|]
-              ~prec:None ~callback:41L;
-            Prod.init ~index:42L ~lhs_index:58L ~rhs_indexes:[|34L; 57L; 35L|]
-              ~prec:None ~callback:42L;
-            Prod.init ~index:43L ~lhs_index:58L ~rhs_indexes:[|36L; 57L; 37L|]
-              ~prec:None ~callback:43L;
-            Prod.init ~index:44L ~lhs_index:58L ~rhs_indexes:[|38L; 57L; 39L|]
-              ~prec:None ~callback:44L;
-            Prod.init ~index:45L ~lhs_index:59L ~rhs_indexes:[|40L|]
-              ~prec:None ~callback:45L;
-            Prod.init ~index:46L ~lhs_index:59L ~rhs_indexes:[|42L|]
-              ~prec:None ~callback:46L;
-            Prod.init ~index:47L ~lhs_index:59L ~rhs_indexes:[|13L|]
-              ~prec:None ~callback:47L;
-            Prod.init ~index:48L ~lhs_index:59L ~rhs_indexes:[|14L|]
-              ~prec:None ~callback:48L;
-            Prod.init ~index:49L ~lhs_index:59L ~rhs_indexes:[|15L|]
-              ~prec:None ~callback:49L;
-            Prod.init ~index:50L ~lhs_index:59L ~rhs_indexes:[|16L|]
-              ~prec:None ~callback:50L;
-            Prod.init ~index:51L ~lhs_index:59L ~rhs_indexes:[|26L|]
-              ~prec:None ~callback:51L;
-            Prod.init ~index:52L ~lhs_index:59L ~rhs_indexes:[|17L|]
-              ~prec:None ~callback:52L;
-            Prod.init ~index:53L ~lhs_index:59L ~rhs_indexes:[|18L|]
-              ~prec:None ~callback:53L;
-            Prod.init ~index:54L ~lhs_index:59L ~rhs_indexes:[|19L|]
-              ~prec:None ~callback:54L;
-            Prod.init ~index:55L ~lhs_index:59L ~rhs_indexes:[|20L|]
-              ~prec:None ~callback:55L;
-            Prod.init ~index:56L ~lhs_index:59L ~rhs_indexes:[|22L|]
-              ~prec:None ~callback:56L;
-            Prod.init ~index:57L ~lhs_index:59L ~rhs_indexes:[|23L|]
-              ~prec:None ~callback:57L;
-            Prod.init ~index:58L ~lhs_index:59L ~rhs_indexes:[|24L|]
-              ~prec:None ~callback:58L;
-            Prod.init ~index:59L ~lhs_index:60L ~rhs_indexes:[|58L; 60L|]
-              ~prec:None ~callback:59L;
-            Prod.init ~index:60L ~lhs_index:60L ~rhs_indexes:[|59L; 60L|]
-              ~prec:None ~callback:60L;
-            Prod.init ~index:61L ~lhs_index:60L ~rhs_indexes:[||]
-              ~prec:(Some (Prec.init ~name_index:0L ~prec_set_index:0L)) ~callback:61L;
-            Prod.init ~index:62L ~lhs_index:61L ~rhs_indexes:[|58L; 60L|]
-              ~prec:None ~callback:62L;
-            Prod.init ~index:63L ~lhs_index:61L ~rhs_indexes:[|59L; 60L|]
-              ~prec:None ~callback:63L;
-            Prod.init ~index:64L ~lhs_index:62L ~rhs_indexes:[|42L|]
-              ~prec:None ~callback:64L;
-            Prod.init ~index:65L ~lhs_index:62L ~rhs_indexes:[|42L; 23L; 66L|]
-              ~prec:None ~callback:65L;
-            Prod.init ~index:66L ~lhs_index:63L ~rhs_indexes:[|62L|]
-              ~prec:(Some (Prec.init ~name_index:0L ~prec_set_index:5L)) ~callback:66L;
-            Prod.init ~index:67L ~lhs_index:63L ~rhs_indexes:[|62L; 25L; 14L|]
-              ~prec:None ~callback:67L;
-            Prod.init ~index:68L ~lhs_index:63L ~rhs_indexes:[|62L; 25L; 63L|]
-              ~prec:None ~callback:68L;
-            Prod.init ~index:69L ~lhs_index:64L ~rhs_indexes:[|25L|]
-              ~prec:None ~callback:69L;
-            Prod.init ~index:70L ~lhs_index:64L ~rhs_indexes:[||]
-              ~prec:None ~callback:70L;
-            Prod.init ~index:71L ~lhs_index:65L ~rhs_indexes:[|13L|]
-              ~prec:None ~callback:71L;
-            Prod.init ~index:72L ~lhs_index:65L ~rhs_indexes:[|65L; 19L; 65L|]
-              ~prec:(Some (Prec.init ~name_index:0L ~prec_set_index:3L)) ~callback:72L;
-            Prod.init ~index:73L ~lhs_index:66L ~rhs_indexes:[|14L|]
-              ~prec:None ~callback:73L;
-            Prod.init ~index:74L ~lhs_index:66L ~rhs_indexes:[|42L|]
-              ~prec:None ~callback:74L;
-            Prod.init ~index:75L ~lhs_index:66L ~rhs_indexes:[|66L; 26L; 42L|]
-              ~prec:None ~callback:75L;
-            Prod.init ~index:76L ~lhs_index:66L ~rhs_indexes:[|30L; 66L; 31L|]
-              ~prec:None ~callback:76L;
-            Prod.init ~index:77L ~lhs_index:66L ~rhs_indexes:[|13L; 66L|]
-              ~prec:(Some (Prec.init ~name_index:0L ~prec_set_index:2L)) ~callback:77L;
-            Prod.init ~index:78L ~lhs_index:66L ~rhs_indexes:[|65L; 19L; 30L; 66L; 31L|]
-              ~prec:None ~callback:78L;
-            Prod.init ~index:79L ~lhs_index:66L ~rhs_indexes:[|66L; 24L; 66L|]
-              ~prec:(Some (Prec.init ~name_index:0L ~prec_set_index:4L)) ~callback:79L;
-            Prod.init ~index:80L ~lhs_index:66L ~rhs_indexes:[|38L; 63L; 64L; 39L|]
-              ~prec:None ~callback:80L;
-            Prod.init ~index:81L ~lhs_index:66L ~rhs_indexes:[|65L; 19L; 38L; 63L; 64L; 39L|]
-              ~prec:None ~callback:81L;
-            Prod.init ~index:82L ~lhs_index:67L ~rhs_indexes:[|13L|]
-              ~prec:None ~callback:82L;
-            Prod.init ~index:83L ~lhs_index:67L ~rhs_indexes:[|15L|]
-              ~prec:None ~callback:83L;
-            Prod.init ~index:84L ~lhs_index:68L ~rhs_indexes:[|42L; 18L; 67L|]
-              ~prec:None ~callback:84L;
-            Prod.init ~index:85L ~lhs_index:68L ~rhs_indexes:[|30L; 66L; 31L; 18L; 67L|]
-              ~prec:None ~callback:85L;
-            Prod.init ~index:86L ~lhs_index:68L ~rhs_indexes:[|65L; 19L; 30L; 66L; 31L; 18L; 67L|]
-              ~prec:None ~callback:86L;
-            Prod.init ~index:87L ~lhs_index:68L ~rhs_indexes:[|38L; 63L; 64L; 39L; 18L; 67L|]
-              ~prec:None ~callback:87L;
-            Prod.init ~index:88L ~lhs_index:68L ~rhs_indexes:[|65L; 19L; 38L; 63L; 64L; 39L; 18L; 67L|]
-              ~prec:None ~callback:88L;
-            Prod.init ~index:89L ~lhs_index:68L ~rhs_indexes:[|14L; 18L; 67L|]
-              ~prec:None ~callback:89L;
-            Prod.init ~index:90L ~lhs_index:68L ~rhs_indexes:[|67L|]
-              ~prec:None ~callback:90L;
-            Prod.init ~index:91L ~lhs_index:69L ~rhs_indexes:[|68L; 69L|]
-              ~prec:None ~callback:91L;
-            Prod.init ~index:92L ~lhs_index:69L ~rhs_indexes:[|50L|]
-              ~prec:None ~callback:92L;
-            Prod.init ~index:93L ~lhs_index:70L ~rhs_indexes:[|68L; 69L|]
-              ~prec:None ~callback:93L;
-            Prod.init ~index:94L ~lhs_index:71L ~rhs_indexes:[|70L|]
-              ~prec:None ~callback:94L;
-            Prod.init ~index:95L ~lhs_index:71L ~rhs_indexes:[|4L; 50L|]
-              ~prec:None ~callback:95L;
-            Prod.init ~index:96L ~lhs_index:72L ~rhs_indexes:[|71L|]
-              ~prec:None ~callback:96L;
-            Prod.init ~index:97L ~lhs_index:73L ~rhs_indexes:[|21L; 72L; 73L|]
-              ~prec:None ~callback:97L;
-            Prod.init ~index:98L ~lhs_index:73L ~rhs_indexes:[||]
-              ~prec:None ~callback:98L;
-            Prod.init ~index:99L ~lhs_index:74L ~rhs_indexes:[|21L; 72L; 73L|]
-              ~prec:None ~callback:99L;
-            Prod.init ~index:100L ~lhs_index:74L ~rhs_indexes:[|72L; 73L|]
-              ~prec:None ~callback:100L;
-            Prod.init ~index:101L ~lhs_index:75L ~rhs_indexes:[|74L; 20L; 61L|]
-              ~prec:None ~callback:101L;
-            Prod.init ~index:102L ~lhs_index:76L ~rhs_indexes:[|21L; 75L; 76L|]
-              ~prec:None ~callback:102L;
-            Prod.init ~index:103L ~lhs_index:76L ~rhs_indexes:[||]
-              ~prec:None ~callback:103L;
-            Prod.init ~index:104L ~lhs_index:77L ~rhs_indexes:[|75L; 76L|]
-              ~prec:None ~callback:104L;
-            Prod.init ~index:105L ~lhs_index:78L ~rhs_indexes:[|3L|]
-              ~prec:None ~callback:105L;
-            Prod.init ~index:106L ~lhs_index:78L ~rhs_indexes:[|5L|]
-              ~prec:None ~callback:106L;
-            Prod.init ~index:107L ~lhs_index:79L ~rhs_indexes:[|78L; 13L; 50L; 16L; 74L|]
-              ~prec:None ~callback:107L;
-            Prod.init ~index:108L ~lhs_index:79L ~rhs_indexes:[|78L; 13L; 49L; 50L; 16L; 77L|]
-              ~prec:None ~callback:108L;
-            Prod.init ~index:109L ~lhs_index:80L ~rhs_indexes:[|47L|]
-              ~prec:None ~callback:109L;
-            Prod.init ~index:110L ~lhs_index:80L ~rhs_indexes:[|53L|]
-              ~prec:None ~callback:110L;
-            Prod.init ~index:111L ~lhs_index:80L ~rhs_indexes:[|79L|]
-              ~prec:None ~callback:111L;
-            Prod.init ~index:112L ~lhs_index:81L ~rhs_indexes:[|27L; 80L; 81L|]
-              ~prec:None ~callback:112L;
-            Prod.init ~index:113L ~lhs_index:81L ~rhs_indexes:[||]
-              ~prec:None ~callback:113L;
-            Prod.init ~index:114L ~lhs_index:82L ~rhs_indexes:[|80L; 81L|]
-              ~prec:None ~callback:114L;
-            Prod.init ~index:115L ~lhs_index:83L ~rhs_indexes:[|2L; 28L; 82L; 29L|]
-              ~prec:None ~callback:115L;
-            Prod.init ~index:116L ~lhs_index:84L ~rhs_indexes:[|54L|]
-              ~prec:None ~callback:116L;
-            Prod.init ~index:117L ~lhs_index:84L ~rhs_indexes:[|3L|]
-              ~prec:None ~callback:117L;
-            Prod.init ~index:118L ~lhs_index:84L ~rhs_indexes:[|4L|]
-              ~prec:None ~callback:118L;
-            Prod.init ~index:119L ~lhs_index:84L ~rhs_indexes:[|5L|]
-              ~prec:None ~callback:119L;
-            Prod.init ~index:120L ~lhs_index:84L ~rhs_indexes:[|6L|]
-              ~prec:None ~callback:120L;
-            Prod.init ~index:121L ~lhs_index:84L ~rhs_indexes:[|7L|]
-              ~prec:None ~callback:121L;
-            Prod.init ~index:122L ~lhs_index:84L ~rhs_indexes:[|8L|]
-              ~prec:None ~callback:122L;
-            Prod.init ~index:123L ~lhs_index:84L ~rhs_indexes:[|9L|]
-              ~prec:None ~callback:123L;
-            Prod.init ~index:124L ~lhs_index:84L ~rhs_indexes:[|10L|]
-              ~prec:None ~callback:124L;
-            Prod.init ~index:125L ~lhs_index:84L ~rhs_indexes:[|11L|]
-              ~prec:None ~callback:125L;
-            Prod.init ~index:126L ~lhs_index:84L ~rhs_indexes:[|40L|]
-              ~prec:None ~callback:126L;
-            Prod.init ~index:127L ~lhs_index:84L ~rhs_indexes:[|12L|]
-              ~prec:None ~callback:127L;
-            Prod.init ~index:128L ~lhs_index:84L ~rhs_indexes:[|13L|]
-              ~prec:None ~callback:128L;
-            Prod.init ~index:129L ~lhs_index:84L ~rhs_indexes:[|14L|]
-              ~prec:None ~callback:129L;
-            Prod.init ~index:130L ~lhs_index:84L ~rhs_indexes:[|15L|]
-              ~prec:None ~callback:130L;
-            Prod.init ~index:131L ~lhs_index:84L ~rhs_indexes:[|16L|]
-              ~prec:None ~callback:131L;
-            Prod.init ~index:132L ~lhs_index:84L ~rhs_indexes:[|26L|]
-              ~prec:None ~callback:132L;
-            Prod.init ~index:133L ~lhs_index:84L ~rhs_indexes:[|17L|]
-              ~prec:None ~callback:133L;
-            Prod.init ~index:134L ~lhs_index:84L ~rhs_indexes:[|18L|]
-              ~prec:None ~callback:134L;
-            Prod.init ~index:135L ~lhs_index:84L ~rhs_indexes:[|19L|]
-              ~prec:None ~callback:135L;
-            Prod.init ~index:136L ~lhs_index:84L ~rhs_indexes:[|20L|]
-              ~prec:None ~callback:136L;
-            Prod.init ~index:137L ~lhs_index:84L ~rhs_indexes:[|22L|]
-              ~prec:None ~callback:137L;
-            Prod.init ~index:138L ~lhs_index:84L ~rhs_indexes:[|23L|]
-              ~prec:None ~callback:138L;
-            Prod.init ~index:139L ~lhs_index:84L ~rhs_indexes:[|24L|]
-              ~prec:None ~callback:139L;
-            Prod.init ~index:140L ~lhs_index:84L ~rhs_indexes:[|28L|]
-              ~prec:None ~callback:140L;
-            Prod.init ~index:141L ~lhs_index:84L ~rhs_indexes:[|29L|]
-              ~prec:None ~callback:141L;
-            Prod.init ~index:142L ~lhs_index:84L ~rhs_indexes:[|30L|]
-              ~prec:None ~callback:142L;
-            Prod.init ~index:143L ~lhs_index:84L ~rhs_indexes:[|31L|]
-              ~prec:None ~callback:143L;
-            Prod.init ~index:144L ~lhs_index:84L ~rhs_indexes:[|32L|]
-              ~prec:None ~callback:144L;
-            Prod.init ~index:145L ~lhs_index:84L ~rhs_indexes:[|33L|]
-              ~prec:None ~callback:145L;
-            Prod.init ~index:146L ~lhs_index:84L ~rhs_indexes:[|34L|]
-              ~prec:None ~callback:146L;
-            Prod.init ~index:147L ~lhs_index:84L ~rhs_indexes:[|35L|]
-              ~prec:None ~callback:147L;
-            Prod.init ~index:148L ~lhs_index:84L ~rhs_indexes:[|36L|]
-              ~prec:None ~callback:148L;
-            Prod.init ~index:149L ~lhs_index:84L ~rhs_indexes:[|37L|]
-              ~prec:None ~callback:149L;
-            Prod.init ~index:150L ~lhs_index:84L ~rhs_indexes:[|38L|]
-              ~prec:None ~callback:150L;
-            Prod.init ~index:151L ~lhs_index:84L ~rhs_indexes:[|39L|]
-              ~prec:None ~callback:151L;
-            Prod.init ~index:152L ~lhs_index:85L ~rhs_indexes:[|84L; 85L|]
-              ~prec:None ~callback:152L;
-            Prod.init ~index:153L ~lhs_index:85L ~rhs_indexes:[||]
-              ~prec:None ~callback:153L;
-            Prod.init ~index:154L ~lhs_index:86L ~rhs_indexes:[|85L; 83L; 85L; 41L|]
-              ~prec:None ~callback:154L;
-            Prod.init ~index:155L ~lhs_index:87L ~rhs_indexes:[|86L; 1L|]
-              ~prec:None ~callback:155L;
-            Prod.init ~index:156L ~lhs_index:88L ~rhs_indexes:[|85L; 2L; 85L; 41L|]
-              ~prec:None ~callback:156L;
-            Prod.init ~index:157L ~lhs_index:89L ~rhs_indexes:[|88L; 1L|]
-              ~prec:None ~callback:157L
+            Prod.init ~index:0 ~lhs_index:42 ~rhs_indexes:[|2|]
+              ~prec:None ~callback:0;
+            Prod.init ~index:1 ~lhs_index:42 ~rhs_indexes:[|3|]
+              ~prec:None ~callback:1;
+            Prod.init ~index:2 ~lhs_index:42 ~rhs_indexes:[|4|]
+              ~prec:None ~callback:2;
+            Prod.init ~index:3 ~lhs_index:42 ~rhs_indexes:[|5|]
+              ~prec:None ~callback:3;
+            Prod.init ~index:4 ~lhs_index:42 ~rhs_indexes:[|6|]
+              ~prec:None ~callback:4;
+            Prod.init ~index:5 ~lhs_index:42 ~rhs_indexes:[|7|]
+              ~prec:None ~callback:5;
+            Prod.init ~index:6 ~lhs_index:42 ~rhs_indexes:[|8|]
+              ~prec:None ~callback:6;
+            Prod.init ~index:7 ~lhs_index:42 ~rhs_indexes:[|9|]
+              ~prec:None ~callback:7;
+            Prod.init ~index:8 ~lhs_index:42 ~rhs_indexes:[|10|]
+              ~prec:None ~callback:8;
+            Prod.init ~index:9 ~lhs_index:42 ~rhs_indexes:[|11|]
+              ~prec:None ~callback:9;
+            Prod.init ~index:10 ~lhs_index:42 ~rhs_indexes:[|12|]
+              ~prec:None ~callback:10;
+            Prod.init ~index:11 ~lhs_index:43 ~rhs_indexes:[|24; 42; 43|]
+              ~prec:None ~callback:11;
+            Prod.init ~index:12 ~lhs_index:43 ~rhs_indexes:[||]
+              ~prec:None ~callback:12;
+            Prod.init ~index:13 ~lhs_index:44 ~rhs_indexes:[|42; 43|]
+              ~prec:None ~callback:13;
+            Prod.init ~index:14 ~lhs_index:45 ~rhs_indexes:[|22; 44|]
+              ~prec:None ~callback:14;
+            Prod.init ~index:15 ~lhs_index:45 ~rhs_indexes:[||]
+              ~prec:None ~callback:15;
+            Prod.init ~index:16 ~lhs_index:46 ~rhs_indexes:[|7|]
+              ~prec:None ~callback:16;
+            Prod.init ~index:17 ~lhs_index:46 ~rhs_indexes:[|8|]
+              ~prec:None ~callback:17;
+            Prod.init ~index:18 ~lhs_index:46 ~rhs_indexes:[|9|]
+              ~prec:None ~callback:18;
+            Prod.init ~index:19 ~lhs_index:46 ~rhs_indexes:[|10|]
+              ~prec:None ~callback:19;
+            Prod.init ~index:20 ~lhs_index:47 ~rhs_indexes:[|46; 44; 45|]
+              ~prec:None ~callback:20;
+            Prod.init ~index:21 ~lhs_index:48 ~rhs_indexes:[|13; 19; 48|]
+              ~prec:None ~callback:21;
+            Prod.init ~index:22 ~lhs_index:48 ~rhs_indexes:[||]
+              ~prec:None ~callback:22;
+            Prod.init ~index:23 ~lhs_index:49 ~rhs_indexes:[|17; 48; 42|]
+              ~prec:None ~callback:23;
+            Prod.init ~index:24 ~lhs_index:50 ~rhs_indexes:[|11; 42|]
+              ~prec:None ~callback:24;
+            Prod.init ~index:25 ~lhs_index:50 ~rhs_indexes:[||]
+              ~prec:None ~callback:25;
+            Prod.init ~index:26 ~lhs_index:51 ~rhs_indexes:[|15|]
+              ~prec:None ~callback:26;
+            Prod.init ~index:27 ~lhs_index:51 ~rhs_indexes:[||]
+              ~prec:None ~callback:27;
+            Prod.init ~index:28 ~lhs_index:52 ~rhs_indexes:[|49; 61|]
+              ~prec:None ~callback:28;
+            Prod.init ~index:29 ~lhs_index:52 ~rhs_indexes:[||]
+              ~prec:None ~callback:29;
+            Prod.init ~index:30 ~lhs_index:53 ~rhs_indexes:[|6; 13; 51; 52; 50|]
+              ~prec:None ~callback:30;
+            Prod.init ~index:31 ~lhs_index:54 ~rhs_indexes:[|27|]
+              ~prec:None ~callback:31;
+            Prod.init ~index:32 ~lhs_index:54 ~rhs_indexes:[|25|]
+              ~prec:None ~callback:32;
+            Prod.init ~index:33 ~lhs_index:54 ~rhs_indexes:[|21|]
+              ~prec:None ~callback:33;
+            Prod.init ~index:34 ~lhs_index:55 ~rhs_indexes:[|54; 61; 55|]
+              ~prec:None ~callback:34;
+            Prod.init ~index:35 ~lhs_index:55 ~rhs_indexes:[||]
+              ~prec:None ~callback:35;
+            Prod.init ~index:36 ~lhs_index:56 ~rhs_indexes:[|61; 55|]
+              ~prec:None ~callback:36;
+            Prod.init ~index:37 ~lhs_index:57 ~rhs_indexes:[|56|]
+              ~prec:None ~callback:37;
+            Prod.init ~index:38 ~lhs_index:57 ~rhs_indexes:[||]
+              ~prec:None ~callback:38;
+            Prod.init ~index:39 ~lhs_index:58 ~rhs_indexes:[|28; 56; 29|]
+              ~prec:None ~callback:39;
+            Prod.init ~index:40 ~lhs_index:58 ~rhs_indexes:[|30; 57; 31|]
+              ~prec:None ~callback:40;
+            Prod.init ~index:41 ~lhs_index:58 ~rhs_indexes:[|32; 57; 33|]
+              ~prec:None ~callback:41;
+            Prod.init ~index:42 ~lhs_index:58 ~rhs_indexes:[|34; 57; 35|]
+              ~prec:None ~callback:42;
+            Prod.init ~index:43 ~lhs_index:58 ~rhs_indexes:[|36; 57; 37|]
+              ~prec:None ~callback:43;
+            Prod.init ~index:44 ~lhs_index:58 ~rhs_indexes:[|38; 57; 39|]
+              ~prec:None ~callback:44;
+            Prod.init ~index:45 ~lhs_index:59 ~rhs_indexes:[|40|]
+              ~prec:None ~callback:45;
+            Prod.init ~index:46 ~lhs_index:59 ~rhs_indexes:[|42|]
+              ~prec:None ~callback:46;
+            Prod.init ~index:47 ~lhs_index:59 ~rhs_indexes:[|13|]
+              ~prec:None ~callback:47;
+            Prod.init ~index:48 ~lhs_index:59 ~rhs_indexes:[|14|]
+              ~prec:None ~callback:48;
+            Prod.init ~index:49 ~lhs_index:59 ~rhs_indexes:[|15|]
+              ~prec:None ~callback:49;
+            Prod.init ~index:50 ~lhs_index:59 ~rhs_indexes:[|16|]
+              ~prec:None ~callback:50;
+            Prod.init ~index:51 ~lhs_index:59 ~rhs_indexes:[|26|]
+              ~prec:None ~callback:51;
+            Prod.init ~index:52 ~lhs_index:59 ~rhs_indexes:[|17|]
+              ~prec:None ~callback:52;
+            Prod.init ~index:53 ~lhs_index:59 ~rhs_indexes:[|18|]
+              ~prec:None ~callback:53;
+            Prod.init ~index:54 ~lhs_index:59 ~rhs_indexes:[|19|]
+              ~prec:None ~callback:54;
+            Prod.init ~index:55 ~lhs_index:59 ~rhs_indexes:[|20|]
+              ~prec:None ~callback:55;
+            Prod.init ~index:56 ~lhs_index:59 ~rhs_indexes:[|22|]
+              ~prec:None ~callback:56;
+            Prod.init ~index:57 ~lhs_index:59 ~rhs_indexes:[|23|]
+              ~prec:None ~callback:57;
+            Prod.init ~index:58 ~lhs_index:59 ~rhs_indexes:[|24|]
+              ~prec:None ~callback:58;
+            Prod.init ~index:59 ~lhs_index:60 ~rhs_indexes:[|58; 60|]
+              ~prec:None ~callback:59;
+            Prod.init ~index:60 ~lhs_index:60 ~rhs_indexes:[|59; 60|]
+              ~prec:None ~callback:60;
+            Prod.init ~index:61 ~lhs_index:60 ~rhs_indexes:[||]
+              ~prec:(Some (Prec.init ~name_index:0 ~prec_set_index:0)) ~callback:61;
+            Prod.init ~index:62 ~lhs_index:61 ~rhs_indexes:[|58; 60|]
+              ~prec:None ~callback:62;
+            Prod.init ~index:63 ~lhs_index:61 ~rhs_indexes:[|59; 60|]
+              ~prec:None ~callback:63;
+            Prod.init ~index:64 ~lhs_index:62 ~rhs_indexes:[|42|]
+              ~prec:None ~callback:64;
+            Prod.init ~index:65 ~lhs_index:62 ~rhs_indexes:[|42; 23; 66|]
+              ~prec:None ~callback:65;
+            Prod.init ~index:66 ~lhs_index:63 ~rhs_indexes:[|62|]
+              ~prec:(Some (Prec.init ~name_index:0 ~prec_set_index:5)) ~callback:66;
+            Prod.init ~index:67 ~lhs_index:63 ~rhs_indexes:[|62; 25; 14|]
+              ~prec:None ~callback:67;
+            Prod.init ~index:68 ~lhs_index:63 ~rhs_indexes:[|62; 25; 63|]
+              ~prec:None ~callback:68;
+            Prod.init ~index:69 ~lhs_index:64 ~rhs_indexes:[|25|]
+              ~prec:None ~callback:69;
+            Prod.init ~index:70 ~lhs_index:64 ~rhs_indexes:[||]
+              ~prec:None ~callback:70;
+            Prod.init ~index:71 ~lhs_index:65 ~rhs_indexes:[|13|]
+              ~prec:None ~callback:71;
+            Prod.init ~index:72 ~lhs_index:65 ~rhs_indexes:[|65; 19; 65|]
+              ~prec:(Some (Prec.init ~name_index:0 ~prec_set_index:3)) ~callback:72;
+            Prod.init ~index:73 ~lhs_index:66 ~rhs_indexes:[|14|]
+              ~prec:None ~callback:73;
+            Prod.init ~index:74 ~lhs_index:66 ~rhs_indexes:[|42|]
+              ~prec:None ~callback:74;
+            Prod.init ~index:75 ~lhs_index:66 ~rhs_indexes:[|66; 26; 42|]
+              ~prec:None ~callback:75;
+            Prod.init ~index:76 ~lhs_index:66 ~rhs_indexes:[|30; 66; 31|]
+              ~prec:None ~callback:76;
+            Prod.init ~index:77 ~lhs_index:66 ~rhs_indexes:[|13; 66|]
+              ~prec:(Some (Prec.init ~name_index:0 ~prec_set_index:2)) ~callback:77;
+            Prod.init ~index:78 ~lhs_index:66 ~rhs_indexes:[|65; 19; 30; 66; 31|]
+              ~prec:None ~callback:78;
+            Prod.init ~index:79 ~lhs_index:66 ~rhs_indexes:[|66; 24; 66|]
+              ~prec:(Some (Prec.init ~name_index:0 ~prec_set_index:4)) ~callback:79;
+            Prod.init ~index:80 ~lhs_index:66 ~rhs_indexes:[|38; 63; 64; 39|]
+              ~prec:None ~callback:80;
+            Prod.init ~index:81 ~lhs_index:66 ~rhs_indexes:[|65; 19; 38; 63; 64; 39|]
+              ~prec:None ~callback:81;
+            Prod.init ~index:82 ~lhs_index:67 ~rhs_indexes:[|13|]
+              ~prec:None ~callback:82;
+            Prod.init ~index:83 ~lhs_index:67 ~rhs_indexes:[|15|]
+              ~prec:None ~callback:83;
+            Prod.init ~index:84 ~lhs_index:68 ~rhs_indexes:[|42; 18; 67|]
+              ~prec:None ~callback:84;
+            Prod.init ~index:85 ~lhs_index:68 ~rhs_indexes:[|30; 66; 31; 18; 67|]
+              ~prec:None ~callback:85;
+            Prod.init ~index:86 ~lhs_index:68 ~rhs_indexes:[|65; 19; 30; 66; 31; 18; 67|]
+              ~prec:None ~callback:86;
+            Prod.init ~index:87 ~lhs_index:68 ~rhs_indexes:[|38; 63; 64; 39; 18; 67|]
+              ~prec:None ~callback:87;
+            Prod.init ~index:88 ~lhs_index:68 ~rhs_indexes:[|65; 19; 38; 63; 64; 39; 18; 67|]
+              ~prec:None ~callback:88;
+            Prod.init ~index:89 ~lhs_index:68 ~rhs_indexes:[|14; 18; 67|]
+              ~prec:None ~callback:89;
+            Prod.init ~index:90 ~lhs_index:68 ~rhs_indexes:[|67|]
+              ~prec:None ~callback:90;
+            Prod.init ~index:91 ~lhs_index:69 ~rhs_indexes:[|68; 69|]
+              ~prec:None ~callback:91;
+            Prod.init ~index:92 ~lhs_index:69 ~rhs_indexes:[|50|]
+              ~prec:None ~callback:92;
+            Prod.init ~index:93 ~lhs_index:70 ~rhs_indexes:[|68; 69|]
+              ~prec:None ~callback:93;
+            Prod.init ~index:94 ~lhs_index:71 ~rhs_indexes:[|70|]
+              ~prec:None ~callback:94;
+            Prod.init ~index:95 ~lhs_index:71 ~rhs_indexes:[|4; 50|]
+              ~prec:None ~callback:95;
+            Prod.init ~index:96 ~lhs_index:72 ~rhs_indexes:[|71|]
+              ~prec:None ~callback:96;
+            Prod.init ~index:97 ~lhs_index:73 ~rhs_indexes:[|21; 72; 73|]
+              ~prec:None ~callback:97;
+            Prod.init ~index:98 ~lhs_index:73 ~rhs_indexes:[||]
+              ~prec:None ~callback:98;
+            Prod.init ~index:99 ~lhs_index:74 ~rhs_indexes:[|21; 72; 73|]
+              ~prec:None ~callback:99;
+            Prod.init ~index:100 ~lhs_index:74 ~rhs_indexes:[|72; 73|]
+              ~prec:None ~callback:100;
+            Prod.init ~index:101 ~lhs_index:75 ~rhs_indexes:[|74; 20; 61|]
+              ~prec:None ~callback:101;
+            Prod.init ~index:102 ~lhs_index:76 ~rhs_indexes:[|21; 75; 76|]
+              ~prec:None ~callback:102;
+            Prod.init ~index:103 ~lhs_index:76 ~rhs_indexes:[||]
+              ~prec:None ~callback:103;
+            Prod.init ~index:104 ~lhs_index:77 ~rhs_indexes:[|75; 76|]
+              ~prec:None ~callback:104;
+            Prod.init ~index:105 ~lhs_index:78 ~rhs_indexes:[|3|]
+              ~prec:None ~callback:105;
+            Prod.init ~index:106 ~lhs_index:78 ~rhs_indexes:[|5|]
+              ~prec:None ~callback:106;
+            Prod.init ~index:107 ~lhs_index:79 ~rhs_indexes:[|78; 13; 50; 16; 74|]
+              ~prec:None ~callback:107;
+            Prod.init ~index:108 ~lhs_index:79 ~rhs_indexes:[|78; 13; 49; 50; 16; 77|]
+              ~prec:None ~callback:108;
+            Prod.init ~index:109 ~lhs_index:80 ~rhs_indexes:[|47|]
+              ~prec:None ~callback:109;
+            Prod.init ~index:110 ~lhs_index:80 ~rhs_indexes:[|53|]
+              ~prec:None ~callback:110;
+            Prod.init ~index:111 ~lhs_index:80 ~rhs_indexes:[|79|]
+              ~prec:None ~callback:111;
+            Prod.init ~index:112 ~lhs_index:81 ~rhs_indexes:[|27; 80; 81|]
+              ~prec:None ~callback:112;
+            Prod.init ~index:113 ~lhs_index:81 ~rhs_indexes:[||]
+              ~prec:None ~callback:113;
+            Prod.init ~index:114 ~lhs_index:82 ~rhs_indexes:[|80; 81|]
+              ~prec:None ~callback:114;
+            Prod.init ~index:115 ~lhs_index:83 ~rhs_indexes:[|2; 28; 82; 29|]
+              ~prec:None ~callback:115;
+            Prod.init ~index:116 ~lhs_index:84 ~rhs_indexes:[|54|]
+              ~prec:None ~callback:116;
+            Prod.init ~index:117 ~lhs_index:84 ~rhs_indexes:[|3|]
+              ~prec:None ~callback:117;
+            Prod.init ~index:118 ~lhs_index:84 ~rhs_indexes:[|4|]
+              ~prec:None ~callback:118;
+            Prod.init ~index:119 ~lhs_index:84 ~rhs_indexes:[|5|]
+              ~prec:None ~callback:119;
+            Prod.init ~index:120 ~lhs_index:84 ~rhs_indexes:[|6|]
+              ~prec:None ~callback:120;
+            Prod.init ~index:121 ~lhs_index:84 ~rhs_indexes:[|7|]
+              ~prec:None ~callback:121;
+            Prod.init ~index:122 ~lhs_index:84 ~rhs_indexes:[|8|]
+              ~prec:None ~callback:122;
+            Prod.init ~index:123 ~lhs_index:84 ~rhs_indexes:[|9|]
+              ~prec:None ~callback:123;
+            Prod.init ~index:124 ~lhs_index:84 ~rhs_indexes:[|10|]
+              ~prec:None ~callback:124;
+            Prod.init ~index:125 ~lhs_index:84 ~rhs_indexes:[|11|]
+              ~prec:None ~callback:125;
+            Prod.init ~index:126 ~lhs_index:84 ~rhs_indexes:[|40|]
+              ~prec:None ~callback:126;
+            Prod.init ~index:127 ~lhs_index:84 ~rhs_indexes:[|12|]
+              ~prec:None ~callback:127;
+            Prod.init ~index:128 ~lhs_index:84 ~rhs_indexes:[|13|]
+              ~prec:None ~callback:128;
+            Prod.init ~index:129 ~lhs_index:84 ~rhs_indexes:[|14|]
+              ~prec:None ~callback:129;
+            Prod.init ~index:130 ~lhs_index:84 ~rhs_indexes:[|15|]
+              ~prec:None ~callback:130;
+            Prod.init ~index:131 ~lhs_index:84 ~rhs_indexes:[|16|]
+              ~prec:None ~callback:131;
+            Prod.init ~index:132 ~lhs_index:84 ~rhs_indexes:[|26|]
+              ~prec:None ~callback:132;
+            Prod.init ~index:133 ~lhs_index:84 ~rhs_indexes:[|17|]
+              ~prec:None ~callback:133;
+            Prod.init ~index:134 ~lhs_index:84 ~rhs_indexes:[|18|]
+              ~prec:None ~callback:134;
+            Prod.init ~index:135 ~lhs_index:84 ~rhs_indexes:[|19|]
+              ~prec:None ~callback:135;
+            Prod.init ~index:136 ~lhs_index:84 ~rhs_indexes:[|20|]
+              ~prec:None ~callback:136;
+            Prod.init ~index:137 ~lhs_index:84 ~rhs_indexes:[|22|]
+              ~prec:None ~callback:137;
+            Prod.init ~index:138 ~lhs_index:84 ~rhs_indexes:[|23|]
+              ~prec:None ~callback:138;
+            Prod.init ~index:139 ~lhs_index:84 ~rhs_indexes:[|24|]
+              ~prec:None ~callback:139;
+            Prod.init ~index:140 ~lhs_index:84 ~rhs_indexes:[|28|]
+              ~prec:None ~callback:140;
+            Prod.init ~index:141 ~lhs_index:84 ~rhs_indexes:[|29|]
+              ~prec:None ~callback:141;
+            Prod.init ~index:142 ~lhs_index:84 ~rhs_indexes:[|30|]
+              ~prec:None ~callback:142;
+            Prod.init ~index:143 ~lhs_index:84 ~rhs_indexes:[|31|]
+              ~prec:None ~callback:143;
+            Prod.init ~index:144 ~lhs_index:84 ~rhs_indexes:[|32|]
+              ~prec:None ~callback:144;
+            Prod.init ~index:145 ~lhs_index:84 ~rhs_indexes:[|33|]
+              ~prec:None ~callback:145;
+            Prod.init ~index:146 ~lhs_index:84 ~rhs_indexes:[|34|]
+              ~prec:None ~callback:146;
+            Prod.init ~index:147 ~lhs_index:84 ~rhs_indexes:[|35|]
+              ~prec:None ~callback:147;
+            Prod.init ~index:148 ~lhs_index:84 ~rhs_indexes:[|36|]
+              ~prec:None ~callback:148;
+            Prod.init ~index:149 ~lhs_index:84 ~rhs_indexes:[|37|]
+              ~prec:None ~callback:149;
+            Prod.init ~index:150 ~lhs_index:84 ~rhs_indexes:[|38|]
+              ~prec:None ~callback:150;
+            Prod.init ~index:151 ~lhs_index:84 ~rhs_indexes:[|39|]
+              ~prec:None ~callback:151;
+            Prod.init ~index:152 ~lhs_index:85 ~rhs_indexes:[|84; 85|]
+              ~prec:None ~callback:152;
+            Prod.init ~index:153 ~lhs_index:85 ~rhs_indexes:[||]
+              ~prec:None ~callback:153;
+            Prod.init ~index:154 ~lhs_index:86 ~rhs_indexes:[|85; 83; 85; 41|]
+              ~prec:None ~callback:154;
+            Prod.init ~index:155 ~lhs_index:87 ~rhs_indexes:[|86; 1|]
+              ~prec:None ~callback:155;
+            Prod.init ~index:156 ~lhs_index:88 ~rhs_indexes:[|85; 2; 85; 41|]
+              ~prec:None ~callback:156;
+            Prod.init ~index:157 ~lhs_index:89 ~rhs_indexes:[|88; 1|]
+              ~prec:None ~callback:157
           |]
 
         module Symbol = struct
@@ -858,637 +858,637 @@ include struct
           end
 
         let symbols = [|
-            Symbol.init ~index:0L ~name:"EPSILON"
+            Symbol.init ~index:0 ~name:"EPSILON"
               ~prec:None ~alias:(Some "ε") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 0L)
+              ~first:(Bitset.singleton 0)
               ~follow:Bitset.empty;
-            Symbol.init ~index:1L ~name:"PSEUDO_END"
+            Symbol.init ~index:1 ~name:"PSEUDO_END"
               ~prec:None ~alias:(Some "⊥") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 1L)
-              ~follow:(Bitset.singleton 0L);
-            Symbol.init ~index:2L ~name:"HOCC"
+              ~first:(Bitset.singleton 1)
+              ~follow:(Bitset.singleton 0);
+            Symbol.init ~index:2 ~name:"HOCC"
               ~prec:None ~alias:(Some "hocc") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 2L)
+              ~first:(Bitset.singleton 2)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:3L ~name:"NONTERM"
+            Symbol.init ~index:3 ~name:"NONTERM"
               ~prec:None ~alias:(Some "nonterm") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 3L)
+              ~first:(Bitset.singleton 3)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:4L ~name:"EPSILON_"
+            Symbol.init ~index:4 ~name:"EPSILON_"
               ~prec:None ~alias:(Some "epsilon") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 4L)
+              ~first:(Bitset.singleton 4)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:5L ~name:"START"
+            Symbol.init ~index:5 ~name:"START"
               ~prec:None ~alias:(Some "start") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 5L)
+              ~first:(Bitset.singleton 5)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:6L ~name:"TOKEN"
+            Symbol.init ~index:6 ~name:"TOKEN"
               ~prec:None ~alias:(Some "token") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 6L)
+              ~first:(Bitset.singleton 6)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:7L ~name:"NEUTRAL"
+            Symbol.init ~index:7 ~name:"NEUTRAL"
               ~prec:None ~alias:(Some "neutral") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 7L)
+              ~first:(Bitset.singleton 7)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:8L ~name:"LEFT"
+            Symbol.init ~index:8 ~name:"LEFT"
               ~prec:None ~alias:(Some "left") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 8L)
+              ~first:(Bitset.singleton 8)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:9L ~name:"RIGHT"
+            Symbol.init ~index:9 ~name:"RIGHT"
               ~prec:None ~alias:(Some "right") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 9L)
+              ~first:(Bitset.singleton 9)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:10L ~name:"NONASSOC"
+            Symbol.init ~index:10 ~name:"NONASSOC"
               ~prec:None ~alias:(Some "nonassoc") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 10L)
+              ~first:(Bitset.singleton 10)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:11L ~name:"PREC"
-              ~prec:(Some (Prec.init ~name_index:0L ~prec_set_index:1L))
+            Symbol.init ~index:11 ~name:"PREC"
+              ~prec:(Some (Prec.init ~name_index:0 ~prec_set_index:1))
               ~alias:(Some "prec") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 11L)
+              ~first:(Bitset.singleton 11)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:12L ~name:"UIDENT"
+            Symbol.init ~index:12 ~name:"UIDENT"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 12L)
+              ~first:(Bitset.singleton 12)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:13L ~name:"CIDENT"
+            Symbol.init ~index:13 ~name:"CIDENT"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 13L)
+              ~first:(Bitset.singleton 13)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:14L ~name:"USCORE"
+            Symbol.init ~index:14 ~name:"USCORE"
               ~prec:None ~alias:(Some "_") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 14L)
+              ~first:(Bitset.singleton 14)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:15L ~name:"ISTRING"
+            Symbol.init ~index:15 ~name:"ISTRING"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 15L)
+              ~first:(Bitset.singleton 15)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:16L ~name:"COLON_COLON_EQ"
+            Symbol.init ~index:16 ~name:"COLON_COLON_EQ"
               ~prec:None ~alias:(Some "::=") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 16L)
+              ~first:(Bitset.singleton 16)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:17L ~name:"OF"
+            Symbol.init ~index:17 ~name:"OF"
               ~prec:None ~alias:(Some "of") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 17L)
+              ~first:(Bitset.singleton 17)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:18L ~name:"COLON"
+            Symbol.init ~index:18 ~name:"COLON"
               ~prec:None ~alias:(Some ":") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 18L)
+              ~first:(Bitset.singleton 18)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:19L ~name:"DOT"
-              ~prec:(Some (Prec.init ~name_index:0L ~prec_set_index:3L))
+            Symbol.init ~index:19 ~name:"DOT"
+              ~prec:(Some (Prec.init ~name_index:0 ~prec_set_index:3))
               ~alias:(Some ".") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 19L)
+              ~first:(Bitset.singleton 19)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:20L ~name:"ARROW"
+            Symbol.init ~index:20 ~name:"ARROW"
               ~prec:None ~alias:(Some "->") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 20L)
+              ~first:(Bitset.singleton 20)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:21L ~name:"BAR"
+            Symbol.init ~index:21 ~name:"BAR"
               ~prec:None ~alias:(Some "|") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 21L)
+              ~first:(Bitset.singleton 21)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:22L ~name:"LT"
+            Symbol.init ~index:22 ~name:"LT"
               ~prec:None ~alias:(Some "<") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 22L)
+              ~first:(Bitset.singleton 22)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:23L ~name:"EQ"
+            Symbol.init ~index:23 ~name:"EQ"
               ~prec:None ~alias:(Some "=") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 23L)
+              ~first:(Bitset.singleton 23)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:24L ~name:"COMMA"
-              ~prec:(Some (Prec.init ~name_index:0L ~prec_set_index:4L))
+            Symbol.init ~index:24 ~name:"COMMA"
+              ~prec:(Some (Prec.init ~name_index:0 ~prec_set_index:4))
               ~alias:(Some ",") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 24L)
+              ~first:(Bitset.singleton 24)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:25L ~name:"SEMI"
-              ~prec:(Some (Prec.init ~name_index:0L ~prec_set_index:5L))
+            Symbol.init ~index:25 ~name:"SEMI"
+              ~prec:(Some (Prec.init ~name_index:0 ~prec_set_index:5))
               ~alias:(Some ";") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 25L)
+              ~first:(Bitset.singleton 25)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:26L ~name:"AS"
-              ~prec:(Some (Prec.init ~name_index:0L ~prec_set_index:6L))
+            Symbol.init ~index:26 ~name:"AS"
+              ~prec:(Some (Prec.init ~name_index:0 ~prec_set_index:6))
               ~alias:(Some "as") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 26L)
+              ~first:(Bitset.singleton 26)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:27L ~name:"LINE_DELIM"
+            Symbol.init ~index:27 ~name:"LINE_DELIM"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 27L)
+              ~first:(Bitset.singleton 27)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:28L ~name:"INDENT"
+            Symbol.init ~index:28 ~name:"INDENT"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 28L)
+              ~first:(Bitset.singleton 28)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:29L ~name:"DEDENT"
+            Symbol.init ~index:29 ~name:"DEDENT"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 29L)
+              ~first:(Bitset.singleton 29)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:30L ~name:"LPAREN"
+            Symbol.init ~index:30 ~name:"LPAREN"
               ~prec:None ~alias:(Some "(") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 30L)
+              ~first:(Bitset.singleton 30)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:31L ~name:"RPAREN"
+            Symbol.init ~index:31 ~name:"RPAREN"
               ~prec:None ~alias:(Some ")") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 31L)
+              ~first:(Bitset.singleton 31)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:32L ~name:"LCAPTURE"
+            Symbol.init ~index:32 ~name:"LCAPTURE"
               ~prec:None ~alias:(Some "(|") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 32L)
+              ~first:(Bitset.singleton 32)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:33L ~name:"RCAPTURE"
+            Symbol.init ~index:33 ~name:"RCAPTURE"
               ~prec:None ~alias:(Some "|)") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 33L)
+              ~first:(Bitset.singleton 33)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:34L ~name:"LBRACK"
+            Symbol.init ~index:34 ~name:"LBRACK"
               ~prec:None ~alias:(Some "[") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 34L)
+              ~first:(Bitset.singleton 34)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:35L ~name:"RBRACK"
+            Symbol.init ~index:35 ~name:"RBRACK"
               ~prec:None ~alias:(Some "]") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 35L)
+              ~first:(Bitset.singleton 35)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:36L ~name:"LARRAY"
+            Symbol.init ~index:36 ~name:"LARRAY"
               ~prec:None ~alias:(Some "[|") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 36L)
+              ~first:(Bitset.singleton 36)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:37L ~name:"RARRAY"
+            Symbol.init ~index:37 ~name:"RARRAY"
               ~prec:None ~alias:(Some "|]") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 37L)
+              ~first:(Bitset.singleton 37)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:38L ~name:"LCURLY"
+            Symbol.init ~index:38 ~name:"LCURLY"
               ~prec:None ~alias:(Some "{") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 38L)
+              ~first:(Bitset.singleton 38)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:39L ~name:"RCURLY"
+            Symbol.init ~index:39 ~name:"RCURLY"
               ~prec:None ~alias:(Some "}") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 39L)
+              ~first:(Bitset.singleton 39)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:40L ~name:"OTHER_TOKEN"
+            Symbol.init ~index:40 ~name:"OTHER_TOKEN"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 40L)
+              ~first:(Bitset.singleton 40)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:41L ~name:"EOI"
+            Symbol.init ~index:41 ~name:"EOI"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 41L)
-              ~follow:(Bitset.singleton 1L);
-            Symbol.init ~index:42L ~name:"Uident"
+              ~first:(Bitset.singleton 41)
+              ~follow:(Bitset.singleton 1);
+            Symbol.init ~index:42 ~name:"Uident"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
-                Array.get 0L prods;
-                Array.get 1L prods;
-                Array.get 2L prods;
-                Array.get 3L prods;
-                Array.get 4L prods;
-                Array.get 5L prods;
-                Array.get 6L prods;
-                Array.get 7L prods;
-                Array.get 8L prods;
-                Array.get 9L prods;
-                Array.get 10L prods;
+                Array.get 0 prods;
+                Array.get 1 prods;
+                Array.get 2 prods;
+                Array.get 3 prods;
+                Array.get 4 prods;
+                Array.get 5 prods;
+                Array.get 6 prods;
+                Array.get 7 prods;
+                Array.get 8 prods;
+                Array.get 9 prods;
+                Array.get 10 prods;
               ])
               ~first:(Bitset.of_nat (Nat.of_string "0x1ffcn"))
               ~follow:(Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn"));
-            Symbol.init ~index:43L ~name:"PrecsTl"
+            Symbol.init ~index:43 ~name:"PrecsTl"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
-                Array.get 11L prods;
-                Array.get 12L prods;
+                Array.get 11 prods;
+                Array.get 12 prods;
               ])
               ~first:(Bitset.of_nat (Nat.of_string "0x100_0001n"))
               ~follow:(Bitset.of_nat (Nat.of_string "0x2840_0000n"));
-            Symbol.init ~index:44L ~name:"Precs"
+            Symbol.init ~index:44 ~name:"Precs"
               ~prec:None ~alias:None ~start:false
-              ~prods:(Ordset.singleton (module Prod) (Array.get 13L prods))
+              ~prods:(Ordset.singleton (module Prod) (Array.get 13 prods))
               ~first:(Bitset.of_nat (Nat.of_string "0x1ffcn"))
               ~follow:(Bitset.of_nat (Nat.of_string "0x2840_0000n"));
-            Symbol.init ~index:45L ~name:"PrecRels"
+            Symbol.init ~index:45 ~name:"PrecRels"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
-                Array.get 14L prods;
-                Array.get 15L prods;
+                Array.get 14 prods;
+                Array.get 15 prods;
               ])
               ~first:(Bitset.of_nat (Nat.of_string "0x40_0001n"))
               ~follow:(Bitset.of_nat (Nat.of_string "0x2800_0000n"));
-            Symbol.init ~index:46L ~name:"PrecType"
+            Symbol.init ~index:46 ~name:"PrecType"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
-                Array.get 16L prods;
-                Array.get 17L prods;
-                Array.get 18L prods;
-                Array.get 19L prods;
+                Array.get 16 prods;
+                Array.get 17 prods;
+                Array.get 18 prods;
+                Array.get 19 prods;
               ])
               ~first:(Bitset.of_nat (Nat.of_string "0x780n"))
               ~follow:(Bitset.of_nat (Nat.of_string "0x1ffcn"));
-            Symbol.init ~index:47L ~name:"PrecSet"
+            Symbol.init ~index:47 ~name:"PrecSet"
               ~prec:None ~alias:None ~start:false
-              ~prods:(Ordset.singleton (module Prod) (Array.get 20L prods))
+              ~prods:(Ordset.singleton (module Prod) (Array.get 20 prods))
               ~first:(Bitset.of_nat (Nat.of_string "0x780n"))
               ~follow:(Bitset.of_nat (Nat.of_string "0x2800_0000n"));
-            Symbol.init ~index:48L ~name:"SymbolTypeQualifier"
+            Symbol.init ~index:48 ~name:"SymbolTypeQualifier"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
-                Array.get 21L prods;
-                Array.get 22L prods;
+                Array.get 21 prods;
+                Array.get 22 prods;
               ])
               ~first:(Bitset.of_nat (Nat.of_string "0x2001n"))
               ~follow:(Bitset.of_nat (Nat.of_string "0x1ffcn"));
-            Symbol.init ~index:49L ~name:"SymbolType"
+            Symbol.init ~index:49 ~name:"SymbolType"
               ~prec:None ~alias:None ~start:false
-              ~prods:(Ordset.singleton (module Prod) (Array.get 23L prods))
-              ~first:(Bitset.singleton 17L)
+              ~prods:(Ordset.singleton (module Prod) (Array.get 23 prods))
+              ~first:(Bitset.singleton 17)
               ~follow:(Bitset.of_nat (Nat.of_string "0x155_55df_fffcn"));
-            Symbol.init ~index:50L ~name:"PrecRef"
+            Symbol.init ~index:50 ~name:"PrecRef"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
-                Array.get 24L prods;
-                Array.get 25L prods;
+                Array.get 24 prods;
+                Array.get 25 prods;
               ])
               ~first:(Bitset.of_nat (Nat.of_string "0x801n"))
               ~follow:(Bitset.of_nat (Nat.of_string "0x2831_0000n"));
-            Symbol.init ~index:51L ~name:"Alias"
+            Symbol.init ~index:51 ~name:"Alias"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
-                Array.get 26L prods;
-                Array.get 27L prods;
+                Array.get 26 prods;
+                Array.get 27 prods;
               ])
               ~first:(Bitset.of_nat (Nat.of_string "0x8001n"))
               ~follow:(Bitset.of_nat (Nat.of_string "0x2802_0800n"));
-            Symbol.init ~index:52L ~name:"TokenType"
+            Symbol.init ~index:52 ~name:"TokenType"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
-                Array.get 28L prods;
-                Array.get 29L prods;
+                Array.get 28 prods;
+                Array.get 29 prods;
               ])
               ~first:(Bitset.of_nat (Nat.of_string "0x2_0001n"))
               ~follow:(Bitset.of_nat (Nat.of_string "0x2800_0800n"));
-            Symbol.init ~index:53L ~name:"Token"
+            Symbol.init ~index:53 ~name:"Token"
               ~prec:None ~alias:None ~start:false
-              ~prods:(Ordset.singleton (module Prod) (Array.get 30L prods))
-              ~first:(Bitset.singleton 6L)
+              ~prods:(Ordset.singleton (module Prod) (Array.get 30 prods))
+              ~first:(Bitset.singleton 6)
               ~follow:(Bitset.of_nat (Nat.of_string "0x2800_0000n"));
-            Symbol.init ~index:54L ~name:"Sep"
+            Symbol.init ~index:54 ~name:"Sep"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
-                Array.get 31L prods;
-                Array.get 32L prods;
-                Array.get 33L prods;
+                Array.get 31 prods;
+                Array.get 32 prods;
+                Array.get 33 prods;
               ])
               ~first:(Bitset.of_nat (Nat.of_string "0xa20_0000n"))
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:55L ~name:"CodesTl"
+            Symbol.init ~index:55 ~name:"CodesTl"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
-                Array.get 34L prods;
-                Array.get 35L prods;
+                Array.get 34 prods;
+                Array.get 35 prods;
               ])
               ~first:(Bitset.of_nat (Nat.of_string "0xa20_0001n"))
               ~follow:(Bitset.of_nat (Nat.of_string "0xaa_a000_0000n"));
-            Symbol.init ~index:56L ~name:"Codes"
+            Symbol.init ~index:56 ~name:"Codes"
               ~prec:None ~alias:None ~start:false
-              ~prods:(Ordset.singleton (module Prod) (Array.get 36L prods))
+              ~prods:(Ordset.singleton (module Prod) (Array.get 36 prods))
               ~first:(Bitset.of_nat (Nat.of_string "0x155_55df_fffcn"))
               ~follow:(Bitset.of_nat (Nat.of_string "0xaa_a000_0000n"));
-            Symbol.init ~index:57L ~name:"Codes0"
+            Symbol.init ~index:57 ~name:"Codes0"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
-                Array.get 37L prods;
-                Array.get 38L prods;
+                Array.get 37 prods;
+                Array.get 38 prods;
               ])
               ~first:(Bitset.of_nat (Nat.of_string "0x155_55df_fffdn"))
               ~follow:(Bitset.of_nat (Nat.of_string "0xaa_8000_0000n"));
-            Symbol.init ~index:58L ~name:"Delimited"
+            Symbol.init ~index:58 ~name:"Delimited"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
-                Array.get 39L prods;
-                Array.get 40L prods;
-                Array.get 41L prods;
-                Array.get 42L prods;
-                Array.get 43L prods;
-                Array.get 44L prods;
+                Array.get 39 prods;
+                Array.get 40 prods;
+                Array.get 41 prods;
+                Array.get 42 prods;
+                Array.get 43 prods;
+                Array.get 44 prods;
               ])
               ~first:(Bitset.of_nat (Nat.of_string "0x55_5000_0000n"))
               ~follow:(Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn"));
-            Symbol.init ~index:59L ~name:"CodeToken"
+            Symbol.init ~index:59 ~name:"CodeToken"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
-                Array.get 45L prods;
-                Array.get 46L prods;
-                Array.get 47L prods;
-                Array.get 48L prods;
-                Array.get 49L prods;
-                Array.get 50L prods;
-                Array.get 51L prods;
-                Array.get 52L prods;
-                Array.get 53L prods;
-                Array.get 54L prods;
-                Array.get 55L prods;
-                Array.get 56L prods;
-                Array.get 57L prods;
-                Array.get 58L prods;
+                Array.get 45 prods;
+                Array.get 46 prods;
+                Array.get 47 prods;
+                Array.get 48 prods;
+                Array.get 49 prods;
+                Array.get 50 prods;
+                Array.get 51 prods;
+                Array.get 52 prods;
+                Array.get 53 prods;
+                Array.get 54 prods;
+                Array.get 55 prods;
+                Array.get 56 prods;
+                Array.get 57 prods;
+                Array.get 58 prods;
               ])
               ~first:(Bitset.of_nat (Nat.of_string "0x100_05df_fffcn"))
               ~follow:(Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn"));
-            Symbol.init ~index:60L ~name:"CodeTl"
+            Symbol.init ~index:60 ~name:"CodeTl"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
-                Array.get 59L prods;
-                Array.get 60L prods;
-                Array.get 61L prods;
+                Array.get 59 prods;
+                Array.get 60 prods;
+                Array.get 61 prods;
               ])
               ~first:(Bitset.of_nat (Nat.of_string "0x155_55df_fffdn"))
               ~follow:(Bitset.of_nat (Nat.of_string "0xaa_aa20_0800n"));
-            Symbol.init ~index:61L ~name:"Code"
+            Symbol.init ~index:61 ~name:"Code"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
-                Array.get 62L prods;
-                Array.get 63L prods;
+                Array.get 62 prods;
+                Array.get 63 prods;
               ])
               ~first:(Bitset.of_nat (Nat.of_string "0x155_55df_fffcn"))
               ~follow:(Bitset.of_nat (Nat.of_string "0xaa_aa20_0800n"));
-            Symbol.init ~index:62L ~name:"PatternField"
+            Symbol.init ~index:62 ~name:"PatternField"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
-                Array.get 64L prods;
-                Array.get 65L prods;
+                Array.get 64 prods;
+                Array.get 65 prods;
               ])
               ~first:(Bitset.of_nat (Nat.of_string "0x1ffcn"))
               ~follow:(Bitset.of_nat (Nat.of_string "0x80_0200_0000n"));
-            Symbol.init ~index:63L ~name:"PatternFields"
+            Symbol.init ~index:63 ~name:"PatternFields"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
-                Array.get 66L prods;
-                Array.get 67L prods;
-                Array.get 68L prods;
+                Array.get 66 prods;
+                Array.get 67 prods;
+                Array.get 68 prods;
               ])
               ~first:(Bitset.of_nat (Nat.of_string "0x1ffcn"))
               ~follow:(Bitset.of_nat (Nat.of_string "0x80_0200_0000n"));
-            Symbol.init ~index:64L ~name:"SemiSuffix"
+            Symbol.init ~index:64 ~name:"SemiSuffix"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
-                Array.get 69L prods;
-                Array.get 70L prods;
+                Array.get 69 prods;
+                Array.get 70 prods;
               ])
               ~first:(Bitset.of_nat (Nat.of_string "0x200_0001n"))
-              ~follow:(Bitset.singleton 39L);
-            Symbol.init ~index:65L ~name:"ModulePath"
+              ~follow:(Bitset.singleton 39);
+            Symbol.init ~index:65 ~name:"ModulePath"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
-                Array.get 71L prods;
-                Array.get 72L prods;
+                Array.get 71 prods;
+                Array.get 72 prods;
               ])
-              ~first:(Bitset.singleton 13L)
-              ~follow:(Bitset.singleton 19L);
-            Symbol.init ~index:66L ~name:"Pattern"
+              ~first:(Bitset.singleton 13)
+              ~follow:(Bitset.singleton 19);
+            Symbol.init ~index:66 ~name:"Pattern"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
-                Array.get 73L prods;
-                Array.get 74L prods;
-                Array.get 75L prods;
-                Array.get 76L prods;
-                Array.get 77L prods;
-                Array.get 78L prods;
-                Array.get 79L prods;
-                Array.get 80L prods;
-                Array.get 81L prods;
+                Array.get 73 prods;
+                Array.get 74 prods;
+                Array.get 75 prods;
+                Array.get 76 prods;
+                Array.get 77 prods;
+                Array.get 78 prods;
+                Array.get 79 prods;
+                Array.get 80 prods;
+                Array.get 81 prods;
               ])
               ~first:(Bitset.of_nat (Nat.of_string "0x40_4000_7ffcn"))
               ~follow:(Bitset.of_nat (Nat.of_string "0x80_8700_0000n"));
-            Symbol.init ~index:67L ~name:"ProdParamSymbol"
+            Symbol.init ~index:67 ~name:"ProdParamSymbol"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
-                Array.get 82L prods;
-                Array.get 83L prods;
+                Array.get 82 prods;
+                Array.get 83 prods;
               ])
               ~first:(Bitset.of_nat (Nat.of_string "0xa000n"))
               ~follow:(Bitset.of_nat (Nat.of_string "0x40_6830_fffcn"));
-            Symbol.init ~index:68L ~name:"ProdParam"
+            Symbol.init ~index:68 ~name:"ProdParam"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
-                Array.get 84L prods;
-                Array.get 85L prods;
-                Array.get 86L prods;
-                Array.get 87L prods;
-                Array.get 88L prods;
-                Array.get 89L prods;
-                Array.get 90L prods;
+                Array.get 84 prods;
+                Array.get 85 prods;
+                Array.get 86 prods;
+                Array.get 87 prods;
+                Array.get 88 prods;
+                Array.get 89 prods;
+                Array.get 90 prods;
               ])
               ~first:(Bitset.of_nat (Nat.of_string "0x40_4000_fffcn"))
               ~follow:(Bitset.of_nat (Nat.of_string "0x40_6830_fffcn"));
-            Symbol.init ~index:69L ~name:"ProdParamsTl"
+            Symbol.init ~index:69 ~name:"ProdParamsTl"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
-                Array.get 91L prods;
-                Array.get 92L prods;
+                Array.get 91 prods;
+                Array.get 92 prods;
               ])
               ~first:(Bitset.of_nat (Nat.of_string "0x40_4000_fffdn"))
               ~follow:(Bitset.of_nat (Nat.of_string "0x2830_0000n"));
-            Symbol.init ~index:70L ~name:"ProdParams"
+            Symbol.init ~index:70 ~name:"ProdParams"
               ~prec:None ~alias:None ~start:false
-              ~prods:(Ordset.singleton (module Prod) (Array.get 93L prods))
+              ~prods:(Ordset.singleton (module Prod) (Array.get 93 prods))
               ~first:(Bitset.of_nat (Nat.of_string "0x40_4000_fffcn"))
               ~follow:(Bitset.of_nat (Nat.of_string "0x2830_0000n"));
-            Symbol.init ~index:71L ~name:"ProdPattern"
+            Symbol.init ~index:71 ~name:"ProdPattern"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
-                Array.get 94L prods;
-                Array.get 95L prods;
+                Array.get 94 prods;
+                Array.get 95 prods;
               ])
               ~first:(Bitset.of_nat (Nat.of_string "0x40_4000_fffcn"))
               ~follow:(Bitset.of_nat (Nat.of_string "0x2830_0000n"));
-            Symbol.init ~index:72L ~name:"Prod"
+            Symbol.init ~index:72 ~name:"Prod"
               ~prec:None ~alias:None ~start:false
-              ~prods:(Ordset.singleton (module Prod) (Array.get 96L prods))
+              ~prods:(Ordset.singleton (module Prod) (Array.get 96 prods))
               ~first:(Bitset.of_nat (Nat.of_string "0x40_4000_fffcn"))
               ~follow:(Bitset.of_nat (Nat.of_string "0x2830_0000n"));
-            Symbol.init ~index:73L ~name:"ProdsTl"
+            Symbol.init ~index:73 ~name:"ProdsTl"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
-                Array.get 97L prods;
-                Array.get 98L prods;
+                Array.get 97 prods;
+                Array.get 98 prods;
               ])
               ~first:(Bitset.of_nat (Nat.of_string "0x20_0001n"))
               ~follow:(Bitset.of_nat (Nat.of_string "0x2810_0000n"));
-            Symbol.init ~index:74L ~name:"Prods"
+            Symbol.init ~index:74 ~name:"Prods"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
-                Array.get 99L prods;
-                Array.get 100L prods;
+                Array.get 99 prods;
+                Array.get 100 prods;
               ])
               ~first:(Bitset.of_nat (Nat.of_string "0x40_4020_fffcn"))
               ~follow:(Bitset.of_nat (Nat.of_string "0x2810_0000n"));
-            Symbol.init ~index:75L ~name:"Reduction"
+            Symbol.init ~index:75 ~name:"Reduction"
               ~prec:None ~alias:None ~start:false
-              ~prods:(Ordset.singleton (module Prod) (Array.get 101L prods))
+              ~prods:(Ordset.singleton (module Prod) (Array.get 101 prods))
               ~first:(Bitset.of_nat (Nat.of_string "0x40_4020_fffcn"))
               ~follow:(Bitset.of_nat (Nat.of_string "0x2820_0000n"));
-            Symbol.init ~index:76L ~name:"ReductionsTl"
+            Symbol.init ~index:76 ~name:"ReductionsTl"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
-                Array.get 102L prods;
-                Array.get 103L prods;
+                Array.get 102 prods;
+                Array.get 103 prods;
               ])
               ~first:(Bitset.of_nat (Nat.of_string "0x20_0001n"))
               ~follow:(Bitset.of_nat (Nat.of_string "0x2800_0000n"));
-            Symbol.init ~index:77L ~name:"Reductions"
+            Symbol.init ~index:77 ~name:"Reductions"
               ~prec:None ~alias:None ~start:false
-              ~prods:(Ordset.singleton (module Prod) (Array.get 104L prods))
+              ~prods:(Ordset.singleton (module Prod) (Array.get 104 prods))
               ~first:(Bitset.of_nat (Nat.of_string "0x40_4020_fffcn"))
               ~follow:(Bitset.of_nat (Nat.of_string "0x2800_0000n"));
-            Symbol.init ~index:78L ~name:"NontermType"
+            Symbol.init ~index:78 ~name:"NontermType"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
-                Array.get 105L prods;
-                Array.get 106L prods;
+                Array.get 105 prods;
+                Array.get 106 prods;
               ])
               ~first:(Bitset.of_nat (Nat.of_string "0x28n"))
-              ~follow:(Bitset.singleton 13L);
-            Symbol.init ~index:79L ~name:"Nonterm"
+              ~follow:(Bitset.singleton 13);
+            Symbol.init ~index:79 ~name:"Nonterm"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
-                Array.get 107L prods;
-                Array.get 108L prods;
+                Array.get 107 prods;
+                Array.get 108 prods;
               ])
               ~first:(Bitset.of_nat (Nat.of_string "0x28n"))
               ~follow:(Bitset.of_nat (Nat.of_string "0x2800_0000n"));
-            Symbol.init ~index:80L ~name:"Stmt"
+            Symbol.init ~index:80 ~name:"Stmt"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
-                Array.get 109L prods;
-                Array.get 110L prods;
-                Array.get 111L prods;
+                Array.get 109 prods;
+                Array.get 110 prods;
+                Array.get 111 prods;
               ])
               ~first:(Bitset.of_nat (Nat.of_string "0x7e8n"))
               ~follow:(Bitset.of_nat (Nat.of_string "0x2800_0000n"));
-            Symbol.init ~index:81L ~name:"StmtsTl"
+            Symbol.init ~index:81 ~name:"StmtsTl"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
-                Array.get 112L prods;
-                Array.get 113L prods;
+                Array.get 112 prods;
+                Array.get 113 prods;
               ])
               ~first:(Bitset.of_nat (Nat.of_string "0x800_0001n"))
-              ~follow:(Bitset.singleton 29L);
-            Symbol.init ~index:82L ~name:"Stmts"
+              ~follow:(Bitset.singleton 29);
+            Symbol.init ~index:82 ~name:"Stmts"
               ~prec:None ~alias:None ~start:false
-              ~prods:(Ordset.singleton (module Prod) (Array.get 114L prods))
+              ~prods:(Ordset.singleton (module Prod) (Array.get 114 prods))
               ~first:(Bitset.of_nat (Nat.of_string "0x7e8n"))
-              ~follow:(Bitset.singleton 29L);
-            Symbol.init ~index:83L ~name:"Hocc"
+              ~follow:(Bitset.singleton 29);
+            Symbol.init ~index:83 ~name:"Hocc"
               ~prec:None ~alias:None ~start:false
-              ~prods:(Ordset.singleton (module Prod) (Array.get 115L prods))
-              ~first:(Bitset.singleton 2L)
+              ~prods:(Ordset.singleton (module Prod) (Array.get 115 prods))
+              ~first:(Bitset.singleton 2)
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fff8n"));
-            Symbol.init ~index:84L ~name:"MatterToken"
+            Symbol.init ~index:84 ~name:"MatterToken"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
-                Array.get 116L prods;
-                Array.get 117L prods;
-                Array.get 118L prods;
-                Array.get 119L prods;
-                Array.get 120L prods;
-                Array.get 121L prods;
-                Array.get 122L prods;
-                Array.get 123L prods;
-                Array.get 124L prods;
-                Array.get 125L prods;
-                Array.get 126L prods;
-                Array.get 127L prods;
-                Array.get 128L prods;
-                Array.get 129L prods;
-                Array.get 130L prods;
-                Array.get 131L prods;
-                Array.get 132L prods;
-                Array.get 133L prods;
-                Array.get 134L prods;
-                Array.get 135L prods;
-                Array.get 136L prods;
-                Array.get 137L prods;
-                Array.get 138L prods;
-                Array.get 139L prods;
-                Array.get 140L prods;
-                Array.get 141L prods;
-                Array.get 142L prods;
-                Array.get 143L prods;
-                Array.get 144L prods;
-                Array.get 145L prods;
-                Array.get 146L prods;
-                Array.get 147L prods;
-                Array.get 148L prods;
-                Array.get 149L prods;
-                Array.get 150L prods;
-                Array.get 151L prods;
+                Array.get 116 prods;
+                Array.get 117 prods;
+                Array.get 118 prods;
+                Array.get 119 prods;
+                Array.get 120 prods;
+                Array.get 121 prods;
+                Array.get 122 prods;
+                Array.get 123 prods;
+                Array.get 124 prods;
+                Array.get 125 prods;
+                Array.get 126 prods;
+                Array.get 127 prods;
+                Array.get 128 prods;
+                Array.get 129 prods;
+                Array.get 130 prods;
+                Array.get 131 prods;
+                Array.get 132 prods;
+                Array.get 133 prods;
+                Array.get 134 prods;
+                Array.get 135 prods;
+                Array.get 136 prods;
+                Array.get 137 prods;
+                Array.get 138 prods;
+                Array.get 139 prods;
+                Array.get 140 prods;
+                Array.get 141 prods;
+                Array.get 142 prods;
+                Array.get 143 prods;
+                Array.get 144 prods;
+                Array.get 145 prods;
+                Array.get 146 prods;
+                Array.get 147 prods;
+                Array.get 148 prods;
+                Array.get 149 prods;
+                Array.get 150 prods;
+                Array.get 151 prods;
               ])
               ~first:(Bitset.of_nat (Nat.of_string "0x1ff_ffff_fff8n"))
               ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
-            Symbol.init ~index:85L ~name:"Matter"
+            Symbol.init ~index:85 ~name:"Matter"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
-                Array.get 152L prods;
-                Array.get 153L prods;
+                Array.get 152 prods;
+                Array.get 153 prods;
               ])
               ~first:(Bitset.of_nat (Nat.of_string "0x1ff_ffff_fff9n"))
               ~follow:(Bitset.of_nat (Nat.of_string "0x200_0000_0004n"));
-            Symbol.init ~index:86L ~name:"Hmh"
+            Symbol.init ~index:86 ~name:"Hmh"
               ~prec:None ~alias:None ~start:true
-              ~prods:(Ordset.singleton (module Prod) (Array.get 154L prods))
+              ~prods:(Ordset.singleton (module Prod) (Array.get 154 prods))
               ~first:(Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn"))
-              ~follow:(Bitset.singleton 1L);
-            Symbol.init ~index:87L ~name:"Hmh'"
+              ~follow:(Bitset.singleton 1);
+            Symbol.init ~index:87 ~name:"Hmh'"
               ~prec:None ~alias:None ~start:true
-              ~prods:(Ordset.singleton (module Prod) (Array.get 155L prods))
+              ~prods:(Ordset.singleton (module Prod) (Array.get 155 prods))
               ~first:(Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn"))
-              ~follow:(Bitset.singleton 0L);
-            Symbol.init ~index:88L ~name:"Hmhi"
+              ~follow:(Bitset.singleton 0);
+            Symbol.init ~index:88 ~name:"Hmhi"
               ~prec:None ~alias:None ~start:true
-              ~prods:(Ordset.singleton (module Prod) (Array.get 156L prods))
+              ~prods:(Ordset.singleton (module Prod) (Array.get 156 prods))
               ~first:(Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn"))
-              ~follow:(Bitset.singleton 1L);
-            Symbol.init ~index:89L ~name:"Hmhi'"
+              ~follow:(Bitset.singleton 1);
+            Symbol.init ~index:89 ~name:"Hmhi'"
               ~prec:None ~alias:None ~start:true
-              ~prods:(Ordset.singleton (module Prod) (Array.get 157L prods))
+              ~prods:(Ordset.singleton (module Prod) (Array.get 157 prods))
               ~first:(Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn"))
-              ~follow:(Bitset.singleton 0L)
+              ~follow:(Bitset.singleton 0)
           |]
 
         module Lr0Item = struct
@@ -1560,7 +1560,7 @@ include struct
              * Similarly, if all symbols contain "ε", merge the follow set (excluding "ε"). Merge
              * "ε" if all symbols' first sets and the follow set contain "ε". *)
             let first symbols {lr0item; follow} =
-                let epsilon = Array.get 0L symbols in
+                let epsilon = Array.get 0 symbols in
                 assert String.(Symbol.(epsilon.name) = "EPSILON");
                 let append_symbol_set first merge_epsilon symbol_set = begin
                     let symbol_set_sans_epsilon = Bitset.remove epsilon.index symbol_set in
@@ -1683,7 +1683,7 @@ include struct
                                   ~follow) in
                                 let lr1itemset', added' = Ordset.fold ~init:(lr1itemset', added)
                                   ~f:(fun (lr1itemset, added) prod ->
-                                    let lr0item = Lr0Item.init ~prod ~dot:0L in
+                                    let lr0item = Lr0Item.init ~prod ~dot:0 in
                                     let lr1item = Lr1Item.init ~lr0item ~follow:follow' in
                                     match Lr1Itemset.mem lr1item added with
                                       | true -> lr1itemset, added
@@ -1715,9 +1715,9 @@ include struct
                   | Reduce of uns
 
                 let constructor_index = function
-                  | ShiftPrefix _ -> 0L
-                  | ShiftAccept _ -> 1L
-                  | Reduce _ -> 2L
+                  | ShiftPrefix _ -> 0
+                  | ShiftAccept _ -> 1
+                  | Reduce _ -> 2
 
                 let arg_index = function
                   | ShiftPrefix arg_index
@@ -1792,13 +1792,13 @@ include struct
             (* 0 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:0L
+                  ~index:0
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 155L prods) ~dot:0L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 155 prods) ~dot:0 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 0L
+                                Bitset.singleton 0
                               ) in
                             lr0item, lr1item
                           );
@@ -1807,65 +1807,65 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 153L);
-                    (3L, Action.ShiftPrefix 2L);
-                    (4L, Action.ShiftPrefix 3L);
-                    (5L, Action.ShiftPrefix 4L);
-                    (6L, Action.ShiftPrefix 5L);
-                    (7L, Action.ShiftPrefix 6L);
-                    (8L, Action.ShiftPrefix 7L);
-                    (9L, Action.ShiftPrefix 8L);
-                    (10L, Action.ShiftPrefix 9L);
-                    (11L, Action.ShiftPrefix 10L);
-                    (12L, Action.ShiftPrefix 11L);
-                    (13L, Action.ShiftPrefix 12L);
-                    (14L, Action.ShiftPrefix 13L);
-                    (15L, Action.ShiftPrefix 14L);
-                    (16L, Action.ShiftPrefix 15L);
-                    (17L, Action.ShiftPrefix 16L);
-                    (18L, Action.ShiftPrefix 17L);
-                    (19L, Action.ShiftPrefix 18L);
-                    (20L, Action.ShiftPrefix 19L);
-                    (21L, Action.ShiftPrefix 20L);
-                    (22L, Action.ShiftPrefix 21L);
-                    (23L, Action.ShiftPrefix 22L);
-                    (24L, Action.ShiftPrefix 23L);
-                    (25L, Action.ShiftPrefix 24L);
-                    (26L, Action.ShiftPrefix 25L);
-                    (27L, Action.ShiftPrefix 26L);
-                    (28L, Action.ShiftPrefix 27L);
-                    (29L, Action.ShiftPrefix 28L);
-                    (30L, Action.ShiftPrefix 29L);
-                    (31L, Action.ShiftPrefix 30L);
-                    (32L, Action.ShiftPrefix 31L);
-                    (33L, Action.ShiftPrefix 32L);
-                    (34L, Action.ShiftPrefix 33L);
-                    (35L, Action.ShiftPrefix 34L);
-                    (36L, Action.ShiftPrefix 35L);
-                    (37L, Action.ShiftPrefix 36L);
-                    (38L, Action.ShiftPrefix 37L);
-                    (39L, Action.ShiftPrefix 38L);
-                    (40L, Action.ShiftPrefix 39L);
+                    (2, Action.Reduce 153);
+                    (3, Action.ShiftPrefix 2);
+                    (4, Action.ShiftPrefix 3);
+                    (5, Action.ShiftPrefix 4);
+                    (6, Action.ShiftPrefix 5);
+                    (7, Action.ShiftPrefix 6);
+                    (8, Action.ShiftPrefix 7);
+                    (9, Action.ShiftPrefix 8);
+                    (10, Action.ShiftPrefix 9);
+                    (11, Action.ShiftPrefix 10);
+                    (12, Action.ShiftPrefix 11);
+                    (13, Action.ShiftPrefix 12);
+                    (14, Action.ShiftPrefix 13);
+                    (15, Action.ShiftPrefix 14);
+                    (16, Action.ShiftPrefix 15);
+                    (17, Action.ShiftPrefix 16);
+                    (18, Action.ShiftPrefix 17);
+                    (19, Action.ShiftPrefix 18);
+                    (20, Action.ShiftPrefix 19);
+                    (21, Action.ShiftPrefix 20);
+                    (22, Action.ShiftPrefix 21);
+                    (23, Action.ShiftPrefix 22);
+                    (24, Action.ShiftPrefix 23);
+                    (25, Action.ShiftPrefix 24);
+                    (26, Action.ShiftPrefix 25);
+                    (27, Action.ShiftPrefix 26);
+                    (28, Action.ShiftPrefix 27);
+                    (29, Action.ShiftPrefix 28);
+                    (30, Action.ShiftPrefix 29);
+                    (31, Action.ShiftPrefix 30);
+                    (32, Action.ShiftPrefix 31);
+                    (33, Action.ShiftPrefix 32);
+                    (34, Action.ShiftPrefix 33);
+                    (35, Action.ShiftPrefix 34);
+                    (36, Action.ShiftPrefix 35);
+                    (37, Action.ShiftPrefix 36);
+                    (38, Action.ShiftPrefix 37);
+                    (39, Action.ShiftPrefix 38);
+                    (40, Action.ShiftPrefix 39);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (54L, 40L);
-                    (84L, 41L);
-                    (85L, 42L);
-                    (86L, 43L);
+                    (54, 40);
+                    (84, 41);
+                    (85, 42);
+                    (86, 43);
                   ]
               );
             (* 1 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:1L
+                  ~index:1
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 157L prods) ~dot:0L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 157 prods) ~dot:0 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 0L
+                                Bitset.singleton 0
                               ) in
                             lr0item, lr1item
                           );
@@ -1874,63 +1874,63 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 153L);
-                    (3L, Action.ShiftPrefix 2L);
-                    (4L, Action.ShiftPrefix 3L);
-                    (5L, Action.ShiftPrefix 4L);
-                    (6L, Action.ShiftPrefix 5L);
-                    (7L, Action.ShiftPrefix 6L);
-                    (8L, Action.ShiftPrefix 7L);
-                    (9L, Action.ShiftPrefix 8L);
-                    (10L, Action.ShiftPrefix 9L);
-                    (11L, Action.ShiftPrefix 10L);
-                    (12L, Action.ShiftPrefix 11L);
-                    (13L, Action.ShiftPrefix 12L);
-                    (14L, Action.ShiftPrefix 13L);
-                    (15L, Action.ShiftPrefix 14L);
-                    (16L, Action.ShiftPrefix 15L);
-                    (17L, Action.ShiftPrefix 16L);
-                    (18L, Action.ShiftPrefix 17L);
-                    (19L, Action.ShiftPrefix 18L);
-                    (20L, Action.ShiftPrefix 19L);
-                    (21L, Action.ShiftPrefix 20L);
-                    (22L, Action.ShiftPrefix 21L);
-                    (23L, Action.ShiftPrefix 22L);
-                    (24L, Action.ShiftPrefix 23L);
-                    (25L, Action.ShiftPrefix 24L);
-                    (26L, Action.ShiftPrefix 25L);
-                    (27L, Action.ShiftPrefix 26L);
-                    (28L, Action.ShiftPrefix 27L);
-                    (29L, Action.ShiftPrefix 28L);
-                    (30L, Action.ShiftPrefix 29L);
-                    (31L, Action.ShiftPrefix 30L);
-                    (32L, Action.ShiftPrefix 31L);
-                    (33L, Action.ShiftPrefix 32L);
-                    (34L, Action.ShiftPrefix 33L);
-                    (35L, Action.ShiftPrefix 34L);
-                    (36L, Action.ShiftPrefix 35L);
-                    (37L, Action.ShiftPrefix 36L);
-                    (38L, Action.ShiftPrefix 37L);
-                    (39L, Action.ShiftPrefix 38L);
-                    (40L, Action.ShiftPrefix 39L);
+                    (2, Action.Reduce 153);
+                    (3, Action.ShiftPrefix 2);
+                    (4, Action.ShiftPrefix 3);
+                    (5, Action.ShiftPrefix 4);
+                    (6, Action.ShiftPrefix 5);
+                    (7, Action.ShiftPrefix 6);
+                    (8, Action.ShiftPrefix 7);
+                    (9, Action.ShiftPrefix 8);
+                    (10, Action.ShiftPrefix 9);
+                    (11, Action.ShiftPrefix 10);
+                    (12, Action.ShiftPrefix 11);
+                    (13, Action.ShiftPrefix 12);
+                    (14, Action.ShiftPrefix 13);
+                    (15, Action.ShiftPrefix 14);
+                    (16, Action.ShiftPrefix 15);
+                    (17, Action.ShiftPrefix 16);
+                    (18, Action.ShiftPrefix 17);
+                    (19, Action.ShiftPrefix 18);
+                    (20, Action.ShiftPrefix 19);
+                    (21, Action.ShiftPrefix 20);
+                    (22, Action.ShiftPrefix 21);
+                    (23, Action.ShiftPrefix 22);
+                    (24, Action.ShiftPrefix 23);
+                    (25, Action.ShiftPrefix 24);
+                    (26, Action.ShiftPrefix 25);
+                    (27, Action.ShiftPrefix 26);
+                    (28, Action.ShiftPrefix 27);
+                    (29, Action.ShiftPrefix 28);
+                    (30, Action.ShiftPrefix 29);
+                    (31, Action.ShiftPrefix 30);
+                    (32, Action.ShiftPrefix 31);
+                    (33, Action.ShiftPrefix 32);
+                    (34, Action.ShiftPrefix 33);
+                    (35, Action.ShiftPrefix 34);
+                    (36, Action.ShiftPrefix 35);
+                    (37, Action.ShiftPrefix 36);
+                    (38, Action.ShiftPrefix 37);
+                    (39, Action.ShiftPrefix 38);
+                    (40, Action.ShiftPrefix 39);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (54L, 40L);
-                    (84L, 41L);
-                    (85L, 44L);
-                    (88L, 45L);
+                    (54, 40);
+                    (84, 41);
+                    (85, 44);
+                    (88, 45);
                   ]
               );
             (* 2 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:2L
+                  ~index:2
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 117L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 117 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -1941,46 +1941,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 117L);
-                    (3L, Action.Reduce 117L);
-                    (4L, Action.Reduce 117L);
-                    (5L, Action.Reduce 117L);
-                    (6L, Action.Reduce 117L);
-                    (7L, Action.Reduce 117L);
-                    (8L, Action.Reduce 117L);
-                    (9L, Action.Reduce 117L);
-                    (10L, Action.Reduce 117L);
-                    (11L, Action.Reduce 117L);
-                    (12L, Action.Reduce 117L);
-                    (13L, Action.Reduce 117L);
-                    (14L, Action.Reduce 117L);
-                    (15L, Action.Reduce 117L);
-                    (16L, Action.Reduce 117L);
-                    (17L, Action.Reduce 117L);
-                    (18L, Action.Reduce 117L);
-                    (19L, Action.Reduce 117L);
-                    (20L, Action.Reduce 117L);
-                    (21L, Action.Reduce 117L);
-                    (22L, Action.Reduce 117L);
-                    (23L, Action.Reduce 117L);
-                    (24L, Action.Reduce 117L);
-                    (25L, Action.Reduce 117L);
-                    (26L, Action.Reduce 117L);
-                    (27L, Action.Reduce 117L);
-                    (28L, Action.Reduce 117L);
-                    (29L, Action.Reduce 117L);
-                    (30L, Action.Reduce 117L);
-                    (31L, Action.Reduce 117L);
-                    (32L, Action.Reduce 117L);
-                    (33L, Action.Reduce 117L);
-                    (34L, Action.Reduce 117L);
-                    (35L, Action.Reduce 117L);
-                    (36L, Action.Reduce 117L);
-                    (37L, Action.Reduce 117L);
-                    (38L, Action.Reduce 117L);
-                    (39L, Action.Reduce 117L);
-                    (40L, Action.Reduce 117L);
-                    (41L, Action.Reduce 117L);
+                    (2, Action.Reduce 117);
+                    (3, Action.Reduce 117);
+                    (4, Action.Reduce 117);
+                    (5, Action.Reduce 117);
+                    (6, Action.Reduce 117);
+                    (7, Action.Reduce 117);
+                    (8, Action.Reduce 117);
+                    (9, Action.Reduce 117);
+                    (10, Action.Reduce 117);
+                    (11, Action.Reduce 117);
+                    (12, Action.Reduce 117);
+                    (13, Action.Reduce 117);
+                    (14, Action.Reduce 117);
+                    (15, Action.Reduce 117);
+                    (16, Action.Reduce 117);
+                    (17, Action.Reduce 117);
+                    (18, Action.Reduce 117);
+                    (19, Action.Reduce 117);
+                    (20, Action.Reduce 117);
+                    (21, Action.Reduce 117);
+                    (22, Action.Reduce 117);
+                    (23, Action.Reduce 117);
+                    (24, Action.Reduce 117);
+                    (25, Action.Reduce 117);
+                    (26, Action.Reduce 117);
+                    (27, Action.Reduce 117);
+                    (28, Action.Reduce 117);
+                    (29, Action.Reduce 117);
+                    (30, Action.Reduce 117);
+                    (31, Action.Reduce 117);
+                    (32, Action.Reduce 117);
+                    (33, Action.Reduce 117);
+                    (34, Action.Reduce 117);
+                    (35, Action.Reduce 117);
+                    (36, Action.Reduce 117);
+                    (37, Action.Reduce 117);
+                    (38, Action.Reduce 117);
+                    (39, Action.Reduce 117);
+                    (40, Action.Reduce 117);
+                    (41, Action.Reduce 117);
                   ]
               )
               ~gotos:(
@@ -1989,11 +1989,11 @@ include struct
             (* 3 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:3L
+                  ~index:3
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 118L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 118 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -2004,46 +2004,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 118L);
-                    (3L, Action.Reduce 118L);
-                    (4L, Action.Reduce 118L);
-                    (5L, Action.Reduce 118L);
-                    (6L, Action.Reduce 118L);
-                    (7L, Action.Reduce 118L);
-                    (8L, Action.Reduce 118L);
-                    (9L, Action.Reduce 118L);
-                    (10L, Action.Reduce 118L);
-                    (11L, Action.Reduce 118L);
-                    (12L, Action.Reduce 118L);
-                    (13L, Action.Reduce 118L);
-                    (14L, Action.Reduce 118L);
-                    (15L, Action.Reduce 118L);
-                    (16L, Action.Reduce 118L);
-                    (17L, Action.Reduce 118L);
-                    (18L, Action.Reduce 118L);
-                    (19L, Action.Reduce 118L);
-                    (20L, Action.Reduce 118L);
-                    (21L, Action.Reduce 118L);
-                    (22L, Action.Reduce 118L);
-                    (23L, Action.Reduce 118L);
-                    (24L, Action.Reduce 118L);
-                    (25L, Action.Reduce 118L);
-                    (26L, Action.Reduce 118L);
-                    (27L, Action.Reduce 118L);
-                    (28L, Action.Reduce 118L);
-                    (29L, Action.Reduce 118L);
-                    (30L, Action.Reduce 118L);
-                    (31L, Action.Reduce 118L);
-                    (32L, Action.Reduce 118L);
-                    (33L, Action.Reduce 118L);
-                    (34L, Action.Reduce 118L);
-                    (35L, Action.Reduce 118L);
-                    (36L, Action.Reduce 118L);
-                    (37L, Action.Reduce 118L);
-                    (38L, Action.Reduce 118L);
-                    (39L, Action.Reduce 118L);
-                    (40L, Action.Reduce 118L);
-                    (41L, Action.Reduce 118L);
+                    (2, Action.Reduce 118);
+                    (3, Action.Reduce 118);
+                    (4, Action.Reduce 118);
+                    (5, Action.Reduce 118);
+                    (6, Action.Reduce 118);
+                    (7, Action.Reduce 118);
+                    (8, Action.Reduce 118);
+                    (9, Action.Reduce 118);
+                    (10, Action.Reduce 118);
+                    (11, Action.Reduce 118);
+                    (12, Action.Reduce 118);
+                    (13, Action.Reduce 118);
+                    (14, Action.Reduce 118);
+                    (15, Action.Reduce 118);
+                    (16, Action.Reduce 118);
+                    (17, Action.Reduce 118);
+                    (18, Action.Reduce 118);
+                    (19, Action.Reduce 118);
+                    (20, Action.Reduce 118);
+                    (21, Action.Reduce 118);
+                    (22, Action.Reduce 118);
+                    (23, Action.Reduce 118);
+                    (24, Action.Reduce 118);
+                    (25, Action.Reduce 118);
+                    (26, Action.Reduce 118);
+                    (27, Action.Reduce 118);
+                    (28, Action.Reduce 118);
+                    (29, Action.Reduce 118);
+                    (30, Action.Reduce 118);
+                    (31, Action.Reduce 118);
+                    (32, Action.Reduce 118);
+                    (33, Action.Reduce 118);
+                    (34, Action.Reduce 118);
+                    (35, Action.Reduce 118);
+                    (36, Action.Reduce 118);
+                    (37, Action.Reduce 118);
+                    (38, Action.Reduce 118);
+                    (39, Action.Reduce 118);
+                    (40, Action.Reduce 118);
+                    (41, Action.Reduce 118);
                   ]
               )
               ~gotos:(
@@ -2052,11 +2052,11 @@ include struct
             (* 4 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:4L
+                  ~index:4
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 119L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 119 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -2067,46 +2067,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 119L);
-                    (3L, Action.Reduce 119L);
-                    (4L, Action.Reduce 119L);
-                    (5L, Action.Reduce 119L);
-                    (6L, Action.Reduce 119L);
-                    (7L, Action.Reduce 119L);
-                    (8L, Action.Reduce 119L);
-                    (9L, Action.Reduce 119L);
-                    (10L, Action.Reduce 119L);
-                    (11L, Action.Reduce 119L);
-                    (12L, Action.Reduce 119L);
-                    (13L, Action.Reduce 119L);
-                    (14L, Action.Reduce 119L);
-                    (15L, Action.Reduce 119L);
-                    (16L, Action.Reduce 119L);
-                    (17L, Action.Reduce 119L);
-                    (18L, Action.Reduce 119L);
-                    (19L, Action.Reduce 119L);
-                    (20L, Action.Reduce 119L);
-                    (21L, Action.Reduce 119L);
-                    (22L, Action.Reduce 119L);
-                    (23L, Action.Reduce 119L);
-                    (24L, Action.Reduce 119L);
-                    (25L, Action.Reduce 119L);
-                    (26L, Action.Reduce 119L);
-                    (27L, Action.Reduce 119L);
-                    (28L, Action.Reduce 119L);
-                    (29L, Action.Reduce 119L);
-                    (30L, Action.Reduce 119L);
-                    (31L, Action.Reduce 119L);
-                    (32L, Action.Reduce 119L);
-                    (33L, Action.Reduce 119L);
-                    (34L, Action.Reduce 119L);
-                    (35L, Action.Reduce 119L);
-                    (36L, Action.Reduce 119L);
-                    (37L, Action.Reduce 119L);
-                    (38L, Action.Reduce 119L);
-                    (39L, Action.Reduce 119L);
-                    (40L, Action.Reduce 119L);
-                    (41L, Action.Reduce 119L);
+                    (2, Action.Reduce 119);
+                    (3, Action.Reduce 119);
+                    (4, Action.Reduce 119);
+                    (5, Action.Reduce 119);
+                    (6, Action.Reduce 119);
+                    (7, Action.Reduce 119);
+                    (8, Action.Reduce 119);
+                    (9, Action.Reduce 119);
+                    (10, Action.Reduce 119);
+                    (11, Action.Reduce 119);
+                    (12, Action.Reduce 119);
+                    (13, Action.Reduce 119);
+                    (14, Action.Reduce 119);
+                    (15, Action.Reduce 119);
+                    (16, Action.Reduce 119);
+                    (17, Action.Reduce 119);
+                    (18, Action.Reduce 119);
+                    (19, Action.Reduce 119);
+                    (20, Action.Reduce 119);
+                    (21, Action.Reduce 119);
+                    (22, Action.Reduce 119);
+                    (23, Action.Reduce 119);
+                    (24, Action.Reduce 119);
+                    (25, Action.Reduce 119);
+                    (26, Action.Reduce 119);
+                    (27, Action.Reduce 119);
+                    (28, Action.Reduce 119);
+                    (29, Action.Reduce 119);
+                    (30, Action.Reduce 119);
+                    (31, Action.Reduce 119);
+                    (32, Action.Reduce 119);
+                    (33, Action.Reduce 119);
+                    (34, Action.Reduce 119);
+                    (35, Action.Reduce 119);
+                    (36, Action.Reduce 119);
+                    (37, Action.Reduce 119);
+                    (38, Action.Reduce 119);
+                    (39, Action.Reduce 119);
+                    (40, Action.Reduce 119);
+                    (41, Action.Reduce 119);
                   ]
               )
               ~gotos:(
@@ -2115,11 +2115,11 @@ include struct
             (* 5 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:5L
+                  ~index:5
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 120L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 120 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -2130,46 +2130,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 120L);
-                    (3L, Action.Reduce 120L);
-                    (4L, Action.Reduce 120L);
-                    (5L, Action.Reduce 120L);
-                    (6L, Action.Reduce 120L);
-                    (7L, Action.Reduce 120L);
-                    (8L, Action.Reduce 120L);
-                    (9L, Action.Reduce 120L);
-                    (10L, Action.Reduce 120L);
-                    (11L, Action.Reduce 120L);
-                    (12L, Action.Reduce 120L);
-                    (13L, Action.Reduce 120L);
-                    (14L, Action.Reduce 120L);
-                    (15L, Action.Reduce 120L);
-                    (16L, Action.Reduce 120L);
-                    (17L, Action.Reduce 120L);
-                    (18L, Action.Reduce 120L);
-                    (19L, Action.Reduce 120L);
-                    (20L, Action.Reduce 120L);
-                    (21L, Action.Reduce 120L);
-                    (22L, Action.Reduce 120L);
-                    (23L, Action.Reduce 120L);
-                    (24L, Action.Reduce 120L);
-                    (25L, Action.Reduce 120L);
-                    (26L, Action.Reduce 120L);
-                    (27L, Action.Reduce 120L);
-                    (28L, Action.Reduce 120L);
-                    (29L, Action.Reduce 120L);
-                    (30L, Action.Reduce 120L);
-                    (31L, Action.Reduce 120L);
-                    (32L, Action.Reduce 120L);
-                    (33L, Action.Reduce 120L);
-                    (34L, Action.Reduce 120L);
-                    (35L, Action.Reduce 120L);
-                    (36L, Action.Reduce 120L);
-                    (37L, Action.Reduce 120L);
-                    (38L, Action.Reduce 120L);
-                    (39L, Action.Reduce 120L);
-                    (40L, Action.Reduce 120L);
-                    (41L, Action.Reduce 120L);
+                    (2, Action.Reduce 120);
+                    (3, Action.Reduce 120);
+                    (4, Action.Reduce 120);
+                    (5, Action.Reduce 120);
+                    (6, Action.Reduce 120);
+                    (7, Action.Reduce 120);
+                    (8, Action.Reduce 120);
+                    (9, Action.Reduce 120);
+                    (10, Action.Reduce 120);
+                    (11, Action.Reduce 120);
+                    (12, Action.Reduce 120);
+                    (13, Action.Reduce 120);
+                    (14, Action.Reduce 120);
+                    (15, Action.Reduce 120);
+                    (16, Action.Reduce 120);
+                    (17, Action.Reduce 120);
+                    (18, Action.Reduce 120);
+                    (19, Action.Reduce 120);
+                    (20, Action.Reduce 120);
+                    (21, Action.Reduce 120);
+                    (22, Action.Reduce 120);
+                    (23, Action.Reduce 120);
+                    (24, Action.Reduce 120);
+                    (25, Action.Reduce 120);
+                    (26, Action.Reduce 120);
+                    (27, Action.Reduce 120);
+                    (28, Action.Reduce 120);
+                    (29, Action.Reduce 120);
+                    (30, Action.Reduce 120);
+                    (31, Action.Reduce 120);
+                    (32, Action.Reduce 120);
+                    (33, Action.Reduce 120);
+                    (34, Action.Reduce 120);
+                    (35, Action.Reduce 120);
+                    (36, Action.Reduce 120);
+                    (37, Action.Reduce 120);
+                    (38, Action.Reduce 120);
+                    (39, Action.Reduce 120);
+                    (40, Action.Reduce 120);
+                    (41, Action.Reduce 120);
                   ]
               )
               ~gotos:(
@@ -2178,11 +2178,11 @@ include struct
             (* 6 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:6L
+                  ~index:6
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 121L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 121 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -2193,46 +2193,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 121L);
-                    (3L, Action.Reduce 121L);
-                    (4L, Action.Reduce 121L);
-                    (5L, Action.Reduce 121L);
-                    (6L, Action.Reduce 121L);
-                    (7L, Action.Reduce 121L);
-                    (8L, Action.Reduce 121L);
-                    (9L, Action.Reduce 121L);
-                    (10L, Action.Reduce 121L);
-                    (11L, Action.Reduce 121L);
-                    (12L, Action.Reduce 121L);
-                    (13L, Action.Reduce 121L);
-                    (14L, Action.Reduce 121L);
-                    (15L, Action.Reduce 121L);
-                    (16L, Action.Reduce 121L);
-                    (17L, Action.Reduce 121L);
-                    (18L, Action.Reduce 121L);
-                    (19L, Action.Reduce 121L);
-                    (20L, Action.Reduce 121L);
-                    (21L, Action.Reduce 121L);
-                    (22L, Action.Reduce 121L);
-                    (23L, Action.Reduce 121L);
-                    (24L, Action.Reduce 121L);
-                    (25L, Action.Reduce 121L);
-                    (26L, Action.Reduce 121L);
-                    (27L, Action.Reduce 121L);
-                    (28L, Action.Reduce 121L);
-                    (29L, Action.Reduce 121L);
-                    (30L, Action.Reduce 121L);
-                    (31L, Action.Reduce 121L);
-                    (32L, Action.Reduce 121L);
-                    (33L, Action.Reduce 121L);
-                    (34L, Action.Reduce 121L);
-                    (35L, Action.Reduce 121L);
-                    (36L, Action.Reduce 121L);
-                    (37L, Action.Reduce 121L);
-                    (38L, Action.Reduce 121L);
-                    (39L, Action.Reduce 121L);
-                    (40L, Action.Reduce 121L);
-                    (41L, Action.Reduce 121L);
+                    (2, Action.Reduce 121);
+                    (3, Action.Reduce 121);
+                    (4, Action.Reduce 121);
+                    (5, Action.Reduce 121);
+                    (6, Action.Reduce 121);
+                    (7, Action.Reduce 121);
+                    (8, Action.Reduce 121);
+                    (9, Action.Reduce 121);
+                    (10, Action.Reduce 121);
+                    (11, Action.Reduce 121);
+                    (12, Action.Reduce 121);
+                    (13, Action.Reduce 121);
+                    (14, Action.Reduce 121);
+                    (15, Action.Reduce 121);
+                    (16, Action.Reduce 121);
+                    (17, Action.Reduce 121);
+                    (18, Action.Reduce 121);
+                    (19, Action.Reduce 121);
+                    (20, Action.Reduce 121);
+                    (21, Action.Reduce 121);
+                    (22, Action.Reduce 121);
+                    (23, Action.Reduce 121);
+                    (24, Action.Reduce 121);
+                    (25, Action.Reduce 121);
+                    (26, Action.Reduce 121);
+                    (27, Action.Reduce 121);
+                    (28, Action.Reduce 121);
+                    (29, Action.Reduce 121);
+                    (30, Action.Reduce 121);
+                    (31, Action.Reduce 121);
+                    (32, Action.Reduce 121);
+                    (33, Action.Reduce 121);
+                    (34, Action.Reduce 121);
+                    (35, Action.Reduce 121);
+                    (36, Action.Reduce 121);
+                    (37, Action.Reduce 121);
+                    (38, Action.Reduce 121);
+                    (39, Action.Reduce 121);
+                    (40, Action.Reduce 121);
+                    (41, Action.Reduce 121);
                   ]
               )
               ~gotos:(
@@ -2241,11 +2241,11 @@ include struct
             (* 7 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:7L
+                  ~index:7
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 122L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 122 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -2256,46 +2256,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 122L);
-                    (3L, Action.Reduce 122L);
-                    (4L, Action.Reduce 122L);
-                    (5L, Action.Reduce 122L);
-                    (6L, Action.Reduce 122L);
-                    (7L, Action.Reduce 122L);
-                    (8L, Action.Reduce 122L);
-                    (9L, Action.Reduce 122L);
-                    (10L, Action.Reduce 122L);
-                    (11L, Action.Reduce 122L);
-                    (12L, Action.Reduce 122L);
-                    (13L, Action.Reduce 122L);
-                    (14L, Action.Reduce 122L);
-                    (15L, Action.Reduce 122L);
-                    (16L, Action.Reduce 122L);
-                    (17L, Action.Reduce 122L);
-                    (18L, Action.Reduce 122L);
-                    (19L, Action.Reduce 122L);
-                    (20L, Action.Reduce 122L);
-                    (21L, Action.Reduce 122L);
-                    (22L, Action.Reduce 122L);
-                    (23L, Action.Reduce 122L);
-                    (24L, Action.Reduce 122L);
-                    (25L, Action.Reduce 122L);
-                    (26L, Action.Reduce 122L);
-                    (27L, Action.Reduce 122L);
-                    (28L, Action.Reduce 122L);
-                    (29L, Action.Reduce 122L);
-                    (30L, Action.Reduce 122L);
-                    (31L, Action.Reduce 122L);
-                    (32L, Action.Reduce 122L);
-                    (33L, Action.Reduce 122L);
-                    (34L, Action.Reduce 122L);
-                    (35L, Action.Reduce 122L);
-                    (36L, Action.Reduce 122L);
-                    (37L, Action.Reduce 122L);
-                    (38L, Action.Reduce 122L);
-                    (39L, Action.Reduce 122L);
-                    (40L, Action.Reduce 122L);
-                    (41L, Action.Reduce 122L);
+                    (2, Action.Reduce 122);
+                    (3, Action.Reduce 122);
+                    (4, Action.Reduce 122);
+                    (5, Action.Reduce 122);
+                    (6, Action.Reduce 122);
+                    (7, Action.Reduce 122);
+                    (8, Action.Reduce 122);
+                    (9, Action.Reduce 122);
+                    (10, Action.Reduce 122);
+                    (11, Action.Reduce 122);
+                    (12, Action.Reduce 122);
+                    (13, Action.Reduce 122);
+                    (14, Action.Reduce 122);
+                    (15, Action.Reduce 122);
+                    (16, Action.Reduce 122);
+                    (17, Action.Reduce 122);
+                    (18, Action.Reduce 122);
+                    (19, Action.Reduce 122);
+                    (20, Action.Reduce 122);
+                    (21, Action.Reduce 122);
+                    (22, Action.Reduce 122);
+                    (23, Action.Reduce 122);
+                    (24, Action.Reduce 122);
+                    (25, Action.Reduce 122);
+                    (26, Action.Reduce 122);
+                    (27, Action.Reduce 122);
+                    (28, Action.Reduce 122);
+                    (29, Action.Reduce 122);
+                    (30, Action.Reduce 122);
+                    (31, Action.Reduce 122);
+                    (32, Action.Reduce 122);
+                    (33, Action.Reduce 122);
+                    (34, Action.Reduce 122);
+                    (35, Action.Reduce 122);
+                    (36, Action.Reduce 122);
+                    (37, Action.Reduce 122);
+                    (38, Action.Reduce 122);
+                    (39, Action.Reduce 122);
+                    (40, Action.Reduce 122);
+                    (41, Action.Reduce 122);
                   ]
               )
               ~gotos:(
@@ -2304,11 +2304,11 @@ include struct
             (* 8 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:8L
+                  ~index:8
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 123L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 123 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -2319,46 +2319,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 123L);
-                    (3L, Action.Reduce 123L);
-                    (4L, Action.Reduce 123L);
-                    (5L, Action.Reduce 123L);
-                    (6L, Action.Reduce 123L);
-                    (7L, Action.Reduce 123L);
-                    (8L, Action.Reduce 123L);
-                    (9L, Action.Reduce 123L);
-                    (10L, Action.Reduce 123L);
-                    (11L, Action.Reduce 123L);
-                    (12L, Action.Reduce 123L);
-                    (13L, Action.Reduce 123L);
-                    (14L, Action.Reduce 123L);
-                    (15L, Action.Reduce 123L);
-                    (16L, Action.Reduce 123L);
-                    (17L, Action.Reduce 123L);
-                    (18L, Action.Reduce 123L);
-                    (19L, Action.Reduce 123L);
-                    (20L, Action.Reduce 123L);
-                    (21L, Action.Reduce 123L);
-                    (22L, Action.Reduce 123L);
-                    (23L, Action.Reduce 123L);
-                    (24L, Action.Reduce 123L);
-                    (25L, Action.Reduce 123L);
-                    (26L, Action.Reduce 123L);
-                    (27L, Action.Reduce 123L);
-                    (28L, Action.Reduce 123L);
-                    (29L, Action.Reduce 123L);
-                    (30L, Action.Reduce 123L);
-                    (31L, Action.Reduce 123L);
-                    (32L, Action.Reduce 123L);
-                    (33L, Action.Reduce 123L);
-                    (34L, Action.Reduce 123L);
-                    (35L, Action.Reduce 123L);
-                    (36L, Action.Reduce 123L);
-                    (37L, Action.Reduce 123L);
-                    (38L, Action.Reduce 123L);
-                    (39L, Action.Reduce 123L);
-                    (40L, Action.Reduce 123L);
-                    (41L, Action.Reduce 123L);
+                    (2, Action.Reduce 123);
+                    (3, Action.Reduce 123);
+                    (4, Action.Reduce 123);
+                    (5, Action.Reduce 123);
+                    (6, Action.Reduce 123);
+                    (7, Action.Reduce 123);
+                    (8, Action.Reduce 123);
+                    (9, Action.Reduce 123);
+                    (10, Action.Reduce 123);
+                    (11, Action.Reduce 123);
+                    (12, Action.Reduce 123);
+                    (13, Action.Reduce 123);
+                    (14, Action.Reduce 123);
+                    (15, Action.Reduce 123);
+                    (16, Action.Reduce 123);
+                    (17, Action.Reduce 123);
+                    (18, Action.Reduce 123);
+                    (19, Action.Reduce 123);
+                    (20, Action.Reduce 123);
+                    (21, Action.Reduce 123);
+                    (22, Action.Reduce 123);
+                    (23, Action.Reduce 123);
+                    (24, Action.Reduce 123);
+                    (25, Action.Reduce 123);
+                    (26, Action.Reduce 123);
+                    (27, Action.Reduce 123);
+                    (28, Action.Reduce 123);
+                    (29, Action.Reduce 123);
+                    (30, Action.Reduce 123);
+                    (31, Action.Reduce 123);
+                    (32, Action.Reduce 123);
+                    (33, Action.Reduce 123);
+                    (34, Action.Reduce 123);
+                    (35, Action.Reduce 123);
+                    (36, Action.Reduce 123);
+                    (37, Action.Reduce 123);
+                    (38, Action.Reduce 123);
+                    (39, Action.Reduce 123);
+                    (40, Action.Reduce 123);
+                    (41, Action.Reduce 123);
                   ]
               )
               ~gotos:(
@@ -2367,11 +2367,11 @@ include struct
             (* 9 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:9L
+                  ~index:9
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 124L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 124 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -2382,46 +2382,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 124L);
-                    (3L, Action.Reduce 124L);
-                    (4L, Action.Reduce 124L);
-                    (5L, Action.Reduce 124L);
-                    (6L, Action.Reduce 124L);
-                    (7L, Action.Reduce 124L);
-                    (8L, Action.Reduce 124L);
-                    (9L, Action.Reduce 124L);
-                    (10L, Action.Reduce 124L);
-                    (11L, Action.Reduce 124L);
-                    (12L, Action.Reduce 124L);
-                    (13L, Action.Reduce 124L);
-                    (14L, Action.Reduce 124L);
-                    (15L, Action.Reduce 124L);
-                    (16L, Action.Reduce 124L);
-                    (17L, Action.Reduce 124L);
-                    (18L, Action.Reduce 124L);
-                    (19L, Action.Reduce 124L);
-                    (20L, Action.Reduce 124L);
-                    (21L, Action.Reduce 124L);
-                    (22L, Action.Reduce 124L);
-                    (23L, Action.Reduce 124L);
-                    (24L, Action.Reduce 124L);
-                    (25L, Action.Reduce 124L);
-                    (26L, Action.Reduce 124L);
-                    (27L, Action.Reduce 124L);
-                    (28L, Action.Reduce 124L);
-                    (29L, Action.Reduce 124L);
-                    (30L, Action.Reduce 124L);
-                    (31L, Action.Reduce 124L);
-                    (32L, Action.Reduce 124L);
-                    (33L, Action.Reduce 124L);
-                    (34L, Action.Reduce 124L);
-                    (35L, Action.Reduce 124L);
-                    (36L, Action.Reduce 124L);
-                    (37L, Action.Reduce 124L);
-                    (38L, Action.Reduce 124L);
-                    (39L, Action.Reduce 124L);
-                    (40L, Action.Reduce 124L);
-                    (41L, Action.Reduce 124L);
+                    (2, Action.Reduce 124);
+                    (3, Action.Reduce 124);
+                    (4, Action.Reduce 124);
+                    (5, Action.Reduce 124);
+                    (6, Action.Reduce 124);
+                    (7, Action.Reduce 124);
+                    (8, Action.Reduce 124);
+                    (9, Action.Reduce 124);
+                    (10, Action.Reduce 124);
+                    (11, Action.Reduce 124);
+                    (12, Action.Reduce 124);
+                    (13, Action.Reduce 124);
+                    (14, Action.Reduce 124);
+                    (15, Action.Reduce 124);
+                    (16, Action.Reduce 124);
+                    (17, Action.Reduce 124);
+                    (18, Action.Reduce 124);
+                    (19, Action.Reduce 124);
+                    (20, Action.Reduce 124);
+                    (21, Action.Reduce 124);
+                    (22, Action.Reduce 124);
+                    (23, Action.Reduce 124);
+                    (24, Action.Reduce 124);
+                    (25, Action.Reduce 124);
+                    (26, Action.Reduce 124);
+                    (27, Action.Reduce 124);
+                    (28, Action.Reduce 124);
+                    (29, Action.Reduce 124);
+                    (30, Action.Reduce 124);
+                    (31, Action.Reduce 124);
+                    (32, Action.Reduce 124);
+                    (33, Action.Reduce 124);
+                    (34, Action.Reduce 124);
+                    (35, Action.Reduce 124);
+                    (36, Action.Reduce 124);
+                    (37, Action.Reduce 124);
+                    (38, Action.Reduce 124);
+                    (39, Action.Reduce 124);
+                    (40, Action.Reduce 124);
+                    (41, Action.Reduce 124);
                   ]
               )
               ~gotos:(
@@ -2430,11 +2430,11 @@ include struct
             (* 10 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:10L
+                  ~index:10
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 125L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 125 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -2445,46 +2445,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 125L);
-                    (3L, Action.Reduce 125L);
-                    (4L, Action.Reduce 125L);
-                    (5L, Action.Reduce 125L);
-                    (6L, Action.Reduce 125L);
-                    (7L, Action.Reduce 125L);
-                    (8L, Action.Reduce 125L);
-                    (9L, Action.Reduce 125L);
-                    (10L, Action.Reduce 125L);
-                    (11L, Action.Reduce 125L);
-                    (12L, Action.Reduce 125L);
-                    (13L, Action.Reduce 125L);
-                    (14L, Action.Reduce 125L);
-                    (15L, Action.Reduce 125L);
-                    (16L, Action.Reduce 125L);
-                    (17L, Action.Reduce 125L);
-                    (18L, Action.Reduce 125L);
-                    (19L, Action.Reduce 125L);
-                    (20L, Action.Reduce 125L);
-                    (21L, Action.Reduce 125L);
-                    (22L, Action.Reduce 125L);
-                    (23L, Action.Reduce 125L);
-                    (24L, Action.Reduce 125L);
-                    (25L, Action.Reduce 125L);
-                    (26L, Action.Reduce 125L);
-                    (27L, Action.Reduce 125L);
-                    (28L, Action.Reduce 125L);
-                    (29L, Action.Reduce 125L);
-                    (30L, Action.Reduce 125L);
-                    (31L, Action.Reduce 125L);
-                    (32L, Action.Reduce 125L);
-                    (33L, Action.Reduce 125L);
-                    (34L, Action.Reduce 125L);
-                    (35L, Action.Reduce 125L);
-                    (36L, Action.Reduce 125L);
-                    (37L, Action.Reduce 125L);
-                    (38L, Action.Reduce 125L);
-                    (39L, Action.Reduce 125L);
-                    (40L, Action.Reduce 125L);
-                    (41L, Action.Reduce 125L);
+                    (2, Action.Reduce 125);
+                    (3, Action.Reduce 125);
+                    (4, Action.Reduce 125);
+                    (5, Action.Reduce 125);
+                    (6, Action.Reduce 125);
+                    (7, Action.Reduce 125);
+                    (8, Action.Reduce 125);
+                    (9, Action.Reduce 125);
+                    (10, Action.Reduce 125);
+                    (11, Action.Reduce 125);
+                    (12, Action.Reduce 125);
+                    (13, Action.Reduce 125);
+                    (14, Action.Reduce 125);
+                    (15, Action.Reduce 125);
+                    (16, Action.Reduce 125);
+                    (17, Action.Reduce 125);
+                    (18, Action.Reduce 125);
+                    (19, Action.Reduce 125);
+                    (20, Action.Reduce 125);
+                    (21, Action.Reduce 125);
+                    (22, Action.Reduce 125);
+                    (23, Action.Reduce 125);
+                    (24, Action.Reduce 125);
+                    (25, Action.Reduce 125);
+                    (26, Action.Reduce 125);
+                    (27, Action.Reduce 125);
+                    (28, Action.Reduce 125);
+                    (29, Action.Reduce 125);
+                    (30, Action.Reduce 125);
+                    (31, Action.Reduce 125);
+                    (32, Action.Reduce 125);
+                    (33, Action.Reduce 125);
+                    (34, Action.Reduce 125);
+                    (35, Action.Reduce 125);
+                    (36, Action.Reduce 125);
+                    (37, Action.Reduce 125);
+                    (38, Action.Reduce 125);
+                    (39, Action.Reduce 125);
+                    (40, Action.Reduce 125);
+                    (41, Action.Reduce 125);
                   ]
               )
               ~gotos:(
@@ -2493,11 +2493,11 @@ include struct
             (* 11 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:11L
+                  ~index:11
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 127L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 127 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -2508,46 +2508,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 127L);
-                    (3L, Action.Reduce 127L);
-                    (4L, Action.Reduce 127L);
-                    (5L, Action.Reduce 127L);
-                    (6L, Action.Reduce 127L);
-                    (7L, Action.Reduce 127L);
-                    (8L, Action.Reduce 127L);
-                    (9L, Action.Reduce 127L);
-                    (10L, Action.Reduce 127L);
-                    (11L, Action.Reduce 127L);
-                    (12L, Action.Reduce 127L);
-                    (13L, Action.Reduce 127L);
-                    (14L, Action.Reduce 127L);
-                    (15L, Action.Reduce 127L);
-                    (16L, Action.Reduce 127L);
-                    (17L, Action.Reduce 127L);
-                    (18L, Action.Reduce 127L);
-                    (19L, Action.Reduce 127L);
-                    (20L, Action.Reduce 127L);
-                    (21L, Action.Reduce 127L);
-                    (22L, Action.Reduce 127L);
-                    (23L, Action.Reduce 127L);
-                    (24L, Action.Reduce 127L);
-                    (25L, Action.Reduce 127L);
-                    (26L, Action.Reduce 127L);
-                    (27L, Action.Reduce 127L);
-                    (28L, Action.Reduce 127L);
-                    (29L, Action.Reduce 127L);
-                    (30L, Action.Reduce 127L);
-                    (31L, Action.Reduce 127L);
-                    (32L, Action.Reduce 127L);
-                    (33L, Action.Reduce 127L);
-                    (34L, Action.Reduce 127L);
-                    (35L, Action.Reduce 127L);
-                    (36L, Action.Reduce 127L);
-                    (37L, Action.Reduce 127L);
-                    (38L, Action.Reduce 127L);
-                    (39L, Action.Reduce 127L);
-                    (40L, Action.Reduce 127L);
-                    (41L, Action.Reduce 127L);
+                    (2, Action.Reduce 127);
+                    (3, Action.Reduce 127);
+                    (4, Action.Reduce 127);
+                    (5, Action.Reduce 127);
+                    (6, Action.Reduce 127);
+                    (7, Action.Reduce 127);
+                    (8, Action.Reduce 127);
+                    (9, Action.Reduce 127);
+                    (10, Action.Reduce 127);
+                    (11, Action.Reduce 127);
+                    (12, Action.Reduce 127);
+                    (13, Action.Reduce 127);
+                    (14, Action.Reduce 127);
+                    (15, Action.Reduce 127);
+                    (16, Action.Reduce 127);
+                    (17, Action.Reduce 127);
+                    (18, Action.Reduce 127);
+                    (19, Action.Reduce 127);
+                    (20, Action.Reduce 127);
+                    (21, Action.Reduce 127);
+                    (22, Action.Reduce 127);
+                    (23, Action.Reduce 127);
+                    (24, Action.Reduce 127);
+                    (25, Action.Reduce 127);
+                    (26, Action.Reduce 127);
+                    (27, Action.Reduce 127);
+                    (28, Action.Reduce 127);
+                    (29, Action.Reduce 127);
+                    (30, Action.Reduce 127);
+                    (31, Action.Reduce 127);
+                    (32, Action.Reduce 127);
+                    (33, Action.Reduce 127);
+                    (34, Action.Reduce 127);
+                    (35, Action.Reduce 127);
+                    (36, Action.Reduce 127);
+                    (37, Action.Reduce 127);
+                    (38, Action.Reduce 127);
+                    (39, Action.Reduce 127);
+                    (40, Action.Reduce 127);
+                    (41, Action.Reduce 127);
                   ]
               )
               ~gotos:(
@@ -2556,11 +2556,11 @@ include struct
             (* 12 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:12L
+                  ~index:12
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 128L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 128 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -2571,46 +2571,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 128L);
-                    (3L, Action.Reduce 128L);
-                    (4L, Action.Reduce 128L);
-                    (5L, Action.Reduce 128L);
-                    (6L, Action.Reduce 128L);
-                    (7L, Action.Reduce 128L);
-                    (8L, Action.Reduce 128L);
-                    (9L, Action.Reduce 128L);
-                    (10L, Action.Reduce 128L);
-                    (11L, Action.Reduce 128L);
-                    (12L, Action.Reduce 128L);
-                    (13L, Action.Reduce 128L);
-                    (14L, Action.Reduce 128L);
-                    (15L, Action.Reduce 128L);
-                    (16L, Action.Reduce 128L);
-                    (17L, Action.Reduce 128L);
-                    (18L, Action.Reduce 128L);
-                    (19L, Action.Reduce 128L);
-                    (20L, Action.Reduce 128L);
-                    (21L, Action.Reduce 128L);
-                    (22L, Action.Reduce 128L);
-                    (23L, Action.Reduce 128L);
-                    (24L, Action.Reduce 128L);
-                    (25L, Action.Reduce 128L);
-                    (26L, Action.Reduce 128L);
-                    (27L, Action.Reduce 128L);
-                    (28L, Action.Reduce 128L);
-                    (29L, Action.Reduce 128L);
-                    (30L, Action.Reduce 128L);
-                    (31L, Action.Reduce 128L);
-                    (32L, Action.Reduce 128L);
-                    (33L, Action.Reduce 128L);
-                    (34L, Action.Reduce 128L);
-                    (35L, Action.Reduce 128L);
-                    (36L, Action.Reduce 128L);
-                    (37L, Action.Reduce 128L);
-                    (38L, Action.Reduce 128L);
-                    (39L, Action.Reduce 128L);
-                    (40L, Action.Reduce 128L);
-                    (41L, Action.Reduce 128L);
+                    (2, Action.Reduce 128);
+                    (3, Action.Reduce 128);
+                    (4, Action.Reduce 128);
+                    (5, Action.Reduce 128);
+                    (6, Action.Reduce 128);
+                    (7, Action.Reduce 128);
+                    (8, Action.Reduce 128);
+                    (9, Action.Reduce 128);
+                    (10, Action.Reduce 128);
+                    (11, Action.Reduce 128);
+                    (12, Action.Reduce 128);
+                    (13, Action.Reduce 128);
+                    (14, Action.Reduce 128);
+                    (15, Action.Reduce 128);
+                    (16, Action.Reduce 128);
+                    (17, Action.Reduce 128);
+                    (18, Action.Reduce 128);
+                    (19, Action.Reduce 128);
+                    (20, Action.Reduce 128);
+                    (21, Action.Reduce 128);
+                    (22, Action.Reduce 128);
+                    (23, Action.Reduce 128);
+                    (24, Action.Reduce 128);
+                    (25, Action.Reduce 128);
+                    (26, Action.Reduce 128);
+                    (27, Action.Reduce 128);
+                    (28, Action.Reduce 128);
+                    (29, Action.Reduce 128);
+                    (30, Action.Reduce 128);
+                    (31, Action.Reduce 128);
+                    (32, Action.Reduce 128);
+                    (33, Action.Reduce 128);
+                    (34, Action.Reduce 128);
+                    (35, Action.Reduce 128);
+                    (36, Action.Reduce 128);
+                    (37, Action.Reduce 128);
+                    (38, Action.Reduce 128);
+                    (39, Action.Reduce 128);
+                    (40, Action.Reduce 128);
+                    (41, Action.Reduce 128);
                   ]
               )
               ~gotos:(
@@ -2619,11 +2619,11 @@ include struct
             (* 13 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:13L
+                  ~index:13
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 129L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 129 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -2634,46 +2634,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 129L);
-                    (3L, Action.Reduce 129L);
-                    (4L, Action.Reduce 129L);
-                    (5L, Action.Reduce 129L);
-                    (6L, Action.Reduce 129L);
-                    (7L, Action.Reduce 129L);
-                    (8L, Action.Reduce 129L);
-                    (9L, Action.Reduce 129L);
-                    (10L, Action.Reduce 129L);
-                    (11L, Action.Reduce 129L);
-                    (12L, Action.Reduce 129L);
-                    (13L, Action.Reduce 129L);
-                    (14L, Action.Reduce 129L);
-                    (15L, Action.Reduce 129L);
-                    (16L, Action.Reduce 129L);
-                    (17L, Action.Reduce 129L);
-                    (18L, Action.Reduce 129L);
-                    (19L, Action.Reduce 129L);
-                    (20L, Action.Reduce 129L);
-                    (21L, Action.Reduce 129L);
-                    (22L, Action.Reduce 129L);
-                    (23L, Action.Reduce 129L);
-                    (24L, Action.Reduce 129L);
-                    (25L, Action.Reduce 129L);
-                    (26L, Action.Reduce 129L);
-                    (27L, Action.Reduce 129L);
-                    (28L, Action.Reduce 129L);
-                    (29L, Action.Reduce 129L);
-                    (30L, Action.Reduce 129L);
-                    (31L, Action.Reduce 129L);
-                    (32L, Action.Reduce 129L);
-                    (33L, Action.Reduce 129L);
-                    (34L, Action.Reduce 129L);
-                    (35L, Action.Reduce 129L);
-                    (36L, Action.Reduce 129L);
-                    (37L, Action.Reduce 129L);
-                    (38L, Action.Reduce 129L);
-                    (39L, Action.Reduce 129L);
-                    (40L, Action.Reduce 129L);
-                    (41L, Action.Reduce 129L);
+                    (2, Action.Reduce 129);
+                    (3, Action.Reduce 129);
+                    (4, Action.Reduce 129);
+                    (5, Action.Reduce 129);
+                    (6, Action.Reduce 129);
+                    (7, Action.Reduce 129);
+                    (8, Action.Reduce 129);
+                    (9, Action.Reduce 129);
+                    (10, Action.Reduce 129);
+                    (11, Action.Reduce 129);
+                    (12, Action.Reduce 129);
+                    (13, Action.Reduce 129);
+                    (14, Action.Reduce 129);
+                    (15, Action.Reduce 129);
+                    (16, Action.Reduce 129);
+                    (17, Action.Reduce 129);
+                    (18, Action.Reduce 129);
+                    (19, Action.Reduce 129);
+                    (20, Action.Reduce 129);
+                    (21, Action.Reduce 129);
+                    (22, Action.Reduce 129);
+                    (23, Action.Reduce 129);
+                    (24, Action.Reduce 129);
+                    (25, Action.Reduce 129);
+                    (26, Action.Reduce 129);
+                    (27, Action.Reduce 129);
+                    (28, Action.Reduce 129);
+                    (29, Action.Reduce 129);
+                    (30, Action.Reduce 129);
+                    (31, Action.Reduce 129);
+                    (32, Action.Reduce 129);
+                    (33, Action.Reduce 129);
+                    (34, Action.Reduce 129);
+                    (35, Action.Reduce 129);
+                    (36, Action.Reduce 129);
+                    (37, Action.Reduce 129);
+                    (38, Action.Reduce 129);
+                    (39, Action.Reduce 129);
+                    (40, Action.Reduce 129);
+                    (41, Action.Reduce 129);
                   ]
               )
               ~gotos:(
@@ -2682,11 +2682,11 @@ include struct
             (* 14 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:14L
+                  ~index:14
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 130L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 130 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -2697,46 +2697,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 130L);
-                    (3L, Action.Reduce 130L);
-                    (4L, Action.Reduce 130L);
-                    (5L, Action.Reduce 130L);
-                    (6L, Action.Reduce 130L);
-                    (7L, Action.Reduce 130L);
-                    (8L, Action.Reduce 130L);
-                    (9L, Action.Reduce 130L);
-                    (10L, Action.Reduce 130L);
-                    (11L, Action.Reduce 130L);
-                    (12L, Action.Reduce 130L);
-                    (13L, Action.Reduce 130L);
-                    (14L, Action.Reduce 130L);
-                    (15L, Action.Reduce 130L);
-                    (16L, Action.Reduce 130L);
-                    (17L, Action.Reduce 130L);
-                    (18L, Action.Reduce 130L);
-                    (19L, Action.Reduce 130L);
-                    (20L, Action.Reduce 130L);
-                    (21L, Action.Reduce 130L);
-                    (22L, Action.Reduce 130L);
-                    (23L, Action.Reduce 130L);
-                    (24L, Action.Reduce 130L);
-                    (25L, Action.Reduce 130L);
-                    (26L, Action.Reduce 130L);
-                    (27L, Action.Reduce 130L);
-                    (28L, Action.Reduce 130L);
-                    (29L, Action.Reduce 130L);
-                    (30L, Action.Reduce 130L);
-                    (31L, Action.Reduce 130L);
-                    (32L, Action.Reduce 130L);
-                    (33L, Action.Reduce 130L);
-                    (34L, Action.Reduce 130L);
-                    (35L, Action.Reduce 130L);
-                    (36L, Action.Reduce 130L);
-                    (37L, Action.Reduce 130L);
-                    (38L, Action.Reduce 130L);
-                    (39L, Action.Reduce 130L);
-                    (40L, Action.Reduce 130L);
-                    (41L, Action.Reduce 130L);
+                    (2, Action.Reduce 130);
+                    (3, Action.Reduce 130);
+                    (4, Action.Reduce 130);
+                    (5, Action.Reduce 130);
+                    (6, Action.Reduce 130);
+                    (7, Action.Reduce 130);
+                    (8, Action.Reduce 130);
+                    (9, Action.Reduce 130);
+                    (10, Action.Reduce 130);
+                    (11, Action.Reduce 130);
+                    (12, Action.Reduce 130);
+                    (13, Action.Reduce 130);
+                    (14, Action.Reduce 130);
+                    (15, Action.Reduce 130);
+                    (16, Action.Reduce 130);
+                    (17, Action.Reduce 130);
+                    (18, Action.Reduce 130);
+                    (19, Action.Reduce 130);
+                    (20, Action.Reduce 130);
+                    (21, Action.Reduce 130);
+                    (22, Action.Reduce 130);
+                    (23, Action.Reduce 130);
+                    (24, Action.Reduce 130);
+                    (25, Action.Reduce 130);
+                    (26, Action.Reduce 130);
+                    (27, Action.Reduce 130);
+                    (28, Action.Reduce 130);
+                    (29, Action.Reduce 130);
+                    (30, Action.Reduce 130);
+                    (31, Action.Reduce 130);
+                    (32, Action.Reduce 130);
+                    (33, Action.Reduce 130);
+                    (34, Action.Reduce 130);
+                    (35, Action.Reduce 130);
+                    (36, Action.Reduce 130);
+                    (37, Action.Reduce 130);
+                    (38, Action.Reduce 130);
+                    (39, Action.Reduce 130);
+                    (40, Action.Reduce 130);
+                    (41, Action.Reduce 130);
                   ]
               )
               ~gotos:(
@@ -2745,11 +2745,11 @@ include struct
             (* 15 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:15L
+                  ~index:15
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 131L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 131 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -2760,46 +2760,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 131L);
-                    (3L, Action.Reduce 131L);
-                    (4L, Action.Reduce 131L);
-                    (5L, Action.Reduce 131L);
-                    (6L, Action.Reduce 131L);
-                    (7L, Action.Reduce 131L);
-                    (8L, Action.Reduce 131L);
-                    (9L, Action.Reduce 131L);
-                    (10L, Action.Reduce 131L);
-                    (11L, Action.Reduce 131L);
-                    (12L, Action.Reduce 131L);
-                    (13L, Action.Reduce 131L);
-                    (14L, Action.Reduce 131L);
-                    (15L, Action.Reduce 131L);
-                    (16L, Action.Reduce 131L);
-                    (17L, Action.Reduce 131L);
-                    (18L, Action.Reduce 131L);
-                    (19L, Action.Reduce 131L);
-                    (20L, Action.Reduce 131L);
-                    (21L, Action.Reduce 131L);
-                    (22L, Action.Reduce 131L);
-                    (23L, Action.Reduce 131L);
-                    (24L, Action.Reduce 131L);
-                    (25L, Action.Reduce 131L);
-                    (26L, Action.Reduce 131L);
-                    (27L, Action.Reduce 131L);
-                    (28L, Action.Reduce 131L);
-                    (29L, Action.Reduce 131L);
-                    (30L, Action.Reduce 131L);
-                    (31L, Action.Reduce 131L);
-                    (32L, Action.Reduce 131L);
-                    (33L, Action.Reduce 131L);
-                    (34L, Action.Reduce 131L);
-                    (35L, Action.Reduce 131L);
-                    (36L, Action.Reduce 131L);
-                    (37L, Action.Reduce 131L);
-                    (38L, Action.Reduce 131L);
-                    (39L, Action.Reduce 131L);
-                    (40L, Action.Reduce 131L);
-                    (41L, Action.Reduce 131L);
+                    (2, Action.Reduce 131);
+                    (3, Action.Reduce 131);
+                    (4, Action.Reduce 131);
+                    (5, Action.Reduce 131);
+                    (6, Action.Reduce 131);
+                    (7, Action.Reduce 131);
+                    (8, Action.Reduce 131);
+                    (9, Action.Reduce 131);
+                    (10, Action.Reduce 131);
+                    (11, Action.Reduce 131);
+                    (12, Action.Reduce 131);
+                    (13, Action.Reduce 131);
+                    (14, Action.Reduce 131);
+                    (15, Action.Reduce 131);
+                    (16, Action.Reduce 131);
+                    (17, Action.Reduce 131);
+                    (18, Action.Reduce 131);
+                    (19, Action.Reduce 131);
+                    (20, Action.Reduce 131);
+                    (21, Action.Reduce 131);
+                    (22, Action.Reduce 131);
+                    (23, Action.Reduce 131);
+                    (24, Action.Reduce 131);
+                    (25, Action.Reduce 131);
+                    (26, Action.Reduce 131);
+                    (27, Action.Reduce 131);
+                    (28, Action.Reduce 131);
+                    (29, Action.Reduce 131);
+                    (30, Action.Reduce 131);
+                    (31, Action.Reduce 131);
+                    (32, Action.Reduce 131);
+                    (33, Action.Reduce 131);
+                    (34, Action.Reduce 131);
+                    (35, Action.Reduce 131);
+                    (36, Action.Reduce 131);
+                    (37, Action.Reduce 131);
+                    (38, Action.Reduce 131);
+                    (39, Action.Reduce 131);
+                    (40, Action.Reduce 131);
+                    (41, Action.Reduce 131);
                   ]
               )
               ~gotos:(
@@ -2808,11 +2808,11 @@ include struct
             (* 16 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:16L
+                  ~index:16
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 133L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 133 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -2823,46 +2823,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 133L);
-                    (3L, Action.Reduce 133L);
-                    (4L, Action.Reduce 133L);
-                    (5L, Action.Reduce 133L);
-                    (6L, Action.Reduce 133L);
-                    (7L, Action.Reduce 133L);
-                    (8L, Action.Reduce 133L);
-                    (9L, Action.Reduce 133L);
-                    (10L, Action.Reduce 133L);
-                    (11L, Action.Reduce 133L);
-                    (12L, Action.Reduce 133L);
-                    (13L, Action.Reduce 133L);
-                    (14L, Action.Reduce 133L);
-                    (15L, Action.Reduce 133L);
-                    (16L, Action.Reduce 133L);
-                    (17L, Action.Reduce 133L);
-                    (18L, Action.Reduce 133L);
-                    (19L, Action.Reduce 133L);
-                    (20L, Action.Reduce 133L);
-                    (21L, Action.Reduce 133L);
-                    (22L, Action.Reduce 133L);
-                    (23L, Action.Reduce 133L);
-                    (24L, Action.Reduce 133L);
-                    (25L, Action.Reduce 133L);
-                    (26L, Action.Reduce 133L);
-                    (27L, Action.Reduce 133L);
-                    (28L, Action.Reduce 133L);
-                    (29L, Action.Reduce 133L);
-                    (30L, Action.Reduce 133L);
-                    (31L, Action.Reduce 133L);
-                    (32L, Action.Reduce 133L);
-                    (33L, Action.Reduce 133L);
-                    (34L, Action.Reduce 133L);
-                    (35L, Action.Reduce 133L);
-                    (36L, Action.Reduce 133L);
-                    (37L, Action.Reduce 133L);
-                    (38L, Action.Reduce 133L);
-                    (39L, Action.Reduce 133L);
-                    (40L, Action.Reduce 133L);
-                    (41L, Action.Reduce 133L);
+                    (2, Action.Reduce 133);
+                    (3, Action.Reduce 133);
+                    (4, Action.Reduce 133);
+                    (5, Action.Reduce 133);
+                    (6, Action.Reduce 133);
+                    (7, Action.Reduce 133);
+                    (8, Action.Reduce 133);
+                    (9, Action.Reduce 133);
+                    (10, Action.Reduce 133);
+                    (11, Action.Reduce 133);
+                    (12, Action.Reduce 133);
+                    (13, Action.Reduce 133);
+                    (14, Action.Reduce 133);
+                    (15, Action.Reduce 133);
+                    (16, Action.Reduce 133);
+                    (17, Action.Reduce 133);
+                    (18, Action.Reduce 133);
+                    (19, Action.Reduce 133);
+                    (20, Action.Reduce 133);
+                    (21, Action.Reduce 133);
+                    (22, Action.Reduce 133);
+                    (23, Action.Reduce 133);
+                    (24, Action.Reduce 133);
+                    (25, Action.Reduce 133);
+                    (26, Action.Reduce 133);
+                    (27, Action.Reduce 133);
+                    (28, Action.Reduce 133);
+                    (29, Action.Reduce 133);
+                    (30, Action.Reduce 133);
+                    (31, Action.Reduce 133);
+                    (32, Action.Reduce 133);
+                    (33, Action.Reduce 133);
+                    (34, Action.Reduce 133);
+                    (35, Action.Reduce 133);
+                    (36, Action.Reduce 133);
+                    (37, Action.Reduce 133);
+                    (38, Action.Reduce 133);
+                    (39, Action.Reduce 133);
+                    (40, Action.Reduce 133);
+                    (41, Action.Reduce 133);
                   ]
               )
               ~gotos:(
@@ -2871,11 +2871,11 @@ include struct
             (* 17 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:17L
+                  ~index:17
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 134L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 134 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -2886,46 +2886,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 134L);
-                    (3L, Action.Reduce 134L);
-                    (4L, Action.Reduce 134L);
-                    (5L, Action.Reduce 134L);
-                    (6L, Action.Reduce 134L);
-                    (7L, Action.Reduce 134L);
-                    (8L, Action.Reduce 134L);
-                    (9L, Action.Reduce 134L);
-                    (10L, Action.Reduce 134L);
-                    (11L, Action.Reduce 134L);
-                    (12L, Action.Reduce 134L);
-                    (13L, Action.Reduce 134L);
-                    (14L, Action.Reduce 134L);
-                    (15L, Action.Reduce 134L);
-                    (16L, Action.Reduce 134L);
-                    (17L, Action.Reduce 134L);
-                    (18L, Action.Reduce 134L);
-                    (19L, Action.Reduce 134L);
-                    (20L, Action.Reduce 134L);
-                    (21L, Action.Reduce 134L);
-                    (22L, Action.Reduce 134L);
-                    (23L, Action.Reduce 134L);
-                    (24L, Action.Reduce 134L);
-                    (25L, Action.Reduce 134L);
-                    (26L, Action.Reduce 134L);
-                    (27L, Action.Reduce 134L);
-                    (28L, Action.Reduce 134L);
-                    (29L, Action.Reduce 134L);
-                    (30L, Action.Reduce 134L);
-                    (31L, Action.Reduce 134L);
-                    (32L, Action.Reduce 134L);
-                    (33L, Action.Reduce 134L);
-                    (34L, Action.Reduce 134L);
-                    (35L, Action.Reduce 134L);
-                    (36L, Action.Reduce 134L);
-                    (37L, Action.Reduce 134L);
-                    (38L, Action.Reduce 134L);
-                    (39L, Action.Reduce 134L);
-                    (40L, Action.Reduce 134L);
-                    (41L, Action.Reduce 134L);
+                    (2, Action.Reduce 134);
+                    (3, Action.Reduce 134);
+                    (4, Action.Reduce 134);
+                    (5, Action.Reduce 134);
+                    (6, Action.Reduce 134);
+                    (7, Action.Reduce 134);
+                    (8, Action.Reduce 134);
+                    (9, Action.Reduce 134);
+                    (10, Action.Reduce 134);
+                    (11, Action.Reduce 134);
+                    (12, Action.Reduce 134);
+                    (13, Action.Reduce 134);
+                    (14, Action.Reduce 134);
+                    (15, Action.Reduce 134);
+                    (16, Action.Reduce 134);
+                    (17, Action.Reduce 134);
+                    (18, Action.Reduce 134);
+                    (19, Action.Reduce 134);
+                    (20, Action.Reduce 134);
+                    (21, Action.Reduce 134);
+                    (22, Action.Reduce 134);
+                    (23, Action.Reduce 134);
+                    (24, Action.Reduce 134);
+                    (25, Action.Reduce 134);
+                    (26, Action.Reduce 134);
+                    (27, Action.Reduce 134);
+                    (28, Action.Reduce 134);
+                    (29, Action.Reduce 134);
+                    (30, Action.Reduce 134);
+                    (31, Action.Reduce 134);
+                    (32, Action.Reduce 134);
+                    (33, Action.Reduce 134);
+                    (34, Action.Reduce 134);
+                    (35, Action.Reduce 134);
+                    (36, Action.Reduce 134);
+                    (37, Action.Reduce 134);
+                    (38, Action.Reduce 134);
+                    (39, Action.Reduce 134);
+                    (40, Action.Reduce 134);
+                    (41, Action.Reduce 134);
                   ]
               )
               ~gotos:(
@@ -2934,11 +2934,11 @@ include struct
             (* 18 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:18L
+                  ~index:18
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 135L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 135 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -2949,46 +2949,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 135L);
-                    (3L, Action.Reduce 135L);
-                    (4L, Action.Reduce 135L);
-                    (5L, Action.Reduce 135L);
-                    (6L, Action.Reduce 135L);
-                    (7L, Action.Reduce 135L);
-                    (8L, Action.Reduce 135L);
-                    (9L, Action.Reduce 135L);
-                    (10L, Action.Reduce 135L);
-                    (11L, Action.Reduce 135L);
-                    (12L, Action.Reduce 135L);
-                    (13L, Action.Reduce 135L);
-                    (14L, Action.Reduce 135L);
-                    (15L, Action.Reduce 135L);
-                    (16L, Action.Reduce 135L);
-                    (17L, Action.Reduce 135L);
-                    (18L, Action.Reduce 135L);
-                    (19L, Action.Reduce 135L);
-                    (20L, Action.Reduce 135L);
-                    (21L, Action.Reduce 135L);
-                    (22L, Action.Reduce 135L);
-                    (23L, Action.Reduce 135L);
-                    (24L, Action.Reduce 135L);
-                    (25L, Action.Reduce 135L);
-                    (26L, Action.Reduce 135L);
-                    (27L, Action.Reduce 135L);
-                    (28L, Action.Reduce 135L);
-                    (29L, Action.Reduce 135L);
-                    (30L, Action.Reduce 135L);
-                    (31L, Action.Reduce 135L);
-                    (32L, Action.Reduce 135L);
-                    (33L, Action.Reduce 135L);
-                    (34L, Action.Reduce 135L);
-                    (35L, Action.Reduce 135L);
-                    (36L, Action.Reduce 135L);
-                    (37L, Action.Reduce 135L);
-                    (38L, Action.Reduce 135L);
-                    (39L, Action.Reduce 135L);
-                    (40L, Action.Reduce 135L);
-                    (41L, Action.Reduce 135L);
+                    (2, Action.Reduce 135);
+                    (3, Action.Reduce 135);
+                    (4, Action.Reduce 135);
+                    (5, Action.Reduce 135);
+                    (6, Action.Reduce 135);
+                    (7, Action.Reduce 135);
+                    (8, Action.Reduce 135);
+                    (9, Action.Reduce 135);
+                    (10, Action.Reduce 135);
+                    (11, Action.Reduce 135);
+                    (12, Action.Reduce 135);
+                    (13, Action.Reduce 135);
+                    (14, Action.Reduce 135);
+                    (15, Action.Reduce 135);
+                    (16, Action.Reduce 135);
+                    (17, Action.Reduce 135);
+                    (18, Action.Reduce 135);
+                    (19, Action.Reduce 135);
+                    (20, Action.Reduce 135);
+                    (21, Action.Reduce 135);
+                    (22, Action.Reduce 135);
+                    (23, Action.Reduce 135);
+                    (24, Action.Reduce 135);
+                    (25, Action.Reduce 135);
+                    (26, Action.Reduce 135);
+                    (27, Action.Reduce 135);
+                    (28, Action.Reduce 135);
+                    (29, Action.Reduce 135);
+                    (30, Action.Reduce 135);
+                    (31, Action.Reduce 135);
+                    (32, Action.Reduce 135);
+                    (33, Action.Reduce 135);
+                    (34, Action.Reduce 135);
+                    (35, Action.Reduce 135);
+                    (36, Action.Reduce 135);
+                    (37, Action.Reduce 135);
+                    (38, Action.Reduce 135);
+                    (39, Action.Reduce 135);
+                    (40, Action.Reduce 135);
+                    (41, Action.Reduce 135);
                   ]
               )
               ~gotos:(
@@ -2997,11 +2997,11 @@ include struct
             (* 19 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:19L
+                  ~index:19
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 136L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 136 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -3012,46 +3012,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 136L);
-                    (3L, Action.Reduce 136L);
-                    (4L, Action.Reduce 136L);
-                    (5L, Action.Reduce 136L);
-                    (6L, Action.Reduce 136L);
-                    (7L, Action.Reduce 136L);
-                    (8L, Action.Reduce 136L);
-                    (9L, Action.Reduce 136L);
-                    (10L, Action.Reduce 136L);
-                    (11L, Action.Reduce 136L);
-                    (12L, Action.Reduce 136L);
-                    (13L, Action.Reduce 136L);
-                    (14L, Action.Reduce 136L);
-                    (15L, Action.Reduce 136L);
-                    (16L, Action.Reduce 136L);
-                    (17L, Action.Reduce 136L);
-                    (18L, Action.Reduce 136L);
-                    (19L, Action.Reduce 136L);
-                    (20L, Action.Reduce 136L);
-                    (21L, Action.Reduce 136L);
-                    (22L, Action.Reduce 136L);
-                    (23L, Action.Reduce 136L);
-                    (24L, Action.Reduce 136L);
-                    (25L, Action.Reduce 136L);
-                    (26L, Action.Reduce 136L);
-                    (27L, Action.Reduce 136L);
-                    (28L, Action.Reduce 136L);
-                    (29L, Action.Reduce 136L);
-                    (30L, Action.Reduce 136L);
-                    (31L, Action.Reduce 136L);
-                    (32L, Action.Reduce 136L);
-                    (33L, Action.Reduce 136L);
-                    (34L, Action.Reduce 136L);
-                    (35L, Action.Reduce 136L);
-                    (36L, Action.Reduce 136L);
-                    (37L, Action.Reduce 136L);
-                    (38L, Action.Reduce 136L);
-                    (39L, Action.Reduce 136L);
-                    (40L, Action.Reduce 136L);
-                    (41L, Action.Reduce 136L);
+                    (2, Action.Reduce 136);
+                    (3, Action.Reduce 136);
+                    (4, Action.Reduce 136);
+                    (5, Action.Reduce 136);
+                    (6, Action.Reduce 136);
+                    (7, Action.Reduce 136);
+                    (8, Action.Reduce 136);
+                    (9, Action.Reduce 136);
+                    (10, Action.Reduce 136);
+                    (11, Action.Reduce 136);
+                    (12, Action.Reduce 136);
+                    (13, Action.Reduce 136);
+                    (14, Action.Reduce 136);
+                    (15, Action.Reduce 136);
+                    (16, Action.Reduce 136);
+                    (17, Action.Reduce 136);
+                    (18, Action.Reduce 136);
+                    (19, Action.Reduce 136);
+                    (20, Action.Reduce 136);
+                    (21, Action.Reduce 136);
+                    (22, Action.Reduce 136);
+                    (23, Action.Reduce 136);
+                    (24, Action.Reduce 136);
+                    (25, Action.Reduce 136);
+                    (26, Action.Reduce 136);
+                    (27, Action.Reduce 136);
+                    (28, Action.Reduce 136);
+                    (29, Action.Reduce 136);
+                    (30, Action.Reduce 136);
+                    (31, Action.Reduce 136);
+                    (32, Action.Reduce 136);
+                    (33, Action.Reduce 136);
+                    (34, Action.Reduce 136);
+                    (35, Action.Reduce 136);
+                    (36, Action.Reduce 136);
+                    (37, Action.Reduce 136);
+                    (38, Action.Reduce 136);
+                    (39, Action.Reduce 136);
+                    (40, Action.Reduce 136);
+                    (41, Action.Reduce 136);
                   ]
               )
               ~gotos:(
@@ -3060,11 +3060,11 @@ include struct
             (* 20 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:20L
+                  ~index:20
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 33L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 33 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -3075,46 +3075,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 33L);
-                    (3L, Action.Reduce 33L);
-                    (4L, Action.Reduce 33L);
-                    (5L, Action.Reduce 33L);
-                    (6L, Action.Reduce 33L);
-                    (7L, Action.Reduce 33L);
-                    (8L, Action.Reduce 33L);
-                    (9L, Action.Reduce 33L);
-                    (10L, Action.Reduce 33L);
-                    (11L, Action.Reduce 33L);
-                    (12L, Action.Reduce 33L);
-                    (13L, Action.Reduce 33L);
-                    (14L, Action.Reduce 33L);
-                    (15L, Action.Reduce 33L);
-                    (16L, Action.Reduce 33L);
-                    (17L, Action.Reduce 33L);
-                    (18L, Action.Reduce 33L);
-                    (19L, Action.Reduce 33L);
-                    (20L, Action.Reduce 33L);
-                    (21L, Action.Reduce 33L);
-                    (22L, Action.Reduce 33L);
-                    (23L, Action.Reduce 33L);
-                    (24L, Action.Reduce 33L);
-                    (25L, Action.Reduce 33L);
-                    (26L, Action.Reduce 33L);
-                    (27L, Action.Reduce 33L);
-                    (28L, Action.Reduce 33L);
-                    (29L, Action.Reduce 33L);
-                    (30L, Action.Reduce 33L);
-                    (31L, Action.Reduce 33L);
-                    (32L, Action.Reduce 33L);
-                    (33L, Action.Reduce 33L);
-                    (34L, Action.Reduce 33L);
-                    (35L, Action.Reduce 33L);
-                    (36L, Action.Reduce 33L);
-                    (37L, Action.Reduce 33L);
-                    (38L, Action.Reduce 33L);
-                    (39L, Action.Reduce 33L);
-                    (40L, Action.Reduce 33L);
-                    (41L, Action.Reduce 33L);
+                    (2, Action.Reduce 33);
+                    (3, Action.Reduce 33);
+                    (4, Action.Reduce 33);
+                    (5, Action.Reduce 33);
+                    (6, Action.Reduce 33);
+                    (7, Action.Reduce 33);
+                    (8, Action.Reduce 33);
+                    (9, Action.Reduce 33);
+                    (10, Action.Reduce 33);
+                    (11, Action.Reduce 33);
+                    (12, Action.Reduce 33);
+                    (13, Action.Reduce 33);
+                    (14, Action.Reduce 33);
+                    (15, Action.Reduce 33);
+                    (16, Action.Reduce 33);
+                    (17, Action.Reduce 33);
+                    (18, Action.Reduce 33);
+                    (19, Action.Reduce 33);
+                    (20, Action.Reduce 33);
+                    (21, Action.Reduce 33);
+                    (22, Action.Reduce 33);
+                    (23, Action.Reduce 33);
+                    (24, Action.Reduce 33);
+                    (25, Action.Reduce 33);
+                    (26, Action.Reduce 33);
+                    (27, Action.Reduce 33);
+                    (28, Action.Reduce 33);
+                    (29, Action.Reduce 33);
+                    (30, Action.Reduce 33);
+                    (31, Action.Reduce 33);
+                    (32, Action.Reduce 33);
+                    (33, Action.Reduce 33);
+                    (34, Action.Reduce 33);
+                    (35, Action.Reduce 33);
+                    (36, Action.Reduce 33);
+                    (37, Action.Reduce 33);
+                    (38, Action.Reduce 33);
+                    (39, Action.Reduce 33);
+                    (40, Action.Reduce 33);
+                    (41, Action.Reduce 33);
                   ]
               )
               ~gotos:(
@@ -3123,11 +3123,11 @@ include struct
             (* 21 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:21L
+                  ~index:21
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 137L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 137 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -3138,46 +3138,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 137L);
-                    (3L, Action.Reduce 137L);
-                    (4L, Action.Reduce 137L);
-                    (5L, Action.Reduce 137L);
-                    (6L, Action.Reduce 137L);
-                    (7L, Action.Reduce 137L);
-                    (8L, Action.Reduce 137L);
-                    (9L, Action.Reduce 137L);
-                    (10L, Action.Reduce 137L);
-                    (11L, Action.Reduce 137L);
-                    (12L, Action.Reduce 137L);
-                    (13L, Action.Reduce 137L);
-                    (14L, Action.Reduce 137L);
-                    (15L, Action.Reduce 137L);
-                    (16L, Action.Reduce 137L);
-                    (17L, Action.Reduce 137L);
-                    (18L, Action.Reduce 137L);
-                    (19L, Action.Reduce 137L);
-                    (20L, Action.Reduce 137L);
-                    (21L, Action.Reduce 137L);
-                    (22L, Action.Reduce 137L);
-                    (23L, Action.Reduce 137L);
-                    (24L, Action.Reduce 137L);
-                    (25L, Action.Reduce 137L);
-                    (26L, Action.Reduce 137L);
-                    (27L, Action.Reduce 137L);
-                    (28L, Action.Reduce 137L);
-                    (29L, Action.Reduce 137L);
-                    (30L, Action.Reduce 137L);
-                    (31L, Action.Reduce 137L);
-                    (32L, Action.Reduce 137L);
-                    (33L, Action.Reduce 137L);
-                    (34L, Action.Reduce 137L);
-                    (35L, Action.Reduce 137L);
-                    (36L, Action.Reduce 137L);
-                    (37L, Action.Reduce 137L);
-                    (38L, Action.Reduce 137L);
-                    (39L, Action.Reduce 137L);
-                    (40L, Action.Reduce 137L);
-                    (41L, Action.Reduce 137L);
+                    (2, Action.Reduce 137);
+                    (3, Action.Reduce 137);
+                    (4, Action.Reduce 137);
+                    (5, Action.Reduce 137);
+                    (6, Action.Reduce 137);
+                    (7, Action.Reduce 137);
+                    (8, Action.Reduce 137);
+                    (9, Action.Reduce 137);
+                    (10, Action.Reduce 137);
+                    (11, Action.Reduce 137);
+                    (12, Action.Reduce 137);
+                    (13, Action.Reduce 137);
+                    (14, Action.Reduce 137);
+                    (15, Action.Reduce 137);
+                    (16, Action.Reduce 137);
+                    (17, Action.Reduce 137);
+                    (18, Action.Reduce 137);
+                    (19, Action.Reduce 137);
+                    (20, Action.Reduce 137);
+                    (21, Action.Reduce 137);
+                    (22, Action.Reduce 137);
+                    (23, Action.Reduce 137);
+                    (24, Action.Reduce 137);
+                    (25, Action.Reduce 137);
+                    (26, Action.Reduce 137);
+                    (27, Action.Reduce 137);
+                    (28, Action.Reduce 137);
+                    (29, Action.Reduce 137);
+                    (30, Action.Reduce 137);
+                    (31, Action.Reduce 137);
+                    (32, Action.Reduce 137);
+                    (33, Action.Reduce 137);
+                    (34, Action.Reduce 137);
+                    (35, Action.Reduce 137);
+                    (36, Action.Reduce 137);
+                    (37, Action.Reduce 137);
+                    (38, Action.Reduce 137);
+                    (39, Action.Reduce 137);
+                    (40, Action.Reduce 137);
+                    (41, Action.Reduce 137);
                   ]
               )
               ~gotos:(
@@ -3186,11 +3186,11 @@ include struct
             (* 22 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:22L
+                  ~index:22
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 138L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 138 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -3201,46 +3201,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 138L);
-                    (3L, Action.Reduce 138L);
-                    (4L, Action.Reduce 138L);
-                    (5L, Action.Reduce 138L);
-                    (6L, Action.Reduce 138L);
-                    (7L, Action.Reduce 138L);
-                    (8L, Action.Reduce 138L);
-                    (9L, Action.Reduce 138L);
-                    (10L, Action.Reduce 138L);
-                    (11L, Action.Reduce 138L);
-                    (12L, Action.Reduce 138L);
-                    (13L, Action.Reduce 138L);
-                    (14L, Action.Reduce 138L);
-                    (15L, Action.Reduce 138L);
-                    (16L, Action.Reduce 138L);
-                    (17L, Action.Reduce 138L);
-                    (18L, Action.Reduce 138L);
-                    (19L, Action.Reduce 138L);
-                    (20L, Action.Reduce 138L);
-                    (21L, Action.Reduce 138L);
-                    (22L, Action.Reduce 138L);
-                    (23L, Action.Reduce 138L);
-                    (24L, Action.Reduce 138L);
-                    (25L, Action.Reduce 138L);
-                    (26L, Action.Reduce 138L);
-                    (27L, Action.Reduce 138L);
-                    (28L, Action.Reduce 138L);
-                    (29L, Action.Reduce 138L);
-                    (30L, Action.Reduce 138L);
-                    (31L, Action.Reduce 138L);
-                    (32L, Action.Reduce 138L);
-                    (33L, Action.Reduce 138L);
-                    (34L, Action.Reduce 138L);
-                    (35L, Action.Reduce 138L);
-                    (36L, Action.Reduce 138L);
-                    (37L, Action.Reduce 138L);
-                    (38L, Action.Reduce 138L);
-                    (39L, Action.Reduce 138L);
-                    (40L, Action.Reduce 138L);
-                    (41L, Action.Reduce 138L);
+                    (2, Action.Reduce 138);
+                    (3, Action.Reduce 138);
+                    (4, Action.Reduce 138);
+                    (5, Action.Reduce 138);
+                    (6, Action.Reduce 138);
+                    (7, Action.Reduce 138);
+                    (8, Action.Reduce 138);
+                    (9, Action.Reduce 138);
+                    (10, Action.Reduce 138);
+                    (11, Action.Reduce 138);
+                    (12, Action.Reduce 138);
+                    (13, Action.Reduce 138);
+                    (14, Action.Reduce 138);
+                    (15, Action.Reduce 138);
+                    (16, Action.Reduce 138);
+                    (17, Action.Reduce 138);
+                    (18, Action.Reduce 138);
+                    (19, Action.Reduce 138);
+                    (20, Action.Reduce 138);
+                    (21, Action.Reduce 138);
+                    (22, Action.Reduce 138);
+                    (23, Action.Reduce 138);
+                    (24, Action.Reduce 138);
+                    (25, Action.Reduce 138);
+                    (26, Action.Reduce 138);
+                    (27, Action.Reduce 138);
+                    (28, Action.Reduce 138);
+                    (29, Action.Reduce 138);
+                    (30, Action.Reduce 138);
+                    (31, Action.Reduce 138);
+                    (32, Action.Reduce 138);
+                    (33, Action.Reduce 138);
+                    (34, Action.Reduce 138);
+                    (35, Action.Reduce 138);
+                    (36, Action.Reduce 138);
+                    (37, Action.Reduce 138);
+                    (38, Action.Reduce 138);
+                    (39, Action.Reduce 138);
+                    (40, Action.Reduce 138);
+                    (41, Action.Reduce 138);
                   ]
               )
               ~gotos:(
@@ -3249,11 +3249,11 @@ include struct
             (* 23 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:23L
+                  ~index:23
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 139L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 139 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -3264,46 +3264,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 139L);
-                    (3L, Action.Reduce 139L);
-                    (4L, Action.Reduce 139L);
-                    (5L, Action.Reduce 139L);
-                    (6L, Action.Reduce 139L);
-                    (7L, Action.Reduce 139L);
-                    (8L, Action.Reduce 139L);
-                    (9L, Action.Reduce 139L);
-                    (10L, Action.Reduce 139L);
-                    (11L, Action.Reduce 139L);
-                    (12L, Action.Reduce 139L);
-                    (13L, Action.Reduce 139L);
-                    (14L, Action.Reduce 139L);
-                    (15L, Action.Reduce 139L);
-                    (16L, Action.Reduce 139L);
-                    (17L, Action.Reduce 139L);
-                    (18L, Action.Reduce 139L);
-                    (19L, Action.Reduce 139L);
-                    (20L, Action.Reduce 139L);
-                    (21L, Action.Reduce 139L);
-                    (22L, Action.Reduce 139L);
-                    (23L, Action.Reduce 139L);
-                    (24L, Action.Reduce 139L);
-                    (25L, Action.Reduce 139L);
-                    (26L, Action.Reduce 139L);
-                    (27L, Action.Reduce 139L);
-                    (28L, Action.Reduce 139L);
-                    (29L, Action.Reduce 139L);
-                    (30L, Action.Reduce 139L);
-                    (31L, Action.Reduce 139L);
-                    (32L, Action.Reduce 139L);
-                    (33L, Action.Reduce 139L);
-                    (34L, Action.Reduce 139L);
-                    (35L, Action.Reduce 139L);
-                    (36L, Action.Reduce 139L);
-                    (37L, Action.Reduce 139L);
-                    (38L, Action.Reduce 139L);
-                    (39L, Action.Reduce 139L);
-                    (40L, Action.Reduce 139L);
-                    (41L, Action.Reduce 139L);
+                    (2, Action.Reduce 139);
+                    (3, Action.Reduce 139);
+                    (4, Action.Reduce 139);
+                    (5, Action.Reduce 139);
+                    (6, Action.Reduce 139);
+                    (7, Action.Reduce 139);
+                    (8, Action.Reduce 139);
+                    (9, Action.Reduce 139);
+                    (10, Action.Reduce 139);
+                    (11, Action.Reduce 139);
+                    (12, Action.Reduce 139);
+                    (13, Action.Reduce 139);
+                    (14, Action.Reduce 139);
+                    (15, Action.Reduce 139);
+                    (16, Action.Reduce 139);
+                    (17, Action.Reduce 139);
+                    (18, Action.Reduce 139);
+                    (19, Action.Reduce 139);
+                    (20, Action.Reduce 139);
+                    (21, Action.Reduce 139);
+                    (22, Action.Reduce 139);
+                    (23, Action.Reduce 139);
+                    (24, Action.Reduce 139);
+                    (25, Action.Reduce 139);
+                    (26, Action.Reduce 139);
+                    (27, Action.Reduce 139);
+                    (28, Action.Reduce 139);
+                    (29, Action.Reduce 139);
+                    (30, Action.Reduce 139);
+                    (31, Action.Reduce 139);
+                    (32, Action.Reduce 139);
+                    (33, Action.Reduce 139);
+                    (34, Action.Reduce 139);
+                    (35, Action.Reduce 139);
+                    (36, Action.Reduce 139);
+                    (37, Action.Reduce 139);
+                    (38, Action.Reduce 139);
+                    (39, Action.Reduce 139);
+                    (40, Action.Reduce 139);
+                    (41, Action.Reduce 139);
                   ]
               )
               ~gotos:(
@@ -3312,11 +3312,11 @@ include struct
             (* 24 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:24L
+                  ~index:24
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 32L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 32 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -3327,46 +3327,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 32L);
-                    (3L, Action.Reduce 32L);
-                    (4L, Action.Reduce 32L);
-                    (5L, Action.Reduce 32L);
-                    (6L, Action.Reduce 32L);
-                    (7L, Action.Reduce 32L);
-                    (8L, Action.Reduce 32L);
-                    (9L, Action.Reduce 32L);
-                    (10L, Action.Reduce 32L);
-                    (11L, Action.Reduce 32L);
-                    (12L, Action.Reduce 32L);
-                    (13L, Action.Reduce 32L);
-                    (14L, Action.Reduce 32L);
-                    (15L, Action.Reduce 32L);
-                    (16L, Action.Reduce 32L);
-                    (17L, Action.Reduce 32L);
-                    (18L, Action.Reduce 32L);
-                    (19L, Action.Reduce 32L);
-                    (20L, Action.Reduce 32L);
-                    (21L, Action.Reduce 32L);
-                    (22L, Action.Reduce 32L);
-                    (23L, Action.Reduce 32L);
-                    (24L, Action.Reduce 32L);
-                    (25L, Action.Reduce 32L);
-                    (26L, Action.Reduce 32L);
-                    (27L, Action.Reduce 32L);
-                    (28L, Action.Reduce 32L);
-                    (29L, Action.Reduce 32L);
-                    (30L, Action.Reduce 32L);
-                    (31L, Action.Reduce 32L);
-                    (32L, Action.Reduce 32L);
-                    (33L, Action.Reduce 32L);
-                    (34L, Action.Reduce 32L);
-                    (35L, Action.Reduce 32L);
-                    (36L, Action.Reduce 32L);
-                    (37L, Action.Reduce 32L);
-                    (38L, Action.Reduce 32L);
-                    (39L, Action.Reduce 32L);
-                    (40L, Action.Reduce 32L);
-                    (41L, Action.Reduce 32L);
+                    (2, Action.Reduce 32);
+                    (3, Action.Reduce 32);
+                    (4, Action.Reduce 32);
+                    (5, Action.Reduce 32);
+                    (6, Action.Reduce 32);
+                    (7, Action.Reduce 32);
+                    (8, Action.Reduce 32);
+                    (9, Action.Reduce 32);
+                    (10, Action.Reduce 32);
+                    (11, Action.Reduce 32);
+                    (12, Action.Reduce 32);
+                    (13, Action.Reduce 32);
+                    (14, Action.Reduce 32);
+                    (15, Action.Reduce 32);
+                    (16, Action.Reduce 32);
+                    (17, Action.Reduce 32);
+                    (18, Action.Reduce 32);
+                    (19, Action.Reduce 32);
+                    (20, Action.Reduce 32);
+                    (21, Action.Reduce 32);
+                    (22, Action.Reduce 32);
+                    (23, Action.Reduce 32);
+                    (24, Action.Reduce 32);
+                    (25, Action.Reduce 32);
+                    (26, Action.Reduce 32);
+                    (27, Action.Reduce 32);
+                    (28, Action.Reduce 32);
+                    (29, Action.Reduce 32);
+                    (30, Action.Reduce 32);
+                    (31, Action.Reduce 32);
+                    (32, Action.Reduce 32);
+                    (33, Action.Reduce 32);
+                    (34, Action.Reduce 32);
+                    (35, Action.Reduce 32);
+                    (36, Action.Reduce 32);
+                    (37, Action.Reduce 32);
+                    (38, Action.Reduce 32);
+                    (39, Action.Reduce 32);
+                    (40, Action.Reduce 32);
+                    (41, Action.Reduce 32);
                   ]
               )
               ~gotos:(
@@ -3375,11 +3375,11 @@ include struct
             (* 25 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:25L
+                  ~index:25
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 132L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 132 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -3390,46 +3390,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 132L);
-                    (3L, Action.Reduce 132L);
-                    (4L, Action.Reduce 132L);
-                    (5L, Action.Reduce 132L);
-                    (6L, Action.Reduce 132L);
-                    (7L, Action.Reduce 132L);
-                    (8L, Action.Reduce 132L);
-                    (9L, Action.Reduce 132L);
-                    (10L, Action.Reduce 132L);
-                    (11L, Action.Reduce 132L);
-                    (12L, Action.Reduce 132L);
-                    (13L, Action.Reduce 132L);
-                    (14L, Action.Reduce 132L);
-                    (15L, Action.Reduce 132L);
-                    (16L, Action.Reduce 132L);
-                    (17L, Action.Reduce 132L);
-                    (18L, Action.Reduce 132L);
-                    (19L, Action.Reduce 132L);
-                    (20L, Action.Reduce 132L);
-                    (21L, Action.Reduce 132L);
-                    (22L, Action.Reduce 132L);
-                    (23L, Action.Reduce 132L);
-                    (24L, Action.Reduce 132L);
-                    (25L, Action.Reduce 132L);
-                    (26L, Action.Reduce 132L);
-                    (27L, Action.Reduce 132L);
-                    (28L, Action.Reduce 132L);
-                    (29L, Action.Reduce 132L);
-                    (30L, Action.Reduce 132L);
-                    (31L, Action.Reduce 132L);
-                    (32L, Action.Reduce 132L);
-                    (33L, Action.Reduce 132L);
-                    (34L, Action.Reduce 132L);
-                    (35L, Action.Reduce 132L);
-                    (36L, Action.Reduce 132L);
-                    (37L, Action.Reduce 132L);
-                    (38L, Action.Reduce 132L);
-                    (39L, Action.Reduce 132L);
-                    (40L, Action.Reduce 132L);
-                    (41L, Action.Reduce 132L);
+                    (2, Action.Reduce 132);
+                    (3, Action.Reduce 132);
+                    (4, Action.Reduce 132);
+                    (5, Action.Reduce 132);
+                    (6, Action.Reduce 132);
+                    (7, Action.Reduce 132);
+                    (8, Action.Reduce 132);
+                    (9, Action.Reduce 132);
+                    (10, Action.Reduce 132);
+                    (11, Action.Reduce 132);
+                    (12, Action.Reduce 132);
+                    (13, Action.Reduce 132);
+                    (14, Action.Reduce 132);
+                    (15, Action.Reduce 132);
+                    (16, Action.Reduce 132);
+                    (17, Action.Reduce 132);
+                    (18, Action.Reduce 132);
+                    (19, Action.Reduce 132);
+                    (20, Action.Reduce 132);
+                    (21, Action.Reduce 132);
+                    (22, Action.Reduce 132);
+                    (23, Action.Reduce 132);
+                    (24, Action.Reduce 132);
+                    (25, Action.Reduce 132);
+                    (26, Action.Reduce 132);
+                    (27, Action.Reduce 132);
+                    (28, Action.Reduce 132);
+                    (29, Action.Reduce 132);
+                    (30, Action.Reduce 132);
+                    (31, Action.Reduce 132);
+                    (32, Action.Reduce 132);
+                    (33, Action.Reduce 132);
+                    (34, Action.Reduce 132);
+                    (35, Action.Reduce 132);
+                    (36, Action.Reduce 132);
+                    (37, Action.Reduce 132);
+                    (38, Action.Reduce 132);
+                    (39, Action.Reduce 132);
+                    (40, Action.Reduce 132);
+                    (41, Action.Reduce 132);
                   ]
               )
               ~gotos:(
@@ -3438,11 +3438,11 @@ include struct
             (* 26 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:26L
+                  ~index:26
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 31L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 31 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -3453,46 +3453,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 31L);
-                    (3L, Action.Reduce 31L);
-                    (4L, Action.Reduce 31L);
-                    (5L, Action.Reduce 31L);
-                    (6L, Action.Reduce 31L);
-                    (7L, Action.Reduce 31L);
-                    (8L, Action.Reduce 31L);
-                    (9L, Action.Reduce 31L);
-                    (10L, Action.Reduce 31L);
-                    (11L, Action.Reduce 31L);
-                    (12L, Action.Reduce 31L);
-                    (13L, Action.Reduce 31L);
-                    (14L, Action.Reduce 31L);
-                    (15L, Action.Reduce 31L);
-                    (16L, Action.Reduce 31L);
-                    (17L, Action.Reduce 31L);
-                    (18L, Action.Reduce 31L);
-                    (19L, Action.Reduce 31L);
-                    (20L, Action.Reduce 31L);
-                    (21L, Action.Reduce 31L);
-                    (22L, Action.Reduce 31L);
-                    (23L, Action.Reduce 31L);
-                    (24L, Action.Reduce 31L);
-                    (25L, Action.Reduce 31L);
-                    (26L, Action.Reduce 31L);
-                    (27L, Action.Reduce 31L);
-                    (28L, Action.Reduce 31L);
-                    (29L, Action.Reduce 31L);
-                    (30L, Action.Reduce 31L);
-                    (31L, Action.Reduce 31L);
-                    (32L, Action.Reduce 31L);
-                    (33L, Action.Reduce 31L);
-                    (34L, Action.Reduce 31L);
-                    (35L, Action.Reduce 31L);
-                    (36L, Action.Reduce 31L);
-                    (37L, Action.Reduce 31L);
-                    (38L, Action.Reduce 31L);
-                    (39L, Action.Reduce 31L);
-                    (40L, Action.Reduce 31L);
-                    (41L, Action.Reduce 31L);
+                    (2, Action.Reduce 31);
+                    (3, Action.Reduce 31);
+                    (4, Action.Reduce 31);
+                    (5, Action.Reduce 31);
+                    (6, Action.Reduce 31);
+                    (7, Action.Reduce 31);
+                    (8, Action.Reduce 31);
+                    (9, Action.Reduce 31);
+                    (10, Action.Reduce 31);
+                    (11, Action.Reduce 31);
+                    (12, Action.Reduce 31);
+                    (13, Action.Reduce 31);
+                    (14, Action.Reduce 31);
+                    (15, Action.Reduce 31);
+                    (16, Action.Reduce 31);
+                    (17, Action.Reduce 31);
+                    (18, Action.Reduce 31);
+                    (19, Action.Reduce 31);
+                    (20, Action.Reduce 31);
+                    (21, Action.Reduce 31);
+                    (22, Action.Reduce 31);
+                    (23, Action.Reduce 31);
+                    (24, Action.Reduce 31);
+                    (25, Action.Reduce 31);
+                    (26, Action.Reduce 31);
+                    (27, Action.Reduce 31);
+                    (28, Action.Reduce 31);
+                    (29, Action.Reduce 31);
+                    (30, Action.Reduce 31);
+                    (31, Action.Reduce 31);
+                    (32, Action.Reduce 31);
+                    (33, Action.Reduce 31);
+                    (34, Action.Reduce 31);
+                    (35, Action.Reduce 31);
+                    (36, Action.Reduce 31);
+                    (37, Action.Reduce 31);
+                    (38, Action.Reduce 31);
+                    (39, Action.Reduce 31);
+                    (40, Action.Reduce 31);
+                    (41, Action.Reduce 31);
                   ]
               )
               ~gotos:(
@@ -3501,11 +3501,11 @@ include struct
             (* 27 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:27L
+                  ~index:27
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 140L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 140 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -3516,46 +3516,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 140L);
-                    (3L, Action.Reduce 140L);
-                    (4L, Action.Reduce 140L);
-                    (5L, Action.Reduce 140L);
-                    (6L, Action.Reduce 140L);
-                    (7L, Action.Reduce 140L);
-                    (8L, Action.Reduce 140L);
-                    (9L, Action.Reduce 140L);
-                    (10L, Action.Reduce 140L);
-                    (11L, Action.Reduce 140L);
-                    (12L, Action.Reduce 140L);
-                    (13L, Action.Reduce 140L);
-                    (14L, Action.Reduce 140L);
-                    (15L, Action.Reduce 140L);
-                    (16L, Action.Reduce 140L);
-                    (17L, Action.Reduce 140L);
-                    (18L, Action.Reduce 140L);
-                    (19L, Action.Reduce 140L);
-                    (20L, Action.Reduce 140L);
-                    (21L, Action.Reduce 140L);
-                    (22L, Action.Reduce 140L);
-                    (23L, Action.Reduce 140L);
-                    (24L, Action.Reduce 140L);
-                    (25L, Action.Reduce 140L);
-                    (26L, Action.Reduce 140L);
-                    (27L, Action.Reduce 140L);
-                    (28L, Action.Reduce 140L);
-                    (29L, Action.Reduce 140L);
-                    (30L, Action.Reduce 140L);
-                    (31L, Action.Reduce 140L);
-                    (32L, Action.Reduce 140L);
-                    (33L, Action.Reduce 140L);
-                    (34L, Action.Reduce 140L);
-                    (35L, Action.Reduce 140L);
-                    (36L, Action.Reduce 140L);
-                    (37L, Action.Reduce 140L);
-                    (38L, Action.Reduce 140L);
-                    (39L, Action.Reduce 140L);
-                    (40L, Action.Reduce 140L);
-                    (41L, Action.Reduce 140L);
+                    (2, Action.Reduce 140);
+                    (3, Action.Reduce 140);
+                    (4, Action.Reduce 140);
+                    (5, Action.Reduce 140);
+                    (6, Action.Reduce 140);
+                    (7, Action.Reduce 140);
+                    (8, Action.Reduce 140);
+                    (9, Action.Reduce 140);
+                    (10, Action.Reduce 140);
+                    (11, Action.Reduce 140);
+                    (12, Action.Reduce 140);
+                    (13, Action.Reduce 140);
+                    (14, Action.Reduce 140);
+                    (15, Action.Reduce 140);
+                    (16, Action.Reduce 140);
+                    (17, Action.Reduce 140);
+                    (18, Action.Reduce 140);
+                    (19, Action.Reduce 140);
+                    (20, Action.Reduce 140);
+                    (21, Action.Reduce 140);
+                    (22, Action.Reduce 140);
+                    (23, Action.Reduce 140);
+                    (24, Action.Reduce 140);
+                    (25, Action.Reduce 140);
+                    (26, Action.Reduce 140);
+                    (27, Action.Reduce 140);
+                    (28, Action.Reduce 140);
+                    (29, Action.Reduce 140);
+                    (30, Action.Reduce 140);
+                    (31, Action.Reduce 140);
+                    (32, Action.Reduce 140);
+                    (33, Action.Reduce 140);
+                    (34, Action.Reduce 140);
+                    (35, Action.Reduce 140);
+                    (36, Action.Reduce 140);
+                    (37, Action.Reduce 140);
+                    (38, Action.Reduce 140);
+                    (39, Action.Reduce 140);
+                    (40, Action.Reduce 140);
+                    (41, Action.Reduce 140);
                   ]
               )
               ~gotos:(
@@ -3564,11 +3564,11 @@ include struct
             (* 28 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:28L
+                  ~index:28
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 141L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 141 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -3579,46 +3579,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 141L);
-                    (3L, Action.Reduce 141L);
-                    (4L, Action.Reduce 141L);
-                    (5L, Action.Reduce 141L);
-                    (6L, Action.Reduce 141L);
-                    (7L, Action.Reduce 141L);
-                    (8L, Action.Reduce 141L);
-                    (9L, Action.Reduce 141L);
-                    (10L, Action.Reduce 141L);
-                    (11L, Action.Reduce 141L);
-                    (12L, Action.Reduce 141L);
-                    (13L, Action.Reduce 141L);
-                    (14L, Action.Reduce 141L);
-                    (15L, Action.Reduce 141L);
-                    (16L, Action.Reduce 141L);
-                    (17L, Action.Reduce 141L);
-                    (18L, Action.Reduce 141L);
-                    (19L, Action.Reduce 141L);
-                    (20L, Action.Reduce 141L);
-                    (21L, Action.Reduce 141L);
-                    (22L, Action.Reduce 141L);
-                    (23L, Action.Reduce 141L);
-                    (24L, Action.Reduce 141L);
-                    (25L, Action.Reduce 141L);
-                    (26L, Action.Reduce 141L);
-                    (27L, Action.Reduce 141L);
-                    (28L, Action.Reduce 141L);
-                    (29L, Action.Reduce 141L);
-                    (30L, Action.Reduce 141L);
-                    (31L, Action.Reduce 141L);
-                    (32L, Action.Reduce 141L);
-                    (33L, Action.Reduce 141L);
-                    (34L, Action.Reduce 141L);
-                    (35L, Action.Reduce 141L);
-                    (36L, Action.Reduce 141L);
-                    (37L, Action.Reduce 141L);
-                    (38L, Action.Reduce 141L);
-                    (39L, Action.Reduce 141L);
-                    (40L, Action.Reduce 141L);
-                    (41L, Action.Reduce 141L);
+                    (2, Action.Reduce 141);
+                    (3, Action.Reduce 141);
+                    (4, Action.Reduce 141);
+                    (5, Action.Reduce 141);
+                    (6, Action.Reduce 141);
+                    (7, Action.Reduce 141);
+                    (8, Action.Reduce 141);
+                    (9, Action.Reduce 141);
+                    (10, Action.Reduce 141);
+                    (11, Action.Reduce 141);
+                    (12, Action.Reduce 141);
+                    (13, Action.Reduce 141);
+                    (14, Action.Reduce 141);
+                    (15, Action.Reduce 141);
+                    (16, Action.Reduce 141);
+                    (17, Action.Reduce 141);
+                    (18, Action.Reduce 141);
+                    (19, Action.Reduce 141);
+                    (20, Action.Reduce 141);
+                    (21, Action.Reduce 141);
+                    (22, Action.Reduce 141);
+                    (23, Action.Reduce 141);
+                    (24, Action.Reduce 141);
+                    (25, Action.Reduce 141);
+                    (26, Action.Reduce 141);
+                    (27, Action.Reduce 141);
+                    (28, Action.Reduce 141);
+                    (29, Action.Reduce 141);
+                    (30, Action.Reduce 141);
+                    (31, Action.Reduce 141);
+                    (32, Action.Reduce 141);
+                    (33, Action.Reduce 141);
+                    (34, Action.Reduce 141);
+                    (35, Action.Reduce 141);
+                    (36, Action.Reduce 141);
+                    (37, Action.Reduce 141);
+                    (38, Action.Reduce 141);
+                    (39, Action.Reduce 141);
+                    (40, Action.Reduce 141);
+                    (41, Action.Reduce 141);
                   ]
               )
               ~gotos:(
@@ -3627,11 +3627,11 @@ include struct
             (* 29 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:29L
+                  ~index:29
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 142L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 142 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -3642,46 +3642,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 142L);
-                    (3L, Action.Reduce 142L);
-                    (4L, Action.Reduce 142L);
-                    (5L, Action.Reduce 142L);
-                    (6L, Action.Reduce 142L);
-                    (7L, Action.Reduce 142L);
-                    (8L, Action.Reduce 142L);
-                    (9L, Action.Reduce 142L);
-                    (10L, Action.Reduce 142L);
-                    (11L, Action.Reduce 142L);
-                    (12L, Action.Reduce 142L);
-                    (13L, Action.Reduce 142L);
-                    (14L, Action.Reduce 142L);
-                    (15L, Action.Reduce 142L);
-                    (16L, Action.Reduce 142L);
-                    (17L, Action.Reduce 142L);
-                    (18L, Action.Reduce 142L);
-                    (19L, Action.Reduce 142L);
-                    (20L, Action.Reduce 142L);
-                    (21L, Action.Reduce 142L);
-                    (22L, Action.Reduce 142L);
-                    (23L, Action.Reduce 142L);
-                    (24L, Action.Reduce 142L);
-                    (25L, Action.Reduce 142L);
-                    (26L, Action.Reduce 142L);
-                    (27L, Action.Reduce 142L);
-                    (28L, Action.Reduce 142L);
-                    (29L, Action.Reduce 142L);
-                    (30L, Action.Reduce 142L);
-                    (31L, Action.Reduce 142L);
-                    (32L, Action.Reduce 142L);
-                    (33L, Action.Reduce 142L);
-                    (34L, Action.Reduce 142L);
-                    (35L, Action.Reduce 142L);
-                    (36L, Action.Reduce 142L);
-                    (37L, Action.Reduce 142L);
-                    (38L, Action.Reduce 142L);
-                    (39L, Action.Reduce 142L);
-                    (40L, Action.Reduce 142L);
-                    (41L, Action.Reduce 142L);
+                    (2, Action.Reduce 142);
+                    (3, Action.Reduce 142);
+                    (4, Action.Reduce 142);
+                    (5, Action.Reduce 142);
+                    (6, Action.Reduce 142);
+                    (7, Action.Reduce 142);
+                    (8, Action.Reduce 142);
+                    (9, Action.Reduce 142);
+                    (10, Action.Reduce 142);
+                    (11, Action.Reduce 142);
+                    (12, Action.Reduce 142);
+                    (13, Action.Reduce 142);
+                    (14, Action.Reduce 142);
+                    (15, Action.Reduce 142);
+                    (16, Action.Reduce 142);
+                    (17, Action.Reduce 142);
+                    (18, Action.Reduce 142);
+                    (19, Action.Reduce 142);
+                    (20, Action.Reduce 142);
+                    (21, Action.Reduce 142);
+                    (22, Action.Reduce 142);
+                    (23, Action.Reduce 142);
+                    (24, Action.Reduce 142);
+                    (25, Action.Reduce 142);
+                    (26, Action.Reduce 142);
+                    (27, Action.Reduce 142);
+                    (28, Action.Reduce 142);
+                    (29, Action.Reduce 142);
+                    (30, Action.Reduce 142);
+                    (31, Action.Reduce 142);
+                    (32, Action.Reduce 142);
+                    (33, Action.Reduce 142);
+                    (34, Action.Reduce 142);
+                    (35, Action.Reduce 142);
+                    (36, Action.Reduce 142);
+                    (37, Action.Reduce 142);
+                    (38, Action.Reduce 142);
+                    (39, Action.Reduce 142);
+                    (40, Action.Reduce 142);
+                    (41, Action.Reduce 142);
                   ]
               )
               ~gotos:(
@@ -3690,11 +3690,11 @@ include struct
             (* 30 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:30L
+                  ~index:30
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 143L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 143 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -3705,46 +3705,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 143L);
-                    (3L, Action.Reduce 143L);
-                    (4L, Action.Reduce 143L);
-                    (5L, Action.Reduce 143L);
-                    (6L, Action.Reduce 143L);
-                    (7L, Action.Reduce 143L);
-                    (8L, Action.Reduce 143L);
-                    (9L, Action.Reduce 143L);
-                    (10L, Action.Reduce 143L);
-                    (11L, Action.Reduce 143L);
-                    (12L, Action.Reduce 143L);
-                    (13L, Action.Reduce 143L);
-                    (14L, Action.Reduce 143L);
-                    (15L, Action.Reduce 143L);
-                    (16L, Action.Reduce 143L);
-                    (17L, Action.Reduce 143L);
-                    (18L, Action.Reduce 143L);
-                    (19L, Action.Reduce 143L);
-                    (20L, Action.Reduce 143L);
-                    (21L, Action.Reduce 143L);
-                    (22L, Action.Reduce 143L);
-                    (23L, Action.Reduce 143L);
-                    (24L, Action.Reduce 143L);
-                    (25L, Action.Reduce 143L);
-                    (26L, Action.Reduce 143L);
-                    (27L, Action.Reduce 143L);
-                    (28L, Action.Reduce 143L);
-                    (29L, Action.Reduce 143L);
-                    (30L, Action.Reduce 143L);
-                    (31L, Action.Reduce 143L);
-                    (32L, Action.Reduce 143L);
-                    (33L, Action.Reduce 143L);
-                    (34L, Action.Reduce 143L);
-                    (35L, Action.Reduce 143L);
-                    (36L, Action.Reduce 143L);
-                    (37L, Action.Reduce 143L);
-                    (38L, Action.Reduce 143L);
-                    (39L, Action.Reduce 143L);
-                    (40L, Action.Reduce 143L);
-                    (41L, Action.Reduce 143L);
+                    (2, Action.Reduce 143);
+                    (3, Action.Reduce 143);
+                    (4, Action.Reduce 143);
+                    (5, Action.Reduce 143);
+                    (6, Action.Reduce 143);
+                    (7, Action.Reduce 143);
+                    (8, Action.Reduce 143);
+                    (9, Action.Reduce 143);
+                    (10, Action.Reduce 143);
+                    (11, Action.Reduce 143);
+                    (12, Action.Reduce 143);
+                    (13, Action.Reduce 143);
+                    (14, Action.Reduce 143);
+                    (15, Action.Reduce 143);
+                    (16, Action.Reduce 143);
+                    (17, Action.Reduce 143);
+                    (18, Action.Reduce 143);
+                    (19, Action.Reduce 143);
+                    (20, Action.Reduce 143);
+                    (21, Action.Reduce 143);
+                    (22, Action.Reduce 143);
+                    (23, Action.Reduce 143);
+                    (24, Action.Reduce 143);
+                    (25, Action.Reduce 143);
+                    (26, Action.Reduce 143);
+                    (27, Action.Reduce 143);
+                    (28, Action.Reduce 143);
+                    (29, Action.Reduce 143);
+                    (30, Action.Reduce 143);
+                    (31, Action.Reduce 143);
+                    (32, Action.Reduce 143);
+                    (33, Action.Reduce 143);
+                    (34, Action.Reduce 143);
+                    (35, Action.Reduce 143);
+                    (36, Action.Reduce 143);
+                    (37, Action.Reduce 143);
+                    (38, Action.Reduce 143);
+                    (39, Action.Reduce 143);
+                    (40, Action.Reduce 143);
+                    (41, Action.Reduce 143);
                   ]
               )
               ~gotos:(
@@ -3753,11 +3753,11 @@ include struct
             (* 31 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:31L
+                  ~index:31
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 144L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 144 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -3768,46 +3768,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 144L);
-                    (3L, Action.Reduce 144L);
-                    (4L, Action.Reduce 144L);
-                    (5L, Action.Reduce 144L);
-                    (6L, Action.Reduce 144L);
-                    (7L, Action.Reduce 144L);
-                    (8L, Action.Reduce 144L);
-                    (9L, Action.Reduce 144L);
-                    (10L, Action.Reduce 144L);
-                    (11L, Action.Reduce 144L);
-                    (12L, Action.Reduce 144L);
-                    (13L, Action.Reduce 144L);
-                    (14L, Action.Reduce 144L);
-                    (15L, Action.Reduce 144L);
-                    (16L, Action.Reduce 144L);
-                    (17L, Action.Reduce 144L);
-                    (18L, Action.Reduce 144L);
-                    (19L, Action.Reduce 144L);
-                    (20L, Action.Reduce 144L);
-                    (21L, Action.Reduce 144L);
-                    (22L, Action.Reduce 144L);
-                    (23L, Action.Reduce 144L);
-                    (24L, Action.Reduce 144L);
-                    (25L, Action.Reduce 144L);
-                    (26L, Action.Reduce 144L);
-                    (27L, Action.Reduce 144L);
-                    (28L, Action.Reduce 144L);
-                    (29L, Action.Reduce 144L);
-                    (30L, Action.Reduce 144L);
-                    (31L, Action.Reduce 144L);
-                    (32L, Action.Reduce 144L);
-                    (33L, Action.Reduce 144L);
-                    (34L, Action.Reduce 144L);
-                    (35L, Action.Reduce 144L);
-                    (36L, Action.Reduce 144L);
-                    (37L, Action.Reduce 144L);
-                    (38L, Action.Reduce 144L);
-                    (39L, Action.Reduce 144L);
-                    (40L, Action.Reduce 144L);
-                    (41L, Action.Reduce 144L);
+                    (2, Action.Reduce 144);
+                    (3, Action.Reduce 144);
+                    (4, Action.Reduce 144);
+                    (5, Action.Reduce 144);
+                    (6, Action.Reduce 144);
+                    (7, Action.Reduce 144);
+                    (8, Action.Reduce 144);
+                    (9, Action.Reduce 144);
+                    (10, Action.Reduce 144);
+                    (11, Action.Reduce 144);
+                    (12, Action.Reduce 144);
+                    (13, Action.Reduce 144);
+                    (14, Action.Reduce 144);
+                    (15, Action.Reduce 144);
+                    (16, Action.Reduce 144);
+                    (17, Action.Reduce 144);
+                    (18, Action.Reduce 144);
+                    (19, Action.Reduce 144);
+                    (20, Action.Reduce 144);
+                    (21, Action.Reduce 144);
+                    (22, Action.Reduce 144);
+                    (23, Action.Reduce 144);
+                    (24, Action.Reduce 144);
+                    (25, Action.Reduce 144);
+                    (26, Action.Reduce 144);
+                    (27, Action.Reduce 144);
+                    (28, Action.Reduce 144);
+                    (29, Action.Reduce 144);
+                    (30, Action.Reduce 144);
+                    (31, Action.Reduce 144);
+                    (32, Action.Reduce 144);
+                    (33, Action.Reduce 144);
+                    (34, Action.Reduce 144);
+                    (35, Action.Reduce 144);
+                    (36, Action.Reduce 144);
+                    (37, Action.Reduce 144);
+                    (38, Action.Reduce 144);
+                    (39, Action.Reduce 144);
+                    (40, Action.Reduce 144);
+                    (41, Action.Reduce 144);
                   ]
               )
               ~gotos:(
@@ -3816,11 +3816,11 @@ include struct
             (* 32 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:32L
+                  ~index:32
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 145L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 145 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -3831,46 +3831,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 145L);
-                    (3L, Action.Reduce 145L);
-                    (4L, Action.Reduce 145L);
-                    (5L, Action.Reduce 145L);
-                    (6L, Action.Reduce 145L);
-                    (7L, Action.Reduce 145L);
-                    (8L, Action.Reduce 145L);
-                    (9L, Action.Reduce 145L);
-                    (10L, Action.Reduce 145L);
-                    (11L, Action.Reduce 145L);
-                    (12L, Action.Reduce 145L);
-                    (13L, Action.Reduce 145L);
-                    (14L, Action.Reduce 145L);
-                    (15L, Action.Reduce 145L);
-                    (16L, Action.Reduce 145L);
-                    (17L, Action.Reduce 145L);
-                    (18L, Action.Reduce 145L);
-                    (19L, Action.Reduce 145L);
-                    (20L, Action.Reduce 145L);
-                    (21L, Action.Reduce 145L);
-                    (22L, Action.Reduce 145L);
-                    (23L, Action.Reduce 145L);
-                    (24L, Action.Reduce 145L);
-                    (25L, Action.Reduce 145L);
-                    (26L, Action.Reduce 145L);
-                    (27L, Action.Reduce 145L);
-                    (28L, Action.Reduce 145L);
-                    (29L, Action.Reduce 145L);
-                    (30L, Action.Reduce 145L);
-                    (31L, Action.Reduce 145L);
-                    (32L, Action.Reduce 145L);
-                    (33L, Action.Reduce 145L);
-                    (34L, Action.Reduce 145L);
-                    (35L, Action.Reduce 145L);
-                    (36L, Action.Reduce 145L);
-                    (37L, Action.Reduce 145L);
-                    (38L, Action.Reduce 145L);
-                    (39L, Action.Reduce 145L);
-                    (40L, Action.Reduce 145L);
-                    (41L, Action.Reduce 145L);
+                    (2, Action.Reduce 145);
+                    (3, Action.Reduce 145);
+                    (4, Action.Reduce 145);
+                    (5, Action.Reduce 145);
+                    (6, Action.Reduce 145);
+                    (7, Action.Reduce 145);
+                    (8, Action.Reduce 145);
+                    (9, Action.Reduce 145);
+                    (10, Action.Reduce 145);
+                    (11, Action.Reduce 145);
+                    (12, Action.Reduce 145);
+                    (13, Action.Reduce 145);
+                    (14, Action.Reduce 145);
+                    (15, Action.Reduce 145);
+                    (16, Action.Reduce 145);
+                    (17, Action.Reduce 145);
+                    (18, Action.Reduce 145);
+                    (19, Action.Reduce 145);
+                    (20, Action.Reduce 145);
+                    (21, Action.Reduce 145);
+                    (22, Action.Reduce 145);
+                    (23, Action.Reduce 145);
+                    (24, Action.Reduce 145);
+                    (25, Action.Reduce 145);
+                    (26, Action.Reduce 145);
+                    (27, Action.Reduce 145);
+                    (28, Action.Reduce 145);
+                    (29, Action.Reduce 145);
+                    (30, Action.Reduce 145);
+                    (31, Action.Reduce 145);
+                    (32, Action.Reduce 145);
+                    (33, Action.Reduce 145);
+                    (34, Action.Reduce 145);
+                    (35, Action.Reduce 145);
+                    (36, Action.Reduce 145);
+                    (37, Action.Reduce 145);
+                    (38, Action.Reduce 145);
+                    (39, Action.Reduce 145);
+                    (40, Action.Reduce 145);
+                    (41, Action.Reduce 145);
                   ]
               )
               ~gotos:(
@@ -3879,11 +3879,11 @@ include struct
             (* 33 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:33L
+                  ~index:33
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 146L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 146 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -3894,46 +3894,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 146L);
-                    (3L, Action.Reduce 146L);
-                    (4L, Action.Reduce 146L);
-                    (5L, Action.Reduce 146L);
-                    (6L, Action.Reduce 146L);
-                    (7L, Action.Reduce 146L);
-                    (8L, Action.Reduce 146L);
-                    (9L, Action.Reduce 146L);
-                    (10L, Action.Reduce 146L);
-                    (11L, Action.Reduce 146L);
-                    (12L, Action.Reduce 146L);
-                    (13L, Action.Reduce 146L);
-                    (14L, Action.Reduce 146L);
-                    (15L, Action.Reduce 146L);
-                    (16L, Action.Reduce 146L);
-                    (17L, Action.Reduce 146L);
-                    (18L, Action.Reduce 146L);
-                    (19L, Action.Reduce 146L);
-                    (20L, Action.Reduce 146L);
-                    (21L, Action.Reduce 146L);
-                    (22L, Action.Reduce 146L);
-                    (23L, Action.Reduce 146L);
-                    (24L, Action.Reduce 146L);
-                    (25L, Action.Reduce 146L);
-                    (26L, Action.Reduce 146L);
-                    (27L, Action.Reduce 146L);
-                    (28L, Action.Reduce 146L);
-                    (29L, Action.Reduce 146L);
-                    (30L, Action.Reduce 146L);
-                    (31L, Action.Reduce 146L);
-                    (32L, Action.Reduce 146L);
-                    (33L, Action.Reduce 146L);
-                    (34L, Action.Reduce 146L);
-                    (35L, Action.Reduce 146L);
-                    (36L, Action.Reduce 146L);
-                    (37L, Action.Reduce 146L);
-                    (38L, Action.Reduce 146L);
-                    (39L, Action.Reduce 146L);
-                    (40L, Action.Reduce 146L);
-                    (41L, Action.Reduce 146L);
+                    (2, Action.Reduce 146);
+                    (3, Action.Reduce 146);
+                    (4, Action.Reduce 146);
+                    (5, Action.Reduce 146);
+                    (6, Action.Reduce 146);
+                    (7, Action.Reduce 146);
+                    (8, Action.Reduce 146);
+                    (9, Action.Reduce 146);
+                    (10, Action.Reduce 146);
+                    (11, Action.Reduce 146);
+                    (12, Action.Reduce 146);
+                    (13, Action.Reduce 146);
+                    (14, Action.Reduce 146);
+                    (15, Action.Reduce 146);
+                    (16, Action.Reduce 146);
+                    (17, Action.Reduce 146);
+                    (18, Action.Reduce 146);
+                    (19, Action.Reduce 146);
+                    (20, Action.Reduce 146);
+                    (21, Action.Reduce 146);
+                    (22, Action.Reduce 146);
+                    (23, Action.Reduce 146);
+                    (24, Action.Reduce 146);
+                    (25, Action.Reduce 146);
+                    (26, Action.Reduce 146);
+                    (27, Action.Reduce 146);
+                    (28, Action.Reduce 146);
+                    (29, Action.Reduce 146);
+                    (30, Action.Reduce 146);
+                    (31, Action.Reduce 146);
+                    (32, Action.Reduce 146);
+                    (33, Action.Reduce 146);
+                    (34, Action.Reduce 146);
+                    (35, Action.Reduce 146);
+                    (36, Action.Reduce 146);
+                    (37, Action.Reduce 146);
+                    (38, Action.Reduce 146);
+                    (39, Action.Reduce 146);
+                    (40, Action.Reduce 146);
+                    (41, Action.Reduce 146);
                   ]
               )
               ~gotos:(
@@ -3942,11 +3942,11 @@ include struct
             (* 34 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:34L
+                  ~index:34
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 147L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 147 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -3957,46 +3957,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 147L);
-                    (3L, Action.Reduce 147L);
-                    (4L, Action.Reduce 147L);
-                    (5L, Action.Reduce 147L);
-                    (6L, Action.Reduce 147L);
-                    (7L, Action.Reduce 147L);
-                    (8L, Action.Reduce 147L);
-                    (9L, Action.Reduce 147L);
-                    (10L, Action.Reduce 147L);
-                    (11L, Action.Reduce 147L);
-                    (12L, Action.Reduce 147L);
-                    (13L, Action.Reduce 147L);
-                    (14L, Action.Reduce 147L);
-                    (15L, Action.Reduce 147L);
-                    (16L, Action.Reduce 147L);
-                    (17L, Action.Reduce 147L);
-                    (18L, Action.Reduce 147L);
-                    (19L, Action.Reduce 147L);
-                    (20L, Action.Reduce 147L);
-                    (21L, Action.Reduce 147L);
-                    (22L, Action.Reduce 147L);
-                    (23L, Action.Reduce 147L);
-                    (24L, Action.Reduce 147L);
-                    (25L, Action.Reduce 147L);
-                    (26L, Action.Reduce 147L);
-                    (27L, Action.Reduce 147L);
-                    (28L, Action.Reduce 147L);
-                    (29L, Action.Reduce 147L);
-                    (30L, Action.Reduce 147L);
-                    (31L, Action.Reduce 147L);
-                    (32L, Action.Reduce 147L);
-                    (33L, Action.Reduce 147L);
-                    (34L, Action.Reduce 147L);
-                    (35L, Action.Reduce 147L);
-                    (36L, Action.Reduce 147L);
-                    (37L, Action.Reduce 147L);
-                    (38L, Action.Reduce 147L);
-                    (39L, Action.Reduce 147L);
-                    (40L, Action.Reduce 147L);
-                    (41L, Action.Reduce 147L);
+                    (2, Action.Reduce 147);
+                    (3, Action.Reduce 147);
+                    (4, Action.Reduce 147);
+                    (5, Action.Reduce 147);
+                    (6, Action.Reduce 147);
+                    (7, Action.Reduce 147);
+                    (8, Action.Reduce 147);
+                    (9, Action.Reduce 147);
+                    (10, Action.Reduce 147);
+                    (11, Action.Reduce 147);
+                    (12, Action.Reduce 147);
+                    (13, Action.Reduce 147);
+                    (14, Action.Reduce 147);
+                    (15, Action.Reduce 147);
+                    (16, Action.Reduce 147);
+                    (17, Action.Reduce 147);
+                    (18, Action.Reduce 147);
+                    (19, Action.Reduce 147);
+                    (20, Action.Reduce 147);
+                    (21, Action.Reduce 147);
+                    (22, Action.Reduce 147);
+                    (23, Action.Reduce 147);
+                    (24, Action.Reduce 147);
+                    (25, Action.Reduce 147);
+                    (26, Action.Reduce 147);
+                    (27, Action.Reduce 147);
+                    (28, Action.Reduce 147);
+                    (29, Action.Reduce 147);
+                    (30, Action.Reduce 147);
+                    (31, Action.Reduce 147);
+                    (32, Action.Reduce 147);
+                    (33, Action.Reduce 147);
+                    (34, Action.Reduce 147);
+                    (35, Action.Reduce 147);
+                    (36, Action.Reduce 147);
+                    (37, Action.Reduce 147);
+                    (38, Action.Reduce 147);
+                    (39, Action.Reduce 147);
+                    (40, Action.Reduce 147);
+                    (41, Action.Reduce 147);
                   ]
               )
               ~gotos:(
@@ -4005,11 +4005,11 @@ include struct
             (* 35 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:35L
+                  ~index:35
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 148L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 148 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -4020,46 +4020,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 148L);
-                    (3L, Action.Reduce 148L);
-                    (4L, Action.Reduce 148L);
-                    (5L, Action.Reduce 148L);
-                    (6L, Action.Reduce 148L);
-                    (7L, Action.Reduce 148L);
-                    (8L, Action.Reduce 148L);
-                    (9L, Action.Reduce 148L);
-                    (10L, Action.Reduce 148L);
-                    (11L, Action.Reduce 148L);
-                    (12L, Action.Reduce 148L);
-                    (13L, Action.Reduce 148L);
-                    (14L, Action.Reduce 148L);
-                    (15L, Action.Reduce 148L);
-                    (16L, Action.Reduce 148L);
-                    (17L, Action.Reduce 148L);
-                    (18L, Action.Reduce 148L);
-                    (19L, Action.Reduce 148L);
-                    (20L, Action.Reduce 148L);
-                    (21L, Action.Reduce 148L);
-                    (22L, Action.Reduce 148L);
-                    (23L, Action.Reduce 148L);
-                    (24L, Action.Reduce 148L);
-                    (25L, Action.Reduce 148L);
-                    (26L, Action.Reduce 148L);
-                    (27L, Action.Reduce 148L);
-                    (28L, Action.Reduce 148L);
-                    (29L, Action.Reduce 148L);
-                    (30L, Action.Reduce 148L);
-                    (31L, Action.Reduce 148L);
-                    (32L, Action.Reduce 148L);
-                    (33L, Action.Reduce 148L);
-                    (34L, Action.Reduce 148L);
-                    (35L, Action.Reduce 148L);
-                    (36L, Action.Reduce 148L);
-                    (37L, Action.Reduce 148L);
-                    (38L, Action.Reduce 148L);
-                    (39L, Action.Reduce 148L);
-                    (40L, Action.Reduce 148L);
-                    (41L, Action.Reduce 148L);
+                    (2, Action.Reduce 148);
+                    (3, Action.Reduce 148);
+                    (4, Action.Reduce 148);
+                    (5, Action.Reduce 148);
+                    (6, Action.Reduce 148);
+                    (7, Action.Reduce 148);
+                    (8, Action.Reduce 148);
+                    (9, Action.Reduce 148);
+                    (10, Action.Reduce 148);
+                    (11, Action.Reduce 148);
+                    (12, Action.Reduce 148);
+                    (13, Action.Reduce 148);
+                    (14, Action.Reduce 148);
+                    (15, Action.Reduce 148);
+                    (16, Action.Reduce 148);
+                    (17, Action.Reduce 148);
+                    (18, Action.Reduce 148);
+                    (19, Action.Reduce 148);
+                    (20, Action.Reduce 148);
+                    (21, Action.Reduce 148);
+                    (22, Action.Reduce 148);
+                    (23, Action.Reduce 148);
+                    (24, Action.Reduce 148);
+                    (25, Action.Reduce 148);
+                    (26, Action.Reduce 148);
+                    (27, Action.Reduce 148);
+                    (28, Action.Reduce 148);
+                    (29, Action.Reduce 148);
+                    (30, Action.Reduce 148);
+                    (31, Action.Reduce 148);
+                    (32, Action.Reduce 148);
+                    (33, Action.Reduce 148);
+                    (34, Action.Reduce 148);
+                    (35, Action.Reduce 148);
+                    (36, Action.Reduce 148);
+                    (37, Action.Reduce 148);
+                    (38, Action.Reduce 148);
+                    (39, Action.Reduce 148);
+                    (40, Action.Reduce 148);
+                    (41, Action.Reduce 148);
                   ]
               )
               ~gotos:(
@@ -4068,11 +4068,11 @@ include struct
             (* 36 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:36L
+                  ~index:36
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 149L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 149 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -4083,46 +4083,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 149L);
-                    (3L, Action.Reduce 149L);
-                    (4L, Action.Reduce 149L);
-                    (5L, Action.Reduce 149L);
-                    (6L, Action.Reduce 149L);
-                    (7L, Action.Reduce 149L);
-                    (8L, Action.Reduce 149L);
-                    (9L, Action.Reduce 149L);
-                    (10L, Action.Reduce 149L);
-                    (11L, Action.Reduce 149L);
-                    (12L, Action.Reduce 149L);
-                    (13L, Action.Reduce 149L);
-                    (14L, Action.Reduce 149L);
-                    (15L, Action.Reduce 149L);
-                    (16L, Action.Reduce 149L);
-                    (17L, Action.Reduce 149L);
-                    (18L, Action.Reduce 149L);
-                    (19L, Action.Reduce 149L);
-                    (20L, Action.Reduce 149L);
-                    (21L, Action.Reduce 149L);
-                    (22L, Action.Reduce 149L);
-                    (23L, Action.Reduce 149L);
-                    (24L, Action.Reduce 149L);
-                    (25L, Action.Reduce 149L);
-                    (26L, Action.Reduce 149L);
-                    (27L, Action.Reduce 149L);
-                    (28L, Action.Reduce 149L);
-                    (29L, Action.Reduce 149L);
-                    (30L, Action.Reduce 149L);
-                    (31L, Action.Reduce 149L);
-                    (32L, Action.Reduce 149L);
-                    (33L, Action.Reduce 149L);
-                    (34L, Action.Reduce 149L);
-                    (35L, Action.Reduce 149L);
-                    (36L, Action.Reduce 149L);
-                    (37L, Action.Reduce 149L);
-                    (38L, Action.Reduce 149L);
-                    (39L, Action.Reduce 149L);
-                    (40L, Action.Reduce 149L);
-                    (41L, Action.Reduce 149L);
+                    (2, Action.Reduce 149);
+                    (3, Action.Reduce 149);
+                    (4, Action.Reduce 149);
+                    (5, Action.Reduce 149);
+                    (6, Action.Reduce 149);
+                    (7, Action.Reduce 149);
+                    (8, Action.Reduce 149);
+                    (9, Action.Reduce 149);
+                    (10, Action.Reduce 149);
+                    (11, Action.Reduce 149);
+                    (12, Action.Reduce 149);
+                    (13, Action.Reduce 149);
+                    (14, Action.Reduce 149);
+                    (15, Action.Reduce 149);
+                    (16, Action.Reduce 149);
+                    (17, Action.Reduce 149);
+                    (18, Action.Reduce 149);
+                    (19, Action.Reduce 149);
+                    (20, Action.Reduce 149);
+                    (21, Action.Reduce 149);
+                    (22, Action.Reduce 149);
+                    (23, Action.Reduce 149);
+                    (24, Action.Reduce 149);
+                    (25, Action.Reduce 149);
+                    (26, Action.Reduce 149);
+                    (27, Action.Reduce 149);
+                    (28, Action.Reduce 149);
+                    (29, Action.Reduce 149);
+                    (30, Action.Reduce 149);
+                    (31, Action.Reduce 149);
+                    (32, Action.Reduce 149);
+                    (33, Action.Reduce 149);
+                    (34, Action.Reduce 149);
+                    (35, Action.Reduce 149);
+                    (36, Action.Reduce 149);
+                    (37, Action.Reduce 149);
+                    (38, Action.Reduce 149);
+                    (39, Action.Reduce 149);
+                    (40, Action.Reduce 149);
+                    (41, Action.Reduce 149);
                   ]
               )
               ~gotos:(
@@ -4131,11 +4131,11 @@ include struct
             (* 37 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:37L
+                  ~index:37
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 150L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 150 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -4146,46 +4146,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 150L);
-                    (3L, Action.Reduce 150L);
-                    (4L, Action.Reduce 150L);
-                    (5L, Action.Reduce 150L);
-                    (6L, Action.Reduce 150L);
-                    (7L, Action.Reduce 150L);
-                    (8L, Action.Reduce 150L);
-                    (9L, Action.Reduce 150L);
-                    (10L, Action.Reduce 150L);
-                    (11L, Action.Reduce 150L);
-                    (12L, Action.Reduce 150L);
-                    (13L, Action.Reduce 150L);
-                    (14L, Action.Reduce 150L);
-                    (15L, Action.Reduce 150L);
-                    (16L, Action.Reduce 150L);
-                    (17L, Action.Reduce 150L);
-                    (18L, Action.Reduce 150L);
-                    (19L, Action.Reduce 150L);
-                    (20L, Action.Reduce 150L);
-                    (21L, Action.Reduce 150L);
-                    (22L, Action.Reduce 150L);
-                    (23L, Action.Reduce 150L);
-                    (24L, Action.Reduce 150L);
-                    (25L, Action.Reduce 150L);
-                    (26L, Action.Reduce 150L);
-                    (27L, Action.Reduce 150L);
-                    (28L, Action.Reduce 150L);
-                    (29L, Action.Reduce 150L);
-                    (30L, Action.Reduce 150L);
-                    (31L, Action.Reduce 150L);
-                    (32L, Action.Reduce 150L);
-                    (33L, Action.Reduce 150L);
-                    (34L, Action.Reduce 150L);
-                    (35L, Action.Reduce 150L);
-                    (36L, Action.Reduce 150L);
-                    (37L, Action.Reduce 150L);
-                    (38L, Action.Reduce 150L);
-                    (39L, Action.Reduce 150L);
-                    (40L, Action.Reduce 150L);
-                    (41L, Action.Reduce 150L);
+                    (2, Action.Reduce 150);
+                    (3, Action.Reduce 150);
+                    (4, Action.Reduce 150);
+                    (5, Action.Reduce 150);
+                    (6, Action.Reduce 150);
+                    (7, Action.Reduce 150);
+                    (8, Action.Reduce 150);
+                    (9, Action.Reduce 150);
+                    (10, Action.Reduce 150);
+                    (11, Action.Reduce 150);
+                    (12, Action.Reduce 150);
+                    (13, Action.Reduce 150);
+                    (14, Action.Reduce 150);
+                    (15, Action.Reduce 150);
+                    (16, Action.Reduce 150);
+                    (17, Action.Reduce 150);
+                    (18, Action.Reduce 150);
+                    (19, Action.Reduce 150);
+                    (20, Action.Reduce 150);
+                    (21, Action.Reduce 150);
+                    (22, Action.Reduce 150);
+                    (23, Action.Reduce 150);
+                    (24, Action.Reduce 150);
+                    (25, Action.Reduce 150);
+                    (26, Action.Reduce 150);
+                    (27, Action.Reduce 150);
+                    (28, Action.Reduce 150);
+                    (29, Action.Reduce 150);
+                    (30, Action.Reduce 150);
+                    (31, Action.Reduce 150);
+                    (32, Action.Reduce 150);
+                    (33, Action.Reduce 150);
+                    (34, Action.Reduce 150);
+                    (35, Action.Reduce 150);
+                    (36, Action.Reduce 150);
+                    (37, Action.Reduce 150);
+                    (38, Action.Reduce 150);
+                    (39, Action.Reduce 150);
+                    (40, Action.Reduce 150);
+                    (41, Action.Reduce 150);
                   ]
               )
               ~gotos:(
@@ -4194,11 +4194,11 @@ include struct
             (* 38 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:38L
+                  ~index:38
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 151L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 151 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -4209,46 +4209,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 151L);
-                    (3L, Action.Reduce 151L);
-                    (4L, Action.Reduce 151L);
-                    (5L, Action.Reduce 151L);
-                    (6L, Action.Reduce 151L);
-                    (7L, Action.Reduce 151L);
-                    (8L, Action.Reduce 151L);
-                    (9L, Action.Reduce 151L);
-                    (10L, Action.Reduce 151L);
-                    (11L, Action.Reduce 151L);
-                    (12L, Action.Reduce 151L);
-                    (13L, Action.Reduce 151L);
-                    (14L, Action.Reduce 151L);
-                    (15L, Action.Reduce 151L);
-                    (16L, Action.Reduce 151L);
-                    (17L, Action.Reduce 151L);
-                    (18L, Action.Reduce 151L);
-                    (19L, Action.Reduce 151L);
-                    (20L, Action.Reduce 151L);
-                    (21L, Action.Reduce 151L);
-                    (22L, Action.Reduce 151L);
-                    (23L, Action.Reduce 151L);
-                    (24L, Action.Reduce 151L);
-                    (25L, Action.Reduce 151L);
-                    (26L, Action.Reduce 151L);
-                    (27L, Action.Reduce 151L);
-                    (28L, Action.Reduce 151L);
-                    (29L, Action.Reduce 151L);
-                    (30L, Action.Reduce 151L);
-                    (31L, Action.Reduce 151L);
-                    (32L, Action.Reduce 151L);
-                    (33L, Action.Reduce 151L);
-                    (34L, Action.Reduce 151L);
-                    (35L, Action.Reduce 151L);
-                    (36L, Action.Reduce 151L);
-                    (37L, Action.Reduce 151L);
-                    (38L, Action.Reduce 151L);
-                    (39L, Action.Reduce 151L);
-                    (40L, Action.Reduce 151L);
-                    (41L, Action.Reduce 151L);
+                    (2, Action.Reduce 151);
+                    (3, Action.Reduce 151);
+                    (4, Action.Reduce 151);
+                    (5, Action.Reduce 151);
+                    (6, Action.Reduce 151);
+                    (7, Action.Reduce 151);
+                    (8, Action.Reduce 151);
+                    (9, Action.Reduce 151);
+                    (10, Action.Reduce 151);
+                    (11, Action.Reduce 151);
+                    (12, Action.Reduce 151);
+                    (13, Action.Reduce 151);
+                    (14, Action.Reduce 151);
+                    (15, Action.Reduce 151);
+                    (16, Action.Reduce 151);
+                    (17, Action.Reduce 151);
+                    (18, Action.Reduce 151);
+                    (19, Action.Reduce 151);
+                    (20, Action.Reduce 151);
+                    (21, Action.Reduce 151);
+                    (22, Action.Reduce 151);
+                    (23, Action.Reduce 151);
+                    (24, Action.Reduce 151);
+                    (25, Action.Reduce 151);
+                    (26, Action.Reduce 151);
+                    (27, Action.Reduce 151);
+                    (28, Action.Reduce 151);
+                    (29, Action.Reduce 151);
+                    (30, Action.Reduce 151);
+                    (31, Action.Reduce 151);
+                    (32, Action.Reduce 151);
+                    (33, Action.Reduce 151);
+                    (34, Action.Reduce 151);
+                    (35, Action.Reduce 151);
+                    (36, Action.Reduce 151);
+                    (37, Action.Reduce 151);
+                    (38, Action.Reduce 151);
+                    (39, Action.Reduce 151);
+                    (40, Action.Reduce 151);
+                    (41, Action.Reduce 151);
                   ]
               )
               ~gotos:(
@@ -4257,11 +4257,11 @@ include struct
             (* 39 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:39L
+                  ~index:39
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 126L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 126 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -4272,46 +4272,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 126L);
-                    (3L, Action.Reduce 126L);
-                    (4L, Action.Reduce 126L);
-                    (5L, Action.Reduce 126L);
-                    (6L, Action.Reduce 126L);
-                    (7L, Action.Reduce 126L);
-                    (8L, Action.Reduce 126L);
-                    (9L, Action.Reduce 126L);
-                    (10L, Action.Reduce 126L);
-                    (11L, Action.Reduce 126L);
-                    (12L, Action.Reduce 126L);
-                    (13L, Action.Reduce 126L);
-                    (14L, Action.Reduce 126L);
-                    (15L, Action.Reduce 126L);
-                    (16L, Action.Reduce 126L);
-                    (17L, Action.Reduce 126L);
-                    (18L, Action.Reduce 126L);
-                    (19L, Action.Reduce 126L);
-                    (20L, Action.Reduce 126L);
-                    (21L, Action.Reduce 126L);
-                    (22L, Action.Reduce 126L);
-                    (23L, Action.Reduce 126L);
-                    (24L, Action.Reduce 126L);
-                    (25L, Action.Reduce 126L);
-                    (26L, Action.Reduce 126L);
-                    (27L, Action.Reduce 126L);
-                    (28L, Action.Reduce 126L);
-                    (29L, Action.Reduce 126L);
-                    (30L, Action.Reduce 126L);
-                    (31L, Action.Reduce 126L);
-                    (32L, Action.Reduce 126L);
-                    (33L, Action.Reduce 126L);
-                    (34L, Action.Reduce 126L);
-                    (35L, Action.Reduce 126L);
-                    (36L, Action.Reduce 126L);
-                    (37L, Action.Reduce 126L);
-                    (38L, Action.Reduce 126L);
-                    (39L, Action.Reduce 126L);
-                    (40L, Action.Reduce 126L);
-                    (41L, Action.Reduce 126L);
+                    (2, Action.Reduce 126);
+                    (3, Action.Reduce 126);
+                    (4, Action.Reduce 126);
+                    (5, Action.Reduce 126);
+                    (6, Action.Reduce 126);
+                    (7, Action.Reduce 126);
+                    (8, Action.Reduce 126);
+                    (9, Action.Reduce 126);
+                    (10, Action.Reduce 126);
+                    (11, Action.Reduce 126);
+                    (12, Action.Reduce 126);
+                    (13, Action.Reduce 126);
+                    (14, Action.Reduce 126);
+                    (15, Action.Reduce 126);
+                    (16, Action.Reduce 126);
+                    (17, Action.Reduce 126);
+                    (18, Action.Reduce 126);
+                    (19, Action.Reduce 126);
+                    (20, Action.Reduce 126);
+                    (21, Action.Reduce 126);
+                    (22, Action.Reduce 126);
+                    (23, Action.Reduce 126);
+                    (24, Action.Reduce 126);
+                    (25, Action.Reduce 126);
+                    (26, Action.Reduce 126);
+                    (27, Action.Reduce 126);
+                    (28, Action.Reduce 126);
+                    (29, Action.Reduce 126);
+                    (30, Action.Reduce 126);
+                    (31, Action.Reduce 126);
+                    (32, Action.Reduce 126);
+                    (33, Action.Reduce 126);
+                    (34, Action.Reduce 126);
+                    (35, Action.Reduce 126);
+                    (36, Action.Reduce 126);
+                    (37, Action.Reduce 126);
+                    (38, Action.Reduce 126);
+                    (39, Action.Reduce 126);
+                    (40, Action.Reduce 126);
+                    (41, Action.Reduce 126);
                   ]
               )
               ~gotos:(
@@ -4320,11 +4320,11 @@ include struct
             (* 40 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:40L
+                  ~index:40
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 116L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 116 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
                               ) in
@@ -4335,46 +4335,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 116L);
-                    (3L, Action.Reduce 116L);
-                    (4L, Action.Reduce 116L);
-                    (5L, Action.Reduce 116L);
-                    (6L, Action.Reduce 116L);
-                    (7L, Action.Reduce 116L);
-                    (8L, Action.Reduce 116L);
-                    (9L, Action.Reduce 116L);
-                    (10L, Action.Reduce 116L);
-                    (11L, Action.Reduce 116L);
-                    (12L, Action.Reduce 116L);
-                    (13L, Action.Reduce 116L);
-                    (14L, Action.Reduce 116L);
-                    (15L, Action.Reduce 116L);
-                    (16L, Action.Reduce 116L);
-                    (17L, Action.Reduce 116L);
-                    (18L, Action.Reduce 116L);
-                    (19L, Action.Reduce 116L);
-                    (20L, Action.Reduce 116L);
-                    (21L, Action.Reduce 116L);
-                    (22L, Action.Reduce 116L);
-                    (23L, Action.Reduce 116L);
-                    (24L, Action.Reduce 116L);
-                    (25L, Action.Reduce 116L);
-                    (26L, Action.Reduce 116L);
-                    (27L, Action.Reduce 116L);
-                    (28L, Action.Reduce 116L);
-                    (29L, Action.Reduce 116L);
-                    (30L, Action.Reduce 116L);
-                    (31L, Action.Reduce 116L);
-                    (32L, Action.Reduce 116L);
-                    (33L, Action.Reduce 116L);
-                    (34L, Action.Reduce 116L);
-                    (35L, Action.Reduce 116L);
-                    (36L, Action.Reduce 116L);
-                    (37L, Action.Reduce 116L);
-                    (38L, Action.Reduce 116L);
-                    (39L, Action.Reduce 116L);
-                    (40L, Action.Reduce 116L);
-                    (41L, Action.Reduce 116L);
+                    (2, Action.Reduce 116);
+                    (3, Action.Reduce 116);
+                    (4, Action.Reduce 116);
+                    (5, Action.Reduce 116);
+                    (6, Action.Reduce 116);
+                    (7, Action.Reduce 116);
+                    (8, Action.Reduce 116);
+                    (9, Action.Reduce 116);
+                    (10, Action.Reduce 116);
+                    (11, Action.Reduce 116);
+                    (12, Action.Reduce 116);
+                    (13, Action.Reduce 116);
+                    (14, Action.Reduce 116);
+                    (15, Action.Reduce 116);
+                    (16, Action.Reduce 116);
+                    (17, Action.Reduce 116);
+                    (18, Action.Reduce 116);
+                    (19, Action.Reduce 116);
+                    (20, Action.Reduce 116);
+                    (21, Action.Reduce 116);
+                    (22, Action.Reduce 116);
+                    (23, Action.Reduce 116);
+                    (24, Action.Reduce 116);
+                    (25, Action.Reduce 116);
+                    (26, Action.Reduce 116);
+                    (27, Action.Reduce 116);
+                    (28, Action.Reduce 116);
+                    (29, Action.Reduce 116);
+                    (30, Action.Reduce 116);
+                    (31, Action.Reduce 116);
+                    (32, Action.Reduce 116);
+                    (33, Action.Reduce 116);
+                    (34, Action.Reduce 116);
+                    (35, Action.Reduce 116);
+                    (36, Action.Reduce 116);
+                    (37, Action.Reduce 116);
+                    (38, Action.Reduce 116);
+                    (39, Action.Reduce 116);
+                    (40, Action.Reduce 116);
+                    (41, Action.Reduce 116);
                   ]
               )
               ~gotos:(
@@ -4383,11 +4383,11 @@ include struct
             (* 41 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:41L
+                  ~index:41
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 152L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 152 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x200_0000_0004n")
                               ) in
@@ -4398,65 +4398,65 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 153L);
-                    (3L, Action.ShiftPrefix 2L);
-                    (4L, Action.ShiftPrefix 3L);
-                    (5L, Action.ShiftPrefix 4L);
-                    (6L, Action.ShiftPrefix 5L);
-                    (7L, Action.ShiftPrefix 6L);
-                    (8L, Action.ShiftPrefix 7L);
-                    (9L, Action.ShiftPrefix 8L);
-                    (10L, Action.ShiftPrefix 9L);
-                    (11L, Action.ShiftPrefix 10L);
-                    (12L, Action.ShiftPrefix 11L);
-                    (13L, Action.ShiftPrefix 12L);
-                    (14L, Action.ShiftPrefix 13L);
-                    (15L, Action.ShiftPrefix 14L);
-                    (16L, Action.ShiftPrefix 15L);
-                    (17L, Action.ShiftPrefix 16L);
-                    (18L, Action.ShiftPrefix 17L);
-                    (19L, Action.ShiftPrefix 18L);
-                    (20L, Action.ShiftPrefix 19L);
-                    (21L, Action.ShiftPrefix 20L);
-                    (22L, Action.ShiftPrefix 21L);
-                    (23L, Action.ShiftPrefix 22L);
-                    (24L, Action.ShiftPrefix 23L);
-                    (25L, Action.ShiftPrefix 24L);
-                    (26L, Action.ShiftPrefix 25L);
-                    (27L, Action.ShiftPrefix 26L);
-                    (28L, Action.ShiftPrefix 27L);
-                    (29L, Action.ShiftPrefix 28L);
-                    (30L, Action.ShiftPrefix 29L);
-                    (31L, Action.ShiftPrefix 30L);
-                    (32L, Action.ShiftPrefix 31L);
-                    (33L, Action.ShiftPrefix 32L);
-                    (34L, Action.ShiftPrefix 33L);
-                    (35L, Action.ShiftPrefix 34L);
-                    (36L, Action.ShiftPrefix 35L);
-                    (37L, Action.ShiftPrefix 36L);
-                    (38L, Action.ShiftPrefix 37L);
-                    (39L, Action.ShiftPrefix 38L);
-                    (40L, Action.ShiftPrefix 39L);
-                    (41L, Action.Reduce 153L);
+                    (2, Action.Reduce 153);
+                    (3, Action.ShiftPrefix 2);
+                    (4, Action.ShiftPrefix 3);
+                    (5, Action.ShiftPrefix 4);
+                    (6, Action.ShiftPrefix 5);
+                    (7, Action.ShiftPrefix 6);
+                    (8, Action.ShiftPrefix 7);
+                    (9, Action.ShiftPrefix 8);
+                    (10, Action.ShiftPrefix 9);
+                    (11, Action.ShiftPrefix 10);
+                    (12, Action.ShiftPrefix 11);
+                    (13, Action.ShiftPrefix 12);
+                    (14, Action.ShiftPrefix 13);
+                    (15, Action.ShiftPrefix 14);
+                    (16, Action.ShiftPrefix 15);
+                    (17, Action.ShiftPrefix 16);
+                    (18, Action.ShiftPrefix 17);
+                    (19, Action.ShiftPrefix 18);
+                    (20, Action.ShiftPrefix 19);
+                    (21, Action.ShiftPrefix 20);
+                    (22, Action.ShiftPrefix 21);
+                    (23, Action.ShiftPrefix 22);
+                    (24, Action.ShiftPrefix 23);
+                    (25, Action.ShiftPrefix 24);
+                    (26, Action.ShiftPrefix 25);
+                    (27, Action.ShiftPrefix 26);
+                    (28, Action.ShiftPrefix 27);
+                    (29, Action.ShiftPrefix 28);
+                    (30, Action.ShiftPrefix 29);
+                    (31, Action.ShiftPrefix 30);
+                    (32, Action.ShiftPrefix 31);
+                    (33, Action.ShiftPrefix 32);
+                    (34, Action.ShiftPrefix 33);
+                    (35, Action.ShiftPrefix 34);
+                    (36, Action.ShiftPrefix 35);
+                    (37, Action.ShiftPrefix 36);
+                    (38, Action.ShiftPrefix 37);
+                    (39, Action.ShiftPrefix 38);
+                    (40, Action.ShiftPrefix 39);
+                    (41, Action.Reduce 153);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (54L, 40L);
-                    (84L, 41L);
-                    (85L, 46L);
+                    (54, 40);
+                    (84, 41);
+                    (85, 46);
                   ]
               );
             (* 42 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:42L
+                  ~index:42
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 154L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 154 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 1L
+                                Bitset.singleton 1
                               ) in
                             lr0item, lr1item
                           );
@@ -4465,24 +4465,24 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 47L);
+                    (2, Action.ShiftPrefix 47);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (83L, 48L);
+                    (83, 48);
                   ]
               );
             (* 43 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:43L
+                  ~index:43
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 155L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 155 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 0L
+                                Bitset.singleton 0
                               ) in
                             lr0item, lr1item
                           );
@@ -4491,7 +4491,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (1L, Action.ShiftPrefix 49L);
+                    (1, Action.ShiftPrefix 49);
                   ]
               )
               ~gotos:(
@@ -4500,13 +4500,13 @@ include struct
             (* 44 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:44L
+                  ~index:44
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 156L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 156 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 1L
+                                Bitset.singleton 1
                               ) in
                             lr0item, lr1item
                           );
@@ -4515,7 +4515,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 50L);
+                    (2, Action.ShiftPrefix 50);
                   ]
               )
               ~gotos:(
@@ -4524,13 +4524,13 @@ include struct
             (* 45 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:45L
+                  ~index:45
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 157L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 157 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 0L
+                                Bitset.singleton 0
                               ) in
                             lr0item, lr1item
                           );
@@ -4539,7 +4539,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (1L, Action.ShiftPrefix 51L);
+                    (1, Action.ShiftPrefix 51);
                   ]
               )
               ~gotos:(
@@ -4548,11 +4548,11 @@ include struct
             (* 46 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:46L
+                  ~index:46
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 152L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 152 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x200_0000_0004n")
                               ) in
@@ -4563,8 +4563,8 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 152L);
-                    (41L, Action.Reduce 152L);
+                    (2, Action.Reduce 152);
+                    (41, Action.Reduce 152);
                   ]
               )
               ~gotos:(
@@ -4573,11 +4573,11 @@ include struct
             (* 47 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:47L
+                  ~index:47
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 115L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 115 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fff8n")
                               ) in
@@ -4588,7 +4588,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (28L, Action.ShiftPrefix 52L);
+                    (28, Action.ShiftPrefix 52);
                   ]
               )
               ~gotos:(
@@ -4597,13 +4597,13 @@ include struct
             (* 48 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:48L
+                  ~index:48
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 154L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 154 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 1L
+                                Bitset.singleton 1
                               ) in
                             lr0item, lr1item
                           );
@@ -4612,64 +4612,64 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (3L, Action.ShiftPrefix 2L);
-                    (4L, Action.ShiftPrefix 3L);
-                    (5L, Action.ShiftPrefix 4L);
-                    (6L, Action.ShiftPrefix 5L);
-                    (7L, Action.ShiftPrefix 6L);
-                    (8L, Action.ShiftPrefix 7L);
-                    (9L, Action.ShiftPrefix 8L);
-                    (10L, Action.ShiftPrefix 9L);
-                    (11L, Action.ShiftPrefix 10L);
-                    (12L, Action.ShiftPrefix 11L);
-                    (13L, Action.ShiftPrefix 12L);
-                    (14L, Action.ShiftPrefix 13L);
-                    (15L, Action.ShiftPrefix 14L);
-                    (16L, Action.ShiftPrefix 15L);
-                    (17L, Action.ShiftPrefix 16L);
-                    (18L, Action.ShiftPrefix 17L);
-                    (19L, Action.ShiftPrefix 18L);
-                    (20L, Action.ShiftPrefix 19L);
-                    (21L, Action.ShiftPrefix 20L);
-                    (22L, Action.ShiftPrefix 21L);
-                    (23L, Action.ShiftPrefix 22L);
-                    (24L, Action.ShiftPrefix 23L);
-                    (25L, Action.ShiftPrefix 24L);
-                    (26L, Action.ShiftPrefix 25L);
-                    (27L, Action.ShiftPrefix 26L);
-                    (28L, Action.ShiftPrefix 27L);
-                    (29L, Action.ShiftPrefix 28L);
-                    (30L, Action.ShiftPrefix 29L);
-                    (31L, Action.ShiftPrefix 30L);
-                    (32L, Action.ShiftPrefix 31L);
-                    (33L, Action.ShiftPrefix 32L);
-                    (34L, Action.ShiftPrefix 33L);
-                    (35L, Action.ShiftPrefix 34L);
-                    (36L, Action.ShiftPrefix 35L);
-                    (37L, Action.ShiftPrefix 36L);
-                    (38L, Action.ShiftPrefix 37L);
-                    (39L, Action.ShiftPrefix 38L);
-                    (40L, Action.ShiftPrefix 39L);
-                    (41L, Action.Reduce 153L);
+                    (3, Action.ShiftPrefix 2);
+                    (4, Action.ShiftPrefix 3);
+                    (5, Action.ShiftPrefix 4);
+                    (6, Action.ShiftPrefix 5);
+                    (7, Action.ShiftPrefix 6);
+                    (8, Action.ShiftPrefix 7);
+                    (9, Action.ShiftPrefix 8);
+                    (10, Action.ShiftPrefix 9);
+                    (11, Action.ShiftPrefix 10);
+                    (12, Action.ShiftPrefix 11);
+                    (13, Action.ShiftPrefix 12);
+                    (14, Action.ShiftPrefix 13);
+                    (15, Action.ShiftPrefix 14);
+                    (16, Action.ShiftPrefix 15);
+                    (17, Action.ShiftPrefix 16);
+                    (18, Action.ShiftPrefix 17);
+                    (19, Action.ShiftPrefix 18);
+                    (20, Action.ShiftPrefix 19);
+                    (21, Action.ShiftPrefix 20);
+                    (22, Action.ShiftPrefix 21);
+                    (23, Action.ShiftPrefix 22);
+                    (24, Action.ShiftPrefix 23);
+                    (25, Action.ShiftPrefix 24);
+                    (26, Action.ShiftPrefix 25);
+                    (27, Action.ShiftPrefix 26);
+                    (28, Action.ShiftPrefix 27);
+                    (29, Action.ShiftPrefix 28);
+                    (30, Action.ShiftPrefix 29);
+                    (31, Action.ShiftPrefix 30);
+                    (32, Action.ShiftPrefix 31);
+                    (33, Action.ShiftPrefix 32);
+                    (34, Action.ShiftPrefix 33);
+                    (35, Action.ShiftPrefix 34);
+                    (36, Action.ShiftPrefix 35);
+                    (37, Action.ShiftPrefix 36);
+                    (38, Action.ShiftPrefix 37);
+                    (39, Action.ShiftPrefix 38);
+                    (40, Action.ShiftPrefix 39);
+                    (41, Action.Reduce 153);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (54L, 40L);
-                    (84L, 41L);
-                    (85L, 53L);
+                    (54, 40);
+                    (84, 41);
+                    (85, 53);
                   ]
               );
             (* 49 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:49L
+                  ~index:49
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 155L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 155 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 0L
+                                Bitset.singleton 0
                               ) in
                             lr0item, lr1item
                           );
@@ -4678,7 +4678,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (0L, Action.Reduce 155L);
+                    (0, Action.Reduce 155);
                   ]
               )
               ~gotos:(
@@ -4687,13 +4687,13 @@ include struct
             (* 50 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:50L
+                  ~index:50
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 156L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 156 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 1L
+                                Bitset.singleton 1
                               ) in
                             lr0item, lr1item
                           );
@@ -4702,64 +4702,64 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (3L, Action.ShiftPrefix 2L);
-                    (4L, Action.ShiftPrefix 3L);
-                    (5L, Action.ShiftPrefix 4L);
-                    (6L, Action.ShiftPrefix 5L);
-                    (7L, Action.ShiftPrefix 6L);
-                    (8L, Action.ShiftPrefix 7L);
-                    (9L, Action.ShiftPrefix 8L);
-                    (10L, Action.ShiftPrefix 9L);
-                    (11L, Action.ShiftPrefix 10L);
-                    (12L, Action.ShiftPrefix 11L);
-                    (13L, Action.ShiftPrefix 12L);
-                    (14L, Action.ShiftPrefix 13L);
-                    (15L, Action.ShiftPrefix 14L);
-                    (16L, Action.ShiftPrefix 15L);
-                    (17L, Action.ShiftPrefix 16L);
-                    (18L, Action.ShiftPrefix 17L);
-                    (19L, Action.ShiftPrefix 18L);
-                    (20L, Action.ShiftPrefix 19L);
-                    (21L, Action.ShiftPrefix 20L);
-                    (22L, Action.ShiftPrefix 21L);
-                    (23L, Action.ShiftPrefix 22L);
-                    (24L, Action.ShiftPrefix 23L);
-                    (25L, Action.ShiftPrefix 24L);
-                    (26L, Action.ShiftPrefix 25L);
-                    (27L, Action.ShiftPrefix 26L);
-                    (28L, Action.ShiftPrefix 27L);
-                    (29L, Action.ShiftPrefix 28L);
-                    (30L, Action.ShiftPrefix 29L);
-                    (31L, Action.ShiftPrefix 30L);
-                    (32L, Action.ShiftPrefix 31L);
-                    (33L, Action.ShiftPrefix 32L);
-                    (34L, Action.ShiftPrefix 33L);
-                    (35L, Action.ShiftPrefix 34L);
-                    (36L, Action.ShiftPrefix 35L);
-                    (37L, Action.ShiftPrefix 36L);
-                    (38L, Action.ShiftPrefix 37L);
-                    (39L, Action.ShiftPrefix 38L);
-                    (40L, Action.ShiftPrefix 39L);
-                    (41L, Action.Reduce 153L);
+                    (3, Action.ShiftPrefix 2);
+                    (4, Action.ShiftPrefix 3);
+                    (5, Action.ShiftPrefix 4);
+                    (6, Action.ShiftPrefix 5);
+                    (7, Action.ShiftPrefix 6);
+                    (8, Action.ShiftPrefix 7);
+                    (9, Action.ShiftPrefix 8);
+                    (10, Action.ShiftPrefix 9);
+                    (11, Action.ShiftPrefix 10);
+                    (12, Action.ShiftPrefix 11);
+                    (13, Action.ShiftPrefix 12);
+                    (14, Action.ShiftPrefix 13);
+                    (15, Action.ShiftPrefix 14);
+                    (16, Action.ShiftPrefix 15);
+                    (17, Action.ShiftPrefix 16);
+                    (18, Action.ShiftPrefix 17);
+                    (19, Action.ShiftPrefix 18);
+                    (20, Action.ShiftPrefix 19);
+                    (21, Action.ShiftPrefix 20);
+                    (22, Action.ShiftPrefix 21);
+                    (23, Action.ShiftPrefix 22);
+                    (24, Action.ShiftPrefix 23);
+                    (25, Action.ShiftPrefix 24);
+                    (26, Action.ShiftPrefix 25);
+                    (27, Action.ShiftPrefix 26);
+                    (28, Action.ShiftPrefix 27);
+                    (29, Action.ShiftPrefix 28);
+                    (30, Action.ShiftPrefix 29);
+                    (31, Action.ShiftPrefix 30);
+                    (32, Action.ShiftPrefix 31);
+                    (33, Action.ShiftPrefix 32);
+                    (34, Action.ShiftPrefix 33);
+                    (35, Action.ShiftPrefix 34);
+                    (36, Action.ShiftPrefix 35);
+                    (37, Action.ShiftPrefix 36);
+                    (38, Action.ShiftPrefix 37);
+                    (39, Action.ShiftPrefix 38);
+                    (40, Action.ShiftPrefix 39);
+                    (41, Action.Reduce 153);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (54L, 40L);
-                    (84L, 41L);
-                    (85L, 54L);
+                    (54, 40);
+                    (84, 41);
+                    (85, 54);
                   ]
               );
             (* 51 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:51L
+                  ~index:51
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 157L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 157 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 0L
+                                Bitset.singleton 0
                               ) in
                             lr0item, lr1item
                           );
@@ -4768,7 +4768,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (0L, Action.Reduce 157L);
+                    (0, Action.Reduce 157);
                   ]
               )
               ~gotos:(
@@ -4777,11 +4777,11 @@ include struct
             (* 52 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:52L
+                  ~index:52
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 115L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 115 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fff8n")
                               ) in
@@ -4792,36 +4792,36 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (3L, Action.ShiftPrefix 55L);
-                    (5L, Action.ShiftPrefix 56L);
-                    (6L, Action.ShiftPrefix 57L);
-                    (7L, Action.ShiftPrefix 58L);
-                    (8L, Action.ShiftPrefix 59L);
-                    (9L, Action.ShiftPrefix 60L);
-                    (10L, Action.ShiftPrefix 61L);
+                    (3, Action.ShiftPrefix 55);
+                    (5, Action.ShiftPrefix 56);
+                    (6, Action.ShiftPrefix 57);
+                    (7, Action.ShiftPrefix 58);
+                    (8, Action.ShiftPrefix 59);
+                    (9, Action.ShiftPrefix 60);
+                    (10, Action.ShiftPrefix 61);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (46L, 62L);
-                    (47L, 63L);
-                    (53L, 64L);
-                    (78L, 65L);
-                    (79L, 66L);
-                    (80L, 67L);
-                    (82L, 68L);
+                    (46, 62);
+                    (47, 63);
+                    (53, 64);
+                    (78, 65);
+                    (79, 66);
+                    (80, 67);
+                    (82, 68);
                   ]
               );
             (* 53 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:53L
+                  ~index:53
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 154L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 154 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 1L
+                                Bitset.singleton 1
                               ) in
                             lr0item, lr1item
                           );
@@ -4830,7 +4830,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (41L, Action.ShiftAccept 69L);
+                    (41, Action.ShiftAccept 69);
                   ]
               )
               ~gotos:(
@@ -4839,13 +4839,13 @@ include struct
             (* 54 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:54L
+                  ~index:54
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 156L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 156 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 1L
+                                Bitset.singleton 1
                               ) in
                             lr0item, lr1item
                           );
@@ -4854,7 +4854,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (41L, Action.ShiftAccept 70L);
+                    (41, Action.ShiftAccept 70);
                   ]
               )
               ~gotos:(
@@ -4863,13 +4863,13 @@ include struct
             (* 55 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:55L
+                  ~index:55
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 105L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 105 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 13L
+                                Bitset.singleton 13
                               ) in
                             lr0item, lr1item
                           );
@@ -4878,7 +4878,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (13L, Action.Reduce 105L);
+                    (13, Action.Reduce 105);
                   ]
               )
               ~gotos:(
@@ -4887,13 +4887,13 @@ include struct
             (* 56 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:56L
+                  ~index:56
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 106L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 106 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 13L
+                                Bitset.singleton 13
                               ) in
                             lr0item, lr1item
                           );
@@ -4902,7 +4902,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (13L, Action.Reduce 106L);
+                    (13, Action.Reduce 106);
                   ]
               )
               ~gotos:(
@@ -4911,11 +4911,11 @@ include struct
             (* 57 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:57L
+                  ~index:57
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 30L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 30 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2800_0000n")
                               ) in
@@ -4926,7 +4926,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (13L, Action.ShiftPrefix 71L);
+                    (13, Action.ShiftPrefix 71);
                   ]
               )
               ~gotos:(
@@ -4935,11 +4935,11 @@ include struct
             (* 58 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:58L
+                  ~index:58
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 16L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 16 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ffcn")
                               ) in
@@ -4950,17 +4950,17 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 16L);
-                    (3L, Action.Reduce 16L);
-                    (4L, Action.Reduce 16L);
-                    (5L, Action.Reduce 16L);
-                    (6L, Action.Reduce 16L);
-                    (7L, Action.Reduce 16L);
-                    (8L, Action.Reduce 16L);
-                    (9L, Action.Reduce 16L);
-                    (10L, Action.Reduce 16L);
-                    (11L, Action.Reduce 16L);
-                    (12L, Action.Reduce 16L);
+                    (2, Action.Reduce 16);
+                    (3, Action.Reduce 16);
+                    (4, Action.Reduce 16);
+                    (5, Action.Reduce 16);
+                    (6, Action.Reduce 16);
+                    (7, Action.Reduce 16);
+                    (8, Action.Reduce 16);
+                    (9, Action.Reduce 16);
+                    (10, Action.Reduce 16);
+                    (11, Action.Reduce 16);
+                    (12, Action.Reduce 16);
                   ]
               )
               ~gotos:(
@@ -4969,11 +4969,11 @@ include struct
             (* 59 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:59L
+                  ~index:59
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 17L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 17 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ffcn")
                               ) in
@@ -4984,17 +4984,17 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 17L);
-                    (3L, Action.Reduce 17L);
-                    (4L, Action.Reduce 17L);
-                    (5L, Action.Reduce 17L);
-                    (6L, Action.Reduce 17L);
-                    (7L, Action.Reduce 17L);
-                    (8L, Action.Reduce 17L);
-                    (9L, Action.Reduce 17L);
-                    (10L, Action.Reduce 17L);
-                    (11L, Action.Reduce 17L);
-                    (12L, Action.Reduce 17L);
+                    (2, Action.Reduce 17);
+                    (3, Action.Reduce 17);
+                    (4, Action.Reduce 17);
+                    (5, Action.Reduce 17);
+                    (6, Action.Reduce 17);
+                    (7, Action.Reduce 17);
+                    (8, Action.Reduce 17);
+                    (9, Action.Reduce 17);
+                    (10, Action.Reduce 17);
+                    (11, Action.Reduce 17);
+                    (12, Action.Reduce 17);
                   ]
               )
               ~gotos:(
@@ -5003,11 +5003,11 @@ include struct
             (* 60 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:60L
+                  ~index:60
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 18L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 18 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ffcn")
                               ) in
@@ -5018,17 +5018,17 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 18L);
-                    (3L, Action.Reduce 18L);
-                    (4L, Action.Reduce 18L);
-                    (5L, Action.Reduce 18L);
-                    (6L, Action.Reduce 18L);
-                    (7L, Action.Reduce 18L);
-                    (8L, Action.Reduce 18L);
-                    (9L, Action.Reduce 18L);
-                    (10L, Action.Reduce 18L);
-                    (11L, Action.Reduce 18L);
-                    (12L, Action.Reduce 18L);
+                    (2, Action.Reduce 18);
+                    (3, Action.Reduce 18);
+                    (4, Action.Reduce 18);
+                    (5, Action.Reduce 18);
+                    (6, Action.Reduce 18);
+                    (7, Action.Reduce 18);
+                    (8, Action.Reduce 18);
+                    (9, Action.Reduce 18);
+                    (10, Action.Reduce 18);
+                    (11, Action.Reduce 18);
+                    (12, Action.Reduce 18);
                   ]
               )
               ~gotos:(
@@ -5037,11 +5037,11 @@ include struct
             (* 61 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:61L
+                  ~index:61
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 19L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 19 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ffcn")
                               ) in
@@ -5052,17 +5052,17 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 19L);
-                    (3L, Action.Reduce 19L);
-                    (4L, Action.Reduce 19L);
-                    (5L, Action.Reduce 19L);
-                    (6L, Action.Reduce 19L);
-                    (7L, Action.Reduce 19L);
-                    (8L, Action.Reduce 19L);
-                    (9L, Action.Reduce 19L);
-                    (10L, Action.Reduce 19L);
-                    (11L, Action.Reduce 19L);
-                    (12L, Action.Reduce 19L);
+                    (2, Action.Reduce 19);
+                    (3, Action.Reduce 19);
+                    (4, Action.Reduce 19);
+                    (5, Action.Reduce 19);
+                    (6, Action.Reduce 19);
+                    (7, Action.Reduce 19);
+                    (8, Action.Reduce 19);
+                    (9, Action.Reduce 19);
+                    (10, Action.Reduce 19);
+                    (11, Action.Reduce 19);
+                    (12, Action.Reduce 19);
                   ]
               )
               ~gotos:(
@@ -5071,11 +5071,11 @@ include struct
             (* 62 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:62L
+                  ~index:62
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 20L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 20 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2800_0000n")
                               ) in
@@ -5086,33 +5086,33 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 74L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 81L);
-                    (12L, Action.ShiftPrefix 82L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 74);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 81);
+                    (12, Action.ShiftPrefix 82);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 83L);
-                    (44L, 84L);
+                    (42, 83);
+                    (44, 84);
                   ]
               );
             (* 63 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:63L
+                  ~index:63
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 109L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 109 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2800_0000n")
                               ) in
@@ -5123,8 +5123,8 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (27L, Action.Reduce 109L);
-                    (29L, Action.Reduce 109L);
+                    (27, Action.Reduce 109);
+                    (29, Action.Reduce 109);
                   ]
               )
               ~gotos:(
@@ -5133,11 +5133,11 @@ include struct
             (* 64 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:64L
+                  ~index:64
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 110L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 110 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2800_0000n")
                               ) in
@@ -5148,8 +5148,8 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (27L, Action.Reduce 110L);
-                    (29L, Action.Reduce 110L);
+                    (27, Action.Reduce 110);
+                    (29, Action.Reduce 110);
                   ]
               )
               ~gotos:(
@@ -5158,18 +5158,18 @@ include struct
             (* 65 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:65L
+                  ~index:65
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 107L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 107 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2800_0000n")
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 108L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 108 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2800_0000n")
                               ) in
@@ -5180,7 +5180,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (13L, Action.ShiftPrefix 85L);
+                    (13, Action.ShiftPrefix 85);
                   ]
               )
               ~gotos:(
@@ -5189,11 +5189,11 @@ include struct
             (* 66 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:66L
+                  ~index:66
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 111L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 111 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2800_0000n")
                               ) in
@@ -5204,8 +5204,8 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (27L, Action.Reduce 111L);
-                    (29L, Action.Reduce 111L);
+                    (27, Action.Reduce 111);
+                    (29, Action.Reduce 111);
                   ]
               )
               ~gotos:(
@@ -5214,13 +5214,13 @@ include struct
             (* 67 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:67L
+                  ~index:67
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 114L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 114 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 29L
+                                Bitset.singleton 29
                               ) in
                             lr0item, lr1item
                           );
@@ -5229,23 +5229,23 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (27L, Action.ShiftPrefix 86L);
-                    (29L, Action.Reduce 113L);
+                    (27, Action.ShiftPrefix 86);
+                    (29, Action.Reduce 113);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (81L, 87L);
+                    (81, 87);
                   ]
               );
             (* 68 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:68L
+                  ~index:68
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 115L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 115 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fff8n")
                               ) in
@@ -5256,7 +5256,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (29L, Action.ShiftPrefix 88L);
+                    (29, Action.ShiftPrefix 88);
                   ]
               )
               ~gotos:(
@@ -5265,13 +5265,13 @@ include struct
             (* 69 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:69L
+                  ~index:69
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 154L prods) ~dot:4L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 154 prods) ~dot:4 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 1L
+                                Bitset.singleton 1
                               ) in
                             lr0item, lr1item
                           );
@@ -5280,7 +5280,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (1L, Action.Reduce 154L);
+                    (1, Action.Reduce 154);
                   ]
               )
               ~gotos:(
@@ -5289,13 +5289,13 @@ include struct
             (* 70 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:70L
+                  ~index:70
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 156L prods) ~dot:4L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 156 prods) ~dot:4 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 1L
+                                Bitset.singleton 1
                               ) in
                             lr0item, lr1item
                           );
@@ -5304,7 +5304,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (1L, Action.Reduce 156L);
+                    (1, Action.Reduce 156);
                   ]
               )
               ~gotos:(
@@ -5313,11 +5313,11 @@ include struct
             (* 71 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:71L
+                  ~index:71
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 30L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 30 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2800_0000n")
                               ) in
@@ -5328,26 +5328,26 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (11L, Action.Reduce 27L);
-                    (15L, Action.ShiftPrefix 89L);
-                    (17L, Action.Reduce 27L);
-                    (27L, Action.Reduce 27L);
-                    (29L, Action.Reduce 27L);
+                    (11, Action.Reduce 27);
+                    (15, Action.ShiftPrefix 89);
+                    (17, Action.Reduce 27);
+                    (27, Action.Reduce 27);
+                    (29, Action.Reduce 27);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (51L, 90L);
+                    (51, 90);
                   ]
               );
             (* 72 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:72L
+                  ~index:72
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 0L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 0 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -5358,45 +5358,45 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 0L);
-                    (3L, Action.Reduce 0L);
-                    (4L, Action.Reduce 0L);
-                    (5L, Action.Reduce 0L);
-                    (6L, Action.Reduce 0L);
-                    (7L, Action.Reduce 0L);
-                    (8L, Action.Reduce 0L);
-                    (9L, Action.Reduce 0L);
-                    (10L, Action.Reduce 0L);
-                    (11L, Action.Reduce 0L);
-                    (12L, Action.Reduce 0L);
-                    (13L, Action.Reduce 0L);
-                    (14L, Action.Reduce 0L);
-                    (15L, Action.Reduce 0L);
-                    (16L, Action.Reduce 0L);
-                    (17L, Action.Reduce 0L);
-                    (18L, Action.Reduce 0L);
-                    (19L, Action.Reduce 0L);
-                    (20L, Action.Reduce 0L);
-                    (21L, Action.Reduce 0L);
-                    (22L, Action.Reduce 0L);
-                    (23L, Action.Reduce 0L);
-                    (24L, Action.Reduce 0L);
-                    (25L, Action.Reduce 0L);
-                    (26L, Action.Reduce 0L);
-                    (27L, Action.Reduce 0L);
-                    (28L, Action.Reduce 0L);
-                    (29L, Action.Reduce 0L);
-                    (30L, Action.Reduce 0L);
-                    (31L, Action.Reduce 0L);
-                    (32L, Action.Reduce 0L);
-                    (33L, Action.Reduce 0L);
-                    (34L, Action.Reduce 0L);
-                    (35L, Action.Reduce 0L);
-                    (36L, Action.Reduce 0L);
-                    (37L, Action.Reduce 0L);
-                    (38L, Action.Reduce 0L);
-                    (39L, Action.Reduce 0L);
-                    (40L, Action.Reduce 0L);
+                    (2, Action.Reduce 0);
+                    (3, Action.Reduce 0);
+                    (4, Action.Reduce 0);
+                    (5, Action.Reduce 0);
+                    (6, Action.Reduce 0);
+                    (7, Action.Reduce 0);
+                    (8, Action.Reduce 0);
+                    (9, Action.Reduce 0);
+                    (10, Action.Reduce 0);
+                    (11, Action.Reduce 0);
+                    (12, Action.Reduce 0);
+                    (13, Action.Reduce 0);
+                    (14, Action.Reduce 0);
+                    (15, Action.Reduce 0);
+                    (16, Action.Reduce 0);
+                    (17, Action.Reduce 0);
+                    (18, Action.Reduce 0);
+                    (19, Action.Reduce 0);
+                    (20, Action.Reduce 0);
+                    (21, Action.Reduce 0);
+                    (22, Action.Reduce 0);
+                    (23, Action.Reduce 0);
+                    (24, Action.Reduce 0);
+                    (25, Action.Reduce 0);
+                    (26, Action.Reduce 0);
+                    (27, Action.Reduce 0);
+                    (28, Action.Reduce 0);
+                    (29, Action.Reduce 0);
+                    (30, Action.Reduce 0);
+                    (31, Action.Reduce 0);
+                    (32, Action.Reduce 0);
+                    (33, Action.Reduce 0);
+                    (34, Action.Reduce 0);
+                    (35, Action.Reduce 0);
+                    (36, Action.Reduce 0);
+                    (37, Action.Reduce 0);
+                    (38, Action.Reduce 0);
+                    (39, Action.Reduce 0);
+                    (40, Action.Reduce 0);
                   ]
               )
               ~gotos:(
@@ -5405,11 +5405,11 @@ include struct
             (* 73 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:73L
+                  ~index:73
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 1L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 1 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -5420,45 +5420,45 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 1L);
-                    (3L, Action.Reduce 1L);
-                    (4L, Action.Reduce 1L);
-                    (5L, Action.Reduce 1L);
-                    (6L, Action.Reduce 1L);
-                    (7L, Action.Reduce 1L);
-                    (8L, Action.Reduce 1L);
-                    (9L, Action.Reduce 1L);
-                    (10L, Action.Reduce 1L);
-                    (11L, Action.Reduce 1L);
-                    (12L, Action.Reduce 1L);
-                    (13L, Action.Reduce 1L);
-                    (14L, Action.Reduce 1L);
-                    (15L, Action.Reduce 1L);
-                    (16L, Action.Reduce 1L);
-                    (17L, Action.Reduce 1L);
-                    (18L, Action.Reduce 1L);
-                    (19L, Action.Reduce 1L);
-                    (20L, Action.Reduce 1L);
-                    (21L, Action.Reduce 1L);
-                    (22L, Action.Reduce 1L);
-                    (23L, Action.Reduce 1L);
-                    (24L, Action.Reduce 1L);
-                    (25L, Action.Reduce 1L);
-                    (26L, Action.Reduce 1L);
-                    (27L, Action.Reduce 1L);
-                    (28L, Action.Reduce 1L);
-                    (29L, Action.Reduce 1L);
-                    (30L, Action.Reduce 1L);
-                    (31L, Action.Reduce 1L);
-                    (32L, Action.Reduce 1L);
-                    (33L, Action.Reduce 1L);
-                    (34L, Action.Reduce 1L);
-                    (35L, Action.Reduce 1L);
-                    (36L, Action.Reduce 1L);
-                    (37L, Action.Reduce 1L);
-                    (38L, Action.Reduce 1L);
-                    (39L, Action.Reduce 1L);
-                    (40L, Action.Reduce 1L);
+                    (2, Action.Reduce 1);
+                    (3, Action.Reduce 1);
+                    (4, Action.Reduce 1);
+                    (5, Action.Reduce 1);
+                    (6, Action.Reduce 1);
+                    (7, Action.Reduce 1);
+                    (8, Action.Reduce 1);
+                    (9, Action.Reduce 1);
+                    (10, Action.Reduce 1);
+                    (11, Action.Reduce 1);
+                    (12, Action.Reduce 1);
+                    (13, Action.Reduce 1);
+                    (14, Action.Reduce 1);
+                    (15, Action.Reduce 1);
+                    (16, Action.Reduce 1);
+                    (17, Action.Reduce 1);
+                    (18, Action.Reduce 1);
+                    (19, Action.Reduce 1);
+                    (20, Action.Reduce 1);
+                    (21, Action.Reduce 1);
+                    (22, Action.Reduce 1);
+                    (23, Action.Reduce 1);
+                    (24, Action.Reduce 1);
+                    (25, Action.Reduce 1);
+                    (26, Action.Reduce 1);
+                    (27, Action.Reduce 1);
+                    (28, Action.Reduce 1);
+                    (29, Action.Reduce 1);
+                    (30, Action.Reduce 1);
+                    (31, Action.Reduce 1);
+                    (32, Action.Reduce 1);
+                    (33, Action.Reduce 1);
+                    (34, Action.Reduce 1);
+                    (35, Action.Reduce 1);
+                    (36, Action.Reduce 1);
+                    (37, Action.Reduce 1);
+                    (38, Action.Reduce 1);
+                    (39, Action.Reduce 1);
+                    (40, Action.Reduce 1);
                   ]
               )
               ~gotos:(
@@ -5467,11 +5467,11 @@ include struct
             (* 74 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:74L
+                  ~index:74
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 2L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 2 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -5482,45 +5482,45 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 2L);
-                    (3L, Action.Reduce 2L);
-                    (4L, Action.Reduce 2L);
-                    (5L, Action.Reduce 2L);
-                    (6L, Action.Reduce 2L);
-                    (7L, Action.Reduce 2L);
-                    (8L, Action.Reduce 2L);
-                    (9L, Action.Reduce 2L);
-                    (10L, Action.Reduce 2L);
-                    (11L, Action.Reduce 2L);
-                    (12L, Action.Reduce 2L);
-                    (13L, Action.Reduce 2L);
-                    (14L, Action.Reduce 2L);
-                    (15L, Action.Reduce 2L);
-                    (16L, Action.Reduce 2L);
-                    (17L, Action.Reduce 2L);
-                    (18L, Action.Reduce 2L);
-                    (19L, Action.Reduce 2L);
-                    (20L, Action.Reduce 2L);
-                    (21L, Action.Reduce 2L);
-                    (22L, Action.Reduce 2L);
-                    (23L, Action.Reduce 2L);
-                    (24L, Action.Reduce 2L);
-                    (25L, Action.Reduce 2L);
-                    (26L, Action.Reduce 2L);
-                    (27L, Action.Reduce 2L);
-                    (28L, Action.Reduce 2L);
-                    (29L, Action.Reduce 2L);
-                    (30L, Action.Reduce 2L);
-                    (31L, Action.Reduce 2L);
-                    (32L, Action.Reduce 2L);
-                    (33L, Action.Reduce 2L);
-                    (34L, Action.Reduce 2L);
-                    (35L, Action.Reduce 2L);
-                    (36L, Action.Reduce 2L);
-                    (37L, Action.Reduce 2L);
-                    (38L, Action.Reduce 2L);
-                    (39L, Action.Reduce 2L);
-                    (40L, Action.Reduce 2L);
+                    (2, Action.Reduce 2);
+                    (3, Action.Reduce 2);
+                    (4, Action.Reduce 2);
+                    (5, Action.Reduce 2);
+                    (6, Action.Reduce 2);
+                    (7, Action.Reduce 2);
+                    (8, Action.Reduce 2);
+                    (9, Action.Reduce 2);
+                    (10, Action.Reduce 2);
+                    (11, Action.Reduce 2);
+                    (12, Action.Reduce 2);
+                    (13, Action.Reduce 2);
+                    (14, Action.Reduce 2);
+                    (15, Action.Reduce 2);
+                    (16, Action.Reduce 2);
+                    (17, Action.Reduce 2);
+                    (18, Action.Reduce 2);
+                    (19, Action.Reduce 2);
+                    (20, Action.Reduce 2);
+                    (21, Action.Reduce 2);
+                    (22, Action.Reduce 2);
+                    (23, Action.Reduce 2);
+                    (24, Action.Reduce 2);
+                    (25, Action.Reduce 2);
+                    (26, Action.Reduce 2);
+                    (27, Action.Reduce 2);
+                    (28, Action.Reduce 2);
+                    (29, Action.Reduce 2);
+                    (30, Action.Reduce 2);
+                    (31, Action.Reduce 2);
+                    (32, Action.Reduce 2);
+                    (33, Action.Reduce 2);
+                    (34, Action.Reduce 2);
+                    (35, Action.Reduce 2);
+                    (36, Action.Reduce 2);
+                    (37, Action.Reduce 2);
+                    (38, Action.Reduce 2);
+                    (39, Action.Reduce 2);
+                    (40, Action.Reduce 2);
                   ]
               )
               ~gotos:(
@@ -5529,11 +5529,11 @@ include struct
             (* 75 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:75L
+                  ~index:75
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 3L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 3 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -5544,45 +5544,45 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 3L);
-                    (3L, Action.Reduce 3L);
-                    (4L, Action.Reduce 3L);
-                    (5L, Action.Reduce 3L);
-                    (6L, Action.Reduce 3L);
-                    (7L, Action.Reduce 3L);
-                    (8L, Action.Reduce 3L);
-                    (9L, Action.Reduce 3L);
-                    (10L, Action.Reduce 3L);
-                    (11L, Action.Reduce 3L);
-                    (12L, Action.Reduce 3L);
-                    (13L, Action.Reduce 3L);
-                    (14L, Action.Reduce 3L);
-                    (15L, Action.Reduce 3L);
-                    (16L, Action.Reduce 3L);
-                    (17L, Action.Reduce 3L);
-                    (18L, Action.Reduce 3L);
-                    (19L, Action.Reduce 3L);
-                    (20L, Action.Reduce 3L);
-                    (21L, Action.Reduce 3L);
-                    (22L, Action.Reduce 3L);
-                    (23L, Action.Reduce 3L);
-                    (24L, Action.Reduce 3L);
-                    (25L, Action.Reduce 3L);
-                    (26L, Action.Reduce 3L);
-                    (27L, Action.Reduce 3L);
-                    (28L, Action.Reduce 3L);
-                    (29L, Action.Reduce 3L);
-                    (30L, Action.Reduce 3L);
-                    (31L, Action.Reduce 3L);
-                    (32L, Action.Reduce 3L);
-                    (33L, Action.Reduce 3L);
-                    (34L, Action.Reduce 3L);
-                    (35L, Action.Reduce 3L);
-                    (36L, Action.Reduce 3L);
-                    (37L, Action.Reduce 3L);
-                    (38L, Action.Reduce 3L);
-                    (39L, Action.Reduce 3L);
-                    (40L, Action.Reduce 3L);
+                    (2, Action.Reduce 3);
+                    (3, Action.Reduce 3);
+                    (4, Action.Reduce 3);
+                    (5, Action.Reduce 3);
+                    (6, Action.Reduce 3);
+                    (7, Action.Reduce 3);
+                    (8, Action.Reduce 3);
+                    (9, Action.Reduce 3);
+                    (10, Action.Reduce 3);
+                    (11, Action.Reduce 3);
+                    (12, Action.Reduce 3);
+                    (13, Action.Reduce 3);
+                    (14, Action.Reduce 3);
+                    (15, Action.Reduce 3);
+                    (16, Action.Reduce 3);
+                    (17, Action.Reduce 3);
+                    (18, Action.Reduce 3);
+                    (19, Action.Reduce 3);
+                    (20, Action.Reduce 3);
+                    (21, Action.Reduce 3);
+                    (22, Action.Reduce 3);
+                    (23, Action.Reduce 3);
+                    (24, Action.Reduce 3);
+                    (25, Action.Reduce 3);
+                    (26, Action.Reduce 3);
+                    (27, Action.Reduce 3);
+                    (28, Action.Reduce 3);
+                    (29, Action.Reduce 3);
+                    (30, Action.Reduce 3);
+                    (31, Action.Reduce 3);
+                    (32, Action.Reduce 3);
+                    (33, Action.Reduce 3);
+                    (34, Action.Reduce 3);
+                    (35, Action.Reduce 3);
+                    (36, Action.Reduce 3);
+                    (37, Action.Reduce 3);
+                    (38, Action.Reduce 3);
+                    (39, Action.Reduce 3);
+                    (40, Action.Reduce 3);
                   ]
               )
               ~gotos:(
@@ -5591,11 +5591,11 @@ include struct
             (* 76 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:76L
+                  ~index:76
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 4L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 4 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -5606,45 +5606,45 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 4L);
-                    (3L, Action.Reduce 4L);
-                    (4L, Action.Reduce 4L);
-                    (5L, Action.Reduce 4L);
-                    (6L, Action.Reduce 4L);
-                    (7L, Action.Reduce 4L);
-                    (8L, Action.Reduce 4L);
-                    (9L, Action.Reduce 4L);
-                    (10L, Action.Reduce 4L);
-                    (11L, Action.Reduce 4L);
-                    (12L, Action.Reduce 4L);
-                    (13L, Action.Reduce 4L);
-                    (14L, Action.Reduce 4L);
-                    (15L, Action.Reduce 4L);
-                    (16L, Action.Reduce 4L);
-                    (17L, Action.Reduce 4L);
-                    (18L, Action.Reduce 4L);
-                    (19L, Action.Reduce 4L);
-                    (20L, Action.Reduce 4L);
-                    (21L, Action.Reduce 4L);
-                    (22L, Action.Reduce 4L);
-                    (23L, Action.Reduce 4L);
-                    (24L, Action.Reduce 4L);
-                    (25L, Action.Reduce 4L);
-                    (26L, Action.Reduce 4L);
-                    (27L, Action.Reduce 4L);
-                    (28L, Action.Reduce 4L);
-                    (29L, Action.Reduce 4L);
-                    (30L, Action.Reduce 4L);
-                    (31L, Action.Reduce 4L);
-                    (32L, Action.Reduce 4L);
-                    (33L, Action.Reduce 4L);
-                    (34L, Action.Reduce 4L);
-                    (35L, Action.Reduce 4L);
-                    (36L, Action.Reduce 4L);
-                    (37L, Action.Reduce 4L);
-                    (38L, Action.Reduce 4L);
-                    (39L, Action.Reduce 4L);
-                    (40L, Action.Reduce 4L);
+                    (2, Action.Reduce 4);
+                    (3, Action.Reduce 4);
+                    (4, Action.Reduce 4);
+                    (5, Action.Reduce 4);
+                    (6, Action.Reduce 4);
+                    (7, Action.Reduce 4);
+                    (8, Action.Reduce 4);
+                    (9, Action.Reduce 4);
+                    (10, Action.Reduce 4);
+                    (11, Action.Reduce 4);
+                    (12, Action.Reduce 4);
+                    (13, Action.Reduce 4);
+                    (14, Action.Reduce 4);
+                    (15, Action.Reduce 4);
+                    (16, Action.Reduce 4);
+                    (17, Action.Reduce 4);
+                    (18, Action.Reduce 4);
+                    (19, Action.Reduce 4);
+                    (20, Action.Reduce 4);
+                    (21, Action.Reduce 4);
+                    (22, Action.Reduce 4);
+                    (23, Action.Reduce 4);
+                    (24, Action.Reduce 4);
+                    (25, Action.Reduce 4);
+                    (26, Action.Reduce 4);
+                    (27, Action.Reduce 4);
+                    (28, Action.Reduce 4);
+                    (29, Action.Reduce 4);
+                    (30, Action.Reduce 4);
+                    (31, Action.Reduce 4);
+                    (32, Action.Reduce 4);
+                    (33, Action.Reduce 4);
+                    (34, Action.Reduce 4);
+                    (35, Action.Reduce 4);
+                    (36, Action.Reduce 4);
+                    (37, Action.Reduce 4);
+                    (38, Action.Reduce 4);
+                    (39, Action.Reduce 4);
+                    (40, Action.Reduce 4);
                   ]
               )
               ~gotos:(
@@ -5653,11 +5653,11 @@ include struct
             (* 77 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:77L
+                  ~index:77
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 5L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 5 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -5668,45 +5668,45 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 5L);
-                    (3L, Action.Reduce 5L);
-                    (4L, Action.Reduce 5L);
-                    (5L, Action.Reduce 5L);
-                    (6L, Action.Reduce 5L);
-                    (7L, Action.Reduce 5L);
-                    (8L, Action.Reduce 5L);
-                    (9L, Action.Reduce 5L);
-                    (10L, Action.Reduce 5L);
-                    (11L, Action.Reduce 5L);
-                    (12L, Action.Reduce 5L);
-                    (13L, Action.Reduce 5L);
-                    (14L, Action.Reduce 5L);
-                    (15L, Action.Reduce 5L);
-                    (16L, Action.Reduce 5L);
-                    (17L, Action.Reduce 5L);
-                    (18L, Action.Reduce 5L);
-                    (19L, Action.Reduce 5L);
-                    (20L, Action.Reduce 5L);
-                    (21L, Action.Reduce 5L);
-                    (22L, Action.Reduce 5L);
-                    (23L, Action.Reduce 5L);
-                    (24L, Action.Reduce 5L);
-                    (25L, Action.Reduce 5L);
-                    (26L, Action.Reduce 5L);
-                    (27L, Action.Reduce 5L);
-                    (28L, Action.Reduce 5L);
-                    (29L, Action.Reduce 5L);
-                    (30L, Action.Reduce 5L);
-                    (31L, Action.Reduce 5L);
-                    (32L, Action.Reduce 5L);
-                    (33L, Action.Reduce 5L);
-                    (34L, Action.Reduce 5L);
-                    (35L, Action.Reduce 5L);
-                    (36L, Action.Reduce 5L);
-                    (37L, Action.Reduce 5L);
-                    (38L, Action.Reduce 5L);
-                    (39L, Action.Reduce 5L);
-                    (40L, Action.Reduce 5L);
+                    (2, Action.Reduce 5);
+                    (3, Action.Reduce 5);
+                    (4, Action.Reduce 5);
+                    (5, Action.Reduce 5);
+                    (6, Action.Reduce 5);
+                    (7, Action.Reduce 5);
+                    (8, Action.Reduce 5);
+                    (9, Action.Reduce 5);
+                    (10, Action.Reduce 5);
+                    (11, Action.Reduce 5);
+                    (12, Action.Reduce 5);
+                    (13, Action.Reduce 5);
+                    (14, Action.Reduce 5);
+                    (15, Action.Reduce 5);
+                    (16, Action.Reduce 5);
+                    (17, Action.Reduce 5);
+                    (18, Action.Reduce 5);
+                    (19, Action.Reduce 5);
+                    (20, Action.Reduce 5);
+                    (21, Action.Reduce 5);
+                    (22, Action.Reduce 5);
+                    (23, Action.Reduce 5);
+                    (24, Action.Reduce 5);
+                    (25, Action.Reduce 5);
+                    (26, Action.Reduce 5);
+                    (27, Action.Reduce 5);
+                    (28, Action.Reduce 5);
+                    (29, Action.Reduce 5);
+                    (30, Action.Reduce 5);
+                    (31, Action.Reduce 5);
+                    (32, Action.Reduce 5);
+                    (33, Action.Reduce 5);
+                    (34, Action.Reduce 5);
+                    (35, Action.Reduce 5);
+                    (36, Action.Reduce 5);
+                    (37, Action.Reduce 5);
+                    (38, Action.Reduce 5);
+                    (39, Action.Reduce 5);
+                    (40, Action.Reduce 5);
                   ]
               )
               ~gotos:(
@@ -5715,11 +5715,11 @@ include struct
             (* 78 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:78L
+                  ~index:78
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 6L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 6 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -5730,45 +5730,45 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 6L);
-                    (3L, Action.Reduce 6L);
-                    (4L, Action.Reduce 6L);
-                    (5L, Action.Reduce 6L);
-                    (6L, Action.Reduce 6L);
-                    (7L, Action.Reduce 6L);
-                    (8L, Action.Reduce 6L);
-                    (9L, Action.Reduce 6L);
-                    (10L, Action.Reduce 6L);
-                    (11L, Action.Reduce 6L);
-                    (12L, Action.Reduce 6L);
-                    (13L, Action.Reduce 6L);
-                    (14L, Action.Reduce 6L);
-                    (15L, Action.Reduce 6L);
-                    (16L, Action.Reduce 6L);
-                    (17L, Action.Reduce 6L);
-                    (18L, Action.Reduce 6L);
-                    (19L, Action.Reduce 6L);
-                    (20L, Action.Reduce 6L);
-                    (21L, Action.Reduce 6L);
-                    (22L, Action.Reduce 6L);
-                    (23L, Action.Reduce 6L);
-                    (24L, Action.Reduce 6L);
-                    (25L, Action.Reduce 6L);
-                    (26L, Action.Reduce 6L);
-                    (27L, Action.Reduce 6L);
-                    (28L, Action.Reduce 6L);
-                    (29L, Action.Reduce 6L);
-                    (30L, Action.Reduce 6L);
-                    (31L, Action.Reduce 6L);
-                    (32L, Action.Reduce 6L);
-                    (33L, Action.Reduce 6L);
-                    (34L, Action.Reduce 6L);
-                    (35L, Action.Reduce 6L);
-                    (36L, Action.Reduce 6L);
-                    (37L, Action.Reduce 6L);
-                    (38L, Action.Reduce 6L);
-                    (39L, Action.Reduce 6L);
-                    (40L, Action.Reduce 6L);
+                    (2, Action.Reduce 6);
+                    (3, Action.Reduce 6);
+                    (4, Action.Reduce 6);
+                    (5, Action.Reduce 6);
+                    (6, Action.Reduce 6);
+                    (7, Action.Reduce 6);
+                    (8, Action.Reduce 6);
+                    (9, Action.Reduce 6);
+                    (10, Action.Reduce 6);
+                    (11, Action.Reduce 6);
+                    (12, Action.Reduce 6);
+                    (13, Action.Reduce 6);
+                    (14, Action.Reduce 6);
+                    (15, Action.Reduce 6);
+                    (16, Action.Reduce 6);
+                    (17, Action.Reduce 6);
+                    (18, Action.Reduce 6);
+                    (19, Action.Reduce 6);
+                    (20, Action.Reduce 6);
+                    (21, Action.Reduce 6);
+                    (22, Action.Reduce 6);
+                    (23, Action.Reduce 6);
+                    (24, Action.Reduce 6);
+                    (25, Action.Reduce 6);
+                    (26, Action.Reduce 6);
+                    (27, Action.Reduce 6);
+                    (28, Action.Reduce 6);
+                    (29, Action.Reduce 6);
+                    (30, Action.Reduce 6);
+                    (31, Action.Reduce 6);
+                    (32, Action.Reduce 6);
+                    (33, Action.Reduce 6);
+                    (34, Action.Reduce 6);
+                    (35, Action.Reduce 6);
+                    (36, Action.Reduce 6);
+                    (37, Action.Reduce 6);
+                    (38, Action.Reduce 6);
+                    (39, Action.Reduce 6);
+                    (40, Action.Reduce 6);
                   ]
               )
               ~gotos:(
@@ -5777,11 +5777,11 @@ include struct
             (* 79 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:79L
+                  ~index:79
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 7L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 7 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -5792,45 +5792,45 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 7L);
-                    (3L, Action.Reduce 7L);
-                    (4L, Action.Reduce 7L);
-                    (5L, Action.Reduce 7L);
-                    (6L, Action.Reduce 7L);
-                    (7L, Action.Reduce 7L);
-                    (8L, Action.Reduce 7L);
-                    (9L, Action.Reduce 7L);
-                    (10L, Action.Reduce 7L);
-                    (11L, Action.Reduce 7L);
-                    (12L, Action.Reduce 7L);
-                    (13L, Action.Reduce 7L);
-                    (14L, Action.Reduce 7L);
-                    (15L, Action.Reduce 7L);
-                    (16L, Action.Reduce 7L);
-                    (17L, Action.Reduce 7L);
-                    (18L, Action.Reduce 7L);
-                    (19L, Action.Reduce 7L);
-                    (20L, Action.Reduce 7L);
-                    (21L, Action.Reduce 7L);
-                    (22L, Action.Reduce 7L);
-                    (23L, Action.Reduce 7L);
-                    (24L, Action.Reduce 7L);
-                    (25L, Action.Reduce 7L);
-                    (26L, Action.Reduce 7L);
-                    (27L, Action.Reduce 7L);
-                    (28L, Action.Reduce 7L);
-                    (29L, Action.Reduce 7L);
-                    (30L, Action.Reduce 7L);
-                    (31L, Action.Reduce 7L);
-                    (32L, Action.Reduce 7L);
-                    (33L, Action.Reduce 7L);
-                    (34L, Action.Reduce 7L);
-                    (35L, Action.Reduce 7L);
-                    (36L, Action.Reduce 7L);
-                    (37L, Action.Reduce 7L);
-                    (38L, Action.Reduce 7L);
-                    (39L, Action.Reduce 7L);
-                    (40L, Action.Reduce 7L);
+                    (2, Action.Reduce 7);
+                    (3, Action.Reduce 7);
+                    (4, Action.Reduce 7);
+                    (5, Action.Reduce 7);
+                    (6, Action.Reduce 7);
+                    (7, Action.Reduce 7);
+                    (8, Action.Reduce 7);
+                    (9, Action.Reduce 7);
+                    (10, Action.Reduce 7);
+                    (11, Action.Reduce 7);
+                    (12, Action.Reduce 7);
+                    (13, Action.Reduce 7);
+                    (14, Action.Reduce 7);
+                    (15, Action.Reduce 7);
+                    (16, Action.Reduce 7);
+                    (17, Action.Reduce 7);
+                    (18, Action.Reduce 7);
+                    (19, Action.Reduce 7);
+                    (20, Action.Reduce 7);
+                    (21, Action.Reduce 7);
+                    (22, Action.Reduce 7);
+                    (23, Action.Reduce 7);
+                    (24, Action.Reduce 7);
+                    (25, Action.Reduce 7);
+                    (26, Action.Reduce 7);
+                    (27, Action.Reduce 7);
+                    (28, Action.Reduce 7);
+                    (29, Action.Reduce 7);
+                    (30, Action.Reduce 7);
+                    (31, Action.Reduce 7);
+                    (32, Action.Reduce 7);
+                    (33, Action.Reduce 7);
+                    (34, Action.Reduce 7);
+                    (35, Action.Reduce 7);
+                    (36, Action.Reduce 7);
+                    (37, Action.Reduce 7);
+                    (38, Action.Reduce 7);
+                    (39, Action.Reduce 7);
+                    (40, Action.Reduce 7);
                   ]
               )
               ~gotos:(
@@ -5839,11 +5839,11 @@ include struct
             (* 80 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:80L
+                  ~index:80
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 8L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 8 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -5854,45 +5854,45 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 8L);
-                    (3L, Action.Reduce 8L);
-                    (4L, Action.Reduce 8L);
-                    (5L, Action.Reduce 8L);
-                    (6L, Action.Reduce 8L);
-                    (7L, Action.Reduce 8L);
-                    (8L, Action.Reduce 8L);
-                    (9L, Action.Reduce 8L);
-                    (10L, Action.Reduce 8L);
-                    (11L, Action.Reduce 8L);
-                    (12L, Action.Reduce 8L);
-                    (13L, Action.Reduce 8L);
-                    (14L, Action.Reduce 8L);
-                    (15L, Action.Reduce 8L);
-                    (16L, Action.Reduce 8L);
-                    (17L, Action.Reduce 8L);
-                    (18L, Action.Reduce 8L);
-                    (19L, Action.Reduce 8L);
-                    (20L, Action.Reduce 8L);
-                    (21L, Action.Reduce 8L);
-                    (22L, Action.Reduce 8L);
-                    (23L, Action.Reduce 8L);
-                    (24L, Action.Reduce 8L);
-                    (25L, Action.Reduce 8L);
-                    (26L, Action.Reduce 8L);
-                    (27L, Action.Reduce 8L);
-                    (28L, Action.Reduce 8L);
-                    (29L, Action.Reduce 8L);
-                    (30L, Action.Reduce 8L);
-                    (31L, Action.Reduce 8L);
-                    (32L, Action.Reduce 8L);
-                    (33L, Action.Reduce 8L);
-                    (34L, Action.Reduce 8L);
-                    (35L, Action.Reduce 8L);
-                    (36L, Action.Reduce 8L);
-                    (37L, Action.Reduce 8L);
-                    (38L, Action.Reduce 8L);
-                    (39L, Action.Reduce 8L);
-                    (40L, Action.Reduce 8L);
+                    (2, Action.Reduce 8);
+                    (3, Action.Reduce 8);
+                    (4, Action.Reduce 8);
+                    (5, Action.Reduce 8);
+                    (6, Action.Reduce 8);
+                    (7, Action.Reduce 8);
+                    (8, Action.Reduce 8);
+                    (9, Action.Reduce 8);
+                    (10, Action.Reduce 8);
+                    (11, Action.Reduce 8);
+                    (12, Action.Reduce 8);
+                    (13, Action.Reduce 8);
+                    (14, Action.Reduce 8);
+                    (15, Action.Reduce 8);
+                    (16, Action.Reduce 8);
+                    (17, Action.Reduce 8);
+                    (18, Action.Reduce 8);
+                    (19, Action.Reduce 8);
+                    (20, Action.Reduce 8);
+                    (21, Action.Reduce 8);
+                    (22, Action.Reduce 8);
+                    (23, Action.Reduce 8);
+                    (24, Action.Reduce 8);
+                    (25, Action.Reduce 8);
+                    (26, Action.Reduce 8);
+                    (27, Action.Reduce 8);
+                    (28, Action.Reduce 8);
+                    (29, Action.Reduce 8);
+                    (30, Action.Reduce 8);
+                    (31, Action.Reduce 8);
+                    (32, Action.Reduce 8);
+                    (33, Action.Reduce 8);
+                    (34, Action.Reduce 8);
+                    (35, Action.Reduce 8);
+                    (36, Action.Reduce 8);
+                    (37, Action.Reduce 8);
+                    (38, Action.Reduce 8);
+                    (39, Action.Reduce 8);
+                    (40, Action.Reduce 8);
                   ]
               )
               ~gotos:(
@@ -5901,11 +5901,11 @@ include struct
             (* 81 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:81L
+                  ~index:81
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 9L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 9 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -5916,45 +5916,45 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 9L);
-                    (3L, Action.Reduce 9L);
-                    (4L, Action.Reduce 9L);
-                    (5L, Action.Reduce 9L);
-                    (6L, Action.Reduce 9L);
-                    (7L, Action.Reduce 9L);
-                    (8L, Action.Reduce 9L);
-                    (9L, Action.Reduce 9L);
-                    (10L, Action.Reduce 9L);
-                    (11L, Action.Reduce 9L);
-                    (12L, Action.Reduce 9L);
-                    (13L, Action.Reduce 9L);
-                    (14L, Action.Reduce 9L);
-                    (15L, Action.Reduce 9L);
-                    (16L, Action.Reduce 9L);
-                    (17L, Action.Reduce 9L);
-                    (18L, Action.Reduce 9L);
-                    (19L, Action.Reduce 9L);
-                    (20L, Action.Reduce 9L);
-                    (21L, Action.Reduce 9L);
-                    (22L, Action.Reduce 9L);
-                    (23L, Action.Reduce 9L);
-                    (24L, Action.Reduce 9L);
-                    (25L, Action.Reduce 9L);
-                    (26L, Action.Reduce 9L);
-                    (27L, Action.Reduce 9L);
-                    (28L, Action.Reduce 9L);
-                    (29L, Action.Reduce 9L);
-                    (30L, Action.Reduce 9L);
-                    (31L, Action.Reduce 9L);
-                    (32L, Action.Reduce 9L);
-                    (33L, Action.Reduce 9L);
-                    (34L, Action.Reduce 9L);
-                    (35L, Action.Reduce 9L);
-                    (36L, Action.Reduce 9L);
-                    (37L, Action.Reduce 9L);
-                    (38L, Action.Reduce 9L);
-                    (39L, Action.Reduce 9L);
-                    (40L, Action.Reduce 9L);
+                    (2, Action.Reduce 9);
+                    (3, Action.Reduce 9);
+                    (4, Action.Reduce 9);
+                    (5, Action.Reduce 9);
+                    (6, Action.Reduce 9);
+                    (7, Action.Reduce 9);
+                    (8, Action.Reduce 9);
+                    (9, Action.Reduce 9);
+                    (10, Action.Reduce 9);
+                    (11, Action.Reduce 9);
+                    (12, Action.Reduce 9);
+                    (13, Action.Reduce 9);
+                    (14, Action.Reduce 9);
+                    (15, Action.Reduce 9);
+                    (16, Action.Reduce 9);
+                    (17, Action.Reduce 9);
+                    (18, Action.Reduce 9);
+                    (19, Action.Reduce 9);
+                    (20, Action.Reduce 9);
+                    (21, Action.Reduce 9);
+                    (22, Action.Reduce 9);
+                    (23, Action.Reduce 9);
+                    (24, Action.Reduce 9);
+                    (25, Action.Reduce 9);
+                    (26, Action.Reduce 9);
+                    (27, Action.Reduce 9);
+                    (28, Action.Reduce 9);
+                    (29, Action.Reduce 9);
+                    (30, Action.Reduce 9);
+                    (31, Action.Reduce 9);
+                    (32, Action.Reduce 9);
+                    (33, Action.Reduce 9);
+                    (34, Action.Reduce 9);
+                    (35, Action.Reduce 9);
+                    (36, Action.Reduce 9);
+                    (37, Action.Reduce 9);
+                    (38, Action.Reduce 9);
+                    (39, Action.Reduce 9);
+                    (40, Action.Reduce 9);
                   ]
               )
               ~gotos:(
@@ -5963,11 +5963,11 @@ include struct
             (* 82 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:82L
+                  ~index:82
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 10L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 10 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -5978,45 +5978,45 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 10L);
-                    (3L, Action.Reduce 10L);
-                    (4L, Action.Reduce 10L);
-                    (5L, Action.Reduce 10L);
-                    (6L, Action.Reduce 10L);
-                    (7L, Action.Reduce 10L);
-                    (8L, Action.Reduce 10L);
-                    (9L, Action.Reduce 10L);
-                    (10L, Action.Reduce 10L);
-                    (11L, Action.Reduce 10L);
-                    (12L, Action.Reduce 10L);
-                    (13L, Action.Reduce 10L);
-                    (14L, Action.Reduce 10L);
-                    (15L, Action.Reduce 10L);
-                    (16L, Action.Reduce 10L);
-                    (17L, Action.Reduce 10L);
-                    (18L, Action.Reduce 10L);
-                    (19L, Action.Reduce 10L);
-                    (20L, Action.Reduce 10L);
-                    (21L, Action.Reduce 10L);
-                    (22L, Action.Reduce 10L);
-                    (23L, Action.Reduce 10L);
-                    (24L, Action.Reduce 10L);
-                    (25L, Action.Reduce 10L);
-                    (26L, Action.Reduce 10L);
-                    (27L, Action.Reduce 10L);
-                    (28L, Action.Reduce 10L);
-                    (29L, Action.Reduce 10L);
-                    (30L, Action.Reduce 10L);
-                    (31L, Action.Reduce 10L);
-                    (32L, Action.Reduce 10L);
-                    (33L, Action.Reduce 10L);
-                    (34L, Action.Reduce 10L);
-                    (35L, Action.Reduce 10L);
-                    (36L, Action.Reduce 10L);
-                    (37L, Action.Reduce 10L);
-                    (38L, Action.Reduce 10L);
-                    (39L, Action.Reduce 10L);
-                    (40L, Action.Reduce 10L);
+                    (2, Action.Reduce 10);
+                    (3, Action.Reduce 10);
+                    (4, Action.Reduce 10);
+                    (5, Action.Reduce 10);
+                    (6, Action.Reduce 10);
+                    (7, Action.Reduce 10);
+                    (8, Action.Reduce 10);
+                    (9, Action.Reduce 10);
+                    (10, Action.Reduce 10);
+                    (11, Action.Reduce 10);
+                    (12, Action.Reduce 10);
+                    (13, Action.Reduce 10);
+                    (14, Action.Reduce 10);
+                    (15, Action.Reduce 10);
+                    (16, Action.Reduce 10);
+                    (17, Action.Reduce 10);
+                    (18, Action.Reduce 10);
+                    (19, Action.Reduce 10);
+                    (20, Action.Reduce 10);
+                    (21, Action.Reduce 10);
+                    (22, Action.Reduce 10);
+                    (23, Action.Reduce 10);
+                    (24, Action.Reduce 10);
+                    (25, Action.Reduce 10);
+                    (26, Action.Reduce 10);
+                    (27, Action.Reduce 10);
+                    (28, Action.Reduce 10);
+                    (29, Action.Reduce 10);
+                    (30, Action.Reduce 10);
+                    (31, Action.Reduce 10);
+                    (32, Action.Reduce 10);
+                    (33, Action.Reduce 10);
+                    (34, Action.Reduce 10);
+                    (35, Action.Reduce 10);
+                    (36, Action.Reduce 10);
+                    (37, Action.Reduce 10);
+                    (38, Action.Reduce 10);
+                    (39, Action.Reduce 10);
+                    (40, Action.Reduce 10);
                   ]
               )
               ~gotos:(
@@ -6025,11 +6025,11 @@ include struct
             (* 83 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:83L
+                  ~index:83
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 13L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 13 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2840_0000n")
                               ) in
@@ -6040,25 +6040,25 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (22L, Action.Reduce 12L);
-                    (24L, Action.ShiftPrefix 91L);
-                    (27L, Action.Reduce 12L);
-                    (29L, Action.Reduce 12L);
+                    (22, Action.Reduce 12);
+                    (24, Action.ShiftPrefix 91);
+                    (27, Action.Reduce 12);
+                    (29, Action.Reduce 12);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (43L, 92L);
+                    (43, 92);
                   ]
               );
             (* 84 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:84L
+                  ~index:84
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 20L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 20 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2800_0000n")
                               ) in
@@ -6069,31 +6069,31 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (22L, Action.ShiftPrefix 93L);
-                    (27L, Action.Reduce 15L);
-                    (29L, Action.Reduce 15L);
+                    (22, Action.ShiftPrefix 93);
+                    (27, Action.Reduce 15);
+                    (29, Action.Reduce 15);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (45L, 94L);
+                    (45, 94);
                   ]
               );
             (* 85 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:85L
+                  ~index:85
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 107L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 107 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2800_0000n")
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 108L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 108 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2800_0000n")
                               ) in
@@ -6104,27 +6104,27 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (11L, Action.ShiftPrefix 95L);
-                    (16L, Action.Reduce 25L);
-                    (17L, Action.ShiftPrefix 96L);
+                    (11, Action.ShiftPrefix 95);
+                    (16, Action.Reduce 25);
+                    (17, Action.ShiftPrefix 96);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (49L, 97L);
-                    (50L, 98L);
+                    (49, 97);
+                    (50, 98);
                   ]
               );
             (* 86 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:86L
+                  ~index:86
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 112L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 112 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 29L
+                                Bitset.singleton 29
                               ) in
                             lr0item, lr1item
                           );
@@ -6133,35 +6133,35 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (3L, Action.ShiftPrefix 55L);
-                    (5L, Action.ShiftPrefix 56L);
-                    (6L, Action.ShiftPrefix 57L);
-                    (7L, Action.ShiftPrefix 58L);
-                    (8L, Action.ShiftPrefix 59L);
-                    (9L, Action.ShiftPrefix 60L);
-                    (10L, Action.ShiftPrefix 61L);
+                    (3, Action.ShiftPrefix 55);
+                    (5, Action.ShiftPrefix 56);
+                    (6, Action.ShiftPrefix 57);
+                    (7, Action.ShiftPrefix 58);
+                    (8, Action.ShiftPrefix 59);
+                    (9, Action.ShiftPrefix 60);
+                    (10, Action.ShiftPrefix 61);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (46L, 62L);
-                    (47L, 63L);
-                    (53L, 64L);
-                    (78L, 65L);
-                    (79L, 66L);
-                    (80L, 99L);
+                    (46, 62);
+                    (47, 63);
+                    (53, 64);
+                    (78, 65);
+                    (79, 66);
+                    (80, 99);
                   ]
               );
             (* 87 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:87L
+                  ~index:87
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 114L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 114 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 29L
+                                Bitset.singleton 29
                               ) in
                             lr0item, lr1item
                           );
@@ -6170,7 +6170,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (29L, Action.Reduce 114L);
+                    (29, Action.Reduce 114);
                   ]
               )
               ~gotos:(
@@ -6179,11 +6179,11 @@ include struct
             (* 88 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:88L
+                  ~index:88
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 115L prods) ~dot:4L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 115 prods) ~dot:4 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x3ff_ffff_fff8n")
                               ) in
@@ -6194,45 +6194,45 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (3L, Action.Reduce 115L);
-                    (4L, Action.Reduce 115L);
-                    (5L, Action.Reduce 115L);
-                    (6L, Action.Reduce 115L);
-                    (7L, Action.Reduce 115L);
-                    (8L, Action.Reduce 115L);
-                    (9L, Action.Reduce 115L);
-                    (10L, Action.Reduce 115L);
-                    (11L, Action.Reduce 115L);
-                    (12L, Action.Reduce 115L);
-                    (13L, Action.Reduce 115L);
-                    (14L, Action.Reduce 115L);
-                    (15L, Action.Reduce 115L);
-                    (16L, Action.Reduce 115L);
-                    (17L, Action.Reduce 115L);
-                    (18L, Action.Reduce 115L);
-                    (19L, Action.Reduce 115L);
-                    (20L, Action.Reduce 115L);
-                    (21L, Action.Reduce 115L);
-                    (22L, Action.Reduce 115L);
-                    (23L, Action.Reduce 115L);
-                    (24L, Action.Reduce 115L);
-                    (25L, Action.Reduce 115L);
-                    (26L, Action.Reduce 115L);
-                    (27L, Action.Reduce 115L);
-                    (28L, Action.Reduce 115L);
-                    (29L, Action.Reduce 115L);
-                    (30L, Action.Reduce 115L);
-                    (31L, Action.Reduce 115L);
-                    (32L, Action.Reduce 115L);
-                    (33L, Action.Reduce 115L);
-                    (34L, Action.Reduce 115L);
-                    (35L, Action.Reduce 115L);
-                    (36L, Action.Reduce 115L);
-                    (37L, Action.Reduce 115L);
-                    (38L, Action.Reduce 115L);
-                    (39L, Action.Reduce 115L);
-                    (40L, Action.Reduce 115L);
-                    (41L, Action.Reduce 115L);
+                    (3, Action.Reduce 115);
+                    (4, Action.Reduce 115);
+                    (5, Action.Reduce 115);
+                    (6, Action.Reduce 115);
+                    (7, Action.Reduce 115);
+                    (8, Action.Reduce 115);
+                    (9, Action.Reduce 115);
+                    (10, Action.Reduce 115);
+                    (11, Action.Reduce 115);
+                    (12, Action.Reduce 115);
+                    (13, Action.Reduce 115);
+                    (14, Action.Reduce 115);
+                    (15, Action.Reduce 115);
+                    (16, Action.Reduce 115);
+                    (17, Action.Reduce 115);
+                    (18, Action.Reduce 115);
+                    (19, Action.Reduce 115);
+                    (20, Action.Reduce 115);
+                    (21, Action.Reduce 115);
+                    (22, Action.Reduce 115);
+                    (23, Action.Reduce 115);
+                    (24, Action.Reduce 115);
+                    (25, Action.Reduce 115);
+                    (26, Action.Reduce 115);
+                    (27, Action.Reduce 115);
+                    (28, Action.Reduce 115);
+                    (29, Action.Reduce 115);
+                    (30, Action.Reduce 115);
+                    (31, Action.Reduce 115);
+                    (32, Action.Reduce 115);
+                    (33, Action.Reduce 115);
+                    (34, Action.Reduce 115);
+                    (35, Action.Reduce 115);
+                    (36, Action.Reduce 115);
+                    (37, Action.Reduce 115);
+                    (38, Action.Reduce 115);
+                    (39, Action.Reduce 115);
+                    (40, Action.Reduce 115);
+                    (41, Action.Reduce 115);
                   ]
               )
               ~gotos:(
@@ -6241,11 +6241,11 @@ include struct
             (* 89 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:89L
+                  ~index:89
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 26L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 26 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2802_0800n")
                               ) in
@@ -6256,10 +6256,10 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (11L, Action.Reduce 26L);
-                    (17L, Action.Reduce 26L);
-                    (27L, Action.Reduce 26L);
-                    (29L, Action.Reduce 26L);
+                    (11, Action.Reduce 26);
+                    (17, Action.Reduce 26);
+                    (27, Action.Reduce 26);
+                    (29, Action.Reduce 26);
                   ]
               )
               ~gotos:(
@@ -6268,11 +6268,11 @@ include struct
             (* 90 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:90L
+                  ~index:90
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 30L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 30 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2800_0000n")
                               ) in
@@ -6283,26 +6283,26 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (11L, Action.Reduce 29L);
-                    (17L, Action.ShiftPrefix 96L);
-                    (27L, Action.Reduce 29L);
-                    (29L, Action.Reduce 29L);
+                    (11, Action.Reduce 29);
+                    (17, Action.ShiftPrefix 96);
+                    (27, Action.Reduce 29);
+                    (29, Action.Reduce 29);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (49L, 100L);
-                    (52L, 101L);
+                    (49, 100);
+                    (52, 101);
                   ]
               );
             (* 91 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:91L
+                  ~index:91
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 11L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 11 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2840_0000n")
                               ) in
@@ -6313,32 +6313,32 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 74L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 81L);
-                    (12L, Action.ShiftPrefix 82L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 74);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 81);
+                    (12, Action.ShiftPrefix 82);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 102L);
+                    (42, 102);
                   ]
               );
             (* 92 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:92L
+                  ~index:92
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 13L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 13 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2840_0000n")
                               ) in
@@ -6349,9 +6349,9 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (22L, Action.Reduce 13L);
-                    (27L, Action.Reduce 13L);
-                    (29L, Action.Reduce 13L);
+                    (22, Action.Reduce 13);
+                    (27, Action.Reduce 13);
+                    (29, Action.Reduce 13);
                   ]
               )
               ~gotos:(
@@ -6360,11 +6360,11 @@ include struct
             (* 93 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:93L
+                  ~index:93
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 14L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 14 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2800_0000n")
                               ) in
@@ -6375,33 +6375,33 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 74L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 81L);
-                    (12L, Action.ShiftPrefix 82L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 74);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 81);
+                    (12, Action.ShiftPrefix 82);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 83L);
-                    (44L, 103L);
+                    (42, 83);
+                    (44, 103);
                   ]
               );
             (* 94 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:94L
+                  ~index:94
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 20L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 20 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2800_0000n")
                               ) in
@@ -6412,8 +6412,8 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (27L, Action.Reduce 20L);
-                    (29L, Action.Reduce 20L);
+                    (27, Action.Reduce 20);
+                    (29, Action.Reduce 20);
                   ]
               )
               ~gotos:(
@@ -6422,11 +6422,11 @@ include struct
             (* 95 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:95L
+                  ~index:95
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 24L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 24 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2831_0000n")
                               ) in
@@ -6437,32 +6437,32 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 74L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 81L);
-                    (12L, Action.ShiftPrefix 82L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 74);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 81);
+                    (12, Action.ShiftPrefix 82);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 104L);
+                    (42, 104);
                   ]
               );
             (* 96 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:96L
+                  ~index:96
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 23L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 23 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x155_55df_fffcn")
                               ) in
@@ -6473,33 +6473,33 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 22L);
-                    (3L, Action.Reduce 22L);
-                    (4L, Action.Reduce 22L);
-                    (5L, Action.Reduce 22L);
-                    (6L, Action.Reduce 22L);
-                    (7L, Action.Reduce 22L);
-                    (8L, Action.Reduce 22L);
-                    (9L, Action.Reduce 22L);
-                    (10L, Action.Reduce 22L);
-                    (11L, Action.Reduce 22L);
-                    (12L, Action.Reduce 22L);
-                    (13L, Action.ShiftPrefix 105L);
+                    (2, Action.Reduce 22);
+                    (3, Action.Reduce 22);
+                    (4, Action.Reduce 22);
+                    (5, Action.Reduce 22);
+                    (6, Action.Reduce 22);
+                    (7, Action.Reduce 22);
+                    (8, Action.Reduce 22);
+                    (9, Action.Reduce 22);
+                    (10, Action.Reduce 22);
+                    (11, Action.Reduce 22);
+                    (12, Action.Reduce 22);
+                    (13, Action.ShiftPrefix 105);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (48L, 106L);
+                    (48, 106);
                   ]
               );
             (* 97 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:97L
+                  ~index:97
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 108L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 108 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2800_0000n")
                               ) in
@@ -6510,23 +6510,23 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (11L, Action.ShiftPrefix 95L);
-                    (16L, Action.Reduce 25L);
+                    (11, Action.ShiftPrefix 95);
+                    (16, Action.Reduce 25);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (50L, 107L);
+                    (50, 107);
                   ]
               );
             (* 98 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:98L
+                  ~index:98
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 107L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 107 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2800_0000n")
                               ) in
@@ -6537,7 +6537,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (16L, Action.ShiftPrefix 108L);
+                    (16, Action.ShiftPrefix 108);
                   ]
               )
               ~gotos:(
@@ -6546,13 +6546,13 @@ include struct
             (* 99 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:99L
+                  ~index:99
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 112L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 112 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 29L
+                                Bitset.singleton 29
                               ) in
                             lr0item, lr1item
                           );
@@ -6561,23 +6561,23 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (27L, Action.ShiftPrefix 86L);
-                    (29L, Action.Reduce 113L);
+                    (27, Action.ShiftPrefix 86);
+                    (29, Action.Reduce 113);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (81L, 109L);
+                    (81, 109);
                   ]
               );
             (* 100 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:100L
+                  ~index:100
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 28L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 28 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2800_0800n")
                               ) in
@@ -6588,54 +6588,54 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 74L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 81L);
-                    (12L, Action.ShiftPrefix 82L);
-                    (13L, Action.ShiftPrefix 110L);
-                    (14L, Action.ShiftPrefix 111L);
-                    (15L, Action.ShiftPrefix 112L);
-                    (16L, Action.ShiftPrefix 113L);
-                    (17L, Action.ShiftPrefix 114L);
-                    (18L, Action.ShiftPrefix 115L);
-                    (19L, Action.ShiftPrefix 116L);
-                    (20L, Action.ShiftPrefix 117L);
-                    (22L, Action.ShiftPrefix 118L);
-                    (23L, Action.ShiftPrefix 119L);
-                    (24L, Action.ShiftPrefix 120L);
-                    (26L, Action.ShiftPrefix 121L);
-                    (28L, Action.ShiftPrefix 122L);
-                    (30L, Action.ShiftPrefix 123L);
-                    (32L, Action.ShiftPrefix 124L);
-                    (34L, Action.ShiftPrefix 125L);
-                    (36L, Action.ShiftPrefix 126L);
-                    (38L, Action.ShiftPrefix 127L);
-                    (40L, Action.ShiftPrefix 128L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 74);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 81);
+                    (12, Action.ShiftPrefix 82);
+                    (13, Action.ShiftPrefix 110);
+                    (14, Action.ShiftPrefix 111);
+                    (15, Action.ShiftPrefix 112);
+                    (16, Action.ShiftPrefix 113);
+                    (17, Action.ShiftPrefix 114);
+                    (18, Action.ShiftPrefix 115);
+                    (19, Action.ShiftPrefix 116);
+                    (20, Action.ShiftPrefix 117);
+                    (22, Action.ShiftPrefix 118);
+                    (23, Action.ShiftPrefix 119);
+                    (24, Action.ShiftPrefix 120);
+                    (26, Action.ShiftPrefix 121);
+                    (28, Action.ShiftPrefix 122);
+                    (30, Action.ShiftPrefix 123);
+                    (32, Action.ShiftPrefix 124);
+                    (34, Action.ShiftPrefix 125);
+                    (36, Action.ShiftPrefix 126);
+                    (38, Action.ShiftPrefix 127);
+                    (40, Action.ShiftPrefix 128);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 129L);
-                    (58L, 130L);
-                    (59L, 131L);
-                    (61L, 132L);
+                    (42, 129);
+                    (58, 130);
+                    (59, 131);
+                    (61, 132);
                   ]
               );
             (* 101 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:101L
+                  ~index:101
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 30L prods) ~dot:4L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 30 prods) ~dot:4 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2800_0000n")
                               ) in
@@ -6646,24 +6646,24 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (11L, Action.ShiftPrefix 95L);
-                    (27L, Action.Reduce 25L);
-                    (29L, Action.Reduce 25L);
+                    (11, Action.ShiftPrefix 95);
+                    (27, Action.Reduce 25);
+                    (29, Action.Reduce 25);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (50L, 133L);
+                    (50, 133);
                   ]
               );
             (* 102 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:102L
+                  ~index:102
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 11L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 11 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2840_0000n")
                               ) in
@@ -6674,25 +6674,25 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (22L, Action.Reduce 12L);
-                    (24L, Action.ShiftPrefix 91L);
-                    (27L, Action.Reduce 12L);
-                    (29L, Action.Reduce 12L);
+                    (22, Action.Reduce 12);
+                    (24, Action.ShiftPrefix 91);
+                    (27, Action.Reduce 12);
+                    (29, Action.Reduce 12);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (43L, 134L);
+                    (43, 134);
                   ]
               );
             (* 103 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:103L
+                  ~index:103
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 14L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 14 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2800_0000n")
                               ) in
@@ -6703,8 +6703,8 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (27L, Action.Reduce 14L);
-                    (29L, Action.Reduce 14L);
+                    (27, Action.Reduce 14);
+                    (29, Action.Reduce 14);
                   ]
               )
               ~gotos:(
@@ -6713,11 +6713,11 @@ include struct
             (* 104 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:104L
+                  ~index:104
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 24L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 24 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2831_0000n")
                               ) in
@@ -6728,11 +6728,11 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (16L, Action.Reduce 24L);
-                    (20L, Action.Reduce 24L);
-                    (21L, Action.Reduce 24L);
-                    (27L, Action.Reduce 24L);
-                    (29L, Action.Reduce 24L);
+                    (16, Action.Reduce 24);
+                    (20, Action.Reduce 24);
+                    (21, Action.Reduce 24);
+                    (27, Action.Reduce 24);
+                    (29, Action.Reduce 24);
                   ]
               )
               ~gotos:(
@@ -6741,11 +6741,11 @@ include struct
             (* 105 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:105L
+                  ~index:105
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 21L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 21 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ffcn")
                               ) in
@@ -6756,7 +6756,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (19L, Action.ShiftPrefix 135L);
+                    (19, Action.ShiftPrefix 135);
                   ]
               )
               ~gotos:(
@@ -6765,11 +6765,11 @@ include struct
             (* 106 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:106L
+                  ~index:106
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 23L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 23 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x155_55df_fffcn")
                               ) in
@@ -6780,32 +6780,32 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 74L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 81L);
-                    (12L, Action.ShiftPrefix 82L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 74);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 81);
+                    (12, Action.ShiftPrefix 82);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 136L);
+                    (42, 136);
                   ]
               );
             (* 107 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:107L
+                  ~index:107
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 108L prods) ~dot:4L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 108 prods) ~dot:4 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2800_0000n")
                               ) in
@@ -6816,7 +6816,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (16L, Action.ShiftPrefix 137L);
+                    (16, Action.ShiftPrefix 137);
                   ]
               )
               ~gotos:(
@@ -6825,11 +6825,11 @@ include struct
             (* 108 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:108L
+                  ~index:108
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 107L prods) ~dot:4L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 107 prods) ~dot:4 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2800_0000n")
                               ) in
@@ -6840,47 +6840,47 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 138L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 81L);
-                    (12L, Action.ShiftPrefix 82L);
-                    (13L, Action.ShiftPrefix 139L);
-                    (14L, Action.ShiftPrefix 140L);
-                    (15L, Action.ShiftPrefix 141L);
-                    (21L, Action.ShiftPrefix 142L);
-                    (30L, Action.ShiftPrefix 143L);
-                    (38L, Action.ShiftPrefix 144L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 138);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 81);
+                    (12, Action.ShiftPrefix 82);
+                    (13, Action.ShiftPrefix 139);
+                    (14, Action.ShiftPrefix 140);
+                    (15, Action.ShiftPrefix 141);
+                    (21, Action.ShiftPrefix 142);
+                    (30, Action.ShiftPrefix 143);
+                    (38, Action.ShiftPrefix 144);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 145L);
-                    (65L, 146L);
-                    (67L, 147L);
-                    (68L, 148L);
-                    (70L, 149L);
-                    (71L, 150L);
-                    (72L, 151L);
-                    (74L, 152L);
+                    (42, 145);
+                    (65, 146);
+                    (67, 147);
+                    (68, 148);
+                    (70, 149);
+                    (71, 150);
+                    (72, 151);
+                    (74, 152);
                   ]
               );
             (* 109 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:109L
+                  ~index:109
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 112L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 112 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 29L
+                                Bitset.singleton 29
                               ) in
                             lr0item, lr1item
                           );
@@ -6889,7 +6889,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (29L, Action.Reduce 112L);
+                    (29, Action.Reduce 112);
                   ]
               )
               ~gotos:(
@@ -6898,11 +6898,11 @@ include struct
             (* 110 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:110L
+                  ~index:110
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 47L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 47 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -6913,45 +6913,45 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 47L);
-                    (3L, Action.Reduce 47L);
-                    (4L, Action.Reduce 47L);
-                    (5L, Action.Reduce 47L);
-                    (6L, Action.Reduce 47L);
-                    (7L, Action.Reduce 47L);
-                    (8L, Action.Reduce 47L);
-                    (9L, Action.Reduce 47L);
-                    (10L, Action.Reduce 47L);
-                    (11L, Action.Reduce 47L);
-                    (12L, Action.Reduce 47L);
-                    (13L, Action.Reduce 47L);
-                    (14L, Action.Reduce 47L);
-                    (15L, Action.Reduce 47L);
-                    (16L, Action.Reduce 47L);
-                    (17L, Action.Reduce 47L);
-                    (18L, Action.Reduce 47L);
-                    (19L, Action.Reduce 47L);
-                    (20L, Action.Reduce 47L);
-                    (21L, Action.Reduce 47L);
-                    (22L, Action.Reduce 47L);
-                    (23L, Action.Reduce 47L);
-                    (24L, Action.Reduce 47L);
-                    (25L, Action.Reduce 47L);
-                    (26L, Action.Reduce 47L);
-                    (27L, Action.Reduce 47L);
-                    (28L, Action.Reduce 47L);
-                    (29L, Action.Reduce 47L);
-                    (30L, Action.Reduce 47L);
-                    (31L, Action.Reduce 47L);
-                    (32L, Action.Reduce 47L);
-                    (33L, Action.Reduce 47L);
-                    (34L, Action.Reduce 47L);
-                    (35L, Action.Reduce 47L);
-                    (36L, Action.Reduce 47L);
-                    (37L, Action.Reduce 47L);
-                    (38L, Action.Reduce 47L);
-                    (39L, Action.Reduce 47L);
-                    (40L, Action.Reduce 47L);
+                    (2, Action.Reduce 47);
+                    (3, Action.Reduce 47);
+                    (4, Action.Reduce 47);
+                    (5, Action.Reduce 47);
+                    (6, Action.Reduce 47);
+                    (7, Action.Reduce 47);
+                    (8, Action.Reduce 47);
+                    (9, Action.Reduce 47);
+                    (10, Action.Reduce 47);
+                    (11, Action.Reduce 47);
+                    (12, Action.Reduce 47);
+                    (13, Action.Reduce 47);
+                    (14, Action.Reduce 47);
+                    (15, Action.Reduce 47);
+                    (16, Action.Reduce 47);
+                    (17, Action.Reduce 47);
+                    (18, Action.Reduce 47);
+                    (19, Action.Reduce 47);
+                    (20, Action.Reduce 47);
+                    (21, Action.Reduce 47);
+                    (22, Action.Reduce 47);
+                    (23, Action.Reduce 47);
+                    (24, Action.Reduce 47);
+                    (25, Action.Reduce 47);
+                    (26, Action.Reduce 47);
+                    (27, Action.Reduce 47);
+                    (28, Action.Reduce 47);
+                    (29, Action.Reduce 47);
+                    (30, Action.Reduce 47);
+                    (31, Action.Reduce 47);
+                    (32, Action.Reduce 47);
+                    (33, Action.Reduce 47);
+                    (34, Action.Reduce 47);
+                    (35, Action.Reduce 47);
+                    (36, Action.Reduce 47);
+                    (37, Action.Reduce 47);
+                    (38, Action.Reduce 47);
+                    (39, Action.Reduce 47);
+                    (40, Action.Reduce 47);
                   ]
               )
               ~gotos:(
@@ -6960,11 +6960,11 @@ include struct
             (* 111 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:111L
+                  ~index:111
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 48L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 48 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -6975,45 +6975,45 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 48L);
-                    (3L, Action.Reduce 48L);
-                    (4L, Action.Reduce 48L);
-                    (5L, Action.Reduce 48L);
-                    (6L, Action.Reduce 48L);
-                    (7L, Action.Reduce 48L);
-                    (8L, Action.Reduce 48L);
-                    (9L, Action.Reduce 48L);
-                    (10L, Action.Reduce 48L);
-                    (11L, Action.Reduce 48L);
-                    (12L, Action.Reduce 48L);
-                    (13L, Action.Reduce 48L);
-                    (14L, Action.Reduce 48L);
-                    (15L, Action.Reduce 48L);
-                    (16L, Action.Reduce 48L);
-                    (17L, Action.Reduce 48L);
-                    (18L, Action.Reduce 48L);
-                    (19L, Action.Reduce 48L);
-                    (20L, Action.Reduce 48L);
-                    (21L, Action.Reduce 48L);
-                    (22L, Action.Reduce 48L);
-                    (23L, Action.Reduce 48L);
-                    (24L, Action.Reduce 48L);
-                    (25L, Action.Reduce 48L);
-                    (26L, Action.Reduce 48L);
-                    (27L, Action.Reduce 48L);
-                    (28L, Action.Reduce 48L);
-                    (29L, Action.Reduce 48L);
-                    (30L, Action.Reduce 48L);
-                    (31L, Action.Reduce 48L);
-                    (32L, Action.Reduce 48L);
-                    (33L, Action.Reduce 48L);
-                    (34L, Action.Reduce 48L);
-                    (35L, Action.Reduce 48L);
-                    (36L, Action.Reduce 48L);
-                    (37L, Action.Reduce 48L);
-                    (38L, Action.Reduce 48L);
-                    (39L, Action.Reduce 48L);
-                    (40L, Action.Reduce 48L);
+                    (2, Action.Reduce 48);
+                    (3, Action.Reduce 48);
+                    (4, Action.Reduce 48);
+                    (5, Action.Reduce 48);
+                    (6, Action.Reduce 48);
+                    (7, Action.Reduce 48);
+                    (8, Action.Reduce 48);
+                    (9, Action.Reduce 48);
+                    (10, Action.Reduce 48);
+                    (11, Action.Reduce 48);
+                    (12, Action.Reduce 48);
+                    (13, Action.Reduce 48);
+                    (14, Action.Reduce 48);
+                    (15, Action.Reduce 48);
+                    (16, Action.Reduce 48);
+                    (17, Action.Reduce 48);
+                    (18, Action.Reduce 48);
+                    (19, Action.Reduce 48);
+                    (20, Action.Reduce 48);
+                    (21, Action.Reduce 48);
+                    (22, Action.Reduce 48);
+                    (23, Action.Reduce 48);
+                    (24, Action.Reduce 48);
+                    (25, Action.Reduce 48);
+                    (26, Action.Reduce 48);
+                    (27, Action.Reduce 48);
+                    (28, Action.Reduce 48);
+                    (29, Action.Reduce 48);
+                    (30, Action.Reduce 48);
+                    (31, Action.Reduce 48);
+                    (32, Action.Reduce 48);
+                    (33, Action.Reduce 48);
+                    (34, Action.Reduce 48);
+                    (35, Action.Reduce 48);
+                    (36, Action.Reduce 48);
+                    (37, Action.Reduce 48);
+                    (38, Action.Reduce 48);
+                    (39, Action.Reduce 48);
+                    (40, Action.Reduce 48);
                   ]
               )
               ~gotos:(
@@ -7022,11 +7022,11 @@ include struct
             (* 112 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:112L
+                  ~index:112
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 49L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 49 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -7037,45 +7037,45 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 49L);
-                    (3L, Action.Reduce 49L);
-                    (4L, Action.Reduce 49L);
-                    (5L, Action.Reduce 49L);
-                    (6L, Action.Reduce 49L);
-                    (7L, Action.Reduce 49L);
-                    (8L, Action.Reduce 49L);
-                    (9L, Action.Reduce 49L);
-                    (10L, Action.Reduce 49L);
-                    (11L, Action.Reduce 49L);
-                    (12L, Action.Reduce 49L);
-                    (13L, Action.Reduce 49L);
-                    (14L, Action.Reduce 49L);
-                    (15L, Action.Reduce 49L);
-                    (16L, Action.Reduce 49L);
-                    (17L, Action.Reduce 49L);
-                    (18L, Action.Reduce 49L);
-                    (19L, Action.Reduce 49L);
-                    (20L, Action.Reduce 49L);
-                    (21L, Action.Reduce 49L);
-                    (22L, Action.Reduce 49L);
-                    (23L, Action.Reduce 49L);
-                    (24L, Action.Reduce 49L);
-                    (25L, Action.Reduce 49L);
-                    (26L, Action.Reduce 49L);
-                    (27L, Action.Reduce 49L);
-                    (28L, Action.Reduce 49L);
-                    (29L, Action.Reduce 49L);
-                    (30L, Action.Reduce 49L);
-                    (31L, Action.Reduce 49L);
-                    (32L, Action.Reduce 49L);
-                    (33L, Action.Reduce 49L);
-                    (34L, Action.Reduce 49L);
-                    (35L, Action.Reduce 49L);
-                    (36L, Action.Reduce 49L);
-                    (37L, Action.Reduce 49L);
-                    (38L, Action.Reduce 49L);
-                    (39L, Action.Reduce 49L);
-                    (40L, Action.Reduce 49L);
+                    (2, Action.Reduce 49);
+                    (3, Action.Reduce 49);
+                    (4, Action.Reduce 49);
+                    (5, Action.Reduce 49);
+                    (6, Action.Reduce 49);
+                    (7, Action.Reduce 49);
+                    (8, Action.Reduce 49);
+                    (9, Action.Reduce 49);
+                    (10, Action.Reduce 49);
+                    (11, Action.Reduce 49);
+                    (12, Action.Reduce 49);
+                    (13, Action.Reduce 49);
+                    (14, Action.Reduce 49);
+                    (15, Action.Reduce 49);
+                    (16, Action.Reduce 49);
+                    (17, Action.Reduce 49);
+                    (18, Action.Reduce 49);
+                    (19, Action.Reduce 49);
+                    (20, Action.Reduce 49);
+                    (21, Action.Reduce 49);
+                    (22, Action.Reduce 49);
+                    (23, Action.Reduce 49);
+                    (24, Action.Reduce 49);
+                    (25, Action.Reduce 49);
+                    (26, Action.Reduce 49);
+                    (27, Action.Reduce 49);
+                    (28, Action.Reduce 49);
+                    (29, Action.Reduce 49);
+                    (30, Action.Reduce 49);
+                    (31, Action.Reduce 49);
+                    (32, Action.Reduce 49);
+                    (33, Action.Reduce 49);
+                    (34, Action.Reduce 49);
+                    (35, Action.Reduce 49);
+                    (36, Action.Reduce 49);
+                    (37, Action.Reduce 49);
+                    (38, Action.Reduce 49);
+                    (39, Action.Reduce 49);
+                    (40, Action.Reduce 49);
                   ]
               )
               ~gotos:(
@@ -7084,11 +7084,11 @@ include struct
             (* 113 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:113L
+                  ~index:113
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 50L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 50 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -7099,45 +7099,45 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 50L);
-                    (3L, Action.Reduce 50L);
-                    (4L, Action.Reduce 50L);
-                    (5L, Action.Reduce 50L);
-                    (6L, Action.Reduce 50L);
-                    (7L, Action.Reduce 50L);
-                    (8L, Action.Reduce 50L);
-                    (9L, Action.Reduce 50L);
-                    (10L, Action.Reduce 50L);
-                    (11L, Action.Reduce 50L);
-                    (12L, Action.Reduce 50L);
-                    (13L, Action.Reduce 50L);
-                    (14L, Action.Reduce 50L);
-                    (15L, Action.Reduce 50L);
-                    (16L, Action.Reduce 50L);
-                    (17L, Action.Reduce 50L);
-                    (18L, Action.Reduce 50L);
-                    (19L, Action.Reduce 50L);
-                    (20L, Action.Reduce 50L);
-                    (21L, Action.Reduce 50L);
-                    (22L, Action.Reduce 50L);
-                    (23L, Action.Reduce 50L);
-                    (24L, Action.Reduce 50L);
-                    (25L, Action.Reduce 50L);
-                    (26L, Action.Reduce 50L);
-                    (27L, Action.Reduce 50L);
-                    (28L, Action.Reduce 50L);
-                    (29L, Action.Reduce 50L);
-                    (30L, Action.Reduce 50L);
-                    (31L, Action.Reduce 50L);
-                    (32L, Action.Reduce 50L);
-                    (33L, Action.Reduce 50L);
-                    (34L, Action.Reduce 50L);
-                    (35L, Action.Reduce 50L);
-                    (36L, Action.Reduce 50L);
-                    (37L, Action.Reduce 50L);
-                    (38L, Action.Reduce 50L);
-                    (39L, Action.Reduce 50L);
-                    (40L, Action.Reduce 50L);
+                    (2, Action.Reduce 50);
+                    (3, Action.Reduce 50);
+                    (4, Action.Reduce 50);
+                    (5, Action.Reduce 50);
+                    (6, Action.Reduce 50);
+                    (7, Action.Reduce 50);
+                    (8, Action.Reduce 50);
+                    (9, Action.Reduce 50);
+                    (10, Action.Reduce 50);
+                    (11, Action.Reduce 50);
+                    (12, Action.Reduce 50);
+                    (13, Action.Reduce 50);
+                    (14, Action.Reduce 50);
+                    (15, Action.Reduce 50);
+                    (16, Action.Reduce 50);
+                    (17, Action.Reduce 50);
+                    (18, Action.Reduce 50);
+                    (19, Action.Reduce 50);
+                    (20, Action.Reduce 50);
+                    (21, Action.Reduce 50);
+                    (22, Action.Reduce 50);
+                    (23, Action.Reduce 50);
+                    (24, Action.Reduce 50);
+                    (25, Action.Reduce 50);
+                    (26, Action.Reduce 50);
+                    (27, Action.Reduce 50);
+                    (28, Action.Reduce 50);
+                    (29, Action.Reduce 50);
+                    (30, Action.Reduce 50);
+                    (31, Action.Reduce 50);
+                    (32, Action.Reduce 50);
+                    (33, Action.Reduce 50);
+                    (34, Action.Reduce 50);
+                    (35, Action.Reduce 50);
+                    (36, Action.Reduce 50);
+                    (37, Action.Reduce 50);
+                    (38, Action.Reduce 50);
+                    (39, Action.Reduce 50);
+                    (40, Action.Reduce 50);
                   ]
               )
               ~gotos:(
@@ -7146,11 +7146,11 @@ include struct
             (* 114 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:114L
+                  ~index:114
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 52L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 52 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -7161,45 +7161,45 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 52L);
-                    (3L, Action.Reduce 52L);
-                    (4L, Action.Reduce 52L);
-                    (5L, Action.Reduce 52L);
-                    (6L, Action.Reduce 52L);
-                    (7L, Action.Reduce 52L);
-                    (8L, Action.Reduce 52L);
-                    (9L, Action.Reduce 52L);
-                    (10L, Action.Reduce 52L);
-                    (11L, Action.Reduce 52L);
-                    (12L, Action.Reduce 52L);
-                    (13L, Action.Reduce 52L);
-                    (14L, Action.Reduce 52L);
-                    (15L, Action.Reduce 52L);
-                    (16L, Action.Reduce 52L);
-                    (17L, Action.Reduce 52L);
-                    (18L, Action.Reduce 52L);
-                    (19L, Action.Reduce 52L);
-                    (20L, Action.Reduce 52L);
-                    (21L, Action.Reduce 52L);
-                    (22L, Action.Reduce 52L);
-                    (23L, Action.Reduce 52L);
-                    (24L, Action.Reduce 52L);
-                    (25L, Action.Reduce 52L);
-                    (26L, Action.Reduce 52L);
-                    (27L, Action.Reduce 52L);
-                    (28L, Action.Reduce 52L);
-                    (29L, Action.Reduce 52L);
-                    (30L, Action.Reduce 52L);
-                    (31L, Action.Reduce 52L);
-                    (32L, Action.Reduce 52L);
-                    (33L, Action.Reduce 52L);
-                    (34L, Action.Reduce 52L);
-                    (35L, Action.Reduce 52L);
-                    (36L, Action.Reduce 52L);
-                    (37L, Action.Reduce 52L);
-                    (38L, Action.Reduce 52L);
-                    (39L, Action.Reduce 52L);
-                    (40L, Action.Reduce 52L);
+                    (2, Action.Reduce 52);
+                    (3, Action.Reduce 52);
+                    (4, Action.Reduce 52);
+                    (5, Action.Reduce 52);
+                    (6, Action.Reduce 52);
+                    (7, Action.Reduce 52);
+                    (8, Action.Reduce 52);
+                    (9, Action.Reduce 52);
+                    (10, Action.Reduce 52);
+                    (11, Action.Reduce 52);
+                    (12, Action.Reduce 52);
+                    (13, Action.Reduce 52);
+                    (14, Action.Reduce 52);
+                    (15, Action.Reduce 52);
+                    (16, Action.Reduce 52);
+                    (17, Action.Reduce 52);
+                    (18, Action.Reduce 52);
+                    (19, Action.Reduce 52);
+                    (20, Action.Reduce 52);
+                    (21, Action.Reduce 52);
+                    (22, Action.Reduce 52);
+                    (23, Action.Reduce 52);
+                    (24, Action.Reduce 52);
+                    (25, Action.Reduce 52);
+                    (26, Action.Reduce 52);
+                    (27, Action.Reduce 52);
+                    (28, Action.Reduce 52);
+                    (29, Action.Reduce 52);
+                    (30, Action.Reduce 52);
+                    (31, Action.Reduce 52);
+                    (32, Action.Reduce 52);
+                    (33, Action.Reduce 52);
+                    (34, Action.Reduce 52);
+                    (35, Action.Reduce 52);
+                    (36, Action.Reduce 52);
+                    (37, Action.Reduce 52);
+                    (38, Action.Reduce 52);
+                    (39, Action.Reduce 52);
+                    (40, Action.Reduce 52);
                   ]
               )
               ~gotos:(
@@ -7208,11 +7208,11 @@ include struct
             (* 115 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:115L
+                  ~index:115
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 53L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 53 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -7223,45 +7223,45 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 53L);
-                    (3L, Action.Reduce 53L);
-                    (4L, Action.Reduce 53L);
-                    (5L, Action.Reduce 53L);
-                    (6L, Action.Reduce 53L);
-                    (7L, Action.Reduce 53L);
-                    (8L, Action.Reduce 53L);
-                    (9L, Action.Reduce 53L);
-                    (10L, Action.Reduce 53L);
-                    (11L, Action.Reduce 53L);
-                    (12L, Action.Reduce 53L);
-                    (13L, Action.Reduce 53L);
-                    (14L, Action.Reduce 53L);
-                    (15L, Action.Reduce 53L);
-                    (16L, Action.Reduce 53L);
-                    (17L, Action.Reduce 53L);
-                    (18L, Action.Reduce 53L);
-                    (19L, Action.Reduce 53L);
-                    (20L, Action.Reduce 53L);
-                    (21L, Action.Reduce 53L);
-                    (22L, Action.Reduce 53L);
-                    (23L, Action.Reduce 53L);
-                    (24L, Action.Reduce 53L);
-                    (25L, Action.Reduce 53L);
-                    (26L, Action.Reduce 53L);
-                    (27L, Action.Reduce 53L);
-                    (28L, Action.Reduce 53L);
-                    (29L, Action.Reduce 53L);
-                    (30L, Action.Reduce 53L);
-                    (31L, Action.Reduce 53L);
-                    (32L, Action.Reduce 53L);
-                    (33L, Action.Reduce 53L);
-                    (34L, Action.Reduce 53L);
-                    (35L, Action.Reduce 53L);
-                    (36L, Action.Reduce 53L);
-                    (37L, Action.Reduce 53L);
-                    (38L, Action.Reduce 53L);
-                    (39L, Action.Reduce 53L);
-                    (40L, Action.Reduce 53L);
+                    (2, Action.Reduce 53);
+                    (3, Action.Reduce 53);
+                    (4, Action.Reduce 53);
+                    (5, Action.Reduce 53);
+                    (6, Action.Reduce 53);
+                    (7, Action.Reduce 53);
+                    (8, Action.Reduce 53);
+                    (9, Action.Reduce 53);
+                    (10, Action.Reduce 53);
+                    (11, Action.Reduce 53);
+                    (12, Action.Reduce 53);
+                    (13, Action.Reduce 53);
+                    (14, Action.Reduce 53);
+                    (15, Action.Reduce 53);
+                    (16, Action.Reduce 53);
+                    (17, Action.Reduce 53);
+                    (18, Action.Reduce 53);
+                    (19, Action.Reduce 53);
+                    (20, Action.Reduce 53);
+                    (21, Action.Reduce 53);
+                    (22, Action.Reduce 53);
+                    (23, Action.Reduce 53);
+                    (24, Action.Reduce 53);
+                    (25, Action.Reduce 53);
+                    (26, Action.Reduce 53);
+                    (27, Action.Reduce 53);
+                    (28, Action.Reduce 53);
+                    (29, Action.Reduce 53);
+                    (30, Action.Reduce 53);
+                    (31, Action.Reduce 53);
+                    (32, Action.Reduce 53);
+                    (33, Action.Reduce 53);
+                    (34, Action.Reduce 53);
+                    (35, Action.Reduce 53);
+                    (36, Action.Reduce 53);
+                    (37, Action.Reduce 53);
+                    (38, Action.Reduce 53);
+                    (39, Action.Reduce 53);
+                    (40, Action.Reduce 53);
                   ]
               )
               ~gotos:(
@@ -7270,11 +7270,11 @@ include struct
             (* 116 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:116L
+                  ~index:116
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 54L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 54 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -7285,45 +7285,45 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 54L);
-                    (3L, Action.Reduce 54L);
-                    (4L, Action.Reduce 54L);
-                    (5L, Action.Reduce 54L);
-                    (6L, Action.Reduce 54L);
-                    (7L, Action.Reduce 54L);
-                    (8L, Action.Reduce 54L);
-                    (9L, Action.Reduce 54L);
-                    (10L, Action.Reduce 54L);
-                    (11L, Action.Reduce 54L);
-                    (12L, Action.Reduce 54L);
-                    (13L, Action.Reduce 54L);
-                    (14L, Action.Reduce 54L);
-                    (15L, Action.Reduce 54L);
-                    (16L, Action.Reduce 54L);
-                    (17L, Action.Reduce 54L);
-                    (18L, Action.Reduce 54L);
-                    (19L, Action.Reduce 54L);
-                    (20L, Action.Reduce 54L);
-                    (21L, Action.Reduce 54L);
-                    (22L, Action.Reduce 54L);
-                    (23L, Action.Reduce 54L);
-                    (24L, Action.Reduce 54L);
-                    (25L, Action.Reduce 54L);
-                    (26L, Action.Reduce 54L);
-                    (27L, Action.Reduce 54L);
-                    (28L, Action.Reduce 54L);
-                    (29L, Action.Reduce 54L);
-                    (30L, Action.Reduce 54L);
-                    (31L, Action.Reduce 54L);
-                    (32L, Action.Reduce 54L);
-                    (33L, Action.Reduce 54L);
-                    (34L, Action.Reduce 54L);
-                    (35L, Action.Reduce 54L);
-                    (36L, Action.Reduce 54L);
-                    (37L, Action.Reduce 54L);
-                    (38L, Action.Reduce 54L);
-                    (39L, Action.Reduce 54L);
-                    (40L, Action.Reduce 54L);
+                    (2, Action.Reduce 54);
+                    (3, Action.Reduce 54);
+                    (4, Action.Reduce 54);
+                    (5, Action.Reduce 54);
+                    (6, Action.Reduce 54);
+                    (7, Action.Reduce 54);
+                    (8, Action.Reduce 54);
+                    (9, Action.Reduce 54);
+                    (10, Action.Reduce 54);
+                    (11, Action.Reduce 54);
+                    (12, Action.Reduce 54);
+                    (13, Action.Reduce 54);
+                    (14, Action.Reduce 54);
+                    (15, Action.Reduce 54);
+                    (16, Action.Reduce 54);
+                    (17, Action.Reduce 54);
+                    (18, Action.Reduce 54);
+                    (19, Action.Reduce 54);
+                    (20, Action.Reduce 54);
+                    (21, Action.Reduce 54);
+                    (22, Action.Reduce 54);
+                    (23, Action.Reduce 54);
+                    (24, Action.Reduce 54);
+                    (25, Action.Reduce 54);
+                    (26, Action.Reduce 54);
+                    (27, Action.Reduce 54);
+                    (28, Action.Reduce 54);
+                    (29, Action.Reduce 54);
+                    (30, Action.Reduce 54);
+                    (31, Action.Reduce 54);
+                    (32, Action.Reduce 54);
+                    (33, Action.Reduce 54);
+                    (34, Action.Reduce 54);
+                    (35, Action.Reduce 54);
+                    (36, Action.Reduce 54);
+                    (37, Action.Reduce 54);
+                    (38, Action.Reduce 54);
+                    (39, Action.Reduce 54);
+                    (40, Action.Reduce 54);
                   ]
               )
               ~gotos:(
@@ -7332,11 +7332,11 @@ include struct
             (* 117 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:117L
+                  ~index:117
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 55L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 55 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -7347,45 +7347,45 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 55L);
-                    (3L, Action.Reduce 55L);
-                    (4L, Action.Reduce 55L);
-                    (5L, Action.Reduce 55L);
-                    (6L, Action.Reduce 55L);
-                    (7L, Action.Reduce 55L);
-                    (8L, Action.Reduce 55L);
-                    (9L, Action.Reduce 55L);
-                    (10L, Action.Reduce 55L);
-                    (11L, Action.Reduce 55L);
-                    (12L, Action.Reduce 55L);
-                    (13L, Action.Reduce 55L);
-                    (14L, Action.Reduce 55L);
-                    (15L, Action.Reduce 55L);
-                    (16L, Action.Reduce 55L);
-                    (17L, Action.Reduce 55L);
-                    (18L, Action.Reduce 55L);
-                    (19L, Action.Reduce 55L);
-                    (20L, Action.Reduce 55L);
-                    (21L, Action.Reduce 55L);
-                    (22L, Action.Reduce 55L);
-                    (23L, Action.Reduce 55L);
-                    (24L, Action.Reduce 55L);
-                    (25L, Action.Reduce 55L);
-                    (26L, Action.Reduce 55L);
-                    (27L, Action.Reduce 55L);
-                    (28L, Action.Reduce 55L);
-                    (29L, Action.Reduce 55L);
-                    (30L, Action.Reduce 55L);
-                    (31L, Action.Reduce 55L);
-                    (32L, Action.Reduce 55L);
-                    (33L, Action.Reduce 55L);
-                    (34L, Action.Reduce 55L);
-                    (35L, Action.Reduce 55L);
-                    (36L, Action.Reduce 55L);
-                    (37L, Action.Reduce 55L);
-                    (38L, Action.Reduce 55L);
-                    (39L, Action.Reduce 55L);
-                    (40L, Action.Reduce 55L);
+                    (2, Action.Reduce 55);
+                    (3, Action.Reduce 55);
+                    (4, Action.Reduce 55);
+                    (5, Action.Reduce 55);
+                    (6, Action.Reduce 55);
+                    (7, Action.Reduce 55);
+                    (8, Action.Reduce 55);
+                    (9, Action.Reduce 55);
+                    (10, Action.Reduce 55);
+                    (11, Action.Reduce 55);
+                    (12, Action.Reduce 55);
+                    (13, Action.Reduce 55);
+                    (14, Action.Reduce 55);
+                    (15, Action.Reduce 55);
+                    (16, Action.Reduce 55);
+                    (17, Action.Reduce 55);
+                    (18, Action.Reduce 55);
+                    (19, Action.Reduce 55);
+                    (20, Action.Reduce 55);
+                    (21, Action.Reduce 55);
+                    (22, Action.Reduce 55);
+                    (23, Action.Reduce 55);
+                    (24, Action.Reduce 55);
+                    (25, Action.Reduce 55);
+                    (26, Action.Reduce 55);
+                    (27, Action.Reduce 55);
+                    (28, Action.Reduce 55);
+                    (29, Action.Reduce 55);
+                    (30, Action.Reduce 55);
+                    (31, Action.Reduce 55);
+                    (32, Action.Reduce 55);
+                    (33, Action.Reduce 55);
+                    (34, Action.Reduce 55);
+                    (35, Action.Reduce 55);
+                    (36, Action.Reduce 55);
+                    (37, Action.Reduce 55);
+                    (38, Action.Reduce 55);
+                    (39, Action.Reduce 55);
+                    (40, Action.Reduce 55);
                   ]
               )
               ~gotos:(
@@ -7394,11 +7394,11 @@ include struct
             (* 118 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:118L
+                  ~index:118
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 56L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 56 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -7409,45 +7409,45 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 56L);
-                    (3L, Action.Reduce 56L);
-                    (4L, Action.Reduce 56L);
-                    (5L, Action.Reduce 56L);
-                    (6L, Action.Reduce 56L);
-                    (7L, Action.Reduce 56L);
-                    (8L, Action.Reduce 56L);
-                    (9L, Action.Reduce 56L);
-                    (10L, Action.Reduce 56L);
-                    (11L, Action.Reduce 56L);
-                    (12L, Action.Reduce 56L);
-                    (13L, Action.Reduce 56L);
-                    (14L, Action.Reduce 56L);
-                    (15L, Action.Reduce 56L);
-                    (16L, Action.Reduce 56L);
-                    (17L, Action.Reduce 56L);
-                    (18L, Action.Reduce 56L);
-                    (19L, Action.Reduce 56L);
-                    (20L, Action.Reduce 56L);
-                    (21L, Action.Reduce 56L);
-                    (22L, Action.Reduce 56L);
-                    (23L, Action.Reduce 56L);
-                    (24L, Action.Reduce 56L);
-                    (25L, Action.Reduce 56L);
-                    (26L, Action.Reduce 56L);
-                    (27L, Action.Reduce 56L);
-                    (28L, Action.Reduce 56L);
-                    (29L, Action.Reduce 56L);
-                    (30L, Action.Reduce 56L);
-                    (31L, Action.Reduce 56L);
-                    (32L, Action.Reduce 56L);
-                    (33L, Action.Reduce 56L);
-                    (34L, Action.Reduce 56L);
-                    (35L, Action.Reduce 56L);
-                    (36L, Action.Reduce 56L);
-                    (37L, Action.Reduce 56L);
-                    (38L, Action.Reduce 56L);
-                    (39L, Action.Reduce 56L);
-                    (40L, Action.Reduce 56L);
+                    (2, Action.Reduce 56);
+                    (3, Action.Reduce 56);
+                    (4, Action.Reduce 56);
+                    (5, Action.Reduce 56);
+                    (6, Action.Reduce 56);
+                    (7, Action.Reduce 56);
+                    (8, Action.Reduce 56);
+                    (9, Action.Reduce 56);
+                    (10, Action.Reduce 56);
+                    (11, Action.Reduce 56);
+                    (12, Action.Reduce 56);
+                    (13, Action.Reduce 56);
+                    (14, Action.Reduce 56);
+                    (15, Action.Reduce 56);
+                    (16, Action.Reduce 56);
+                    (17, Action.Reduce 56);
+                    (18, Action.Reduce 56);
+                    (19, Action.Reduce 56);
+                    (20, Action.Reduce 56);
+                    (21, Action.Reduce 56);
+                    (22, Action.Reduce 56);
+                    (23, Action.Reduce 56);
+                    (24, Action.Reduce 56);
+                    (25, Action.Reduce 56);
+                    (26, Action.Reduce 56);
+                    (27, Action.Reduce 56);
+                    (28, Action.Reduce 56);
+                    (29, Action.Reduce 56);
+                    (30, Action.Reduce 56);
+                    (31, Action.Reduce 56);
+                    (32, Action.Reduce 56);
+                    (33, Action.Reduce 56);
+                    (34, Action.Reduce 56);
+                    (35, Action.Reduce 56);
+                    (36, Action.Reduce 56);
+                    (37, Action.Reduce 56);
+                    (38, Action.Reduce 56);
+                    (39, Action.Reduce 56);
+                    (40, Action.Reduce 56);
                   ]
               )
               ~gotos:(
@@ -7456,11 +7456,11 @@ include struct
             (* 119 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:119L
+                  ~index:119
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 57L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 57 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -7471,45 +7471,45 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 57L);
-                    (3L, Action.Reduce 57L);
-                    (4L, Action.Reduce 57L);
-                    (5L, Action.Reduce 57L);
-                    (6L, Action.Reduce 57L);
-                    (7L, Action.Reduce 57L);
-                    (8L, Action.Reduce 57L);
-                    (9L, Action.Reduce 57L);
-                    (10L, Action.Reduce 57L);
-                    (11L, Action.Reduce 57L);
-                    (12L, Action.Reduce 57L);
-                    (13L, Action.Reduce 57L);
-                    (14L, Action.Reduce 57L);
-                    (15L, Action.Reduce 57L);
-                    (16L, Action.Reduce 57L);
-                    (17L, Action.Reduce 57L);
-                    (18L, Action.Reduce 57L);
-                    (19L, Action.Reduce 57L);
-                    (20L, Action.Reduce 57L);
-                    (21L, Action.Reduce 57L);
-                    (22L, Action.Reduce 57L);
-                    (23L, Action.Reduce 57L);
-                    (24L, Action.Reduce 57L);
-                    (25L, Action.Reduce 57L);
-                    (26L, Action.Reduce 57L);
-                    (27L, Action.Reduce 57L);
-                    (28L, Action.Reduce 57L);
-                    (29L, Action.Reduce 57L);
-                    (30L, Action.Reduce 57L);
-                    (31L, Action.Reduce 57L);
-                    (32L, Action.Reduce 57L);
-                    (33L, Action.Reduce 57L);
-                    (34L, Action.Reduce 57L);
-                    (35L, Action.Reduce 57L);
-                    (36L, Action.Reduce 57L);
-                    (37L, Action.Reduce 57L);
-                    (38L, Action.Reduce 57L);
-                    (39L, Action.Reduce 57L);
-                    (40L, Action.Reduce 57L);
+                    (2, Action.Reduce 57);
+                    (3, Action.Reduce 57);
+                    (4, Action.Reduce 57);
+                    (5, Action.Reduce 57);
+                    (6, Action.Reduce 57);
+                    (7, Action.Reduce 57);
+                    (8, Action.Reduce 57);
+                    (9, Action.Reduce 57);
+                    (10, Action.Reduce 57);
+                    (11, Action.Reduce 57);
+                    (12, Action.Reduce 57);
+                    (13, Action.Reduce 57);
+                    (14, Action.Reduce 57);
+                    (15, Action.Reduce 57);
+                    (16, Action.Reduce 57);
+                    (17, Action.Reduce 57);
+                    (18, Action.Reduce 57);
+                    (19, Action.Reduce 57);
+                    (20, Action.Reduce 57);
+                    (21, Action.Reduce 57);
+                    (22, Action.Reduce 57);
+                    (23, Action.Reduce 57);
+                    (24, Action.Reduce 57);
+                    (25, Action.Reduce 57);
+                    (26, Action.Reduce 57);
+                    (27, Action.Reduce 57);
+                    (28, Action.Reduce 57);
+                    (29, Action.Reduce 57);
+                    (30, Action.Reduce 57);
+                    (31, Action.Reduce 57);
+                    (32, Action.Reduce 57);
+                    (33, Action.Reduce 57);
+                    (34, Action.Reduce 57);
+                    (35, Action.Reduce 57);
+                    (36, Action.Reduce 57);
+                    (37, Action.Reduce 57);
+                    (38, Action.Reduce 57);
+                    (39, Action.Reduce 57);
+                    (40, Action.Reduce 57);
                   ]
               )
               ~gotos:(
@@ -7518,11 +7518,11 @@ include struct
             (* 120 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:120L
+                  ~index:120
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 58L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 58 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -7533,45 +7533,45 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 58L);
-                    (3L, Action.Reduce 58L);
-                    (4L, Action.Reduce 58L);
-                    (5L, Action.Reduce 58L);
-                    (6L, Action.Reduce 58L);
-                    (7L, Action.Reduce 58L);
-                    (8L, Action.Reduce 58L);
-                    (9L, Action.Reduce 58L);
-                    (10L, Action.Reduce 58L);
-                    (11L, Action.Reduce 58L);
-                    (12L, Action.Reduce 58L);
-                    (13L, Action.Reduce 58L);
-                    (14L, Action.Reduce 58L);
-                    (15L, Action.Reduce 58L);
-                    (16L, Action.Reduce 58L);
-                    (17L, Action.Reduce 58L);
-                    (18L, Action.Reduce 58L);
-                    (19L, Action.Reduce 58L);
-                    (20L, Action.Reduce 58L);
-                    (21L, Action.Reduce 58L);
-                    (22L, Action.Reduce 58L);
-                    (23L, Action.Reduce 58L);
-                    (24L, Action.Reduce 58L);
-                    (25L, Action.Reduce 58L);
-                    (26L, Action.Reduce 58L);
-                    (27L, Action.Reduce 58L);
-                    (28L, Action.Reduce 58L);
-                    (29L, Action.Reduce 58L);
-                    (30L, Action.Reduce 58L);
-                    (31L, Action.Reduce 58L);
-                    (32L, Action.Reduce 58L);
-                    (33L, Action.Reduce 58L);
-                    (34L, Action.Reduce 58L);
-                    (35L, Action.Reduce 58L);
-                    (36L, Action.Reduce 58L);
-                    (37L, Action.Reduce 58L);
-                    (38L, Action.Reduce 58L);
-                    (39L, Action.Reduce 58L);
-                    (40L, Action.Reduce 58L);
+                    (2, Action.Reduce 58);
+                    (3, Action.Reduce 58);
+                    (4, Action.Reduce 58);
+                    (5, Action.Reduce 58);
+                    (6, Action.Reduce 58);
+                    (7, Action.Reduce 58);
+                    (8, Action.Reduce 58);
+                    (9, Action.Reduce 58);
+                    (10, Action.Reduce 58);
+                    (11, Action.Reduce 58);
+                    (12, Action.Reduce 58);
+                    (13, Action.Reduce 58);
+                    (14, Action.Reduce 58);
+                    (15, Action.Reduce 58);
+                    (16, Action.Reduce 58);
+                    (17, Action.Reduce 58);
+                    (18, Action.Reduce 58);
+                    (19, Action.Reduce 58);
+                    (20, Action.Reduce 58);
+                    (21, Action.Reduce 58);
+                    (22, Action.Reduce 58);
+                    (23, Action.Reduce 58);
+                    (24, Action.Reduce 58);
+                    (25, Action.Reduce 58);
+                    (26, Action.Reduce 58);
+                    (27, Action.Reduce 58);
+                    (28, Action.Reduce 58);
+                    (29, Action.Reduce 58);
+                    (30, Action.Reduce 58);
+                    (31, Action.Reduce 58);
+                    (32, Action.Reduce 58);
+                    (33, Action.Reduce 58);
+                    (34, Action.Reduce 58);
+                    (35, Action.Reduce 58);
+                    (36, Action.Reduce 58);
+                    (37, Action.Reduce 58);
+                    (38, Action.Reduce 58);
+                    (39, Action.Reduce 58);
+                    (40, Action.Reduce 58);
                   ]
               )
               ~gotos:(
@@ -7580,11 +7580,11 @@ include struct
             (* 121 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:121L
+                  ~index:121
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 51L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 51 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -7595,45 +7595,45 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 51L);
-                    (3L, Action.Reduce 51L);
-                    (4L, Action.Reduce 51L);
-                    (5L, Action.Reduce 51L);
-                    (6L, Action.Reduce 51L);
-                    (7L, Action.Reduce 51L);
-                    (8L, Action.Reduce 51L);
-                    (9L, Action.Reduce 51L);
-                    (10L, Action.Reduce 51L);
-                    (11L, Action.Reduce 51L);
-                    (12L, Action.Reduce 51L);
-                    (13L, Action.Reduce 51L);
-                    (14L, Action.Reduce 51L);
-                    (15L, Action.Reduce 51L);
-                    (16L, Action.Reduce 51L);
-                    (17L, Action.Reduce 51L);
-                    (18L, Action.Reduce 51L);
-                    (19L, Action.Reduce 51L);
-                    (20L, Action.Reduce 51L);
-                    (21L, Action.Reduce 51L);
-                    (22L, Action.Reduce 51L);
-                    (23L, Action.Reduce 51L);
-                    (24L, Action.Reduce 51L);
-                    (25L, Action.Reduce 51L);
-                    (26L, Action.Reduce 51L);
-                    (27L, Action.Reduce 51L);
-                    (28L, Action.Reduce 51L);
-                    (29L, Action.Reduce 51L);
-                    (30L, Action.Reduce 51L);
-                    (31L, Action.Reduce 51L);
-                    (32L, Action.Reduce 51L);
-                    (33L, Action.Reduce 51L);
-                    (34L, Action.Reduce 51L);
-                    (35L, Action.Reduce 51L);
-                    (36L, Action.Reduce 51L);
-                    (37L, Action.Reduce 51L);
-                    (38L, Action.Reduce 51L);
-                    (39L, Action.Reduce 51L);
-                    (40L, Action.Reduce 51L);
+                    (2, Action.Reduce 51);
+                    (3, Action.Reduce 51);
+                    (4, Action.Reduce 51);
+                    (5, Action.Reduce 51);
+                    (6, Action.Reduce 51);
+                    (7, Action.Reduce 51);
+                    (8, Action.Reduce 51);
+                    (9, Action.Reduce 51);
+                    (10, Action.Reduce 51);
+                    (11, Action.Reduce 51);
+                    (12, Action.Reduce 51);
+                    (13, Action.Reduce 51);
+                    (14, Action.Reduce 51);
+                    (15, Action.Reduce 51);
+                    (16, Action.Reduce 51);
+                    (17, Action.Reduce 51);
+                    (18, Action.Reduce 51);
+                    (19, Action.Reduce 51);
+                    (20, Action.Reduce 51);
+                    (21, Action.Reduce 51);
+                    (22, Action.Reduce 51);
+                    (23, Action.Reduce 51);
+                    (24, Action.Reduce 51);
+                    (25, Action.Reduce 51);
+                    (26, Action.Reduce 51);
+                    (27, Action.Reduce 51);
+                    (28, Action.Reduce 51);
+                    (29, Action.Reduce 51);
+                    (30, Action.Reduce 51);
+                    (31, Action.Reduce 51);
+                    (32, Action.Reduce 51);
+                    (33, Action.Reduce 51);
+                    (34, Action.Reduce 51);
+                    (35, Action.Reduce 51);
+                    (36, Action.Reduce 51);
+                    (37, Action.Reduce 51);
+                    (38, Action.Reduce 51);
+                    (39, Action.Reduce 51);
+                    (40, Action.Reduce 51);
                   ]
               )
               ~gotos:(
@@ -7642,11 +7642,11 @@ include struct
             (* 122 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:122L
+                  ~index:122
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 39L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 39 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -7657,55 +7657,55 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 74L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 81L);
-                    (12L, Action.ShiftPrefix 82L);
-                    (13L, Action.ShiftPrefix 110L);
-                    (14L, Action.ShiftPrefix 111L);
-                    (15L, Action.ShiftPrefix 112L);
-                    (16L, Action.ShiftPrefix 113L);
-                    (17L, Action.ShiftPrefix 114L);
-                    (18L, Action.ShiftPrefix 115L);
-                    (19L, Action.ShiftPrefix 116L);
-                    (20L, Action.ShiftPrefix 117L);
-                    (22L, Action.ShiftPrefix 118L);
-                    (23L, Action.ShiftPrefix 119L);
-                    (24L, Action.ShiftPrefix 120L);
-                    (26L, Action.ShiftPrefix 121L);
-                    (28L, Action.ShiftPrefix 122L);
-                    (30L, Action.ShiftPrefix 123L);
-                    (32L, Action.ShiftPrefix 124L);
-                    (34L, Action.ShiftPrefix 125L);
-                    (36L, Action.ShiftPrefix 126L);
-                    (38L, Action.ShiftPrefix 127L);
-                    (40L, Action.ShiftPrefix 128L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 74);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 81);
+                    (12, Action.ShiftPrefix 82);
+                    (13, Action.ShiftPrefix 110);
+                    (14, Action.ShiftPrefix 111);
+                    (15, Action.ShiftPrefix 112);
+                    (16, Action.ShiftPrefix 113);
+                    (17, Action.ShiftPrefix 114);
+                    (18, Action.ShiftPrefix 115);
+                    (19, Action.ShiftPrefix 116);
+                    (20, Action.ShiftPrefix 117);
+                    (22, Action.ShiftPrefix 118);
+                    (23, Action.ShiftPrefix 119);
+                    (24, Action.ShiftPrefix 120);
+                    (26, Action.ShiftPrefix 121);
+                    (28, Action.ShiftPrefix 122);
+                    (30, Action.ShiftPrefix 123);
+                    (32, Action.ShiftPrefix 124);
+                    (34, Action.ShiftPrefix 125);
+                    (36, Action.ShiftPrefix 126);
+                    (38, Action.ShiftPrefix 127);
+                    (40, Action.ShiftPrefix 128);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 129L);
-                    (56L, 153L);
-                    (58L, 154L);
-                    (59L, 155L);
-                    (61L, 156L);
+                    (42, 129);
+                    (56, 153);
+                    (58, 154);
+                    (59, 155);
+                    (61, 156);
                   ]
               );
             (* 123 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:123L
+                  ~index:123
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 40L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 40 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -7716,57 +7716,57 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 74L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 81L);
-                    (12L, Action.ShiftPrefix 82L);
-                    (13L, Action.ShiftPrefix 110L);
-                    (14L, Action.ShiftPrefix 111L);
-                    (15L, Action.ShiftPrefix 112L);
-                    (16L, Action.ShiftPrefix 113L);
-                    (17L, Action.ShiftPrefix 114L);
-                    (18L, Action.ShiftPrefix 115L);
-                    (19L, Action.ShiftPrefix 116L);
-                    (20L, Action.ShiftPrefix 117L);
-                    (22L, Action.ShiftPrefix 118L);
-                    (23L, Action.ShiftPrefix 119L);
-                    (24L, Action.ShiftPrefix 120L);
-                    (26L, Action.ShiftPrefix 121L);
-                    (28L, Action.ShiftPrefix 122L);
-                    (30L, Action.ShiftPrefix 123L);
-                    (31L, Action.Reduce 38L);
-                    (32L, Action.ShiftPrefix 124L);
-                    (34L, Action.ShiftPrefix 125L);
-                    (36L, Action.ShiftPrefix 126L);
-                    (38L, Action.ShiftPrefix 127L);
-                    (40L, Action.ShiftPrefix 128L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 74);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 81);
+                    (12, Action.ShiftPrefix 82);
+                    (13, Action.ShiftPrefix 110);
+                    (14, Action.ShiftPrefix 111);
+                    (15, Action.ShiftPrefix 112);
+                    (16, Action.ShiftPrefix 113);
+                    (17, Action.ShiftPrefix 114);
+                    (18, Action.ShiftPrefix 115);
+                    (19, Action.ShiftPrefix 116);
+                    (20, Action.ShiftPrefix 117);
+                    (22, Action.ShiftPrefix 118);
+                    (23, Action.ShiftPrefix 119);
+                    (24, Action.ShiftPrefix 120);
+                    (26, Action.ShiftPrefix 121);
+                    (28, Action.ShiftPrefix 122);
+                    (30, Action.ShiftPrefix 123);
+                    (31, Action.Reduce 38);
+                    (32, Action.ShiftPrefix 124);
+                    (34, Action.ShiftPrefix 125);
+                    (36, Action.ShiftPrefix 126);
+                    (38, Action.ShiftPrefix 127);
+                    (40, Action.ShiftPrefix 128);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 129L);
-                    (56L, 157L);
-                    (57L, 158L);
-                    (58L, 154L);
-                    (59L, 155L);
-                    (61L, 156L);
+                    (42, 129);
+                    (56, 157);
+                    (57, 158);
+                    (58, 154);
+                    (59, 155);
+                    (61, 156);
                   ]
               );
             (* 124 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:124L
+                  ~index:124
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 41L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 41 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -7777,57 +7777,57 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 74L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 81L);
-                    (12L, Action.ShiftPrefix 82L);
-                    (13L, Action.ShiftPrefix 110L);
-                    (14L, Action.ShiftPrefix 111L);
-                    (15L, Action.ShiftPrefix 112L);
-                    (16L, Action.ShiftPrefix 113L);
-                    (17L, Action.ShiftPrefix 114L);
-                    (18L, Action.ShiftPrefix 115L);
-                    (19L, Action.ShiftPrefix 116L);
-                    (20L, Action.ShiftPrefix 117L);
-                    (22L, Action.ShiftPrefix 118L);
-                    (23L, Action.ShiftPrefix 119L);
-                    (24L, Action.ShiftPrefix 120L);
-                    (26L, Action.ShiftPrefix 121L);
-                    (28L, Action.ShiftPrefix 122L);
-                    (30L, Action.ShiftPrefix 123L);
-                    (32L, Action.ShiftPrefix 124L);
-                    (33L, Action.Reduce 38L);
-                    (34L, Action.ShiftPrefix 125L);
-                    (36L, Action.ShiftPrefix 126L);
-                    (38L, Action.ShiftPrefix 127L);
-                    (40L, Action.ShiftPrefix 128L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 74);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 81);
+                    (12, Action.ShiftPrefix 82);
+                    (13, Action.ShiftPrefix 110);
+                    (14, Action.ShiftPrefix 111);
+                    (15, Action.ShiftPrefix 112);
+                    (16, Action.ShiftPrefix 113);
+                    (17, Action.ShiftPrefix 114);
+                    (18, Action.ShiftPrefix 115);
+                    (19, Action.ShiftPrefix 116);
+                    (20, Action.ShiftPrefix 117);
+                    (22, Action.ShiftPrefix 118);
+                    (23, Action.ShiftPrefix 119);
+                    (24, Action.ShiftPrefix 120);
+                    (26, Action.ShiftPrefix 121);
+                    (28, Action.ShiftPrefix 122);
+                    (30, Action.ShiftPrefix 123);
+                    (32, Action.ShiftPrefix 124);
+                    (33, Action.Reduce 38);
+                    (34, Action.ShiftPrefix 125);
+                    (36, Action.ShiftPrefix 126);
+                    (38, Action.ShiftPrefix 127);
+                    (40, Action.ShiftPrefix 128);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 129L);
-                    (56L, 157L);
-                    (57L, 159L);
-                    (58L, 154L);
-                    (59L, 155L);
-                    (61L, 156L);
+                    (42, 129);
+                    (56, 157);
+                    (57, 159);
+                    (58, 154);
+                    (59, 155);
+                    (61, 156);
                   ]
               );
             (* 125 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:125L
+                  ~index:125
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 42L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 42 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -7838,57 +7838,57 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 74L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 81L);
-                    (12L, Action.ShiftPrefix 82L);
-                    (13L, Action.ShiftPrefix 110L);
-                    (14L, Action.ShiftPrefix 111L);
-                    (15L, Action.ShiftPrefix 112L);
-                    (16L, Action.ShiftPrefix 113L);
-                    (17L, Action.ShiftPrefix 114L);
-                    (18L, Action.ShiftPrefix 115L);
-                    (19L, Action.ShiftPrefix 116L);
-                    (20L, Action.ShiftPrefix 117L);
-                    (22L, Action.ShiftPrefix 118L);
-                    (23L, Action.ShiftPrefix 119L);
-                    (24L, Action.ShiftPrefix 120L);
-                    (26L, Action.ShiftPrefix 121L);
-                    (28L, Action.ShiftPrefix 122L);
-                    (30L, Action.ShiftPrefix 123L);
-                    (32L, Action.ShiftPrefix 124L);
-                    (34L, Action.ShiftPrefix 125L);
-                    (35L, Action.Reduce 38L);
-                    (36L, Action.ShiftPrefix 126L);
-                    (38L, Action.ShiftPrefix 127L);
-                    (40L, Action.ShiftPrefix 128L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 74);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 81);
+                    (12, Action.ShiftPrefix 82);
+                    (13, Action.ShiftPrefix 110);
+                    (14, Action.ShiftPrefix 111);
+                    (15, Action.ShiftPrefix 112);
+                    (16, Action.ShiftPrefix 113);
+                    (17, Action.ShiftPrefix 114);
+                    (18, Action.ShiftPrefix 115);
+                    (19, Action.ShiftPrefix 116);
+                    (20, Action.ShiftPrefix 117);
+                    (22, Action.ShiftPrefix 118);
+                    (23, Action.ShiftPrefix 119);
+                    (24, Action.ShiftPrefix 120);
+                    (26, Action.ShiftPrefix 121);
+                    (28, Action.ShiftPrefix 122);
+                    (30, Action.ShiftPrefix 123);
+                    (32, Action.ShiftPrefix 124);
+                    (34, Action.ShiftPrefix 125);
+                    (35, Action.Reduce 38);
+                    (36, Action.ShiftPrefix 126);
+                    (38, Action.ShiftPrefix 127);
+                    (40, Action.ShiftPrefix 128);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 129L);
-                    (56L, 157L);
-                    (57L, 160L);
-                    (58L, 154L);
-                    (59L, 155L);
-                    (61L, 156L);
+                    (42, 129);
+                    (56, 157);
+                    (57, 160);
+                    (58, 154);
+                    (59, 155);
+                    (61, 156);
                   ]
               );
             (* 126 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:126L
+                  ~index:126
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 43L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 43 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -7899,57 +7899,57 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 74L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 81L);
-                    (12L, Action.ShiftPrefix 82L);
-                    (13L, Action.ShiftPrefix 110L);
-                    (14L, Action.ShiftPrefix 111L);
-                    (15L, Action.ShiftPrefix 112L);
-                    (16L, Action.ShiftPrefix 113L);
-                    (17L, Action.ShiftPrefix 114L);
-                    (18L, Action.ShiftPrefix 115L);
-                    (19L, Action.ShiftPrefix 116L);
-                    (20L, Action.ShiftPrefix 117L);
-                    (22L, Action.ShiftPrefix 118L);
-                    (23L, Action.ShiftPrefix 119L);
-                    (24L, Action.ShiftPrefix 120L);
-                    (26L, Action.ShiftPrefix 121L);
-                    (28L, Action.ShiftPrefix 122L);
-                    (30L, Action.ShiftPrefix 123L);
-                    (32L, Action.ShiftPrefix 124L);
-                    (34L, Action.ShiftPrefix 125L);
-                    (36L, Action.ShiftPrefix 126L);
-                    (37L, Action.Reduce 38L);
-                    (38L, Action.ShiftPrefix 127L);
-                    (40L, Action.ShiftPrefix 128L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 74);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 81);
+                    (12, Action.ShiftPrefix 82);
+                    (13, Action.ShiftPrefix 110);
+                    (14, Action.ShiftPrefix 111);
+                    (15, Action.ShiftPrefix 112);
+                    (16, Action.ShiftPrefix 113);
+                    (17, Action.ShiftPrefix 114);
+                    (18, Action.ShiftPrefix 115);
+                    (19, Action.ShiftPrefix 116);
+                    (20, Action.ShiftPrefix 117);
+                    (22, Action.ShiftPrefix 118);
+                    (23, Action.ShiftPrefix 119);
+                    (24, Action.ShiftPrefix 120);
+                    (26, Action.ShiftPrefix 121);
+                    (28, Action.ShiftPrefix 122);
+                    (30, Action.ShiftPrefix 123);
+                    (32, Action.ShiftPrefix 124);
+                    (34, Action.ShiftPrefix 125);
+                    (36, Action.ShiftPrefix 126);
+                    (37, Action.Reduce 38);
+                    (38, Action.ShiftPrefix 127);
+                    (40, Action.ShiftPrefix 128);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 129L);
-                    (56L, 157L);
-                    (57L, 161L);
-                    (58L, 154L);
-                    (59L, 155L);
-                    (61L, 156L);
+                    (42, 129);
+                    (56, 157);
+                    (57, 161);
+                    (58, 154);
+                    (59, 155);
+                    (61, 156);
                   ]
               );
             (* 127 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:127L
+                  ~index:127
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 44L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 44 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -7960,57 +7960,57 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 74L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 81L);
-                    (12L, Action.ShiftPrefix 82L);
-                    (13L, Action.ShiftPrefix 110L);
-                    (14L, Action.ShiftPrefix 111L);
-                    (15L, Action.ShiftPrefix 112L);
-                    (16L, Action.ShiftPrefix 113L);
-                    (17L, Action.ShiftPrefix 114L);
-                    (18L, Action.ShiftPrefix 115L);
-                    (19L, Action.ShiftPrefix 116L);
-                    (20L, Action.ShiftPrefix 117L);
-                    (22L, Action.ShiftPrefix 118L);
-                    (23L, Action.ShiftPrefix 119L);
-                    (24L, Action.ShiftPrefix 120L);
-                    (26L, Action.ShiftPrefix 121L);
-                    (28L, Action.ShiftPrefix 122L);
-                    (30L, Action.ShiftPrefix 123L);
-                    (32L, Action.ShiftPrefix 124L);
-                    (34L, Action.ShiftPrefix 125L);
-                    (36L, Action.ShiftPrefix 126L);
-                    (38L, Action.ShiftPrefix 127L);
-                    (39L, Action.Reduce 38L);
-                    (40L, Action.ShiftPrefix 128L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 74);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 81);
+                    (12, Action.ShiftPrefix 82);
+                    (13, Action.ShiftPrefix 110);
+                    (14, Action.ShiftPrefix 111);
+                    (15, Action.ShiftPrefix 112);
+                    (16, Action.ShiftPrefix 113);
+                    (17, Action.ShiftPrefix 114);
+                    (18, Action.ShiftPrefix 115);
+                    (19, Action.ShiftPrefix 116);
+                    (20, Action.ShiftPrefix 117);
+                    (22, Action.ShiftPrefix 118);
+                    (23, Action.ShiftPrefix 119);
+                    (24, Action.ShiftPrefix 120);
+                    (26, Action.ShiftPrefix 121);
+                    (28, Action.ShiftPrefix 122);
+                    (30, Action.ShiftPrefix 123);
+                    (32, Action.ShiftPrefix 124);
+                    (34, Action.ShiftPrefix 125);
+                    (36, Action.ShiftPrefix 126);
+                    (38, Action.ShiftPrefix 127);
+                    (39, Action.Reduce 38);
+                    (40, Action.ShiftPrefix 128);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 129L);
-                    (56L, 157L);
-                    (57L, 162L);
-                    (58L, 154L);
-                    (59L, 155L);
-                    (61L, 156L);
+                    (42, 129);
+                    (56, 157);
+                    (57, 162);
+                    (58, 154);
+                    (59, 155);
+                    (61, 156);
                   ]
               );
             (* 128 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:128L
+                  ~index:128
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 45L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 45 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -8021,45 +8021,45 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 45L);
-                    (3L, Action.Reduce 45L);
-                    (4L, Action.Reduce 45L);
-                    (5L, Action.Reduce 45L);
-                    (6L, Action.Reduce 45L);
-                    (7L, Action.Reduce 45L);
-                    (8L, Action.Reduce 45L);
-                    (9L, Action.Reduce 45L);
-                    (10L, Action.Reduce 45L);
-                    (11L, Action.Reduce 45L);
-                    (12L, Action.Reduce 45L);
-                    (13L, Action.Reduce 45L);
-                    (14L, Action.Reduce 45L);
-                    (15L, Action.Reduce 45L);
-                    (16L, Action.Reduce 45L);
-                    (17L, Action.Reduce 45L);
-                    (18L, Action.Reduce 45L);
-                    (19L, Action.Reduce 45L);
-                    (20L, Action.Reduce 45L);
-                    (21L, Action.Reduce 45L);
-                    (22L, Action.Reduce 45L);
-                    (23L, Action.Reduce 45L);
-                    (24L, Action.Reduce 45L);
-                    (25L, Action.Reduce 45L);
-                    (26L, Action.Reduce 45L);
-                    (27L, Action.Reduce 45L);
-                    (28L, Action.Reduce 45L);
-                    (29L, Action.Reduce 45L);
-                    (30L, Action.Reduce 45L);
-                    (31L, Action.Reduce 45L);
-                    (32L, Action.Reduce 45L);
-                    (33L, Action.Reduce 45L);
-                    (34L, Action.Reduce 45L);
-                    (35L, Action.Reduce 45L);
-                    (36L, Action.Reduce 45L);
-                    (37L, Action.Reduce 45L);
-                    (38L, Action.Reduce 45L);
-                    (39L, Action.Reduce 45L);
-                    (40L, Action.Reduce 45L);
+                    (2, Action.Reduce 45);
+                    (3, Action.Reduce 45);
+                    (4, Action.Reduce 45);
+                    (5, Action.Reduce 45);
+                    (6, Action.Reduce 45);
+                    (7, Action.Reduce 45);
+                    (8, Action.Reduce 45);
+                    (9, Action.Reduce 45);
+                    (10, Action.Reduce 45);
+                    (11, Action.Reduce 45);
+                    (12, Action.Reduce 45);
+                    (13, Action.Reduce 45);
+                    (14, Action.Reduce 45);
+                    (15, Action.Reduce 45);
+                    (16, Action.Reduce 45);
+                    (17, Action.Reduce 45);
+                    (18, Action.Reduce 45);
+                    (19, Action.Reduce 45);
+                    (20, Action.Reduce 45);
+                    (21, Action.Reduce 45);
+                    (22, Action.Reduce 45);
+                    (23, Action.Reduce 45);
+                    (24, Action.Reduce 45);
+                    (25, Action.Reduce 45);
+                    (26, Action.Reduce 45);
+                    (27, Action.Reduce 45);
+                    (28, Action.Reduce 45);
+                    (29, Action.Reduce 45);
+                    (30, Action.Reduce 45);
+                    (31, Action.Reduce 45);
+                    (32, Action.Reduce 45);
+                    (33, Action.Reduce 45);
+                    (34, Action.Reduce 45);
+                    (35, Action.Reduce 45);
+                    (36, Action.Reduce 45);
+                    (37, Action.Reduce 45);
+                    (38, Action.Reduce 45);
+                    (39, Action.Reduce 45);
+                    (40, Action.Reduce 45);
                   ]
               )
               ~gotos:(
@@ -8068,11 +8068,11 @@ include struct
             (* 129 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:129L
+                  ~index:129
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 46L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 46 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -8083,45 +8083,45 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 46L);
-                    (3L, Action.Reduce 46L);
-                    (4L, Action.Reduce 46L);
-                    (5L, Action.Reduce 46L);
-                    (6L, Action.Reduce 46L);
-                    (7L, Action.Reduce 46L);
-                    (8L, Action.Reduce 46L);
-                    (9L, Action.Reduce 46L);
-                    (10L, Action.Reduce 46L);
-                    (11L, Action.Reduce 46L);
-                    (12L, Action.Reduce 46L);
-                    (13L, Action.Reduce 46L);
-                    (14L, Action.Reduce 46L);
-                    (15L, Action.Reduce 46L);
-                    (16L, Action.Reduce 46L);
-                    (17L, Action.Reduce 46L);
-                    (18L, Action.Reduce 46L);
-                    (19L, Action.Reduce 46L);
-                    (20L, Action.Reduce 46L);
-                    (21L, Action.Reduce 46L);
-                    (22L, Action.Reduce 46L);
-                    (23L, Action.Reduce 46L);
-                    (24L, Action.Reduce 46L);
-                    (25L, Action.Reduce 46L);
-                    (26L, Action.Reduce 46L);
-                    (27L, Action.Reduce 46L);
-                    (28L, Action.Reduce 46L);
-                    (29L, Action.Reduce 46L);
-                    (30L, Action.Reduce 46L);
-                    (31L, Action.Reduce 46L);
-                    (32L, Action.Reduce 46L);
-                    (33L, Action.Reduce 46L);
-                    (34L, Action.Reduce 46L);
-                    (35L, Action.Reduce 46L);
-                    (36L, Action.Reduce 46L);
-                    (37L, Action.Reduce 46L);
-                    (38L, Action.Reduce 46L);
-                    (39L, Action.Reduce 46L);
-                    (40L, Action.Reduce 46L);
+                    (2, Action.Reduce 46);
+                    (3, Action.Reduce 46);
+                    (4, Action.Reduce 46);
+                    (5, Action.Reduce 46);
+                    (6, Action.Reduce 46);
+                    (7, Action.Reduce 46);
+                    (8, Action.Reduce 46);
+                    (9, Action.Reduce 46);
+                    (10, Action.Reduce 46);
+                    (11, Action.Reduce 46);
+                    (12, Action.Reduce 46);
+                    (13, Action.Reduce 46);
+                    (14, Action.Reduce 46);
+                    (15, Action.Reduce 46);
+                    (16, Action.Reduce 46);
+                    (17, Action.Reduce 46);
+                    (18, Action.Reduce 46);
+                    (19, Action.Reduce 46);
+                    (20, Action.Reduce 46);
+                    (21, Action.Reduce 46);
+                    (22, Action.Reduce 46);
+                    (23, Action.Reduce 46);
+                    (24, Action.Reduce 46);
+                    (25, Action.Reduce 46);
+                    (26, Action.Reduce 46);
+                    (27, Action.Reduce 46);
+                    (28, Action.Reduce 46);
+                    (29, Action.Reduce 46);
+                    (30, Action.Reduce 46);
+                    (31, Action.Reduce 46);
+                    (32, Action.Reduce 46);
+                    (33, Action.Reduce 46);
+                    (34, Action.Reduce 46);
+                    (35, Action.Reduce 46);
+                    (36, Action.Reduce 46);
+                    (37, Action.Reduce 46);
+                    (38, Action.Reduce 46);
+                    (39, Action.Reduce 46);
+                    (40, Action.Reduce 46);
                   ]
               )
               ~gotos:(
@@ -8130,11 +8130,11 @@ include struct
             (* 130 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:130L
+                  ~index:130
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 62L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 62 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2800_0800n")
                               ) in
@@ -8145,56 +8145,56 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 74L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.Reduce 61L);
-                    (12L, Action.ShiftPrefix 82L);
-                    (13L, Action.ShiftPrefix 110L);
-                    (14L, Action.ShiftPrefix 111L);
-                    (15L, Action.ShiftPrefix 112L);
-                    (16L, Action.ShiftPrefix 113L);
-                    (17L, Action.ShiftPrefix 114L);
-                    (18L, Action.ShiftPrefix 115L);
-                    (19L, Action.ShiftPrefix 116L);
-                    (20L, Action.ShiftPrefix 117L);
-                    (22L, Action.ShiftPrefix 118L);
-                    (23L, Action.ShiftPrefix 119L);
-                    (24L, Action.ShiftPrefix 120L);
-                    (26L, Action.ShiftPrefix 121L);
-                    (27L, Action.Reduce 61L);
-                    (28L, Action.ShiftPrefix 122L);
-                    (29L, Action.Reduce 61L);
-                    (30L, Action.ShiftPrefix 123L);
-                    (32L, Action.ShiftPrefix 124L);
-                    (34L, Action.ShiftPrefix 125L);
-                    (36L, Action.ShiftPrefix 126L);
-                    (38L, Action.ShiftPrefix 127L);
-                    (40L, Action.ShiftPrefix 128L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 74);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.Reduce 61);
+                    (12, Action.ShiftPrefix 82);
+                    (13, Action.ShiftPrefix 110);
+                    (14, Action.ShiftPrefix 111);
+                    (15, Action.ShiftPrefix 112);
+                    (16, Action.ShiftPrefix 113);
+                    (17, Action.ShiftPrefix 114);
+                    (18, Action.ShiftPrefix 115);
+                    (19, Action.ShiftPrefix 116);
+                    (20, Action.ShiftPrefix 117);
+                    (22, Action.ShiftPrefix 118);
+                    (23, Action.ShiftPrefix 119);
+                    (24, Action.ShiftPrefix 120);
+                    (26, Action.ShiftPrefix 121);
+                    (27, Action.Reduce 61);
+                    (28, Action.ShiftPrefix 122);
+                    (29, Action.Reduce 61);
+                    (30, Action.ShiftPrefix 123);
+                    (32, Action.ShiftPrefix 124);
+                    (34, Action.ShiftPrefix 125);
+                    (36, Action.ShiftPrefix 126);
+                    (38, Action.ShiftPrefix 127);
+                    (40, Action.ShiftPrefix 128);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 129L);
-                    (58L, 163L);
-                    (59L, 164L);
-                    (60L, 165L);
+                    (42, 129);
+                    (58, 163);
+                    (59, 164);
+                    (60, 165);
                   ]
               );
             (* 131 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:131L
+                  ~index:131
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 63L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 63 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2800_0800n")
                               ) in
@@ -8205,56 +8205,56 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 74L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.Reduce 61L);
-                    (12L, Action.ShiftPrefix 82L);
-                    (13L, Action.ShiftPrefix 110L);
-                    (14L, Action.ShiftPrefix 111L);
-                    (15L, Action.ShiftPrefix 112L);
-                    (16L, Action.ShiftPrefix 113L);
-                    (17L, Action.ShiftPrefix 114L);
-                    (18L, Action.ShiftPrefix 115L);
-                    (19L, Action.ShiftPrefix 116L);
-                    (20L, Action.ShiftPrefix 117L);
-                    (22L, Action.ShiftPrefix 118L);
-                    (23L, Action.ShiftPrefix 119L);
-                    (24L, Action.ShiftPrefix 120L);
-                    (26L, Action.ShiftPrefix 121L);
-                    (27L, Action.Reduce 61L);
-                    (28L, Action.ShiftPrefix 122L);
-                    (29L, Action.Reduce 61L);
-                    (30L, Action.ShiftPrefix 123L);
-                    (32L, Action.ShiftPrefix 124L);
-                    (34L, Action.ShiftPrefix 125L);
-                    (36L, Action.ShiftPrefix 126L);
-                    (38L, Action.ShiftPrefix 127L);
-                    (40L, Action.ShiftPrefix 128L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 74);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.Reduce 61);
+                    (12, Action.ShiftPrefix 82);
+                    (13, Action.ShiftPrefix 110);
+                    (14, Action.ShiftPrefix 111);
+                    (15, Action.ShiftPrefix 112);
+                    (16, Action.ShiftPrefix 113);
+                    (17, Action.ShiftPrefix 114);
+                    (18, Action.ShiftPrefix 115);
+                    (19, Action.ShiftPrefix 116);
+                    (20, Action.ShiftPrefix 117);
+                    (22, Action.ShiftPrefix 118);
+                    (23, Action.ShiftPrefix 119);
+                    (24, Action.ShiftPrefix 120);
+                    (26, Action.ShiftPrefix 121);
+                    (27, Action.Reduce 61);
+                    (28, Action.ShiftPrefix 122);
+                    (29, Action.Reduce 61);
+                    (30, Action.ShiftPrefix 123);
+                    (32, Action.ShiftPrefix 124);
+                    (34, Action.ShiftPrefix 125);
+                    (36, Action.ShiftPrefix 126);
+                    (38, Action.ShiftPrefix 127);
+                    (40, Action.ShiftPrefix 128);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 129L);
-                    (58L, 163L);
-                    (59L, 164L);
-                    (60L, 166L);
+                    (42, 129);
+                    (58, 163);
+                    (59, 164);
+                    (60, 166);
                   ]
               );
             (* 132 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:132L
+                  ~index:132
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 28L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 28 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2800_0800n")
                               ) in
@@ -8265,9 +8265,9 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (11L, Action.Reduce 28L);
-                    (27L, Action.Reduce 28L);
-                    (29L, Action.Reduce 28L);
+                    (11, Action.Reduce 28);
+                    (27, Action.Reduce 28);
+                    (29, Action.Reduce 28);
                   ]
               )
               ~gotos:(
@@ -8276,11 +8276,11 @@ include struct
             (* 133 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:133L
+                  ~index:133
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 30L prods) ~dot:5L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 30 prods) ~dot:5 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2800_0000n")
                               ) in
@@ -8291,8 +8291,8 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (27L, Action.Reduce 30L);
-                    (29L, Action.Reduce 30L);
+                    (27, Action.Reduce 30);
+                    (29, Action.Reduce 30);
                   ]
               )
               ~gotos:(
@@ -8301,11 +8301,11 @@ include struct
             (* 134 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:134L
+                  ~index:134
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 11L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 11 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2840_0000n")
                               ) in
@@ -8316,9 +8316,9 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (22L, Action.Reduce 11L);
-                    (27L, Action.Reduce 11L);
-                    (29L, Action.Reduce 11L);
+                    (22, Action.Reduce 11);
+                    (27, Action.Reduce 11);
+                    (29, Action.Reduce 11);
                   ]
               )
               ~gotos:(
@@ -8327,11 +8327,11 @@ include struct
             (* 135 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:135L
+                  ~index:135
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 21L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 21 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ffcn")
                               ) in
@@ -8342,33 +8342,33 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 22L);
-                    (3L, Action.Reduce 22L);
-                    (4L, Action.Reduce 22L);
-                    (5L, Action.Reduce 22L);
-                    (6L, Action.Reduce 22L);
-                    (7L, Action.Reduce 22L);
-                    (8L, Action.Reduce 22L);
-                    (9L, Action.Reduce 22L);
-                    (10L, Action.Reduce 22L);
-                    (11L, Action.Reduce 22L);
-                    (12L, Action.Reduce 22L);
-                    (13L, Action.ShiftPrefix 105L);
+                    (2, Action.Reduce 22);
+                    (3, Action.Reduce 22);
+                    (4, Action.Reduce 22);
+                    (5, Action.Reduce 22);
+                    (6, Action.Reduce 22);
+                    (7, Action.Reduce 22);
+                    (8, Action.Reduce 22);
+                    (9, Action.Reduce 22);
+                    (10, Action.Reduce 22);
+                    (11, Action.Reduce 22);
+                    (12, Action.Reduce 22);
+                    (13, Action.ShiftPrefix 105);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (48L, 167L);
+                    (48, 167);
                   ]
               );
             (* 136 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:136L
+                  ~index:136
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 23L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 23 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x155_55df_fffcn")
                               ) in
@@ -8379,36 +8379,36 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 23L);
-                    (3L, Action.Reduce 23L);
-                    (4L, Action.Reduce 23L);
-                    (5L, Action.Reduce 23L);
-                    (6L, Action.Reduce 23L);
-                    (7L, Action.Reduce 23L);
-                    (8L, Action.Reduce 23L);
-                    (9L, Action.Reduce 23L);
-                    (10L, Action.Reduce 23L);
-                    (11L, Action.Reduce 23L);
-                    (12L, Action.Reduce 23L);
-                    (13L, Action.Reduce 23L);
-                    (14L, Action.Reduce 23L);
-                    (15L, Action.Reduce 23L);
-                    (16L, Action.Reduce 23L);
-                    (17L, Action.Reduce 23L);
-                    (18L, Action.Reduce 23L);
-                    (19L, Action.Reduce 23L);
-                    (20L, Action.Reduce 23L);
-                    (22L, Action.Reduce 23L);
-                    (23L, Action.Reduce 23L);
-                    (24L, Action.Reduce 23L);
-                    (26L, Action.Reduce 23L);
-                    (28L, Action.Reduce 23L);
-                    (30L, Action.Reduce 23L);
-                    (32L, Action.Reduce 23L);
-                    (34L, Action.Reduce 23L);
-                    (36L, Action.Reduce 23L);
-                    (38L, Action.Reduce 23L);
-                    (40L, Action.Reduce 23L);
+                    (2, Action.Reduce 23);
+                    (3, Action.Reduce 23);
+                    (4, Action.Reduce 23);
+                    (5, Action.Reduce 23);
+                    (6, Action.Reduce 23);
+                    (7, Action.Reduce 23);
+                    (8, Action.Reduce 23);
+                    (9, Action.Reduce 23);
+                    (10, Action.Reduce 23);
+                    (11, Action.Reduce 23);
+                    (12, Action.Reduce 23);
+                    (13, Action.Reduce 23);
+                    (14, Action.Reduce 23);
+                    (15, Action.Reduce 23);
+                    (16, Action.Reduce 23);
+                    (17, Action.Reduce 23);
+                    (18, Action.Reduce 23);
+                    (19, Action.Reduce 23);
+                    (20, Action.Reduce 23);
+                    (22, Action.Reduce 23);
+                    (23, Action.Reduce 23);
+                    (24, Action.Reduce 23);
+                    (26, Action.Reduce 23);
+                    (28, Action.Reduce 23);
+                    (30, Action.Reduce 23);
+                    (32, Action.Reduce 23);
+                    (34, Action.Reduce 23);
+                    (36, Action.Reduce 23);
+                    (38, Action.Reduce 23);
+                    (40, Action.Reduce 23);
                   ]
               )
               ~gotos:(
@@ -8417,11 +8417,11 @@ include struct
             (* 137 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:137L
+                  ~index:137
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 108L prods) ~dot:5L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 108 prods) ~dot:5 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2800_0000n")
                               ) in
@@ -8432,54 +8432,54 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 138L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 81L);
-                    (12L, Action.ShiftPrefix 82L);
-                    (13L, Action.ShiftPrefix 139L);
-                    (14L, Action.ShiftPrefix 140L);
-                    (15L, Action.ShiftPrefix 141L);
-                    (21L, Action.ShiftPrefix 142L);
-                    (30L, Action.ShiftPrefix 143L);
-                    (38L, Action.ShiftPrefix 144L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 138);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 81);
+                    (12, Action.ShiftPrefix 82);
+                    (13, Action.ShiftPrefix 139);
+                    (14, Action.ShiftPrefix 140);
+                    (15, Action.ShiftPrefix 141);
+                    (21, Action.ShiftPrefix 142);
+                    (30, Action.ShiftPrefix 143);
+                    (38, Action.ShiftPrefix 144);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 145L);
-                    (65L, 146L);
-                    (67L, 147L);
-                    (68L, 148L);
-                    (70L, 149L);
-                    (71L, 150L);
-                    (72L, 151L);
-                    (74L, 168L);
-                    (75L, 169L);
-                    (77L, 170L);
+                    (42, 145);
+                    (65, 146);
+                    (67, 147);
+                    (68, 148);
+                    (70, 149);
+                    (71, 150);
+                    (72, 151);
+                    (74, 168);
+                    (75, 169);
+                    (77, 170);
                   ]
               );
             (* 138 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:138L
+                  ~index:138
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 2L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 2 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 18L
+                                Bitset.singleton 18
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 95L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 95 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2830_0000n")
                               ) in
@@ -8490,34 +8490,34 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (11L, Action.ShiftPrefix 95L);
-                    (18L, Action.Reduce 2L);
-                    (20L, Action.Reduce 25L);
-                    (21L, Action.Reduce 25L);
-                    (27L, Action.Reduce 25L);
-                    (29L, Action.Reduce 25L);
+                    (11, Action.ShiftPrefix 95);
+                    (18, Action.Reduce 2);
+                    (20, Action.Reduce 25);
+                    (21, Action.Reduce 25);
+                    (27, Action.Reduce 25);
+                    (29, Action.Reduce 25);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (50L, 171L);
+                    (50, 171);
                   ]
               );
             (* 139 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:139L
+                  ~index:139
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 71L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 71 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 19L
+                                Bitset.singleton 19
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 82L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 82 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
                               ) in
@@ -8528,27 +8528,27 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 82L);
-                    (3L, Action.Reduce 82L);
-                    (4L, Action.Reduce 82L);
-                    (5L, Action.Reduce 82L);
-                    (6L, Action.Reduce 82L);
-                    (7L, Action.Reduce 82L);
-                    (8L, Action.Reduce 82L);
-                    (9L, Action.Reduce 82L);
-                    (10L, Action.Reduce 82L);
-                    (11L, Action.Reduce 82L);
-                    (12L, Action.Reduce 82L);
-                    (13L, Action.Reduce 82L);
-                    (14L, Action.Reduce 82L);
-                    (15L, Action.Reduce 82L);
-                    (19L, Action.Reduce 71L);
-                    (20L, Action.Reduce 82L);
-                    (21L, Action.Reduce 82L);
-                    (27L, Action.Reduce 82L);
-                    (29L, Action.Reduce 82L);
-                    (30L, Action.Reduce 82L);
-                    (38L, Action.Reduce 82L);
+                    (2, Action.Reduce 82);
+                    (3, Action.Reduce 82);
+                    (4, Action.Reduce 82);
+                    (5, Action.Reduce 82);
+                    (6, Action.Reduce 82);
+                    (7, Action.Reduce 82);
+                    (8, Action.Reduce 82);
+                    (9, Action.Reduce 82);
+                    (10, Action.Reduce 82);
+                    (11, Action.Reduce 82);
+                    (12, Action.Reduce 82);
+                    (13, Action.Reduce 82);
+                    (14, Action.Reduce 82);
+                    (15, Action.Reduce 82);
+                    (19, Action.Reduce 71);
+                    (20, Action.Reduce 82);
+                    (21, Action.Reduce 82);
+                    (27, Action.Reduce 82);
+                    (29, Action.Reduce 82);
+                    (30, Action.Reduce 82);
+                    (38, Action.Reduce 82);
                   ]
               )
               ~gotos:(
@@ -8557,11 +8557,11 @@ include struct
             (* 140 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:140L
+                  ~index:140
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 89L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 89 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
                               ) in
@@ -8572,7 +8572,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (18L, Action.ShiftPrefix 172L);
+                    (18, Action.ShiftPrefix 172);
                   ]
               )
               ~gotos:(
@@ -8581,11 +8581,11 @@ include struct
             (* 141 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:141L
+                  ~index:141
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 83L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 83 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
                               ) in
@@ -8596,26 +8596,26 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 83L);
-                    (3L, Action.Reduce 83L);
-                    (4L, Action.Reduce 83L);
-                    (5L, Action.Reduce 83L);
-                    (6L, Action.Reduce 83L);
-                    (7L, Action.Reduce 83L);
-                    (8L, Action.Reduce 83L);
-                    (9L, Action.Reduce 83L);
-                    (10L, Action.Reduce 83L);
-                    (11L, Action.Reduce 83L);
-                    (12L, Action.Reduce 83L);
-                    (13L, Action.Reduce 83L);
-                    (14L, Action.Reduce 83L);
-                    (15L, Action.Reduce 83L);
-                    (20L, Action.Reduce 83L);
-                    (21L, Action.Reduce 83L);
-                    (27L, Action.Reduce 83L);
-                    (29L, Action.Reduce 83L);
-                    (30L, Action.Reduce 83L);
-                    (38L, Action.Reduce 83L);
+                    (2, Action.Reduce 83);
+                    (3, Action.Reduce 83);
+                    (4, Action.Reduce 83);
+                    (5, Action.Reduce 83);
+                    (6, Action.Reduce 83);
+                    (7, Action.Reduce 83);
+                    (8, Action.Reduce 83);
+                    (9, Action.Reduce 83);
+                    (10, Action.Reduce 83);
+                    (11, Action.Reduce 83);
+                    (12, Action.Reduce 83);
+                    (13, Action.Reduce 83);
+                    (14, Action.Reduce 83);
+                    (15, Action.Reduce 83);
+                    (20, Action.Reduce 83);
+                    (21, Action.Reduce 83);
+                    (27, Action.Reduce 83);
+                    (29, Action.Reduce 83);
+                    (30, Action.Reduce 83);
+                    (38, Action.Reduce 83);
                   ]
               )
               ~gotos:(
@@ -8624,11 +8624,11 @@ include struct
             (* 142 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:142L
+                  ~index:142
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 99L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 99 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2810_0000n")
                               ) in
@@ -8639,43 +8639,43 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 138L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 81L);
-                    (12L, Action.ShiftPrefix 82L);
-                    (13L, Action.ShiftPrefix 139L);
-                    (14L, Action.ShiftPrefix 140L);
-                    (15L, Action.ShiftPrefix 141L);
-                    (30L, Action.ShiftPrefix 143L);
-                    (38L, Action.ShiftPrefix 144L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 138);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 81);
+                    (12, Action.ShiftPrefix 82);
+                    (13, Action.ShiftPrefix 139);
+                    (14, Action.ShiftPrefix 140);
+                    (15, Action.ShiftPrefix 141);
+                    (30, Action.ShiftPrefix 143);
+                    (38, Action.ShiftPrefix 144);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 145L);
-                    (65L, 146L);
-                    (67L, 147L);
-                    (68L, 148L);
-                    (70L, 149L);
-                    (71L, 150L);
-                    (72L, 173L);
+                    (42, 145);
+                    (65, 146);
+                    (67, 147);
+                    (68, 148);
+                    (70, 149);
+                    (71, 150);
+                    (72, 173);
                   ]
               );
             (* 143 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:143L
+                  ~index:143
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 85L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 85 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
                               ) in
@@ -8686,38 +8686,38 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 74L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 81L);
-                    (12L, Action.ShiftPrefix 82L);
-                    (13L, Action.ShiftPrefix 174L);
-                    (14L, Action.ShiftPrefix 175L);
-                    (30L, Action.ShiftPrefix 176L);
-                    (38L, Action.ShiftPrefix 177L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 74);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 81);
+                    (12, Action.ShiftPrefix 82);
+                    (13, Action.ShiftPrefix 174);
+                    (14, Action.ShiftPrefix 175);
+                    (30, Action.ShiftPrefix 176);
+                    (38, Action.ShiftPrefix 177);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 178L);
-                    (65L, 179L);
-                    (66L, 180L);
+                    (42, 178);
+                    (65, 179);
+                    (66, 180);
                   ]
               );
             (* 144 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:144L
+                  ~index:144
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 87L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 87 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
                               ) in
@@ -8728,34 +8728,34 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 74L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 81L);
-                    (12L, Action.ShiftPrefix 82L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 74);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 81);
+                    (12, Action.ShiftPrefix 82);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 181L);
-                    (62L, 182L);
-                    (63L, 183L);
+                    (42, 181);
+                    (62, 182);
+                    (63, 183);
                   ]
               );
             (* 145 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:145L
+                  ~index:145
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 84L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 84 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
                               ) in
@@ -8766,7 +8766,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (18L, Action.ShiftPrefix 184L);
+                    (18, Action.ShiftPrefix 184);
                   ]
               )
               ~gotos:(
@@ -8775,25 +8775,25 @@ include struct
             (* 146 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:146L
+                  ~index:146
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 72L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 72 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 19L
+                                Bitset.singleton 19
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 86L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 86 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 88L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 88 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
                               ) in
@@ -8804,7 +8804,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (19L, Action.ShiftPrefix 185L);
+                    (19, Action.ShiftPrefix 185);
                   ]
               )
               ~gotos:(
@@ -8813,11 +8813,11 @@ include struct
             (* 147 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:147L
+                  ~index:147
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 90L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 90 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
                               ) in
@@ -8828,26 +8828,26 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 90L);
-                    (3L, Action.Reduce 90L);
-                    (4L, Action.Reduce 90L);
-                    (5L, Action.Reduce 90L);
-                    (6L, Action.Reduce 90L);
-                    (7L, Action.Reduce 90L);
-                    (8L, Action.Reduce 90L);
-                    (9L, Action.Reduce 90L);
-                    (10L, Action.Reduce 90L);
-                    (11L, Action.Reduce 90L);
-                    (12L, Action.Reduce 90L);
-                    (13L, Action.Reduce 90L);
-                    (14L, Action.Reduce 90L);
-                    (15L, Action.Reduce 90L);
-                    (20L, Action.Reduce 90L);
-                    (21L, Action.Reduce 90L);
-                    (27L, Action.Reduce 90L);
-                    (29L, Action.Reduce 90L);
-                    (30L, Action.Reduce 90L);
-                    (38L, Action.Reduce 90L);
+                    (2, Action.Reduce 90);
+                    (3, Action.Reduce 90);
+                    (4, Action.Reduce 90);
+                    (5, Action.Reduce 90);
+                    (6, Action.Reduce 90);
+                    (7, Action.Reduce 90);
+                    (8, Action.Reduce 90);
+                    (9, Action.Reduce 90);
+                    (10, Action.Reduce 90);
+                    (11, Action.Reduce 90);
+                    (12, Action.Reduce 90);
+                    (13, Action.Reduce 90);
+                    (14, Action.Reduce 90);
+                    (15, Action.Reduce 90);
+                    (20, Action.Reduce 90);
+                    (21, Action.Reduce 90);
+                    (27, Action.Reduce 90);
+                    (29, Action.Reduce 90);
+                    (30, Action.Reduce 90);
+                    (38, Action.Reduce 90);
                   ]
               )
               ~gotos:(
@@ -8856,11 +8856,11 @@ include struct
             (* 148 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:148L
+                  ~index:148
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 93L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 93 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2830_0000n")
                               ) in
@@ -8871,46 +8871,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 74L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 186L);
-                    (12L, Action.ShiftPrefix 82L);
-                    (13L, Action.ShiftPrefix 139L);
-                    (14L, Action.ShiftPrefix 140L);
-                    (15L, Action.ShiftPrefix 141L);
-                    (20L, Action.Reduce 25L);
-                    (21L, Action.Reduce 25L);
-                    (27L, Action.Reduce 25L);
-                    (29L, Action.Reduce 25L);
-                    (30L, Action.ShiftPrefix 143L);
-                    (38L, Action.ShiftPrefix 144L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 74);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 186);
+                    (12, Action.ShiftPrefix 82);
+                    (13, Action.ShiftPrefix 139);
+                    (14, Action.ShiftPrefix 140);
+                    (15, Action.ShiftPrefix 141);
+                    (20, Action.Reduce 25);
+                    (21, Action.Reduce 25);
+                    (27, Action.Reduce 25);
+                    (29, Action.Reduce 25);
+                    (30, Action.ShiftPrefix 143);
+                    (38, Action.ShiftPrefix 144);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 145L);
-                    (50L, 187L);
-                    (65L, 146L);
-                    (67L, 147L);
-                    (68L, 188L);
-                    (69L, 189L);
+                    (42, 145);
+                    (50, 187);
+                    (65, 146);
+                    (67, 147);
+                    (68, 188);
+                    (69, 189);
                   ]
               );
             (* 149 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:149L
+                  ~index:149
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 94L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 94 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2830_0000n")
                               ) in
@@ -8921,10 +8921,10 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (20L, Action.Reduce 94L);
-                    (21L, Action.Reduce 94L);
-                    (27L, Action.Reduce 94L);
-                    (29L, Action.Reduce 94L);
+                    (20, Action.Reduce 94);
+                    (21, Action.Reduce 94);
+                    (27, Action.Reduce 94);
+                    (29, Action.Reduce 94);
                   ]
               )
               ~gotos:(
@@ -8933,11 +8933,11 @@ include struct
             (* 150 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:150L
+                  ~index:150
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 96L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 96 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2830_0000n")
                               ) in
@@ -8948,10 +8948,10 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (20L, Action.Reduce 96L);
-                    (21L, Action.Reduce 96L);
-                    (27L, Action.Reduce 96L);
-                    (29L, Action.Reduce 96L);
+                    (20, Action.Reduce 96);
+                    (21, Action.Reduce 96);
+                    (27, Action.Reduce 96);
+                    (29, Action.Reduce 96);
                   ]
               )
               ~gotos:(
@@ -8960,11 +8960,11 @@ include struct
             (* 151 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:151L
+                  ~index:151
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 100L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 100 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2810_0000n")
                               ) in
@@ -8975,25 +8975,25 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (20L, Action.Reduce 98L);
-                    (21L, Action.ShiftPrefix 190L);
-                    (27L, Action.Reduce 98L);
-                    (29L, Action.Reduce 98L);
+                    (20, Action.Reduce 98);
+                    (21, Action.ShiftPrefix 190);
+                    (27, Action.Reduce 98);
+                    (29, Action.Reduce 98);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (73L, 191L);
+                    (73, 191);
                   ]
               );
             (* 152 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:152L
+                  ~index:152
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 107L prods) ~dot:5L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 107 prods) ~dot:5 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2800_0000n")
                               ) in
@@ -9004,8 +9004,8 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (27L, Action.Reduce 107L);
-                    (29L, Action.Reduce 107L);
+                    (27, Action.Reduce 107);
+                    (29, Action.Reduce 107);
                   ]
               )
               ~gotos:(
@@ -9014,11 +9014,11 @@ include struct
             (* 153 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:153L
+                  ~index:153
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 39L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 39 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -9029,7 +9029,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (29L, Action.ShiftPrefix 192L);
+                    (29, Action.ShiftPrefix 192);
                   ]
               )
               ~gotos:(
@@ -9038,11 +9038,11 @@ include struct
             (* 154 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:154L
+                  ~index:154
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 62L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 62 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0xaa_aa20_0000n")
                               ) in
@@ -9053,63 +9053,63 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 74L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 81L);
-                    (12L, Action.ShiftPrefix 82L);
-                    (13L, Action.ShiftPrefix 110L);
-                    (14L, Action.ShiftPrefix 111L);
-                    (15L, Action.ShiftPrefix 112L);
-                    (16L, Action.ShiftPrefix 113L);
-                    (17L, Action.ShiftPrefix 114L);
-                    (18L, Action.ShiftPrefix 115L);
-                    (19L, Action.ShiftPrefix 116L);
-                    (20L, Action.ShiftPrefix 117L);
-                    (21L, Action.Reduce 61L);
-                    (22L, Action.ShiftPrefix 118L);
-                    (23L, Action.ShiftPrefix 119L);
-                    (24L, Action.ShiftPrefix 120L);
-                    (25L, Action.Reduce 61L);
-                    (26L, Action.ShiftPrefix 121L);
-                    (27L, Action.Reduce 61L);
-                    (28L, Action.ShiftPrefix 122L);
-                    (29L, Action.Reduce 61L);
-                    (30L, Action.ShiftPrefix 123L);
-                    (31L, Action.Reduce 61L);
-                    (32L, Action.ShiftPrefix 124L);
-                    (33L, Action.Reduce 61L);
-                    (34L, Action.ShiftPrefix 125L);
-                    (35L, Action.Reduce 61L);
-                    (36L, Action.ShiftPrefix 126L);
-                    (37L, Action.Reduce 61L);
-                    (38L, Action.ShiftPrefix 127L);
-                    (39L, Action.Reduce 61L);
-                    (40L, Action.ShiftPrefix 128L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 74);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 81);
+                    (12, Action.ShiftPrefix 82);
+                    (13, Action.ShiftPrefix 110);
+                    (14, Action.ShiftPrefix 111);
+                    (15, Action.ShiftPrefix 112);
+                    (16, Action.ShiftPrefix 113);
+                    (17, Action.ShiftPrefix 114);
+                    (18, Action.ShiftPrefix 115);
+                    (19, Action.ShiftPrefix 116);
+                    (20, Action.ShiftPrefix 117);
+                    (21, Action.Reduce 61);
+                    (22, Action.ShiftPrefix 118);
+                    (23, Action.ShiftPrefix 119);
+                    (24, Action.ShiftPrefix 120);
+                    (25, Action.Reduce 61);
+                    (26, Action.ShiftPrefix 121);
+                    (27, Action.Reduce 61);
+                    (28, Action.ShiftPrefix 122);
+                    (29, Action.Reduce 61);
+                    (30, Action.ShiftPrefix 123);
+                    (31, Action.Reduce 61);
+                    (32, Action.ShiftPrefix 124);
+                    (33, Action.Reduce 61);
+                    (34, Action.ShiftPrefix 125);
+                    (35, Action.Reduce 61);
+                    (36, Action.ShiftPrefix 126);
+                    (37, Action.Reduce 61);
+                    (38, Action.ShiftPrefix 127);
+                    (39, Action.Reduce 61);
+                    (40, Action.ShiftPrefix 128);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 129L);
-                    (58L, 193L);
-                    (59L, 194L);
-                    (60L, 165L);
+                    (42, 129);
+                    (58, 193);
+                    (59, 194);
+                    (60, 165);
                   ]
               );
             (* 155 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:155L
+                  ~index:155
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 63L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 63 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0xaa_aa20_0000n")
                               ) in
@@ -9120,63 +9120,63 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 74L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 81L);
-                    (12L, Action.ShiftPrefix 82L);
-                    (13L, Action.ShiftPrefix 110L);
-                    (14L, Action.ShiftPrefix 111L);
-                    (15L, Action.ShiftPrefix 112L);
-                    (16L, Action.ShiftPrefix 113L);
-                    (17L, Action.ShiftPrefix 114L);
-                    (18L, Action.ShiftPrefix 115L);
-                    (19L, Action.ShiftPrefix 116L);
-                    (20L, Action.ShiftPrefix 117L);
-                    (21L, Action.Reduce 61L);
-                    (22L, Action.ShiftPrefix 118L);
-                    (23L, Action.ShiftPrefix 119L);
-                    (24L, Action.ShiftPrefix 120L);
-                    (25L, Action.Reduce 61L);
-                    (26L, Action.ShiftPrefix 121L);
-                    (27L, Action.Reduce 61L);
-                    (28L, Action.ShiftPrefix 122L);
-                    (29L, Action.Reduce 61L);
-                    (30L, Action.ShiftPrefix 123L);
-                    (31L, Action.Reduce 61L);
-                    (32L, Action.ShiftPrefix 124L);
-                    (33L, Action.Reduce 61L);
-                    (34L, Action.ShiftPrefix 125L);
-                    (35L, Action.Reduce 61L);
-                    (36L, Action.ShiftPrefix 126L);
-                    (37L, Action.Reduce 61L);
-                    (38L, Action.ShiftPrefix 127L);
-                    (39L, Action.Reduce 61L);
-                    (40L, Action.ShiftPrefix 128L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 74);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 81);
+                    (12, Action.ShiftPrefix 82);
+                    (13, Action.ShiftPrefix 110);
+                    (14, Action.ShiftPrefix 111);
+                    (15, Action.ShiftPrefix 112);
+                    (16, Action.ShiftPrefix 113);
+                    (17, Action.ShiftPrefix 114);
+                    (18, Action.ShiftPrefix 115);
+                    (19, Action.ShiftPrefix 116);
+                    (20, Action.ShiftPrefix 117);
+                    (21, Action.Reduce 61);
+                    (22, Action.ShiftPrefix 118);
+                    (23, Action.ShiftPrefix 119);
+                    (24, Action.ShiftPrefix 120);
+                    (25, Action.Reduce 61);
+                    (26, Action.ShiftPrefix 121);
+                    (27, Action.Reduce 61);
+                    (28, Action.ShiftPrefix 122);
+                    (29, Action.Reduce 61);
+                    (30, Action.ShiftPrefix 123);
+                    (31, Action.Reduce 61);
+                    (32, Action.ShiftPrefix 124);
+                    (33, Action.Reduce 61);
+                    (34, Action.ShiftPrefix 125);
+                    (35, Action.Reduce 61);
+                    (36, Action.ShiftPrefix 126);
+                    (37, Action.Reduce 61);
+                    (38, Action.ShiftPrefix 127);
+                    (39, Action.Reduce 61);
+                    (40, Action.ShiftPrefix 128);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 129L);
-                    (58L, 193L);
-                    (59L, 194L);
-                    (60L, 166L);
+                    (42, 129);
+                    (58, 193);
+                    (59, 194);
+                    (60, 166);
                   ]
               );
             (* 156 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:156L
+                  ~index:156
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 36L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 36 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0xaa_a000_0000n")
                               ) in
@@ -9187,31 +9187,31 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (21L, Action.ShiftPrefix 20L);
-                    (25L, Action.ShiftPrefix 24L);
-                    (27L, Action.ShiftPrefix 26L);
-                    (29L, Action.Reduce 35L);
-                    (31L, Action.Reduce 35L);
-                    (33L, Action.Reduce 35L);
-                    (35L, Action.Reduce 35L);
-                    (37L, Action.Reduce 35L);
-                    (39L, Action.Reduce 35L);
+                    (21, Action.ShiftPrefix 20);
+                    (25, Action.ShiftPrefix 24);
+                    (27, Action.ShiftPrefix 26);
+                    (29, Action.Reduce 35);
+                    (31, Action.Reduce 35);
+                    (33, Action.Reduce 35);
+                    (35, Action.Reduce 35);
+                    (37, Action.Reduce 35);
+                    (39, Action.Reduce 35);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (54L, 195L);
-                    (55L, 196L);
+                    (54, 195);
+                    (55, 196);
                   ]
               );
             (* 157 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:157L
+                  ~index:157
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 37L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 37 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0xaa_8000_0000n")
                               ) in
@@ -9222,11 +9222,11 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (31L, Action.Reduce 37L);
-                    (33L, Action.Reduce 37L);
-                    (35L, Action.Reduce 37L);
-                    (37L, Action.Reduce 37L);
-                    (39L, Action.Reduce 37L);
+                    (31, Action.Reduce 37);
+                    (33, Action.Reduce 37);
+                    (35, Action.Reduce 37);
+                    (37, Action.Reduce 37);
+                    (39, Action.Reduce 37);
                   ]
               )
               ~gotos:(
@@ -9235,11 +9235,11 @@ include struct
             (* 158 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:158L
+                  ~index:158
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 40L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 40 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -9250,7 +9250,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (31L, Action.ShiftPrefix 197L);
+                    (31, Action.ShiftPrefix 197);
                   ]
               )
               ~gotos:(
@@ -9259,11 +9259,11 @@ include struct
             (* 159 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:159L
+                  ~index:159
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 41L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 41 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -9274,7 +9274,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (33L, Action.ShiftPrefix 198L);
+                    (33, Action.ShiftPrefix 198);
                   ]
               )
               ~gotos:(
@@ -9283,11 +9283,11 @@ include struct
             (* 160 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:160L
+                  ~index:160
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 42L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 42 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -9298,7 +9298,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (35L, Action.ShiftPrefix 199L);
+                    (35, Action.ShiftPrefix 199);
                   ]
               )
               ~gotos:(
@@ -9307,11 +9307,11 @@ include struct
             (* 161 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:161L
+                  ~index:161
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 43L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 43 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -9322,7 +9322,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (37L, Action.ShiftPrefix 200L);
+                    (37, Action.ShiftPrefix 200);
                   ]
               )
               ~gotos:(
@@ -9331,11 +9331,11 @@ include struct
             (* 162 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:162L
+                  ~index:162
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 44L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 44 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -9346,7 +9346,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (39L, Action.ShiftPrefix 201L);
+                    (39, Action.ShiftPrefix 201);
                   ]
               )
               ~gotos:(
@@ -9355,11 +9355,11 @@ include struct
             (* 163 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:163L
+                  ~index:163
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 59L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 59 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2800_0800n")
                               ) in
@@ -9370,56 +9370,56 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 74L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.Reduce 61L);
-                    (12L, Action.ShiftPrefix 82L);
-                    (13L, Action.ShiftPrefix 110L);
-                    (14L, Action.ShiftPrefix 111L);
-                    (15L, Action.ShiftPrefix 112L);
-                    (16L, Action.ShiftPrefix 113L);
-                    (17L, Action.ShiftPrefix 114L);
-                    (18L, Action.ShiftPrefix 115L);
-                    (19L, Action.ShiftPrefix 116L);
-                    (20L, Action.ShiftPrefix 117L);
-                    (22L, Action.ShiftPrefix 118L);
-                    (23L, Action.ShiftPrefix 119L);
-                    (24L, Action.ShiftPrefix 120L);
-                    (26L, Action.ShiftPrefix 121L);
-                    (27L, Action.Reduce 61L);
-                    (28L, Action.ShiftPrefix 122L);
-                    (29L, Action.Reduce 61L);
-                    (30L, Action.ShiftPrefix 123L);
-                    (32L, Action.ShiftPrefix 124L);
-                    (34L, Action.ShiftPrefix 125L);
-                    (36L, Action.ShiftPrefix 126L);
-                    (38L, Action.ShiftPrefix 127L);
-                    (40L, Action.ShiftPrefix 128L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 74);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.Reduce 61);
+                    (12, Action.ShiftPrefix 82);
+                    (13, Action.ShiftPrefix 110);
+                    (14, Action.ShiftPrefix 111);
+                    (15, Action.ShiftPrefix 112);
+                    (16, Action.ShiftPrefix 113);
+                    (17, Action.ShiftPrefix 114);
+                    (18, Action.ShiftPrefix 115);
+                    (19, Action.ShiftPrefix 116);
+                    (20, Action.ShiftPrefix 117);
+                    (22, Action.ShiftPrefix 118);
+                    (23, Action.ShiftPrefix 119);
+                    (24, Action.ShiftPrefix 120);
+                    (26, Action.ShiftPrefix 121);
+                    (27, Action.Reduce 61);
+                    (28, Action.ShiftPrefix 122);
+                    (29, Action.Reduce 61);
+                    (30, Action.ShiftPrefix 123);
+                    (32, Action.ShiftPrefix 124);
+                    (34, Action.ShiftPrefix 125);
+                    (36, Action.ShiftPrefix 126);
+                    (38, Action.ShiftPrefix 127);
+                    (40, Action.ShiftPrefix 128);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 129L);
-                    (58L, 163L);
-                    (59L, 164L);
-                    (60L, 202L);
+                    (42, 129);
+                    (58, 163);
+                    (59, 164);
+                    (60, 202);
                   ]
               );
             (* 164 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:164L
+                  ~index:164
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 60L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 60 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2800_0800n")
                               ) in
@@ -9430,56 +9430,56 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 74L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.Reduce 61L);
-                    (12L, Action.ShiftPrefix 82L);
-                    (13L, Action.ShiftPrefix 110L);
-                    (14L, Action.ShiftPrefix 111L);
-                    (15L, Action.ShiftPrefix 112L);
-                    (16L, Action.ShiftPrefix 113L);
-                    (17L, Action.ShiftPrefix 114L);
-                    (18L, Action.ShiftPrefix 115L);
-                    (19L, Action.ShiftPrefix 116L);
-                    (20L, Action.ShiftPrefix 117L);
-                    (22L, Action.ShiftPrefix 118L);
-                    (23L, Action.ShiftPrefix 119L);
-                    (24L, Action.ShiftPrefix 120L);
-                    (26L, Action.ShiftPrefix 121L);
-                    (27L, Action.Reduce 61L);
-                    (28L, Action.ShiftPrefix 122L);
-                    (29L, Action.Reduce 61L);
-                    (30L, Action.ShiftPrefix 123L);
-                    (32L, Action.ShiftPrefix 124L);
-                    (34L, Action.ShiftPrefix 125L);
-                    (36L, Action.ShiftPrefix 126L);
-                    (38L, Action.ShiftPrefix 127L);
-                    (40L, Action.ShiftPrefix 128L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 74);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.Reduce 61);
+                    (12, Action.ShiftPrefix 82);
+                    (13, Action.ShiftPrefix 110);
+                    (14, Action.ShiftPrefix 111);
+                    (15, Action.ShiftPrefix 112);
+                    (16, Action.ShiftPrefix 113);
+                    (17, Action.ShiftPrefix 114);
+                    (18, Action.ShiftPrefix 115);
+                    (19, Action.ShiftPrefix 116);
+                    (20, Action.ShiftPrefix 117);
+                    (22, Action.ShiftPrefix 118);
+                    (23, Action.ShiftPrefix 119);
+                    (24, Action.ShiftPrefix 120);
+                    (26, Action.ShiftPrefix 121);
+                    (27, Action.Reduce 61);
+                    (28, Action.ShiftPrefix 122);
+                    (29, Action.Reduce 61);
+                    (30, Action.ShiftPrefix 123);
+                    (32, Action.ShiftPrefix 124);
+                    (34, Action.ShiftPrefix 125);
+                    (36, Action.ShiftPrefix 126);
+                    (38, Action.ShiftPrefix 127);
+                    (40, Action.ShiftPrefix 128);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 129L);
-                    (58L, 163L);
-                    (59L, 164L);
-                    (60L, 203L);
+                    (42, 129);
+                    (58, 163);
+                    (59, 164);
+                    (60, 203);
                   ]
               );
             (* 165 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:165L
+                  ~index:165
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 62L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 62 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0xaa_aa20_0800n")
                               ) in
@@ -9490,16 +9490,16 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (11L, Action.Reduce 62L);
-                    (21L, Action.Reduce 62L);
-                    (25L, Action.Reduce 62L);
-                    (27L, Action.Reduce 62L);
-                    (29L, Action.Reduce 62L);
-                    (31L, Action.Reduce 62L);
-                    (33L, Action.Reduce 62L);
-                    (35L, Action.Reduce 62L);
-                    (37L, Action.Reduce 62L);
-                    (39L, Action.Reduce 62L);
+                    (11, Action.Reduce 62);
+                    (21, Action.Reduce 62);
+                    (25, Action.Reduce 62);
+                    (27, Action.Reduce 62);
+                    (29, Action.Reduce 62);
+                    (31, Action.Reduce 62);
+                    (33, Action.Reduce 62);
+                    (35, Action.Reduce 62);
+                    (37, Action.Reduce 62);
+                    (39, Action.Reduce 62);
                   ]
               )
               ~gotos:(
@@ -9508,11 +9508,11 @@ include struct
             (* 166 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:166L
+                  ~index:166
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 63L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 63 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0xaa_aa20_0800n")
                               ) in
@@ -9523,16 +9523,16 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (11L, Action.Reduce 63L);
-                    (21L, Action.Reduce 63L);
-                    (25L, Action.Reduce 63L);
-                    (27L, Action.Reduce 63L);
-                    (29L, Action.Reduce 63L);
-                    (31L, Action.Reduce 63L);
-                    (33L, Action.Reduce 63L);
-                    (35L, Action.Reduce 63L);
-                    (37L, Action.Reduce 63L);
-                    (39L, Action.Reduce 63L);
+                    (11, Action.Reduce 63);
+                    (21, Action.Reduce 63);
+                    (25, Action.Reduce 63);
+                    (27, Action.Reduce 63);
+                    (29, Action.Reduce 63);
+                    (31, Action.Reduce 63);
+                    (33, Action.Reduce 63);
+                    (35, Action.Reduce 63);
+                    (37, Action.Reduce 63);
+                    (39, Action.Reduce 63);
                   ]
               )
               ~gotos:(
@@ -9541,11 +9541,11 @@ include struct
             (* 167 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:167L
+                  ~index:167
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 21L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 21 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ffcn")
                               ) in
@@ -9556,17 +9556,17 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 21L);
-                    (3L, Action.Reduce 21L);
-                    (4L, Action.Reduce 21L);
-                    (5L, Action.Reduce 21L);
-                    (6L, Action.Reduce 21L);
-                    (7L, Action.Reduce 21L);
-                    (8L, Action.Reduce 21L);
-                    (9L, Action.Reduce 21L);
-                    (10L, Action.Reduce 21L);
-                    (11L, Action.Reduce 21L);
-                    (12L, Action.Reduce 21L);
+                    (2, Action.Reduce 21);
+                    (3, Action.Reduce 21);
+                    (4, Action.Reduce 21);
+                    (5, Action.Reduce 21);
+                    (6, Action.Reduce 21);
+                    (7, Action.Reduce 21);
+                    (8, Action.Reduce 21);
+                    (9, Action.Reduce 21);
+                    (10, Action.Reduce 21);
+                    (11, Action.Reduce 21);
+                    (12, Action.Reduce 21);
                   ]
               )
               ~gotos:(
@@ -9575,11 +9575,11 @@ include struct
             (* 168 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:168L
+                  ~index:168
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 101L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 101 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2820_0000n")
                               ) in
@@ -9590,7 +9590,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (20L, Action.ShiftPrefix 204L);
+                    (20, Action.ShiftPrefix 204);
                   ]
               )
               ~gotos:(
@@ -9599,11 +9599,11 @@ include struct
             (* 169 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:169L
+                  ~index:169
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 104L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 104 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2800_0000n")
                               ) in
@@ -9614,24 +9614,24 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (21L, Action.ShiftPrefix 205L);
-                    (27L, Action.Reduce 103L);
-                    (29L, Action.Reduce 103L);
+                    (21, Action.ShiftPrefix 205);
+                    (27, Action.Reduce 103);
+                    (29, Action.Reduce 103);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (76L, 206L);
+                    (76, 206);
                   ]
               );
             (* 170 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:170L
+                  ~index:170
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 108L prods) ~dot:6L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 108 prods) ~dot:6 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2800_0000n")
                               ) in
@@ -9642,8 +9642,8 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (27L, Action.Reduce 108L);
-                    (29L, Action.Reduce 108L);
+                    (27, Action.Reduce 108);
+                    (29, Action.Reduce 108);
                   ]
               )
               ~gotos:(
@@ -9652,11 +9652,11 @@ include struct
             (* 171 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:171L
+                  ~index:171
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 95L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 95 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2830_0000n")
                               ) in
@@ -9667,10 +9667,10 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (20L, Action.Reduce 95L);
-                    (21L, Action.Reduce 95L);
-                    (27L, Action.Reduce 95L);
-                    (29L, Action.Reduce 95L);
+                    (20, Action.Reduce 95);
+                    (21, Action.Reduce 95);
+                    (27, Action.Reduce 95);
+                    (29, Action.Reduce 95);
                   ]
               )
               ~gotos:(
@@ -9679,11 +9679,11 @@ include struct
             (* 172 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:172L
+                  ~index:172
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 89L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 89 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
                               ) in
@@ -9694,23 +9694,23 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (13L, Action.ShiftPrefix 207L);
-                    (15L, Action.ShiftPrefix 141L);
+                    (13, Action.ShiftPrefix 207);
+                    (15, Action.ShiftPrefix 141);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (67L, 208L);
+                    (67, 208);
                   ]
               );
             (* 173 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:173L
+                  ~index:173
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 99L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 99 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2810_0000n")
                               ) in
@@ -9721,32 +9721,32 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (20L, Action.Reduce 98L);
-                    (21L, Action.ShiftPrefix 190L);
-                    (27L, Action.Reduce 98L);
-                    (29L, Action.Reduce 98L);
+                    (20, Action.Reduce 98);
+                    (21, Action.ShiftPrefix 190);
+                    (27, Action.Reduce 98);
+                    (29, Action.Reduce 98);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (73L, 209L);
+                    (73, 209);
                   ]
               );
             (* 174 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:174L
+                  ~index:174
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 71L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 71 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 19L
+                                Bitset.singleton 19
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 77L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 77 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
                               ) in
@@ -9757,39 +9757,39 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 74L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 81L);
-                    (12L, Action.ShiftPrefix 82L);
-                    (13L, Action.ShiftPrefix 174L);
-                    (14L, Action.ShiftPrefix 175L);
-                    (19L, Action.Reduce 71L);
-                    (30L, Action.ShiftPrefix 176L);
-                    (38L, Action.ShiftPrefix 177L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 74);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 81);
+                    (12, Action.ShiftPrefix 82);
+                    (13, Action.ShiftPrefix 174);
+                    (14, Action.ShiftPrefix 175);
+                    (19, Action.Reduce 71);
+                    (30, Action.ShiftPrefix 176);
+                    (38, Action.ShiftPrefix 177);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 178L);
-                    (65L, 179L);
-                    (66L, 210L);
+                    (42, 178);
+                    (65, 179);
+                    (66, 210);
                   ]
               );
             (* 175 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:175L
+                  ~index:175
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 73L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 73 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
                               ) in
@@ -9800,11 +9800,11 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (24L, Action.Reduce 73L);
-                    (25L, Action.Reduce 73L);
-                    (26L, Action.Reduce 73L);
-                    (31L, Action.Reduce 73L);
-                    (39L, Action.Reduce 73L);
+                    (24, Action.Reduce 73);
+                    (25, Action.Reduce 73);
+                    (26, Action.Reduce 73);
+                    (31, Action.Reduce 73);
+                    (39, Action.Reduce 73);
                   ]
               )
               ~gotos:(
@@ -9813,11 +9813,11 @@ include struct
             (* 176 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:176L
+                  ~index:176
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 76L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 76 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
                               ) in
@@ -9828,38 +9828,38 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 74L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 81L);
-                    (12L, Action.ShiftPrefix 82L);
-                    (13L, Action.ShiftPrefix 174L);
-                    (14L, Action.ShiftPrefix 175L);
-                    (30L, Action.ShiftPrefix 176L);
-                    (38L, Action.ShiftPrefix 177L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 74);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 81);
+                    (12, Action.ShiftPrefix 82);
+                    (13, Action.ShiftPrefix 174);
+                    (14, Action.ShiftPrefix 175);
+                    (30, Action.ShiftPrefix 176);
+                    (38, Action.ShiftPrefix 177);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 178L);
-                    (65L, 179L);
-                    (66L, 211L);
+                    (42, 178);
+                    (65, 179);
+                    (66, 211);
                   ]
               );
             (* 177 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:177L
+                  ~index:177
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 80L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 80 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
                               ) in
@@ -9870,34 +9870,34 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 74L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 81L);
-                    (12L, Action.ShiftPrefix 82L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 74);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 81);
+                    (12, Action.ShiftPrefix 82);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 181L);
-                    (62L, 182L);
-                    (63L, 212L);
+                    (42, 181);
+                    (62, 182);
+                    (63, 212);
                   ]
               );
             (* 178 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:178L
+                  ~index:178
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 74L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 74 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
                               ) in
@@ -9908,11 +9908,11 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (24L, Action.Reduce 74L);
-                    (25L, Action.Reduce 74L);
-                    (26L, Action.Reduce 74L);
-                    (31L, Action.Reduce 74L);
-                    (39L, Action.Reduce 74L);
+                    (24, Action.Reduce 74);
+                    (25, Action.Reduce 74);
+                    (26, Action.Reduce 74);
+                    (31, Action.Reduce 74);
+                    (39, Action.Reduce 74);
                   ]
               )
               ~gotos:(
@@ -9921,25 +9921,25 @@ include struct
             (* 179 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:179L
+                  ~index:179
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 72L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 72 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 19L
+                                Bitset.singleton 19
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 78L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 78 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 81L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 81 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
                               ) in
@@ -9950,7 +9950,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (19L, Action.ShiftPrefix 213L);
+                    (19, Action.ShiftPrefix 213);
                   ]
               )
               ~gotos:(
@@ -9959,25 +9959,25 @@ include struct
             (* 180 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:180L
+                  ~index:180
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 75L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 75 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x8500_0000n")
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 79L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 79 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x8500_0000n")
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 85L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 85 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
                               ) in
@@ -9988,9 +9988,9 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (24L, Action.ShiftPrefix 214L);
-                    (26L, Action.ShiftPrefix 215L);
-                    (31L, Action.ShiftPrefix 216L);
+                    (24, Action.ShiftPrefix 214);
+                    (26, Action.ShiftPrefix 215);
+                    (31, Action.ShiftPrefix 216);
                   ]
               )
               ~gotos:(
@@ -9999,18 +9999,18 @@ include struct
             (* 181 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:181L
+                  ~index:181
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 64L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 64 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_0200_0000n")
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 65L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 65 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_0200_0000n")
                               ) in
@@ -10021,9 +10021,9 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (23L, Action.ShiftPrefix 217L);
-                    (25L, Action.Reduce 64L);
-                    (39L, Action.Reduce 64L);
+                    (23, Action.ShiftPrefix 217);
+                    (25, Action.Reduce 64);
+                    (39, Action.Reduce 64);
                   ]
               )
               ~gotos:(
@@ -10032,25 +10032,25 @@ include struct
             (* 182 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:182L
+                  ~index:182
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 66L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 66 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_0200_0000n")
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 67L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 67 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_0200_0000n")
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 68L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 68 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_0200_0000n")
                               ) in
@@ -10061,8 +10061,8 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (25L, Action.ShiftPrefix 218L);
-                    (39L, Action.Reduce 66L);
+                    (25, Action.ShiftPrefix 218);
+                    (39, Action.Reduce 66);
                   ]
               )
               ~gotos:(
@@ -10071,11 +10071,11 @@ include struct
             (* 183 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:183L
+                  ~index:183
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 87L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 87 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
                               ) in
@@ -10086,23 +10086,23 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (25L, Action.ShiftPrefix 219L);
-                    (39L, Action.Reduce 70L);
+                    (25, Action.ShiftPrefix 219);
+                    (39, Action.Reduce 70);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (64L, 220L);
+                    (64, 220);
                   ]
               );
             (* 184 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:184L
+                  ~index:184
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 84L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 84 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
                               ) in
@@ -10113,37 +10113,37 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (13L, Action.ShiftPrefix 207L);
-                    (15L, Action.ShiftPrefix 141L);
+                    (13, Action.ShiftPrefix 207);
+                    (15, Action.ShiftPrefix 141);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (67L, 221L);
+                    (67, 221);
                   ]
               );
             (* 185 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:185L
+                  ~index:185
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 72L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 72 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 19L
+                                Bitset.singleton 19
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 86L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 86 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 88L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 88 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
                               ) in
@@ -10154,31 +10154,31 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (13L, Action.ShiftPrefix 222L);
-                    (30L, Action.ShiftPrefix 223L);
-                    (38L, Action.ShiftPrefix 224L);
+                    (13, Action.ShiftPrefix 222);
+                    (30, Action.ShiftPrefix 223);
+                    (38, Action.ShiftPrefix 224);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (65L, 225L);
+                    (65, 225);
                   ]
               );
             (* 186 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:186L
+                  ~index:186
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 9L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 9 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 18L
+                                Bitset.singleton 18
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 24L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 24 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2830_0000n")
                               ) in
@@ -10189,33 +10189,33 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 74L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 81L);
-                    (12L, Action.ShiftPrefix 82L);
-                    (18L, Action.Reduce 9L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 74);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 81);
+                    (12, Action.ShiftPrefix 82);
+                    (18, Action.Reduce 9);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 104L);
+                    (42, 104);
                   ]
               );
             (* 187 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:187L
+                  ~index:187
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 92L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 92 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2830_0000n")
                               ) in
@@ -10226,10 +10226,10 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (20L, Action.Reduce 92L);
-                    (21L, Action.Reduce 92L);
-                    (27L, Action.Reduce 92L);
-                    (29L, Action.Reduce 92L);
+                    (20, Action.Reduce 92);
+                    (21, Action.Reduce 92);
+                    (27, Action.Reduce 92);
+                    (29, Action.Reduce 92);
                   ]
               )
               ~gotos:(
@@ -10238,11 +10238,11 @@ include struct
             (* 188 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:188L
+                  ~index:188
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 91L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 91 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2830_0000n")
                               ) in
@@ -10253,46 +10253,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 74L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 186L);
-                    (12L, Action.ShiftPrefix 82L);
-                    (13L, Action.ShiftPrefix 139L);
-                    (14L, Action.ShiftPrefix 140L);
-                    (15L, Action.ShiftPrefix 141L);
-                    (20L, Action.Reduce 25L);
-                    (21L, Action.Reduce 25L);
-                    (27L, Action.Reduce 25L);
-                    (29L, Action.Reduce 25L);
-                    (30L, Action.ShiftPrefix 143L);
-                    (38L, Action.ShiftPrefix 144L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 74);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 186);
+                    (12, Action.ShiftPrefix 82);
+                    (13, Action.ShiftPrefix 139);
+                    (14, Action.ShiftPrefix 140);
+                    (15, Action.ShiftPrefix 141);
+                    (20, Action.Reduce 25);
+                    (21, Action.Reduce 25);
+                    (27, Action.Reduce 25);
+                    (29, Action.Reduce 25);
+                    (30, Action.ShiftPrefix 143);
+                    (38, Action.ShiftPrefix 144);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 145L);
-                    (50L, 187L);
-                    (65L, 146L);
-                    (67L, 147L);
-                    (68L, 188L);
-                    (69L, 226L);
+                    (42, 145);
+                    (50, 187);
+                    (65, 146);
+                    (67, 147);
+                    (68, 188);
+                    (69, 226);
                   ]
               );
             (* 189 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:189L
+                  ~index:189
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 93L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 93 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2830_0000n")
                               ) in
@@ -10303,10 +10303,10 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (20L, Action.Reduce 93L);
-                    (21L, Action.Reduce 93L);
-                    (27L, Action.Reduce 93L);
-                    (29L, Action.Reduce 93L);
+                    (20, Action.Reduce 93);
+                    (21, Action.Reduce 93);
+                    (27, Action.Reduce 93);
+                    (29, Action.Reduce 93);
                   ]
               )
               ~gotos:(
@@ -10315,11 +10315,11 @@ include struct
             (* 190 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:190L
+                  ~index:190
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 97L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 97 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2810_0000n")
                               ) in
@@ -10330,43 +10330,43 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 138L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 81L);
-                    (12L, Action.ShiftPrefix 82L);
-                    (13L, Action.ShiftPrefix 139L);
-                    (14L, Action.ShiftPrefix 140L);
-                    (15L, Action.ShiftPrefix 141L);
-                    (30L, Action.ShiftPrefix 143L);
-                    (38L, Action.ShiftPrefix 144L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 138);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 81);
+                    (12, Action.ShiftPrefix 82);
+                    (13, Action.ShiftPrefix 139);
+                    (14, Action.ShiftPrefix 140);
+                    (15, Action.ShiftPrefix 141);
+                    (30, Action.ShiftPrefix 143);
+                    (38, Action.ShiftPrefix 144);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 145L);
-                    (65L, 146L);
-                    (67L, 147L);
-                    (68L, 148L);
-                    (70L, 149L);
-                    (71L, 150L);
-                    (72L, 227L);
+                    (42, 145);
+                    (65, 146);
+                    (67, 147);
+                    (68, 148);
+                    (70, 149);
+                    (71, 150);
+                    (72, 227);
                   ]
               );
             (* 191 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:191L
+                  ~index:191
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 100L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 100 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2810_0000n")
                               ) in
@@ -10377,9 +10377,9 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (20L, Action.Reduce 100L);
-                    (27L, Action.Reduce 100L);
-                    (29L, Action.Reduce 100L);
+                    (20, Action.Reduce 100);
+                    (27, Action.Reduce 100);
+                    (29, Action.Reduce 100);
                   ]
               )
               ~gotos:(
@@ -10388,11 +10388,11 @@ include struct
             (* 192 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:192L
+                  ~index:192
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 39L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 39 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -10403,45 +10403,45 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 39L);
-                    (3L, Action.Reduce 39L);
-                    (4L, Action.Reduce 39L);
-                    (5L, Action.Reduce 39L);
-                    (6L, Action.Reduce 39L);
-                    (7L, Action.Reduce 39L);
-                    (8L, Action.Reduce 39L);
-                    (9L, Action.Reduce 39L);
-                    (10L, Action.Reduce 39L);
-                    (11L, Action.Reduce 39L);
-                    (12L, Action.Reduce 39L);
-                    (13L, Action.Reduce 39L);
-                    (14L, Action.Reduce 39L);
-                    (15L, Action.Reduce 39L);
-                    (16L, Action.Reduce 39L);
-                    (17L, Action.Reduce 39L);
-                    (18L, Action.Reduce 39L);
-                    (19L, Action.Reduce 39L);
-                    (20L, Action.Reduce 39L);
-                    (21L, Action.Reduce 39L);
-                    (22L, Action.Reduce 39L);
-                    (23L, Action.Reduce 39L);
-                    (24L, Action.Reduce 39L);
-                    (25L, Action.Reduce 39L);
-                    (26L, Action.Reduce 39L);
-                    (27L, Action.Reduce 39L);
-                    (28L, Action.Reduce 39L);
-                    (29L, Action.Reduce 39L);
-                    (30L, Action.Reduce 39L);
-                    (31L, Action.Reduce 39L);
-                    (32L, Action.Reduce 39L);
-                    (33L, Action.Reduce 39L);
-                    (34L, Action.Reduce 39L);
-                    (35L, Action.Reduce 39L);
-                    (36L, Action.Reduce 39L);
-                    (37L, Action.Reduce 39L);
-                    (38L, Action.Reduce 39L);
-                    (39L, Action.Reduce 39L);
-                    (40L, Action.Reduce 39L);
+                    (2, Action.Reduce 39);
+                    (3, Action.Reduce 39);
+                    (4, Action.Reduce 39);
+                    (5, Action.Reduce 39);
+                    (6, Action.Reduce 39);
+                    (7, Action.Reduce 39);
+                    (8, Action.Reduce 39);
+                    (9, Action.Reduce 39);
+                    (10, Action.Reduce 39);
+                    (11, Action.Reduce 39);
+                    (12, Action.Reduce 39);
+                    (13, Action.Reduce 39);
+                    (14, Action.Reduce 39);
+                    (15, Action.Reduce 39);
+                    (16, Action.Reduce 39);
+                    (17, Action.Reduce 39);
+                    (18, Action.Reduce 39);
+                    (19, Action.Reduce 39);
+                    (20, Action.Reduce 39);
+                    (21, Action.Reduce 39);
+                    (22, Action.Reduce 39);
+                    (23, Action.Reduce 39);
+                    (24, Action.Reduce 39);
+                    (25, Action.Reduce 39);
+                    (26, Action.Reduce 39);
+                    (27, Action.Reduce 39);
+                    (28, Action.Reduce 39);
+                    (29, Action.Reduce 39);
+                    (30, Action.Reduce 39);
+                    (31, Action.Reduce 39);
+                    (32, Action.Reduce 39);
+                    (33, Action.Reduce 39);
+                    (34, Action.Reduce 39);
+                    (35, Action.Reduce 39);
+                    (36, Action.Reduce 39);
+                    (37, Action.Reduce 39);
+                    (38, Action.Reduce 39);
+                    (39, Action.Reduce 39);
+                    (40, Action.Reduce 39);
                   ]
               )
               ~gotos:(
@@ -10450,11 +10450,11 @@ include struct
             (* 193 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:193L
+                  ~index:193
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 59L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 59 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0xaa_aa20_0000n")
                               ) in
@@ -10465,63 +10465,63 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 74L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 81L);
-                    (12L, Action.ShiftPrefix 82L);
-                    (13L, Action.ShiftPrefix 110L);
-                    (14L, Action.ShiftPrefix 111L);
-                    (15L, Action.ShiftPrefix 112L);
-                    (16L, Action.ShiftPrefix 113L);
-                    (17L, Action.ShiftPrefix 114L);
-                    (18L, Action.ShiftPrefix 115L);
-                    (19L, Action.ShiftPrefix 116L);
-                    (20L, Action.ShiftPrefix 117L);
-                    (21L, Action.Reduce 61L);
-                    (22L, Action.ShiftPrefix 118L);
-                    (23L, Action.ShiftPrefix 119L);
-                    (24L, Action.ShiftPrefix 120L);
-                    (25L, Action.Reduce 61L);
-                    (26L, Action.ShiftPrefix 121L);
-                    (27L, Action.Reduce 61L);
-                    (28L, Action.ShiftPrefix 122L);
-                    (29L, Action.Reduce 61L);
-                    (30L, Action.ShiftPrefix 123L);
-                    (31L, Action.Reduce 61L);
-                    (32L, Action.ShiftPrefix 124L);
-                    (33L, Action.Reduce 61L);
-                    (34L, Action.ShiftPrefix 125L);
-                    (35L, Action.Reduce 61L);
-                    (36L, Action.ShiftPrefix 126L);
-                    (37L, Action.Reduce 61L);
-                    (38L, Action.ShiftPrefix 127L);
-                    (39L, Action.Reduce 61L);
-                    (40L, Action.ShiftPrefix 128L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 74);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 81);
+                    (12, Action.ShiftPrefix 82);
+                    (13, Action.ShiftPrefix 110);
+                    (14, Action.ShiftPrefix 111);
+                    (15, Action.ShiftPrefix 112);
+                    (16, Action.ShiftPrefix 113);
+                    (17, Action.ShiftPrefix 114);
+                    (18, Action.ShiftPrefix 115);
+                    (19, Action.ShiftPrefix 116);
+                    (20, Action.ShiftPrefix 117);
+                    (21, Action.Reduce 61);
+                    (22, Action.ShiftPrefix 118);
+                    (23, Action.ShiftPrefix 119);
+                    (24, Action.ShiftPrefix 120);
+                    (25, Action.Reduce 61);
+                    (26, Action.ShiftPrefix 121);
+                    (27, Action.Reduce 61);
+                    (28, Action.ShiftPrefix 122);
+                    (29, Action.Reduce 61);
+                    (30, Action.ShiftPrefix 123);
+                    (31, Action.Reduce 61);
+                    (32, Action.ShiftPrefix 124);
+                    (33, Action.Reduce 61);
+                    (34, Action.ShiftPrefix 125);
+                    (35, Action.Reduce 61);
+                    (36, Action.ShiftPrefix 126);
+                    (37, Action.Reduce 61);
+                    (38, Action.ShiftPrefix 127);
+                    (39, Action.Reduce 61);
+                    (40, Action.ShiftPrefix 128);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 129L);
-                    (58L, 193L);
-                    (59L, 194L);
-                    (60L, 202L);
+                    (42, 129);
+                    (58, 193);
+                    (59, 194);
+                    (60, 202);
                   ]
               );
             (* 194 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:194L
+                  ~index:194
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 60L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 60 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0xaa_aa20_0000n")
                               ) in
@@ -10532,63 +10532,63 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 74L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 81L);
-                    (12L, Action.ShiftPrefix 82L);
-                    (13L, Action.ShiftPrefix 110L);
-                    (14L, Action.ShiftPrefix 111L);
-                    (15L, Action.ShiftPrefix 112L);
-                    (16L, Action.ShiftPrefix 113L);
-                    (17L, Action.ShiftPrefix 114L);
-                    (18L, Action.ShiftPrefix 115L);
-                    (19L, Action.ShiftPrefix 116L);
-                    (20L, Action.ShiftPrefix 117L);
-                    (21L, Action.Reduce 61L);
-                    (22L, Action.ShiftPrefix 118L);
-                    (23L, Action.ShiftPrefix 119L);
-                    (24L, Action.ShiftPrefix 120L);
-                    (25L, Action.Reduce 61L);
-                    (26L, Action.ShiftPrefix 121L);
-                    (27L, Action.Reduce 61L);
-                    (28L, Action.ShiftPrefix 122L);
-                    (29L, Action.Reduce 61L);
-                    (30L, Action.ShiftPrefix 123L);
-                    (31L, Action.Reduce 61L);
-                    (32L, Action.ShiftPrefix 124L);
-                    (33L, Action.Reduce 61L);
-                    (34L, Action.ShiftPrefix 125L);
-                    (35L, Action.Reduce 61L);
-                    (36L, Action.ShiftPrefix 126L);
-                    (37L, Action.Reduce 61L);
-                    (38L, Action.ShiftPrefix 127L);
-                    (39L, Action.Reduce 61L);
-                    (40L, Action.ShiftPrefix 128L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 74);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 81);
+                    (12, Action.ShiftPrefix 82);
+                    (13, Action.ShiftPrefix 110);
+                    (14, Action.ShiftPrefix 111);
+                    (15, Action.ShiftPrefix 112);
+                    (16, Action.ShiftPrefix 113);
+                    (17, Action.ShiftPrefix 114);
+                    (18, Action.ShiftPrefix 115);
+                    (19, Action.ShiftPrefix 116);
+                    (20, Action.ShiftPrefix 117);
+                    (21, Action.Reduce 61);
+                    (22, Action.ShiftPrefix 118);
+                    (23, Action.ShiftPrefix 119);
+                    (24, Action.ShiftPrefix 120);
+                    (25, Action.Reduce 61);
+                    (26, Action.ShiftPrefix 121);
+                    (27, Action.Reduce 61);
+                    (28, Action.ShiftPrefix 122);
+                    (29, Action.Reduce 61);
+                    (30, Action.ShiftPrefix 123);
+                    (31, Action.Reduce 61);
+                    (32, Action.ShiftPrefix 124);
+                    (33, Action.Reduce 61);
+                    (34, Action.ShiftPrefix 125);
+                    (35, Action.Reduce 61);
+                    (36, Action.ShiftPrefix 126);
+                    (37, Action.Reduce 61);
+                    (38, Action.ShiftPrefix 127);
+                    (39, Action.Reduce 61);
+                    (40, Action.ShiftPrefix 128);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 129L);
-                    (58L, 193L);
-                    (59L, 194L);
-                    (60L, 203L);
+                    (42, 129);
+                    (58, 193);
+                    (59, 194);
+                    (60, 203);
                   ]
               );
             (* 195 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:195L
+                  ~index:195
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 34L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 34 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0xaa_a000_0000n")
                               ) in
@@ -10599,54 +10599,54 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 74L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 81L);
-                    (12L, Action.ShiftPrefix 82L);
-                    (13L, Action.ShiftPrefix 110L);
-                    (14L, Action.ShiftPrefix 111L);
-                    (15L, Action.ShiftPrefix 112L);
-                    (16L, Action.ShiftPrefix 113L);
-                    (17L, Action.ShiftPrefix 114L);
-                    (18L, Action.ShiftPrefix 115L);
-                    (19L, Action.ShiftPrefix 116L);
-                    (20L, Action.ShiftPrefix 117L);
-                    (22L, Action.ShiftPrefix 118L);
-                    (23L, Action.ShiftPrefix 119L);
-                    (24L, Action.ShiftPrefix 120L);
-                    (26L, Action.ShiftPrefix 121L);
-                    (28L, Action.ShiftPrefix 122L);
-                    (30L, Action.ShiftPrefix 123L);
-                    (32L, Action.ShiftPrefix 124L);
-                    (34L, Action.ShiftPrefix 125L);
-                    (36L, Action.ShiftPrefix 126L);
-                    (38L, Action.ShiftPrefix 127L);
-                    (40L, Action.ShiftPrefix 128L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 74);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 81);
+                    (12, Action.ShiftPrefix 82);
+                    (13, Action.ShiftPrefix 110);
+                    (14, Action.ShiftPrefix 111);
+                    (15, Action.ShiftPrefix 112);
+                    (16, Action.ShiftPrefix 113);
+                    (17, Action.ShiftPrefix 114);
+                    (18, Action.ShiftPrefix 115);
+                    (19, Action.ShiftPrefix 116);
+                    (20, Action.ShiftPrefix 117);
+                    (22, Action.ShiftPrefix 118);
+                    (23, Action.ShiftPrefix 119);
+                    (24, Action.ShiftPrefix 120);
+                    (26, Action.ShiftPrefix 121);
+                    (28, Action.ShiftPrefix 122);
+                    (30, Action.ShiftPrefix 123);
+                    (32, Action.ShiftPrefix 124);
+                    (34, Action.ShiftPrefix 125);
+                    (36, Action.ShiftPrefix 126);
+                    (38, Action.ShiftPrefix 127);
+                    (40, Action.ShiftPrefix 128);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 129L);
-                    (58L, 154L);
-                    (59L, 155L);
-                    (61L, 228L);
+                    (42, 129);
+                    (58, 154);
+                    (59, 155);
+                    (61, 228);
                   ]
               );
             (* 196 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:196L
+                  ~index:196
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 36L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 36 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0xaa_a000_0000n")
                               ) in
@@ -10657,12 +10657,12 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (29L, Action.Reduce 36L);
-                    (31L, Action.Reduce 36L);
-                    (33L, Action.Reduce 36L);
-                    (35L, Action.Reduce 36L);
-                    (37L, Action.Reduce 36L);
-                    (39L, Action.Reduce 36L);
+                    (29, Action.Reduce 36);
+                    (31, Action.Reduce 36);
+                    (33, Action.Reduce 36);
+                    (35, Action.Reduce 36);
+                    (37, Action.Reduce 36);
+                    (39, Action.Reduce 36);
                   ]
               )
               ~gotos:(
@@ -10671,11 +10671,11 @@ include struct
             (* 197 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:197L
+                  ~index:197
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 40L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 40 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -10686,45 +10686,45 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 40L);
-                    (3L, Action.Reduce 40L);
-                    (4L, Action.Reduce 40L);
-                    (5L, Action.Reduce 40L);
-                    (6L, Action.Reduce 40L);
-                    (7L, Action.Reduce 40L);
-                    (8L, Action.Reduce 40L);
-                    (9L, Action.Reduce 40L);
-                    (10L, Action.Reduce 40L);
-                    (11L, Action.Reduce 40L);
-                    (12L, Action.Reduce 40L);
-                    (13L, Action.Reduce 40L);
-                    (14L, Action.Reduce 40L);
-                    (15L, Action.Reduce 40L);
-                    (16L, Action.Reduce 40L);
-                    (17L, Action.Reduce 40L);
-                    (18L, Action.Reduce 40L);
-                    (19L, Action.Reduce 40L);
-                    (20L, Action.Reduce 40L);
-                    (21L, Action.Reduce 40L);
-                    (22L, Action.Reduce 40L);
-                    (23L, Action.Reduce 40L);
-                    (24L, Action.Reduce 40L);
-                    (25L, Action.Reduce 40L);
-                    (26L, Action.Reduce 40L);
-                    (27L, Action.Reduce 40L);
-                    (28L, Action.Reduce 40L);
-                    (29L, Action.Reduce 40L);
-                    (30L, Action.Reduce 40L);
-                    (31L, Action.Reduce 40L);
-                    (32L, Action.Reduce 40L);
-                    (33L, Action.Reduce 40L);
-                    (34L, Action.Reduce 40L);
-                    (35L, Action.Reduce 40L);
-                    (36L, Action.Reduce 40L);
-                    (37L, Action.Reduce 40L);
-                    (38L, Action.Reduce 40L);
-                    (39L, Action.Reduce 40L);
-                    (40L, Action.Reduce 40L);
+                    (2, Action.Reduce 40);
+                    (3, Action.Reduce 40);
+                    (4, Action.Reduce 40);
+                    (5, Action.Reduce 40);
+                    (6, Action.Reduce 40);
+                    (7, Action.Reduce 40);
+                    (8, Action.Reduce 40);
+                    (9, Action.Reduce 40);
+                    (10, Action.Reduce 40);
+                    (11, Action.Reduce 40);
+                    (12, Action.Reduce 40);
+                    (13, Action.Reduce 40);
+                    (14, Action.Reduce 40);
+                    (15, Action.Reduce 40);
+                    (16, Action.Reduce 40);
+                    (17, Action.Reduce 40);
+                    (18, Action.Reduce 40);
+                    (19, Action.Reduce 40);
+                    (20, Action.Reduce 40);
+                    (21, Action.Reduce 40);
+                    (22, Action.Reduce 40);
+                    (23, Action.Reduce 40);
+                    (24, Action.Reduce 40);
+                    (25, Action.Reduce 40);
+                    (26, Action.Reduce 40);
+                    (27, Action.Reduce 40);
+                    (28, Action.Reduce 40);
+                    (29, Action.Reduce 40);
+                    (30, Action.Reduce 40);
+                    (31, Action.Reduce 40);
+                    (32, Action.Reduce 40);
+                    (33, Action.Reduce 40);
+                    (34, Action.Reduce 40);
+                    (35, Action.Reduce 40);
+                    (36, Action.Reduce 40);
+                    (37, Action.Reduce 40);
+                    (38, Action.Reduce 40);
+                    (39, Action.Reduce 40);
+                    (40, Action.Reduce 40);
                   ]
               )
               ~gotos:(
@@ -10733,11 +10733,11 @@ include struct
             (* 198 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:198L
+                  ~index:198
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 41L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 41 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -10748,45 +10748,45 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 41L);
-                    (3L, Action.Reduce 41L);
-                    (4L, Action.Reduce 41L);
-                    (5L, Action.Reduce 41L);
-                    (6L, Action.Reduce 41L);
-                    (7L, Action.Reduce 41L);
-                    (8L, Action.Reduce 41L);
-                    (9L, Action.Reduce 41L);
-                    (10L, Action.Reduce 41L);
-                    (11L, Action.Reduce 41L);
-                    (12L, Action.Reduce 41L);
-                    (13L, Action.Reduce 41L);
-                    (14L, Action.Reduce 41L);
-                    (15L, Action.Reduce 41L);
-                    (16L, Action.Reduce 41L);
-                    (17L, Action.Reduce 41L);
-                    (18L, Action.Reduce 41L);
-                    (19L, Action.Reduce 41L);
-                    (20L, Action.Reduce 41L);
-                    (21L, Action.Reduce 41L);
-                    (22L, Action.Reduce 41L);
-                    (23L, Action.Reduce 41L);
-                    (24L, Action.Reduce 41L);
-                    (25L, Action.Reduce 41L);
-                    (26L, Action.Reduce 41L);
-                    (27L, Action.Reduce 41L);
-                    (28L, Action.Reduce 41L);
-                    (29L, Action.Reduce 41L);
-                    (30L, Action.Reduce 41L);
-                    (31L, Action.Reduce 41L);
-                    (32L, Action.Reduce 41L);
-                    (33L, Action.Reduce 41L);
-                    (34L, Action.Reduce 41L);
-                    (35L, Action.Reduce 41L);
-                    (36L, Action.Reduce 41L);
-                    (37L, Action.Reduce 41L);
-                    (38L, Action.Reduce 41L);
-                    (39L, Action.Reduce 41L);
-                    (40L, Action.Reduce 41L);
+                    (2, Action.Reduce 41);
+                    (3, Action.Reduce 41);
+                    (4, Action.Reduce 41);
+                    (5, Action.Reduce 41);
+                    (6, Action.Reduce 41);
+                    (7, Action.Reduce 41);
+                    (8, Action.Reduce 41);
+                    (9, Action.Reduce 41);
+                    (10, Action.Reduce 41);
+                    (11, Action.Reduce 41);
+                    (12, Action.Reduce 41);
+                    (13, Action.Reduce 41);
+                    (14, Action.Reduce 41);
+                    (15, Action.Reduce 41);
+                    (16, Action.Reduce 41);
+                    (17, Action.Reduce 41);
+                    (18, Action.Reduce 41);
+                    (19, Action.Reduce 41);
+                    (20, Action.Reduce 41);
+                    (21, Action.Reduce 41);
+                    (22, Action.Reduce 41);
+                    (23, Action.Reduce 41);
+                    (24, Action.Reduce 41);
+                    (25, Action.Reduce 41);
+                    (26, Action.Reduce 41);
+                    (27, Action.Reduce 41);
+                    (28, Action.Reduce 41);
+                    (29, Action.Reduce 41);
+                    (30, Action.Reduce 41);
+                    (31, Action.Reduce 41);
+                    (32, Action.Reduce 41);
+                    (33, Action.Reduce 41);
+                    (34, Action.Reduce 41);
+                    (35, Action.Reduce 41);
+                    (36, Action.Reduce 41);
+                    (37, Action.Reduce 41);
+                    (38, Action.Reduce 41);
+                    (39, Action.Reduce 41);
+                    (40, Action.Reduce 41);
                   ]
               )
               ~gotos:(
@@ -10795,11 +10795,11 @@ include struct
             (* 199 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:199L
+                  ~index:199
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 42L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 42 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -10810,45 +10810,45 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 42L);
-                    (3L, Action.Reduce 42L);
-                    (4L, Action.Reduce 42L);
-                    (5L, Action.Reduce 42L);
-                    (6L, Action.Reduce 42L);
-                    (7L, Action.Reduce 42L);
-                    (8L, Action.Reduce 42L);
-                    (9L, Action.Reduce 42L);
-                    (10L, Action.Reduce 42L);
-                    (11L, Action.Reduce 42L);
-                    (12L, Action.Reduce 42L);
-                    (13L, Action.Reduce 42L);
-                    (14L, Action.Reduce 42L);
-                    (15L, Action.Reduce 42L);
-                    (16L, Action.Reduce 42L);
-                    (17L, Action.Reduce 42L);
-                    (18L, Action.Reduce 42L);
-                    (19L, Action.Reduce 42L);
-                    (20L, Action.Reduce 42L);
-                    (21L, Action.Reduce 42L);
-                    (22L, Action.Reduce 42L);
-                    (23L, Action.Reduce 42L);
-                    (24L, Action.Reduce 42L);
-                    (25L, Action.Reduce 42L);
-                    (26L, Action.Reduce 42L);
-                    (27L, Action.Reduce 42L);
-                    (28L, Action.Reduce 42L);
-                    (29L, Action.Reduce 42L);
-                    (30L, Action.Reduce 42L);
-                    (31L, Action.Reduce 42L);
-                    (32L, Action.Reduce 42L);
-                    (33L, Action.Reduce 42L);
-                    (34L, Action.Reduce 42L);
-                    (35L, Action.Reduce 42L);
-                    (36L, Action.Reduce 42L);
-                    (37L, Action.Reduce 42L);
-                    (38L, Action.Reduce 42L);
-                    (39L, Action.Reduce 42L);
-                    (40L, Action.Reduce 42L);
+                    (2, Action.Reduce 42);
+                    (3, Action.Reduce 42);
+                    (4, Action.Reduce 42);
+                    (5, Action.Reduce 42);
+                    (6, Action.Reduce 42);
+                    (7, Action.Reduce 42);
+                    (8, Action.Reduce 42);
+                    (9, Action.Reduce 42);
+                    (10, Action.Reduce 42);
+                    (11, Action.Reduce 42);
+                    (12, Action.Reduce 42);
+                    (13, Action.Reduce 42);
+                    (14, Action.Reduce 42);
+                    (15, Action.Reduce 42);
+                    (16, Action.Reduce 42);
+                    (17, Action.Reduce 42);
+                    (18, Action.Reduce 42);
+                    (19, Action.Reduce 42);
+                    (20, Action.Reduce 42);
+                    (21, Action.Reduce 42);
+                    (22, Action.Reduce 42);
+                    (23, Action.Reduce 42);
+                    (24, Action.Reduce 42);
+                    (25, Action.Reduce 42);
+                    (26, Action.Reduce 42);
+                    (27, Action.Reduce 42);
+                    (28, Action.Reduce 42);
+                    (29, Action.Reduce 42);
+                    (30, Action.Reduce 42);
+                    (31, Action.Reduce 42);
+                    (32, Action.Reduce 42);
+                    (33, Action.Reduce 42);
+                    (34, Action.Reduce 42);
+                    (35, Action.Reduce 42);
+                    (36, Action.Reduce 42);
+                    (37, Action.Reduce 42);
+                    (38, Action.Reduce 42);
+                    (39, Action.Reduce 42);
+                    (40, Action.Reduce 42);
                   ]
               )
               ~gotos:(
@@ -10857,11 +10857,11 @@ include struct
             (* 200 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:200L
+                  ~index:200
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 43L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 43 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -10872,45 +10872,45 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 43L);
-                    (3L, Action.Reduce 43L);
-                    (4L, Action.Reduce 43L);
-                    (5L, Action.Reduce 43L);
-                    (6L, Action.Reduce 43L);
-                    (7L, Action.Reduce 43L);
-                    (8L, Action.Reduce 43L);
-                    (9L, Action.Reduce 43L);
-                    (10L, Action.Reduce 43L);
-                    (11L, Action.Reduce 43L);
-                    (12L, Action.Reduce 43L);
-                    (13L, Action.Reduce 43L);
-                    (14L, Action.Reduce 43L);
-                    (15L, Action.Reduce 43L);
-                    (16L, Action.Reduce 43L);
-                    (17L, Action.Reduce 43L);
-                    (18L, Action.Reduce 43L);
-                    (19L, Action.Reduce 43L);
-                    (20L, Action.Reduce 43L);
-                    (21L, Action.Reduce 43L);
-                    (22L, Action.Reduce 43L);
-                    (23L, Action.Reduce 43L);
-                    (24L, Action.Reduce 43L);
-                    (25L, Action.Reduce 43L);
-                    (26L, Action.Reduce 43L);
-                    (27L, Action.Reduce 43L);
-                    (28L, Action.Reduce 43L);
-                    (29L, Action.Reduce 43L);
-                    (30L, Action.Reduce 43L);
-                    (31L, Action.Reduce 43L);
-                    (32L, Action.Reduce 43L);
-                    (33L, Action.Reduce 43L);
-                    (34L, Action.Reduce 43L);
-                    (35L, Action.Reduce 43L);
-                    (36L, Action.Reduce 43L);
-                    (37L, Action.Reduce 43L);
-                    (38L, Action.Reduce 43L);
-                    (39L, Action.Reduce 43L);
-                    (40L, Action.Reduce 43L);
+                    (2, Action.Reduce 43);
+                    (3, Action.Reduce 43);
+                    (4, Action.Reduce 43);
+                    (5, Action.Reduce 43);
+                    (6, Action.Reduce 43);
+                    (7, Action.Reduce 43);
+                    (8, Action.Reduce 43);
+                    (9, Action.Reduce 43);
+                    (10, Action.Reduce 43);
+                    (11, Action.Reduce 43);
+                    (12, Action.Reduce 43);
+                    (13, Action.Reduce 43);
+                    (14, Action.Reduce 43);
+                    (15, Action.Reduce 43);
+                    (16, Action.Reduce 43);
+                    (17, Action.Reduce 43);
+                    (18, Action.Reduce 43);
+                    (19, Action.Reduce 43);
+                    (20, Action.Reduce 43);
+                    (21, Action.Reduce 43);
+                    (22, Action.Reduce 43);
+                    (23, Action.Reduce 43);
+                    (24, Action.Reduce 43);
+                    (25, Action.Reduce 43);
+                    (26, Action.Reduce 43);
+                    (27, Action.Reduce 43);
+                    (28, Action.Reduce 43);
+                    (29, Action.Reduce 43);
+                    (30, Action.Reduce 43);
+                    (31, Action.Reduce 43);
+                    (32, Action.Reduce 43);
+                    (33, Action.Reduce 43);
+                    (34, Action.Reduce 43);
+                    (35, Action.Reduce 43);
+                    (36, Action.Reduce 43);
+                    (37, Action.Reduce 43);
+                    (38, Action.Reduce 43);
+                    (39, Action.Reduce 43);
+                    (40, Action.Reduce 43);
                   ]
               )
               ~gotos:(
@@ -10919,11 +10919,11 @@ include struct
             (* 201 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:201L
+                  ~index:201
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 44L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 44 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
                               ) in
@@ -10934,45 +10934,45 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 44L);
-                    (3L, Action.Reduce 44L);
-                    (4L, Action.Reduce 44L);
-                    (5L, Action.Reduce 44L);
-                    (6L, Action.Reduce 44L);
-                    (7L, Action.Reduce 44L);
-                    (8L, Action.Reduce 44L);
-                    (9L, Action.Reduce 44L);
-                    (10L, Action.Reduce 44L);
-                    (11L, Action.Reduce 44L);
-                    (12L, Action.Reduce 44L);
-                    (13L, Action.Reduce 44L);
-                    (14L, Action.Reduce 44L);
-                    (15L, Action.Reduce 44L);
-                    (16L, Action.Reduce 44L);
-                    (17L, Action.Reduce 44L);
-                    (18L, Action.Reduce 44L);
-                    (19L, Action.Reduce 44L);
-                    (20L, Action.Reduce 44L);
-                    (21L, Action.Reduce 44L);
-                    (22L, Action.Reduce 44L);
-                    (23L, Action.Reduce 44L);
-                    (24L, Action.Reduce 44L);
-                    (25L, Action.Reduce 44L);
-                    (26L, Action.Reduce 44L);
-                    (27L, Action.Reduce 44L);
-                    (28L, Action.Reduce 44L);
-                    (29L, Action.Reduce 44L);
-                    (30L, Action.Reduce 44L);
-                    (31L, Action.Reduce 44L);
-                    (32L, Action.Reduce 44L);
-                    (33L, Action.Reduce 44L);
-                    (34L, Action.Reduce 44L);
-                    (35L, Action.Reduce 44L);
-                    (36L, Action.Reduce 44L);
-                    (37L, Action.Reduce 44L);
-                    (38L, Action.Reduce 44L);
-                    (39L, Action.Reduce 44L);
-                    (40L, Action.Reduce 44L);
+                    (2, Action.Reduce 44);
+                    (3, Action.Reduce 44);
+                    (4, Action.Reduce 44);
+                    (5, Action.Reduce 44);
+                    (6, Action.Reduce 44);
+                    (7, Action.Reduce 44);
+                    (8, Action.Reduce 44);
+                    (9, Action.Reduce 44);
+                    (10, Action.Reduce 44);
+                    (11, Action.Reduce 44);
+                    (12, Action.Reduce 44);
+                    (13, Action.Reduce 44);
+                    (14, Action.Reduce 44);
+                    (15, Action.Reduce 44);
+                    (16, Action.Reduce 44);
+                    (17, Action.Reduce 44);
+                    (18, Action.Reduce 44);
+                    (19, Action.Reduce 44);
+                    (20, Action.Reduce 44);
+                    (21, Action.Reduce 44);
+                    (22, Action.Reduce 44);
+                    (23, Action.Reduce 44);
+                    (24, Action.Reduce 44);
+                    (25, Action.Reduce 44);
+                    (26, Action.Reduce 44);
+                    (27, Action.Reduce 44);
+                    (28, Action.Reduce 44);
+                    (29, Action.Reduce 44);
+                    (30, Action.Reduce 44);
+                    (31, Action.Reduce 44);
+                    (32, Action.Reduce 44);
+                    (33, Action.Reduce 44);
+                    (34, Action.Reduce 44);
+                    (35, Action.Reduce 44);
+                    (36, Action.Reduce 44);
+                    (37, Action.Reduce 44);
+                    (38, Action.Reduce 44);
+                    (39, Action.Reduce 44);
+                    (40, Action.Reduce 44);
                   ]
               )
               ~gotos:(
@@ -10981,11 +10981,11 @@ include struct
             (* 202 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:202L
+                  ~index:202
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 59L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 59 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0xaa_aa20_0800n")
                               ) in
@@ -10996,16 +10996,16 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (11L, Action.Reduce 59L);
-                    (21L, Action.Reduce 59L);
-                    (25L, Action.Reduce 59L);
-                    (27L, Action.Reduce 59L);
-                    (29L, Action.Reduce 59L);
-                    (31L, Action.Reduce 59L);
-                    (33L, Action.Reduce 59L);
-                    (35L, Action.Reduce 59L);
-                    (37L, Action.Reduce 59L);
-                    (39L, Action.Reduce 59L);
+                    (11, Action.Reduce 59);
+                    (21, Action.Reduce 59);
+                    (25, Action.Reduce 59);
+                    (27, Action.Reduce 59);
+                    (29, Action.Reduce 59);
+                    (31, Action.Reduce 59);
+                    (33, Action.Reduce 59);
+                    (35, Action.Reduce 59);
+                    (37, Action.Reduce 59);
+                    (39, Action.Reduce 59);
                   ]
               )
               ~gotos:(
@@ -11014,11 +11014,11 @@ include struct
             (* 203 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:203L
+                  ~index:203
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 60L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 60 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0xaa_aa20_0800n")
                               ) in
@@ -11029,16 +11029,16 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (11L, Action.Reduce 60L);
-                    (21L, Action.Reduce 60L);
-                    (25L, Action.Reduce 60L);
-                    (27L, Action.Reduce 60L);
-                    (29L, Action.Reduce 60L);
-                    (31L, Action.Reduce 60L);
-                    (33L, Action.Reduce 60L);
-                    (35L, Action.Reduce 60L);
-                    (37L, Action.Reduce 60L);
-                    (39L, Action.Reduce 60L);
+                    (11, Action.Reduce 60);
+                    (21, Action.Reduce 60);
+                    (25, Action.Reduce 60);
+                    (27, Action.Reduce 60);
+                    (29, Action.Reduce 60);
+                    (31, Action.Reduce 60);
+                    (33, Action.Reduce 60);
+                    (35, Action.Reduce 60);
+                    (37, Action.Reduce 60);
+                    (39, Action.Reduce 60);
                   ]
               )
               ~gotos:(
@@ -11047,11 +11047,11 @@ include struct
             (* 204 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:204L
+                  ~index:204
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 101L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 101 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2820_0000n")
                               ) in
@@ -11062,54 +11062,54 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 74L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 81L);
-                    (12L, Action.ShiftPrefix 82L);
-                    (13L, Action.ShiftPrefix 110L);
-                    (14L, Action.ShiftPrefix 111L);
-                    (15L, Action.ShiftPrefix 112L);
-                    (16L, Action.ShiftPrefix 113L);
-                    (17L, Action.ShiftPrefix 114L);
-                    (18L, Action.ShiftPrefix 115L);
-                    (19L, Action.ShiftPrefix 116L);
-                    (20L, Action.ShiftPrefix 117L);
-                    (22L, Action.ShiftPrefix 118L);
-                    (23L, Action.ShiftPrefix 119L);
-                    (24L, Action.ShiftPrefix 120L);
-                    (26L, Action.ShiftPrefix 121L);
-                    (28L, Action.ShiftPrefix 122L);
-                    (30L, Action.ShiftPrefix 123L);
-                    (32L, Action.ShiftPrefix 124L);
-                    (34L, Action.ShiftPrefix 125L);
-                    (36L, Action.ShiftPrefix 126L);
-                    (38L, Action.ShiftPrefix 127L);
-                    (40L, Action.ShiftPrefix 128L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 74);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 81);
+                    (12, Action.ShiftPrefix 82);
+                    (13, Action.ShiftPrefix 110);
+                    (14, Action.ShiftPrefix 111);
+                    (15, Action.ShiftPrefix 112);
+                    (16, Action.ShiftPrefix 113);
+                    (17, Action.ShiftPrefix 114);
+                    (18, Action.ShiftPrefix 115);
+                    (19, Action.ShiftPrefix 116);
+                    (20, Action.ShiftPrefix 117);
+                    (22, Action.ShiftPrefix 118);
+                    (23, Action.ShiftPrefix 119);
+                    (24, Action.ShiftPrefix 120);
+                    (26, Action.ShiftPrefix 121);
+                    (28, Action.ShiftPrefix 122);
+                    (30, Action.ShiftPrefix 123);
+                    (32, Action.ShiftPrefix 124);
+                    (34, Action.ShiftPrefix 125);
+                    (36, Action.ShiftPrefix 126);
+                    (38, Action.ShiftPrefix 127);
+                    (40, Action.ShiftPrefix 128);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 129L);
-                    (58L, 154L);
-                    (59L, 155L);
-                    (61L, 229L);
+                    (42, 129);
+                    (58, 154);
+                    (59, 155);
+                    (61, 229);
                   ]
               );
             (* 205 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:205L
+                  ~index:205
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 102L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 102 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2800_0000n")
                               ) in
@@ -11120,46 +11120,46 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 138L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 81L);
-                    (12L, Action.ShiftPrefix 82L);
-                    (13L, Action.ShiftPrefix 139L);
-                    (14L, Action.ShiftPrefix 140L);
-                    (15L, Action.ShiftPrefix 141L);
-                    (21L, Action.ShiftPrefix 142L);
-                    (30L, Action.ShiftPrefix 143L);
-                    (38L, Action.ShiftPrefix 144L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 138);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 81);
+                    (12, Action.ShiftPrefix 82);
+                    (13, Action.ShiftPrefix 139);
+                    (14, Action.ShiftPrefix 140);
+                    (15, Action.ShiftPrefix 141);
+                    (21, Action.ShiftPrefix 142);
+                    (30, Action.ShiftPrefix 143);
+                    (38, Action.ShiftPrefix 144);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 145L);
-                    (65L, 146L);
-                    (67L, 147L);
-                    (68L, 148L);
-                    (70L, 149L);
-                    (71L, 150L);
-                    (72L, 151L);
-                    (74L, 168L);
-                    (75L, 230L);
+                    (42, 145);
+                    (65, 146);
+                    (67, 147);
+                    (68, 148);
+                    (70, 149);
+                    (71, 150);
+                    (72, 151);
+                    (74, 168);
+                    (75, 230);
                   ]
               );
             (* 206 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:206L
+                  ~index:206
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 104L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 104 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2800_0000n")
                               ) in
@@ -11170,8 +11170,8 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (27L, Action.Reduce 104L);
-                    (29L, Action.Reduce 104L);
+                    (27, Action.Reduce 104);
+                    (29, Action.Reduce 104);
                   ]
               )
               ~gotos:(
@@ -11180,11 +11180,11 @@ include struct
             (* 207 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:207L
+                  ~index:207
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 82L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 82 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
                               ) in
@@ -11195,26 +11195,26 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 82L);
-                    (3L, Action.Reduce 82L);
-                    (4L, Action.Reduce 82L);
-                    (5L, Action.Reduce 82L);
-                    (6L, Action.Reduce 82L);
-                    (7L, Action.Reduce 82L);
-                    (8L, Action.Reduce 82L);
-                    (9L, Action.Reduce 82L);
-                    (10L, Action.Reduce 82L);
-                    (11L, Action.Reduce 82L);
-                    (12L, Action.Reduce 82L);
-                    (13L, Action.Reduce 82L);
-                    (14L, Action.Reduce 82L);
-                    (15L, Action.Reduce 82L);
-                    (20L, Action.Reduce 82L);
-                    (21L, Action.Reduce 82L);
-                    (27L, Action.Reduce 82L);
-                    (29L, Action.Reduce 82L);
-                    (30L, Action.Reduce 82L);
-                    (38L, Action.Reduce 82L);
+                    (2, Action.Reduce 82);
+                    (3, Action.Reduce 82);
+                    (4, Action.Reduce 82);
+                    (5, Action.Reduce 82);
+                    (6, Action.Reduce 82);
+                    (7, Action.Reduce 82);
+                    (8, Action.Reduce 82);
+                    (9, Action.Reduce 82);
+                    (10, Action.Reduce 82);
+                    (11, Action.Reduce 82);
+                    (12, Action.Reduce 82);
+                    (13, Action.Reduce 82);
+                    (14, Action.Reduce 82);
+                    (15, Action.Reduce 82);
+                    (20, Action.Reduce 82);
+                    (21, Action.Reduce 82);
+                    (27, Action.Reduce 82);
+                    (29, Action.Reduce 82);
+                    (30, Action.Reduce 82);
+                    (38, Action.Reduce 82);
                   ]
               )
               ~gotos:(
@@ -11223,11 +11223,11 @@ include struct
             (* 208 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:208L
+                  ~index:208
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 89L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 89 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
                               ) in
@@ -11238,26 +11238,26 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 89L);
-                    (3L, Action.Reduce 89L);
-                    (4L, Action.Reduce 89L);
-                    (5L, Action.Reduce 89L);
-                    (6L, Action.Reduce 89L);
-                    (7L, Action.Reduce 89L);
-                    (8L, Action.Reduce 89L);
-                    (9L, Action.Reduce 89L);
-                    (10L, Action.Reduce 89L);
-                    (11L, Action.Reduce 89L);
-                    (12L, Action.Reduce 89L);
-                    (13L, Action.Reduce 89L);
-                    (14L, Action.Reduce 89L);
-                    (15L, Action.Reduce 89L);
-                    (20L, Action.Reduce 89L);
-                    (21L, Action.Reduce 89L);
-                    (27L, Action.Reduce 89L);
-                    (29L, Action.Reduce 89L);
-                    (30L, Action.Reduce 89L);
-                    (38L, Action.Reduce 89L);
+                    (2, Action.Reduce 89);
+                    (3, Action.Reduce 89);
+                    (4, Action.Reduce 89);
+                    (5, Action.Reduce 89);
+                    (6, Action.Reduce 89);
+                    (7, Action.Reduce 89);
+                    (8, Action.Reduce 89);
+                    (9, Action.Reduce 89);
+                    (10, Action.Reduce 89);
+                    (11, Action.Reduce 89);
+                    (12, Action.Reduce 89);
+                    (13, Action.Reduce 89);
+                    (14, Action.Reduce 89);
+                    (15, Action.Reduce 89);
+                    (20, Action.Reduce 89);
+                    (21, Action.Reduce 89);
+                    (27, Action.Reduce 89);
+                    (29, Action.Reduce 89);
+                    (30, Action.Reduce 89);
+                    (38, Action.Reduce 89);
                   ]
               )
               ~gotos:(
@@ -11266,11 +11266,11 @@ include struct
             (* 209 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:209L
+                  ~index:209
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 99L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 99 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2810_0000n")
                               ) in
@@ -11281,9 +11281,9 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (20L, Action.Reduce 99L);
-                    (27L, Action.Reduce 99L);
-                    (29L, Action.Reduce 99L);
+                    (20, Action.Reduce 99);
+                    (27, Action.Reduce 99);
+                    (29, Action.Reduce 99);
                   ]
               )
               ~gotos:(
@@ -11292,25 +11292,25 @@ include struct
             (* 210 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:210L
+                  ~index:210
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 75L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 75 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 77L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 77 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 79L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 79 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
                               ) in
@@ -11321,11 +11321,11 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (24L, Action.Reduce 77L);
-                    (25L, Action.Reduce 77L);
-                    (26L, Action.Reduce 77L);
-                    (31L, Action.Reduce 77L);
-                    (39L, Action.Reduce 77L);
+                    (24, Action.Reduce 77);
+                    (25, Action.Reduce 77);
+                    (26, Action.Reduce 77);
+                    (31, Action.Reduce 77);
+                    (39, Action.Reduce 77);
                   ]
               )
               ~gotos:(
@@ -11334,25 +11334,25 @@ include struct
             (* 211 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:211L
+                  ~index:211
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 75L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 75 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x8500_0000n")
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 76L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 76 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 79L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 79 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x8500_0000n")
                               ) in
@@ -11363,9 +11363,9 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (24L, Action.ShiftPrefix 214L);
-                    (26L, Action.ShiftPrefix 215L);
-                    (31L, Action.ShiftPrefix 231L);
+                    (24, Action.ShiftPrefix 214);
+                    (26, Action.ShiftPrefix 215);
+                    (31, Action.ShiftPrefix 231);
                   ]
               )
               ~gotos:(
@@ -11374,11 +11374,11 @@ include struct
             (* 212 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:212L
+                  ~index:212
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 80L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 80 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
                               ) in
@@ -11389,37 +11389,37 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (25L, Action.ShiftPrefix 219L);
-                    (39L, Action.Reduce 70L);
+                    (25, Action.ShiftPrefix 219);
+                    (39, Action.Reduce 70);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (64L, 232L);
+                    (64, 232);
                   ]
               );
             (* 213 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:213L
+                  ~index:213
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 72L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 72 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 19L
+                                Bitset.singleton 19
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 78L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 78 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 81L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 81 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
                               ) in
@@ -11430,24 +11430,24 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (13L, Action.ShiftPrefix 222L);
-                    (30L, Action.ShiftPrefix 233L);
-                    (38L, Action.ShiftPrefix 234L);
+                    (13, Action.ShiftPrefix 222);
+                    (30, Action.ShiftPrefix 233);
+                    (38, Action.ShiftPrefix 234);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (65L, 225L);
+                    (65, 225);
                   ]
               );
             (* 214 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:214L
+                  ~index:214
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 79L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 79 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
                               ) in
@@ -11458,38 +11458,38 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 74L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 81L);
-                    (12L, Action.ShiftPrefix 82L);
-                    (13L, Action.ShiftPrefix 174L);
-                    (14L, Action.ShiftPrefix 175L);
-                    (30L, Action.ShiftPrefix 176L);
-                    (38L, Action.ShiftPrefix 177L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 74);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 81);
+                    (12, Action.ShiftPrefix 82);
+                    (13, Action.ShiftPrefix 174);
+                    (14, Action.ShiftPrefix 175);
+                    (30, Action.ShiftPrefix 176);
+                    (38, Action.ShiftPrefix 177);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 178L);
-                    (65L, 179L);
-                    (66L, 235L);
+                    (42, 178);
+                    (65, 179);
+                    (66, 235);
                   ]
               );
             (* 215 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:215L
+                  ~index:215
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 75L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 75 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
                               ) in
@@ -11500,32 +11500,32 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 74L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 81L);
-                    (12L, Action.ShiftPrefix 82L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 74);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 81);
+                    (12, Action.ShiftPrefix 82);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 236L);
+                    (42, 236);
                   ]
               );
             (* 216 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:216L
+                  ~index:216
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 85L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 85 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
                               ) in
@@ -11536,7 +11536,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (18L, Action.ShiftPrefix 237L);
+                    (18, Action.ShiftPrefix 237);
                   ]
               )
               ~gotos:(
@@ -11545,11 +11545,11 @@ include struct
             (* 217 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:217L
+                  ~index:217
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 65L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 65 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_0200_0000n")
                               ) in
@@ -11560,45 +11560,45 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 74L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 81L);
-                    (12L, Action.ShiftPrefix 82L);
-                    (13L, Action.ShiftPrefix 174L);
-                    (14L, Action.ShiftPrefix 175L);
-                    (30L, Action.ShiftPrefix 176L);
-                    (38L, Action.ShiftPrefix 177L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 74);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 81);
+                    (12, Action.ShiftPrefix 82);
+                    (13, Action.ShiftPrefix 174);
+                    (14, Action.ShiftPrefix 175);
+                    (30, Action.ShiftPrefix 176);
+                    (38, Action.ShiftPrefix 177);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 178L);
-                    (65L, 179L);
-                    (66L, 238L);
+                    (42, 178);
+                    (65, 179);
+                    (66, 238);
                   ]
               );
             (* 218 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:218L
+                  ~index:218
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 67L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 67 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_0200_0000n")
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 68L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 68 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_0200_0000n")
                               ) in
@@ -11609,37 +11609,37 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 74L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 81L);
-                    (12L, Action.ShiftPrefix 82L);
-                    (14L, Action.ShiftPrefix 239L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 74);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 81);
+                    (12, Action.ShiftPrefix 82);
+                    (14, Action.ShiftPrefix 239);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 181L);
-                    (62L, 182L);
-                    (63L, 240L);
+                    (42, 181);
+                    (62, 182);
+                    (63, 240);
                   ]
               );
             (* 219 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:219L
+                  ~index:219
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 69L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 69 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 39L
+                                Bitset.singleton 39
                               ) in
                             lr0item, lr1item
                           );
@@ -11648,7 +11648,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (39L, Action.Reduce 69L);
+                    (39, Action.Reduce 69);
                   ]
               )
               ~gotos:(
@@ -11657,11 +11657,11 @@ include struct
             (* 220 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:220L
+                  ~index:220
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 87L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 87 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
                               ) in
@@ -11672,7 +11672,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (39L, Action.ShiftPrefix 241L);
+                    (39, Action.ShiftPrefix 241);
                   ]
               )
               ~gotos:(
@@ -11681,11 +11681,11 @@ include struct
             (* 221 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:221L
+                  ~index:221
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 84L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 84 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
                               ) in
@@ -11696,26 +11696,26 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 84L);
-                    (3L, Action.Reduce 84L);
-                    (4L, Action.Reduce 84L);
-                    (5L, Action.Reduce 84L);
-                    (6L, Action.Reduce 84L);
-                    (7L, Action.Reduce 84L);
-                    (8L, Action.Reduce 84L);
-                    (9L, Action.Reduce 84L);
-                    (10L, Action.Reduce 84L);
-                    (11L, Action.Reduce 84L);
-                    (12L, Action.Reduce 84L);
-                    (13L, Action.Reduce 84L);
-                    (14L, Action.Reduce 84L);
-                    (15L, Action.Reduce 84L);
-                    (20L, Action.Reduce 84L);
-                    (21L, Action.Reduce 84L);
-                    (27L, Action.Reduce 84L);
-                    (29L, Action.Reduce 84L);
-                    (30L, Action.Reduce 84L);
-                    (38L, Action.Reduce 84L);
+                    (2, Action.Reduce 84);
+                    (3, Action.Reduce 84);
+                    (4, Action.Reduce 84);
+                    (5, Action.Reduce 84);
+                    (6, Action.Reduce 84);
+                    (7, Action.Reduce 84);
+                    (8, Action.Reduce 84);
+                    (9, Action.Reduce 84);
+                    (10, Action.Reduce 84);
+                    (11, Action.Reduce 84);
+                    (12, Action.Reduce 84);
+                    (13, Action.Reduce 84);
+                    (14, Action.Reduce 84);
+                    (15, Action.Reduce 84);
+                    (20, Action.Reduce 84);
+                    (21, Action.Reduce 84);
+                    (27, Action.Reduce 84);
+                    (29, Action.Reduce 84);
+                    (30, Action.Reduce 84);
+                    (38, Action.Reduce 84);
                   ]
               )
               ~gotos:(
@@ -11724,13 +11724,13 @@ include struct
             (* 222 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:222L
+                  ~index:222
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 71L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 71 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 19L
+                                Bitset.singleton 19
                               ) in
                             lr0item, lr1item
                           );
@@ -11739,7 +11739,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (19L, Action.Reduce 71L);
+                    (19, Action.Reduce 71);
                   ]
               )
               ~gotos:(
@@ -11748,11 +11748,11 @@ include struct
             (* 223 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:223L
+                  ~index:223
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 86L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 86 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
                               ) in
@@ -11763,38 +11763,38 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 74L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 81L);
-                    (12L, Action.ShiftPrefix 82L);
-                    (13L, Action.ShiftPrefix 174L);
-                    (14L, Action.ShiftPrefix 175L);
-                    (30L, Action.ShiftPrefix 176L);
-                    (38L, Action.ShiftPrefix 177L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 74);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 81);
+                    (12, Action.ShiftPrefix 82);
+                    (13, Action.ShiftPrefix 174);
+                    (14, Action.ShiftPrefix 175);
+                    (30, Action.ShiftPrefix 176);
+                    (38, Action.ShiftPrefix 177);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 178L);
-                    (65L, 179L);
-                    (66L, 242L);
+                    (42, 178);
+                    (65, 179);
+                    (66, 242);
                   ]
               );
             (* 224 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:224L
+                  ~index:224
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 88L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 88 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
                               ) in
@@ -11805,43 +11805,43 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 74L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 81L);
-                    (12L, Action.ShiftPrefix 82L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 74);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 81);
+                    (12, Action.ShiftPrefix 82);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 181L);
-                    (62L, 182L);
-                    (63L, 243L);
+                    (42, 181);
+                    (62, 182);
+                    (63, 243);
                   ]
               );
             (* 225 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:225L
+                  ~index:225
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 72L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 72 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 19L
+                                Bitset.singleton 19
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 72L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 72 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 19L
+                                Bitset.singleton 19
                               ) in
                             lr0item, lr1item
                           );
@@ -11850,7 +11850,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (19L, Action.Reduce 72L);
+                    (19, Action.Reduce 72);
                   ]
               )
               ~gotos:(
@@ -11859,11 +11859,11 @@ include struct
             (* 226 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:226L
+                  ~index:226
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 91L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 91 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2830_0000n")
                               ) in
@@ -11874,10 +11874,10 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (20L, Action.Reduce 91L);
-                    (21L, Action.Reduce 91L);
-                    (27L, Action.Reduce 91L);
-                    (29L, Action.Reduce 91L);
+                    (20, Action.Reduce 91);
+                    (21, Action.Reduce 91);
+                    (27, Action.Reduce 91);
+                    (29, Action.Reduce 91);
                   ]
               )
               ~gotos:(
@@ -11886,11 +11886,11 @@ include struct
             (* 227 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:227L
+                  ~index:227
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 97L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 97 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2810_0000n")
                               ) in
@@ -11901,25 +11901,25 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (20L, Action.Reduce 98L);
-                    (21L, Action.ShiftPrefix 190L);
-                    (27L, Action.Reduce 98L);
-                    (29L, Action.Reduce 98L);
+                    (20, Action.Reduce 98);
+                    (21, Action.ShiftPrefix 190);
+                    (27, Action.Reduce 98);
+                    (29, Action.Reduce 98);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (73L, 244L);
+                    (73, 244);
                   ]
               );
             (* 228 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:228L
+                  ~index:228
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 34L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 34 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0xaa_a000_0000n")
                               ) in
@@ -11930,31 +11930,31 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (21L, Action.ShiftPrefix 20L);
-                    (25L, Action.ShiftPrefix 24L);
-                    (27L, Action.ShiftPrefix 26L);
-                    (29L, Action.Reduce 35L);
-                    (31L, Action.Reduce 35L);
-                    (33L, Action.Reduce 35L);
-                    (35L, Action.Reduce 35L);
-                    (37L, Action.Reduce 35L);
-                    (39L, Action.Reduce 35L);
+                    (21, Action.ShiftPrefix 20);
+                    (25, Action.ShiftPrefix 24);
+                    (27, Action.ShiftPrefix 26);
+                    (29, Action.Reduce 35);
+                    (31, Action.Reduce 35);
+                    (33, Action.Reduce 35);
+                    (35, Action.Reduce 35);
+                    (37, Action.Reduce 35);
+                    (39, Action.Reduce 35);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (54L, 195L);
-                    (55L, 245L);
+                    (54, 195);
+                    (55, 245);
                   ]
               );
             (* 229 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:229L
+                  ~index:229
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 101L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 101 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2820_0000n")
                               ) in
@@ -11965,9 +11965,9 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (21L, Action.Reduce 101L);
-                    (27L, Action.Reduce 101L);
-                    (29L, Action.Reduce 101L);
+                    (21, Action.Reduce 101);
+                    (27, Action.Reduce 101);
+                    (29, Action.Reduce 101);
                   ]
               )
               ~gotos:(
@@ -11976,11 +11976,11 @@ include struct
             (* 230 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:230L
+                  ~index:230
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 102L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 102 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2800_0000n")
                               ) in
@@ -11991,24 +11991,24 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (21L, Action.ShiftPrefix 205L);
-                    (27L, Action.Reduce 103L);
-                    (29L, Action.Reduce 103L);
+                    (21, Action.ShiftPrefix 205);
+                    (27, Action.Reduce 103);
+                    (29, Action.Reduce 103);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (76L, 246L);
+                    (76, 246);
                   ]
               );
             (* 231 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:231L
+                  ~index:231
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 76L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 76 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
                               ) in
@@ -12019,11 +12019,11 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (24L, Action.Reduce 76L);
-                    (25L, Action.Reduce 76L);
-                    (26L, Action.Reduce 76L);
-                    (31L, Action.Reduce 76L);
-                    (39L, Action.Reduce 76L);
+                    (24, Action.Reduce 76);
+                    (25, Action.Reduce 76);
+                    (26, Action.Reduce 76);
+                    (31, Action.Reduce 76);
+                    (39, Action.Reduce 76);
                   ]
               )
               ~gotos:(
@@ -12032,11 +12032,11 @@ include struct
             (* 232 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:232L
+                  ~index:232
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 80L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 80 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
                               ) in
@@ -12047,7 +12047,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (39L, Action.ShiftPrefix 247L);
+                    (39, Action.ShiftPrefix 247);
                   ]
               )
               ~gotos:(
@@ -12056,11 +12056,11 @@ include struct
             (* 233 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:233L
+                  ~index:233
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 78L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 78 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
                               ) in
@@ -12071,38 +12071,38 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 74L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 81L);
-                    (12L, Action.ShiftPrefix 82L);
-                    (13L, Action.ShiftPrefix 174L);
-                    (14L, Action.ShiftPrefix 175L);
-                    (30L, Action.ShiftPrefix 176L);
-                    (38L, Action.ShiftPrefix 177L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 74);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 81);
+                    (12, Action.ShiftPrefix 82);
+                    (13, Action.ShiftPrefix 174);
+                    (14, Action.ShiftPrefix 175);
+                    (30, Action.ShiftPrefix 176);
+                    (38, Action.ShiftPrefix 177);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 178L);
-                    (65L, 179L);
-                    (66L, 248L);
+                    (42, 178);
+                    (65, 179);
+                    (66, 248);
                   ]
               );
             (* 234 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:234L
+                  ~index:234
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 81L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 81 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
                               ) in
@@ -12113,48 +12113,48 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 72L);
-                    (3L, Action.ShiftPrefix 73L);
-                    (4L, Action.ShiftPrefix 74L);
-                    (5L, Action.ShiftPrefix 75L);
-                    (6L, Action.ShiftPrefix 76L);
-                    (7L, Action.ShiftPrefix 77L);
-                    (8L, Action.ShiftPrefix 78L);
-                    (9L, Action.ShiftPrefix 79L);
-                    (10L, Action.ShiftPrefix 80L);
-                    (11L, Action.ShiftPrefix 81L);
-                    (12L, Action.ShiftPrefix 82L);
+                    (2, Action.ShiftPrefix 72);
+                    (3, Action.ShiftPrefix 73);
+                    (4, Action.ShiftPrefix 74);
+                    (5, Action.ShiftPrefix 75);
+                    (6, Action.ShiftPrefix 76);
+                    (7, Action.ShiftPrefix 77);
+                    (8, Action.ShiftPrefix 78);
+                    (9, Action.ShiftPrefix 79);
+                    (10, Action.ShiftPrefix 80);
+                    (11, Action.ShiftPrefix 81);
+                    (12, Action.ShiftPrefix 82);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (42L, 181L);
-                    (62L, 182L);
-                    (63L, 249L);
+                    (42, 181);
+                    (62, 182);
+                    (63, 249);
                   ]
               );
             (* 235 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:235L
+                  ~index:235
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 75L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 75 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 79L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 79 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 79L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 79 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
                               ) in
@@ -12165,11 +12165,11 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (24L, Action.Reduce 79L);
-                    (25L, Action.Reduce 79L);
-                    (26L, Action.Reduce 79L);
-                    (31L, Action.Reduce 79L);
-                    (39L, Action.Reduce 79L);
+                    (24, Action.Reduce 79);
+                    (25, Action.Reduce 79);
+                    (26, Action.Reduce 79);
+                    (31, Action.Reduce 79);
+                    (39, Action.Reduce 79);
                   ]
               )
               ~gotos:(
@@ -12178,11 +12178,11 @@ include struct
             (* 236 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:236L
+                  ~index:236
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 75L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 75 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
                               ) in
@@ -12193,11 +12193,11 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (24L, Action.Reduce 75L);
-                    (25L, Action.Reduce 75L);
-                    (26L, Action.Reduce 75L);
-                    (31L, Action.Reduce 75L);
-                    (39L, Action.Reduce 75L);
+                    (24, Action.Reduce 75);
+                    (25, Action.Reduce 75);
+                    (26, Action.Reduce 75);
+                    (31, Action.Reduce 75);
+                    (39, Action.Reduce 75);
                   ]
               )
               ~gotos:(
@@ -12206,11 +12206,11 @@ include struct
             (* 237 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:237L
+                  ~index:237
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 85L prods) ~dot:4L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 85 prods) ~dot:4 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
                               ) in
@@ -12221,37 +12221,37 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (13L, Action.ShiftPrefix 207L);
-                    (15L, Action.ShiftPrefix 141L);
+                    (13, Action.ShiftPrefix 207);
+                    (15, Action.ShiftPrefix 141);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (67L, 250L);
+                    (67, 250);
                   ]
               );
             (* 238 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:238L
+                  ~index:238
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 65L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 65 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_0200_0000n")
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 75L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 75 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_0700_0000n")
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 79L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 79 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_0700_0000n")
                               ) in
@@ -12262,10 +12262,10 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (24L, Action.ShiftPrefix 214L);
-                    (25L, Action.Reduce 65L);
-                    (26L, Action.ShiftPrefix 215L);
-                    (39L, Action.Reduce 65L);
+                    (24, Action.ShiftPrefix 214);
+                    (25, Action.Reduce 65);
+                    (26, Action.ShiftPrefix 215);
+                    (39, Action.Reduce 65);
                   ]
               )
               ~gotos:(
@@ -12274,11 +12274,11 @@ include struct
             (* 239 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:239L
+                  ~index:239
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 67L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 67 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_0200_0000n")
                               ) in
@@ -12289,8 +12289,8 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (25L, Action.Reduce 67L);
-                    (39L, Action.Reduce 67L);
+                    (25, Action.Reduce 67);
+                    (39, Action.Reduce 67);
                   ]
               )
               ~gotos:(
@@ -12299,11 +12299,11 @@ include struct
             (* 240 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:240L
+                  ~index:240
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 68L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 68 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_0200_0000n")
                               ) in
@@ -12314,8 +12314,8 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (25L, Action.Reduce 68L);
-                    (39L, Action.Reduce 68L);
+                    (25, Action.Reduce 68);
+                    (39, Action.Reduce 68);
                   ]
               )
               ~gotos:(
@@ -12324,11 +12324,11 @@ include struct
             (* 241 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:241L
+                  ~index:241
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 87L prods) ~dot:4L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 87 prods) ~dot:4 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
                               ) in
@@ -12339,7 +12339,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (18L, Action.ShiftPrefix 251L);
+                    (18, Action.ShiftPrefix 251);
                   ]
               )
               ~gotos:(
@@ -12348,25 +12348,25 @@ include struct
             (* 242 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:242L
+                  ~index:242
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 75L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 75 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x8500_0000n")
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 79L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 79 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x8500_0000n")
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 86L prods) ~dot:4L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 86 prods) ~dot:4 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
                               ) in
@@ -12377,9 +12377,9 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (24L, Action.ShiftPrefix 214L);
-                    (26L, Action.ShiftPrefix 215L);
-                    (31L, Action.ShiftPrefix 252L);
+                    (24, Action.ShiftPrefix 214);
+                    (26, Action.ShiftPrefix 215);
+                    (31, Action.ShiftPrefix 252);
                   ]
               )
               ~gotos:(
@@ -12388,11 +12388,11 @@ include struct
             (* 243 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:243L
+                  ~index:243
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 88L prods) ~dot:4L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 88 prods) ~dot:4 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
                               ) in
@@ -12403,23 +12403,23 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (25L, Action.ShiftPrefix 219L);
-                    (39L, Action.Reduce 70L);
+                    (25, Action.ShiftPrefix 219);
+                    (39, Action.Reduce 70);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (64L, 253L);
+                    (64, 253);
                   ]
               );
             (* 244 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:244L
+                  ~index:244
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 97L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 97 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2810_0000n")
                               ) in
@@ -12430,9 +12430,9 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (20L, Action.Reduce 97L);
-                    (27L, Action.Reduce 97L);
-                    (29L, Action.Reduce 97L);
+                    (20, Action.Reduce 97);
+                    (27, Action.Reduce 97);
+                    (29, Action.Reduce 97);
                   ]
               )
               ~gotos:(
@@ -12441,11 +12441,11 @@ include struct
             (* 245 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:245L
+                  ~index:245
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 34L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 34 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0xaa_a000_0000n")
                               ) in
@@ -12456,12 +12456,12 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (29L, Action.Reduce 34L);
-                    (31L, Action.Reduce 34L);
-                    (33L, Action.Reduce 34L);
-                    (35L, Action.Reduce 34L);
-                    (37L, Action.Reduce 34L);
-                    (39L, Action.Reduce 34L);
+                    (29, Action.Reduce 34);
+                    (31, Action.Reduce 34);
+                    (33, Action.Reduce 34);
+                    (35, Action.Reduce 34);
+                    (37, Action.Reduce 34);
+                    (39, Action.Reduce 34);
                   ]
               )
               ~gotos:(
@@ -12470,11 +12470,11 @@ include struct
             (* 246 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:246L
+                  ~index:246
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 102L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 102 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x2800_0000n")
                               ) in
@@ -12485,8 +12485,8 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (27L, Action.Reduce 102L);
-                    (29L, Action.Reduce 102L);
+                    (27, Action.Reduce 102);
+                    (29, Action.Reduce 102);
                   ]
               )
               ~gotos:(
@@ -12495,11 +12495,11 @@ include struct
             (* 247 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:247L
+                  ~index:247
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 80L prods) ~dot:4L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 80 prods) ~dot:4 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
                               ) in
@@ -12510,11 +12510,11 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (24L, Action.Reduce 80L);
-                    (25L, Action.Reduce 80L);
-                    (26L, Action.Reduce 80L);
-                    (31L, Action.Reduce 80L);
-                    (39L, Action.Reduce 80L);
+                    (24, Action.Reduce 80);
+                    (25, Action.Reduce 80);
+                    (26, Action.Reduce 80);
+                    (31, Action.Reduce 80);
+                    (39, Action.Reduce 80);
                   ]
               )
               ~gotos:(
@@ -12523,25 +12523,25 @@ include struct
             (* 248 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:248L
+                  ~index:248
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 75L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 75 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x8500_0000n")
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 78L prods) ~dot:4L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 78 prods) ~dot:4 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 79L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 79 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x8500_0000n")
                               ) in
@@ -12552,9 +12552,9 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (24L, Action.ShiftPrefix 214L);
-                    (26L, Action.ShiftPrefix 215L);
-                    (31L, Action.ShiftPrefix 254L);
+                    (24, Action.ShiftPrefix 214);
+                    (26, Action.ShiftPrefix 215);
+                    (31, Action.ShiftPrefix 254);
                   ]
               )
               ~gotos:(
@@ -12563,11 +12563,11 @@ include struct
             (* 249 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:249L
+                  ~index:249
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 81L prods) ~dot:4L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 81 prods) ~dot:4 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
                               ) in
@@ -12578,23 +12578,23 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (25L, Action.ShiftPrefix 219L);
-                    (39L, Action.Reduce 70L);
+                    (25, Action.ShiftPrefix 219);
+                    (39, Action.Reduce 70);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (64L, 255L);
+                    (64, 255);
                   ]
               );
             (* 250 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:250L
+                  ~index:250
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 85L prods) ~dot:5L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 85 prods) ~dot:5 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
                               ) in
@@ -12605,26 +12605,26 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 85L);
-                    (3L, Action.Reduce 85L);
-                    (4L, Action.Reduce 85L);
-                    (5L, Action.Reduce 85L);
-                    (6L, Action.Reduce 85L);
-                    (7L, Action.Reduce 85L);
-                    (8L, Action.Reduce 85L);
-                    (9L, Action.Reduce 85L);
-                    (10L, Action.Reduce 85L);
-                    (11L, Action.Reduce 85L);
-                    (12L, Action.Reduce 85L);
-                    (13L, Action.Reduce 85L);
-                    (14L, Action.Reduce 85L);
-                    (15L, Action.Reduce 85L);
-                    (20L, Action.Reduce 85L);
-                    (21L, Action.Reduce 85L);
-                    (27L, Action.Reduce 85L);
-                    (29L, Action.Reduce 85L);
-                    (30L, Action.Reduce 85L);
-                    (38L, Action.Reduce 85L);
+                    (2, Action.Reduce 85);
+                    (3, Action.Reduce 85);
+                    (4, Action.Reduce 85);
+                    (5, Action.Reduce 85);
+                    (6, Action.Reduce 85);
+                    (7, Action.Reduce 85);
+                    (8, Action.Reduce 85);
+                    (9, Action.Reduce 85);
+                    (10, Action.Reduce 85);
+                    (11, Action.Reduce 85);
+                    (12, Action.Reduce 85);
+                    (13, Action.Reduce 85);
+                    (14, Action.Reduce 85);
+                    (15, Action.Reduce 85);
+                    (20, Action.Reduce 85);
+                    (21, Action.Reduce 85);
+                    (27, Action.Reduce 85);
+                    (29, Action.Reduce 85);
+                    (30, Action.Reduce 85);
+                    (38, Action.Reduce 85);
                   ]
               )
               ~gotos:(
@@ -12633,11 +12633,11 @@ include struct
             (* 251 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:251L
+                  ~index:251
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 87L prods) ~dot:5L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 87 prods) ~dot:5 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
                               ) in
@@ -12648,23 +12648,23 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (13L, Action.ShiftPrefix 207L);
-                    (15L, Action.ShiftPrefix 141L);
+                    (13, Action.ShiftPrefix 207);
+                    (15, Action.ShiftPrefix 141);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (67L, 256L);
+                    (67, 256);
                   ]
               );
             (* 252 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:252L
+                  ~index:252
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 86L prods) ~dot:5L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 86 prods) ~dot:5 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
                               ) in
@@ -12675,7 +12675,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (18L, Action.ShiftPrefix 257L);
+                    (18, Action.ShiftPrefix 257);
                   ]
               )
               ~gotos:(
@@ -12684,11 +12684,11 @@ include struct
             (* 253 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:253L
+                  ~index:253
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 88L prods) ~dot:5L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 88 prods) ~dot:5 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
                               ) in
@@ -12699,7 +12699,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (39L, Action.ShiftPrefix 258L);
+                    (39, Action.ShiftPrefix 258);
                   ]
               )
               ~gotos:(
@@ -12708,11 +12708,11 @@ include struct
             (* 254 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:254L
+                  ~index:254
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 78L prods) ~dot:5L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 78 prods) ~dot:5 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
                               ) in
@@ -12723,11 +12723,11 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (24L, Action.Reduce 78L);
-                    (25L, Action.Reduce 78L);
-                    (26L, Action.Reduce 78L);
-                    (31L, Action.Reduce 78L);
-                    (39L, Action.Reduce 78L);
+                    (24, Action.Reduce 78);
+                    (25, Action.Reduce 78);
+                    (26, Action.Reduce 78);
+                    (31, Action.Reduce 78);
+                    (39, Action.Reduce 78);
                   ]
               )
               ~gotos:(
@@ -12736,11 +12736,11 @@ include struct
             (* 255 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:255L
+                  ~index:255
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 81L prods) ~dot:5L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 81 prods) ~dot:5 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
                               ) in
@@ -12751,7 +12751,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (39L, Action.ShiftPrefix 259L);
+                    (39, Action.ShiftPrefix 259);
                   ]
               )
               ~gotos:(
@@ -12760,11 +12760,11 @@ include struct
             (* 256 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:256L
+                  ~index:256
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 87L prods) ~dot:6L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 87 prods) ~dot:6 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
                               ) in
@@ -12775,26 +12775,26 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 87L);
-                    (3L, Action.Reduce 87L);
-                    (4L, Action.Reduce 87L);
-                    (5L, Action.Reduce 87L);
-                    (6L, Action.Reduce 87L);
-                    (7L, Action.Reduce 87L);
-                    (8L, Action.Reduce 87L);
-                    (9L, Action.Reduce 87L);
-                    (10L, Action.Reduce 87L);
-                    (11L, Action.Reduce 87L);
-                    (12L, Action.Reduce 87L);
-                    (13L, Action.Reduce 87L);
-                    (14L, Action.Reduce 87L);
-                    (15L, Action.Reduce 87L);
-                    (20L, Action.Reduce 87L);
-                    (21L, Action.Reduce 87L);
-                    (27L, Action.Reduce 87L);
-                    (29L, Action.Reduce 87L);
-                    (30L, Action.Reduce 87L);
-                    (38L, Action.Reduce 87L);
+                    (2, Action.Reduce 87);
+                    (3, Action.Reduce 87);
+                    (4, Action.Reduce 87);
+                    (5, Action.Reduce 87);
+                    (6, Action.Reduce 87);
+                    (7, Action.Reduce 87);
+                    (8, Action.Reduce 87);
+                    (9, Action.Reduce 87);
+                    (10, Action.Reduce 87);
+                    (11, Action.Reduce 87);
+                    (12, Action.Reduce 87);
+                    (13, Action.Reduce 87);
+                    (14, Action.Reduce 87);
+                    (15, Action.Reduce 87);
+                    (20, Action.Reduce 87);
+                    (21, Action.Reduce 87);
+                    (27, Action.Reduce 87);
+                    (29, Action.Reduce 87);
+                    (30, Action.Reduce 87);
+                    (38, Action.Reduce 87);
                   ]
               )
               ~gotos:(
@@ -12803,11 +12803,11 @@ include struct
             (* 257 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:257L
+                  ~index:257
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 86L prods) ~dot:6L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 86 prods) ~dot:6 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
                               ) in
@@ -12818,23 +12818,23 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (13L, Action.ShiftPrefix 207L);
-                    (15L, Action.ShiftPrefix 141L);
+                    (13, Action.ShiftPrefix 207);
+                    (15, Action.ShiftPrefix 141);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (67L, 260L);
+                    (67, 260);
                   ]
               );
             (* 258 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:258L
+                  ~index:258
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 88L prods) ~dot:6L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 88 prods) ~dot:6 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
                               ) in
@@ -12845,7 +12845,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (18L, Action.ShiftPrefix 261L);
+                    (18, Action.ShiftPrefix 261);
                   ]
               )
               ~gotos:(
@@ -12854,11 +12854,11 @@ include struct
             (* 259 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:259L
+                  ~index:259
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 81L prods) ~dot:6L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 81 prods) ~dot:6 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
                               ) in
@@ -12869,11 +12869,11 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (24L, Action.Reduce 81L);
-                    (25L, Action.Reduce 81L);
-                    (26L, Action.Reduce 81L);
-                    (31L, Action.Reduce 81L);
-                    (39L, Action.Reduce 81L);
+                    (24, Action.Reduce 81);
+                    (25, Action.Reduce 81);
+                    (26, Action.Reduce 81);
+                    (31, Action.Reduce 81);
+                    (39, Action.Reduce 81);
                   ]
               )
               ~gotos:(
@@ -12882,11 +12882,11 @@ include struct
             (* 260 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:260L
+                  ~index:260
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 86L prods) ~dot:7L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 86 prods) ~dot:7 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
                               ) in
@@ -12897,26 +12897,26 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 86L);
-                    (3L, Action.Reduce 86L);
-                    (4L, Action.Reduce 86L);
-                    (5L, Action.Reduce 86L);
-                    (6L, Action.Reduce 86L);
-                    (7L, Action.Reduce 86L);
-                    (8L, Action.Reduce 86L);
-                    (9L, Action.Reduce 86L);
-                    (10L, Action.Reduce 86L);
-                    (11L, Action.Reduce 86L);
-                    (12L, Action.Reduce 86L);
-                    (13L, Action.Reduce 86L);
-                    (14L, Action.Reduce 86L);
-                    (15L, Action.Reduce 86L);
-                    (20L, Action.Reduce 86L);
-                    (21L, Action.Reduce 86L);
-                    (27L, Action.Reduce 86L);
-                    (29L, Action.Reduce 86L);
-                    (30L, Action.Reduce 86L);
-                    (38L, Action.Reduce 86L);
+                    (2, Action.Reduce 86);
+                    (3, Action.Reduce 86);
+                    (4, Action.Reduce 86);
+                    (5, Action.Reduce 86);
+                    (6, Action.Reduce 86);
+                    (7, Action.Reduce 86);
+                    (8, Action.Reduce 86);
+                    (9, Action.Reduce 86);
+                    (10, Action.Reduce 86);
+                    (11, Action.Reduce 86);
+                    (12, Action.Reduce 86);
+                    (13, Action.Reduce 86);
+                    (14, Action.Reduce 86);
+                    (15, Action.Reduce 86);
+                    (20, Action.Reduce 86);
+                    (21, Action.Reduce 86);
+                    (27, Action.Reduce 86);
+                    (29, Action.Reduce 86);
+                    (30, Action.Reduce 86);
+                    (38, Action.Reduce 86);
                   ]
               )
               ~gotos:(
@@ -12925,11 +12925,11 @@ include struct
             (* 261 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:261L
+                  ~index:261
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 88L prods) ~dot:7L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 88 prods) ~dot:7 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
                               ) in
@@ -12940,23 +12940,23 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (13L, Action.ShiftPrefix 207L);
-                    (15L, Action.ShiftPrefix 141L);
+                    (13, Action.ShiftPrefix 207);
+                    (15, Action.ShiftPrefix 141);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (67L, 262L);
+                    (67, 262);
                   ]
               );
             (* 262 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:262L
+                  ~index:262
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 88L prods) ~dot:8L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 88 prods) ~dot:8 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
                               ) in
@@ -12967,26 +12967,26 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 88L);
-                    (3L, Action.Reduce 88L);
-                    (4L, Action.Reduce 88L);
-                    (5L, Action.Reduce 88L);
-                    (6L, Action.Reduce 88L);
-                    (7L, Action.Reduce 88L);
-                    (8L, Action.Reduce 88L);
-                    (9L, Action.Reduce 88L);
-                    (10L, Action.Reduce 88L);
-                    (11L, Action.Reduce 88L);
-                    (12L, Action.Reduce 88L);
-                    (13L, Action.Reduce 88L);
-                    (14L, Action.Reduce 88L);
-                    (15L, Action.Reduce 88L);
-                    (20L, Action.Reduce 88L);
-                    (21L, Action.Reduce 88L);
-                    (27L, Action.Reduce 88L);
-                    (29L, Action.Reduce 88L);
-                    (30L, Action.Reduce 88L);
-                    (38L, Action.Reduce 88L);
+                    (2, Action.Reduce 88);
+                    (3, Action.Reduce 88);
+                    (4, Action.Reduce 88);
+                    (5, Action.Reduce 88);
+                    (6, Action.Reduce 88);
+                    (7, Action.Reduce 88);
+                    (8, Action.Reduce 88);
+                    (9, Action.Reduce 88);
+                    (10, Action.Reduce 88);
+                    (11, Action.Reduce 88);
+                    (12, Action.Reduce 88);
+                    (13, Action.Reduce 88);
+                    (14, Action.Reduce 88);
+                    (15, Action.Reduce 88);
+                    (20, Action.Reduce 88);
+                    (21, Action.Reduce 88);
+                    (27, Action.Reduce 88);
+                    (29, Action.Reduce 88);
+                    (30, Action.Reduce 88);
+                    (38, Action.Reduce 88);
                   ]
               )
               ~gotos:(
@@ -13042,48 +13042,48 @@ include struct
               | EOI of token_eoi
 
             let index = function
-              | EPSILON -> 0L
-              | PSEUDO_END -> 1L
-              | HOCC _ -> 2L
-              | NONTERM _ -> 3L
-              | EPSILON_ _ -> 4L
-              | START _ -> 5L
-              | TOKEN _ -> 6L
-              | NEUTRAL _ -> 7L
-              | LEFT _ -> 8L
-              | RIGHT _ -> 9L
-              | NONASSOC _ -> 10L
-              | PREC _ -> 11L
-              | UIDENT _ -> 12L
-              | CIDENT _ -> 13L
-              | USCORE _ -> 14L
-              | ISTRING _ -> 15L
-              | COLON_COLON_EQ _ -> 16L
-              | OF _ -> 17L
-              | COLON _ -> 18L
-              | DOT _ -> 19L
-              | ARROW _ -> 20L
-              | BAR _ -> 21L
-              | LT _ -> 22L
-              | EQ _ -> 23L
-              | COMMA _ -> 24L
-              | SEMI _ -> 25L
-              | AS _ -> 26L
-              | LINE_DELIM _ -> 27L
-              | INDENT _ -> 28L
-              | DEDENT _ -> 29L
-              | LPAREN _ -> 30L
-              | RPAREN _ -> 31L
-              | LCAPTURE _ -> 32L
-              | RCAPTURE _ -> 33L
-              | LBRACK _ -> 34L
-              | RBRACK _ -> 35L
-              | LARRAY _ -> 36L
-              | RARRAY _ -> 37L
-              | LCURLY _ -> 38L
-              | RCURLY _ -> 39L
-              | OTHER_TOKEN _ -> 40L
-              | EOI _ -> 41L
+              | EPSILON -> 0
+              | PSEUDO_END -> 1
+              | HOCC _ -> 2
+              | NONTERM _ -> 3
+              | EPSILON_ _ -> 4
+              | START _ -> 5
+              | TOKEN _ -> 6
+              | NEUTRAL _ -> 7
+              | LEFT _ -> 8
+              | RIGHT _ -> 9
+              | NONASSOC _ -> 10
+              | PREC _ -> 11
+              | UIDENT _ -> 12
+              | CIDENT _ -> 13
+              | USCORE _ -> 14
+              | ISTRING _ -> 15
+              | COLON_COLON_EQ _ -> 16
+              | OF _ -> 17
+              | COLON _ -> 18
+              | DOT _ -> 19
+              | ARROW _ -> 20
+              | BAR _ -> 21
+              | LT _ -> 22
+              | EQ _ -> 23
+              | COMMA _ -> 24
+              | SEMI _ -> 25
+              | AS _ -> 26
+              | LINE_DELIM _ -> 27
+              | INDENT _ -> 28
+              | DEDENT _ -> 29
+              | LPAREN _ -> 30
+              | RPAREN _ -> 31
+              | LCAPTURE _ -> 32
+              | RCAPTURE _ -> 33
+              | LBRACK _ -> 34
+              | RBRACK _ -> 35
+              | LARRAY _ -> 36
+              | RARRAY _ -> 37
+              | LCURLY _ -> 38
+              | RCURLY _ -> 39
+              | OTHER_TOKEN _ -> 40
+              | EOI _ -> 41
 
             let protos = [|
                 EPSILON;
@@ -13240,54 +13240,54 @@ include struct
               | Hmhi' of nonterm_hmhi
 
             let index = function
-              | Uident _ -> 42L
-              | PrecsTl _ -> 43L
-              | Precs _ -> 44L
-              | PrecRels _ -> 45L
-              | PrecType _ -> 46L
-              | PrecSet _ -> 47L
-              | SymbolTypeQualifier _ -> 48L
-              | SymbolType _ -> 49L
-              | PrecRef _ -> 50L
-              | Alias _ -> 51L
-              | TokenType _ -> 52L
-              | Token _ -> 53L
-              | Sep _ -> 54L
-              | CodesTl _ -> 55L
-              | Codes _ -> 56L
-              | Codes0 _ -> 57L
-              | Delimited _ -> 58L
-              | CodeToken _ -> 59L
-              | CodeTl _ -> 60L
-              | Code _ -> 61L
-              | PatternField _ -> 62L
-              | PatternFields _ -> 63L
-              | SemiSuffix _ -> 64L
-              | ModulePath _ -> 65L
-              | Pattern _ -> 66L
-              | ProdParamSymbol _ -> 67L
-              | ProdParam _ -> 68L
-              | ProdParamsTl _ -> 69L
-              | ProdParams _ -> 70L
-              | ProdPattern _ -> 71L
-              | Prod _ -> 72L
-              | ProdsTl _ -> 73L
-              | Prods _ -> 74L
-              | Reduction _ -> 75L
-              | ReductionsTl _ -> 76L
-              | Reductions _ -> 77L
-              | NontermType _ -> 78L
-              | Nonterm _ -> 79L
-              | Stmt _ -> 80L
-              | StmtsTl _ -> 81L
-              | Stmts _ -> 82L
-              | Hocc _ -> 83L
-              | MatterToken _ -> 84L
-              | Matter _ -> 85L
-              | Hmh _ -> 86L
-              | Hmh' _ -> 87L
-              | Hmhi _ -> 88L
-              | Hmhi' _ -> 89L
+              | Uident _ -> 42
+              | PrecsTl _ -> 43
+              | Precs _ -> 44
+              | PrecRels _ -> 45
+              | PrecType _ -> 46
+              | PrecSet _ -> 47
+              | SymbolTypeQualifier _ -> 48
+              | SymbolType _ -> 49
+              | PrecRef _ -> 50
+              | Alias _ -> 51
+              | TokenType _ -> 52
+              | Token _ -> 53
+              | Sep _ -> 54
+              | CodesTl _ -> 55
+              | Codes _ -> 56
+              | Codes0 _ -> 57
+              | Delimited _ -> 58
+              | CodeToken _ -> 59
+              | CodeTl _ -> 60
+              | Code _ -> 61
+              | PatternField _ -> 62
+              | PatternFields _ -> 63
+              | SemiSuffix _ -> 64
+              | ModulePath _ -> 65
+              | Pattern _ -> 66
+              | ProdParamSymbol _ -> 67
+              | ProdParam _ -> 68
+              | ProdParamsTl _ -> 69
+              | ProdParams _ -> 70
+              | ProdPattern _ -> 71
+              | Prod _ -> 72
+              | ProdsTl _ -> 73
+              | Prods _ -> 74
+              | Reduction _ -> 75
+              | ReductionsTl _ -> 76
+              | Reductions _ -> 77
+              | NontermType _ -> 78
+              | Nonterm _ -> 79
+              | Stmt _ -> 80
+              | StmtsTl _ -> 81
+              | Stmts _ -> 82
+              | Hocc _ -> 83
+              | MatterToken _ -> 84
+              | Matter _ -> 85
+              | Hmh _ -> 86
+              | Hmh' _ -> 87
+              | Hmhi _ -> 88
+              | Hmhi' _ -> 89
 
             let hash_fold t state =
                 state |> Uns.hash_fold (index t)
@@ -13392,7 +13392,7 @@ include struct
 
         type t = Elm.t list
 
-        let fmt ?(alt=false) ?(width=0L) t formatter =
+        let fmt ?(alt=false) ?(width=0) t formatter =
             formatter |> List.fmt ~alt ~width Elm.pp t
 
         let pp t formatter =
@@ -15118,11 +15118,11 @@ Hmhi {prelude; hocc_; postlude; eoi}
               | Accept of Nonterm.t
 
             let constructor_index = function
-              | ShiftPrefix _ -> 0L
-              | ShiftAccept _ -> 1L
-              | Reduce _ -> 2L
-              | Prefix -> 3L
-              | Accept _ -> 4L
+              | ShiftPrefix _ -> 0
+              | ShiftAccept _ -> 1
+              | Reduce _ -> 2
+              | Prefix -> 3
+              | Accept _ -> 4
 
             let hash_fold t state =
                 state
@@ -15204,7 +15204,7 @@ Hmhi {prelude; hocc_; postlude; eoi}
             let boi = {
                 stack=[{
                     symbol=Token Token.EPSILON;
-                    state=State.init 0L;
+                    state=State.init 0;
                   }];
                 status=Prefix;
               }
@@ -15213,7 +15213,7 @@ Hmhi {prelude; hocc_; postlude; eoi}
             let boi = {
                 stack=[{
                     symbol=Token Token.EPSILON;
-                    state=State.init 1L;
+                    state=State.init 1;
                   }];
                 status=Prefix;
               }
@@ -15682,7 +15682,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
       | true ->
         formatter
           |> Fmt.fmt "{\n"
-          |> Fmt.fmt ~pad:" " ~just:Fmt.Left ~width:(width + 4L) ""
+          |> Fmt.fmt ~pad:" " ~just:Fmt.Left ~width:(width + 4) ""
 
   and fmt_semi ~alt ~width formatter =
     match alt with
@@ -15690,7 +15690,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
       | true ->
         formatter
           |> Fmt.fmt "\n"
-          |> Fmt.fmt ~pad:" " ~just:Fmt.Left ~width:(width + 4L) ""
+          |> Fmt.fmt ~pad:" " ~just:Fmt.Left ~width:(width + 4) ""
 
   and fmt_rcurly ~alt ~width formatter =
     match alt with
@@ -15698,7 +15698,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
       | true ->
         formatter
           |> Fmt.fmt "\n"
-          |> Fmt.fmt ~pad:" " ~just:Fmt.Left ~width:(width + 2L) ""
+          |> Fmt.fmt ~pad:" " ~just:Fmt.Left ~width:(width + 2) ""
           |> Fmt.fmt "}"
 
   and fmt_uident ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) uident formatter =
@@ -15712,7 +15712,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_uident uident formatter
 
   and fmt_precs_tl ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) precs_tl formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match precs_tl with
       | PrecsTlUident {uident; precs_tl} ->
         formatter |> Fmt.fmt "PrecsTlUident "
@@ -15727,7 +15727,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_precs_tl precs_tl formatter
 
   and fmt_precs ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) precs formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match precs with
       | Precs {uident; precs_tl} ->
         formatter |> Fmt.fmt "Precs "
@@ -15740,7 +15740,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_precs precs formatter
 
   and fmt_prec_rels ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) prec_rels formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match prec_rels with
       | PrecRelsPrecs {precs} ->
         formatter |> Fmt.fmt "PrecRelsPrecs "
@@ -15760,7 +15760,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
       | PrecTypeNonassoc -> formatter |> Fmt.fmt "PrecTypeNonassoc"
 
   and fmt_prec_set ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) prec_set formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match prec_set with
       | PrecSet {prec_type; prec_set; prec_rels} ->
         formatter |> Fmt.fmt "PrecSet "
@@ -15776,7 +15776,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
 
   and fmt_symbol_type_qualifier ?(alt=Fmt.alt_default) ?(width=Fmt.width_default)
   symbol_type_qualifier formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match symbol_type_qualifier with
       | SymbolTypeQualifier {cident; symbol_type_qualifier_tl} ->
         formatter |> Fmt.fmt "SymbolTypeQualifier "
@@ -15791,7 +15791,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
 
   and fmt_symbol_type ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) symbol_type
   formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match symbol_type with
       | SymbolType {symbol_type_qualifier; symbol_type} ->
         formatter |> Fmt.fmt "SymbolType "
@@ -15829,7 +15829,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_alias alias formatter
 
   and fmt_token_type ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) token formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match token with
       | TokenType {symbol_type; proto} ->
         formatter |> Fmt.fmt "TokenType "
@@ -15844,7 +15844,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_token_type token_type formatter
 
   and fmt_token ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) token formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match token with
       | Token {cident; alias; token_type; prec_ref} ->
         formatter |> Fmt.fmt "Token "
@@ -15881,7 +15881,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_sep sep formatter
 
   and fmt_codes_tl ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) codes_tl formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match codes_tl with
       | CodesTlSepCode {sep; code; codes_tl} ->
         formatter |> Fmt.fmt "CodesTlSepCode "
@@ -15897,7 +15897,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_codes codes_tl formatter
 
   and fmt_codes ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) codes formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match codes with
       | Codes {code; codes_tl} ->
         formatter |> Fmt.fmt "Codes "
@@ -15910,7 +15910,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_codes codes formatter
 
   and fmt_codes0 ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) codes0 formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match codes0 with
       | Codes0Codes {codes} ->
         formatter |> Fmt.fmt "Codes0Codes "
@@ -15923,7 +15923,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_codes codes formatter
 
   and fmt_delimited ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) delimited formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match delimited with
       | DelimitedBlock {indent; codes; dedent} ->
         formatter |> Fmt.fmt "DelimitedBlock "
@@ -15987,7 +15987,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
       | CodeToken {token} -> formatter |> Scan.Token.pp token
 
   and fmt_code_tl ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) code_tl formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match code_tl with
       | CodeTlDelimited {delimited; code_tl} ->
         formatter |> Fmt.fmt "CodeTlDelimited "
@@ -16009,7 +16009,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_code code_tl formatter
 
   and fmt_code ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) code formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match code with
       | CodeDelimited {delimited; code_tl} ->
         formatter |> Fmt.fmt "CodeDelimited "
@@ -16029,7 +16029,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_code code formatter
 
   and fmt_pattern_field ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) pattern_field formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match pattern_field with
       | PatternFieldBinding {binding} ->
         formatter |> Fmt.fmt "PatternFieldBinding "
@@ -16046,7 +16046,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
 
   and fmt_pattern_fields ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) pattern_fields
   formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match pattern_fields with
       | PatternFieldsOne {field} ->
         formatter |> Fmt.fmt "PatternFieldsOne "
@@ -16072,7 +16072,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
       | ModulePath -> formatter |> Fmt.fmt "ModulePath"
 
   and fmt_pattern ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) pattern formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match pattern with
       | PatternUscore ->
         formatter |> Fmt.fmt "PatternUscore"
@@ -16118,7 +16118,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_prod_param_symbol prod_param_symbol formatter
 
   and fmt_prod_param ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) prod_param formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match prod_param with
       | ProdParamBinding {binding; prod_param_symbol} ->
         formatter |> Fmt.fmt "ProdParamBinding "
@@ -16163,7 +16163,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
 
   and fmt_prod_params_tl ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) prod_params_tl
   formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match prod_params_tl with
       | ProdParamsTlProdParam {prod_param; prod_params_tl} ->
         formatter |> Fmt.fmt "ProdParamsTlProdParam "
@@ -16181,7 +16181,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_prod_params_tl prod_params_tl formatter
 
   and fmt_prod_params ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) prod_params formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match prod_params with
       | ProdParamsProdParam {prod_param; prod_params_tl} ->
         formatter |> Fmt.fmt "ProdParamsProdParam "
@@ -16194,7 +16194,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_prod_params prod_params formatter
 
   and fmt_prod_pattern ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) prod_pattern formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match prod_pattern with
       | ProdPatternParams {prod_params} ->
         formatter |> Fmt.fmt "ProdPatternParams "
@@ -16212,7 +16212,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_prod_pattern prod_pattern formatter
 
   and fmt_prod ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) prod formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match prod with
       | Prod {prod_pattern} ->
         formatter |> Fmt.fmt "Prod "
@@ -16223,7 +16223,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_prod prod formatter
 
   and fmt_prods_tl ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) prods_tl formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match prods_tl with
       | ProdsTlProd {prod; prods_tl} ->
         formatter |> Fmt.fmt "ProdsTlProd "
@@ -16238,7 +16238,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_prods_tl prods_tl formatter
 
   and fmt_prods ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) prods formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match prods with
       | ProdsProd {prod; prods_tl} ->
         formatter |> Fmt.fmt "ProdsProd "
@@ -16251,7 +16251,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_prods prods formatter
 
   and fmt_reduction ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) reduction formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match reduction with
       | Reduction {prods; code} ->
         formatter |> Fmt.fmt "Reduction "
@@ -16264,7 +16264,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_reduction reduction formatter
 
   and fmt_reductions_tl ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) reductions_tl formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match reductions_tl with
       | ReductionsTlReduction {reduction; reductions_tl} ->
         formatter |> Fmt.fmt "ReductionsTlReduction "
@@ -16279,7 +16279,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_reductions_tl reductions_tl formatter
 
   and fmt_reductions ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) reductions formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match reductions with
       | ReductionsReduction {reduction; reductions_tl} ->
         formatter |> Fmt.fmt "ReductionsReduction "
@@ -16297,7 +16297,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
       | NontermTypeStart -> formatter |> Fmt.fmt "NontermTypeStart"
 
   and fmt_nonterm ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) nonterm formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match nonterm with
       | NontermProds {nonterm_type; cident; prec_ref; prods} ->
         formatter |> Fmt.fmt "NontermProds "
@@ -16327,7 +16327,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_nonterm nonterm formatter
 
   and fmt_stmt ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) stmt formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match stmt with
       | StmtPrecSet {prec_set} ->
         formatter |> Fmt.fmt "StmtPrecSet "
@@ -16348,7 +16348,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_stmt stmt formatter
 
   and fmt_stmts_tl ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) stmts_tl formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match stmts_tl with
       | StmtsTl {stmt; stmts_tl} ->
         formatter |> Fmt.fmt "StmtsTl "
@@ -16363,7 +16363,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_stmts_tl stmts_tl formatter
 
   and fmt_stmts ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) stmts formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match stmts with
       | Stmts {stmt; stmts_tl} ->
         formatter |> Fmt.fmt "Stmts "
@@ -16376,7 +16376,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_stmts stmts formatter
 
   and fmt_hocc ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) hocc_ formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match hocc_ with
       | Hocc {hocc_; indent; stmts; dedent} ->
         formatter |> Fmt.fmt "Hocc "
@@ -16393,7 +16393,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_hocc hocc_ formatter
 
   and fmt_matter ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) matter formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match matter with
       | Matter {token; matter} ->
         formatter |> Fmt.fmt "Matter "
@@ -16408,7 +16408,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_matter matter formatter
 
   and fmt_hmh ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) hmh formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match hmh with
       | Hmh {prelude; hocc_; postlude; eoi} ->
         formatter |> Fmt.fmt "Hmh "
@@ -16620,7 +16620,7 @@ let source_of_code code =
 let indentation_of_code hocc_block code =
     let min_comment_indentation = indentation_of_hocc_block hocc_block in
     match code with
-      | CodeDelimited _ -> min_comment_indentation + 4L
+      | CodeDelimited _ -> min_comment_indentation + 4
       | CodeCodeToken _ -> min_comment_indentation
 
 (* Find the base cursor for the postlude that preserves comments/whitespace that fall outside the

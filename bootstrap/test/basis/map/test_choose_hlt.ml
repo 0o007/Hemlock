@@ -10,17 +10,17 @@ let test () =
     | false -> map
     | true -> begin
         validate map;
-        let map' = test n (succ i) (insert_hlt ~k:i ~v:(i * 100L) map) in
+        let map' = test n (succ i) (insert_hlt ~k:i ~v:(i * 100) map) in
         let k, v = choose_hlt map' in
-        assert (k * 100L = v);
+        assert (k * 100 = v);
         let map'' = remove_hlt k map' in
         validate map'';
-        assert ((length map') = (length map'') + 1L);
+        assert ((length map') = (length map'') + 1);
         map''
       end
   end in
   let e = empty (module UnsTestCmper) in
-  let _ = test 100L 0L e in
+  let _ = test 100 0 e in
   ()
 
 let _ = test ()

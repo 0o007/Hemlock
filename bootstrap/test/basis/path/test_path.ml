@@ -80,21 +80,21 @@ let test_bytes () =
   List.iter [
     Bytes.Slice.of_string_slice (String.C.Slice.of_string "a/./../b");
     Bytes.Slice.init [|
-      U8.kv 0xffL; U8.kv 0x61L
+      U8.kv 0xff; U8.kv 0x61
     |];
     Bytes.Slice.init [|
-      U8.kv 0xffL; U8.kv 0x61L;
-      U8.kv 0x2fL;
-      U8.kv 0xffL; U8.kv 0x62L
+      U8.kv 0xff; U8.kv 0x61;
+      U8.kv 0x2f;
+      U8.kv 0xff; U8.kv 0x62
     |];
     Bytes.Slice.init [|
-      U8.kv 0xffL; U8.kv 0x61L;
-      U8.kv 0x2fL;
-      U8.kv 0x2eL;
-      U8.kv 0x2fL;
-      U8.kv 0x2eL; U8.kv 0x2eL;
-      U8.kv 0x2fL;
-      U8.kv 0xffL; U8.kv 0x62L
+      U8.kv 0xff; U8.kv 0x61;
+      U8.kv 0x2f;
+      U8.kv 0x2e;
+      U8.kv 0x2f;
+      U8.kv 0x2e; U8.kv 0x2e;
+      U8.kv 0x2f;
+      U8.kv 0xff; U8.kv 0x62
     |];
   ] ~f:(fun path_bytes ->
     let path = of_bytes path_bytes in

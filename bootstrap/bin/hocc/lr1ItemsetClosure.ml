@@ -51,7 +51,7 @@ let added_impl symbols kernel =
                     (Lr1Item.init ~lr0item:(Lr0Item.init ~prod ~dot:(succ dot)) ~follow) in
                 let lr1itemset', added' = Array.fold ~init:(lr1itemset', added)
                   ~f:(fun (lr1itemset, added) prod ->
-                    let lr0item = Lr0Item.init ~prod ~dot:0L in
+                    let lr0item = Lr0Item.init ~prod ~dot:0 in
                     let lr1item = Lr1Item.init ~lr0item ~follow:follow' in
                     match Lr1Itemset.mem lr1item added with
                     | true -> lr1itemset, added
@@ -184,8 +184,8 @@ let kernel_of_leftmost ~symbol_index ~lhs_index:prod_lhs_index {kernel; added; _
         | true -> marks, accum
         | false -> begin
             (* The dot is always at position 0 in added items. *)
-            match Uns.( > ) (Array.length rhs_indexes) 0L
-                  && Symbol.Index.( = ) (Array.get 0L rhs_indexes) prod_lhs_index
+            match Uns.( > ) (Array.length rhs_indexes) 0
+                  && Symbol.Index.( = ) (Array.get 0 rhs_indexes) prod_lhs_index
                   && Bitset.mem symbol_index follow with
             | false -> marks, accum
             | true -> inner kernel added symbol_index lhs_index marks accum
@@ -284,8 +284,8 @@ module LeftmostCache = struct
           | true -> found
           | false -> begin
               (* The dot is always at position 0 in added items. *)
-              match Uns.( > ) (Array.length rhs_indexes) 0L
-                    && Symbol.Index.( = ) (Array.get 0L rhs_indexes) inner_lhs_index with
+              match Uns.( > ) (Array.length rhs_indexes) 0
+                    && Symbol.Index.( = ) (Array.get 0 rhs_indexes) inner_lhs_index with
               | false -> found
               | true -> begin
                   let symbol_indexes' = Bitset.inter symbol_indexes follow in

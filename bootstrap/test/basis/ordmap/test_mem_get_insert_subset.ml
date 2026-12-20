@@ -20,7 +20,7 @@ let test () =
         test ks' ordmap'
       end
   end in
-  let ks = [1L; 3L; 2L; 44L; 45L; 56L; 60L; 66L; 75L; 81L; 91L] in
+  let ks = [1; 3; 2; 44; 45; 56; 60; 66; 75; 81; 91] in
   test ks (empty (module Uns))
 
 let _ = test ()

@@ -7,7 +7,7 @@ module T = struct
 
     let hash_fold t state =
       Hash.State.Gen.init state
-      |> Hash.State.Gen.fold_u64 1L ~f:(fun _ -> t)
+      |> Hash.State.Gen.fold_u64 1 ~f:(fun _ -> t)
       |> Hash.State.Gen.fini
 
     let cmp t0 t1 =
@@ -24,7 +24,7 @@ module T = struct
     let to_string ?(sign=Fmt.sign_default) ?(alt=Fmt.alt_default) ?(zpad=Fmt.zpad_default)
       ?(width=Fmt.width_default) ?(radix=Fmt.radix_default) ?(pretty=Fmt.pretty_default) t =
       let rec fn accum ndigits is_neg t = begin
-        match Stdlib.(Int64.(unsigned_compare t 0L) = 0)
+        match Stdlib.(Int64.(unsigned_compare t 0) = 0)
               && Stdlib.(not zpad || (ndigits >= (Int64.to_int width))) with
         | true -> begin
             (match sign, is_neg with
@@ -48,10 +48,10 @@ module T = struct
           end
         | _ -> begin
             let divisor, group = match radix with
-              | Bin -> 2L, 8
-              | Oct -> 8L, 3
-              | Dec -> 10L, 3
-              | Hex -> 16L, 4
+              | Bin -> 2, 8
+              | Oct -> 8, 3
+              | Dec -> 10, 3
+              | Hex -> 16, 4
             in
             let sep = match alt && Stdlib.(ndigits > 0) && Stdlib.((ndigits mod group) = 0) with
               | true -> ["_"]
@@ -63,7 +63,7 @@ module T = struct
             fn (digit :: (sep @ accum)) Stdlib.(succ ndigits) is_neg t'
           end
       end in
-      match Stdlib.((Int64.compare t 0L) < 0) with
+      match Stdlib.((Int64.compare t 0) < 0) with
       | false -> fn [] 0 false t
       | true -> fn [] 0 true (Int64.neg t)
 
@@ -134,7 +134,7 @@ module T = struct
 
   let ( ** ) t0 t1 =
     (* Decompose the exponent to limit algorithmic complexity. *)
-    let neg, n = if t1 < 0L then
+    let neg, n = if t1 < 0 then
         true, Int64.neg t1
       else
         false, t1
@@ -149,11 +149,11 @@ module T = struct
             | false -> r * p
           in
           let p' = p * p in
-          let n' = bit_sr ~shift:1L n in
+          let n' = bit_sr ~shift:1 n in
           fn r' p' n'
         end
     end in
-    let r = fn 1L t0 n in
+    let r = fn 1 t0 n in
     match neg with
     | false -> r
     | true -> one / r
@@ -170,7 +170,7 @@ module T = struct
   module V = struct
     type nonrec t = t
 
-    let bit_length = 64L
+    let bit_length = 64
 
     let cmp = cmp
     let zero = zero

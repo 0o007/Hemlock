@@ -8,7 +8,7 @@ module MakePoly3Fold (T : IPoly3Fold) : SPoly3IterGen
   let fold_right_until = T.fold_right_until
 
   let foldi_until ~init ~f t =
-    let _, accum = fold_until t ~init:(0L, init)
+    let _, accum = fold_until t ~init:(0, init)
       ~f:(fun (i, accum) elm ->
         let i' = (Int64.succ i) in
         let accum', until = f i accum elm in
@@ -35,7 +35,7 @@ module MakePoly3Fold (T : IPoly3Fold) : SPoly3IterGen
     foldi t ~init:() ~f:(fun i _ elm -> f i elm)
 
   let count ~f t =
-    fold t ~init:0L ~f:(fun accum elm ->
+    fold t ~init:0 ~f:(fun accum elm ->
       match f elm with
       | false -> accum
       | true -> (Int64.succ accum)
@@ -138,7 +138,7 @@ module MakePoly2Fold (T : IPoly2Fold) : SPoly2IterGen
   let fold_right_until = T.fold_right_until
 
   let foldi_until ~init ~f t =
-    let _, accum = fold_until t ~init:(0L, init)
+    let _, accum = fold_until t ~init:(0, init)
       ~f:(fun (i, accum) elm ->
         let i' = (Int64.succ i) in
         let accum', until = f i accum elm in
@@ -165,7 +165,7 @@ module MakePoly2Fold (T : IPoly2Fold) : SPoly2IterGen
     foldi t ~init:() ~f:(fun i _ elm -> f i elm)
 
   let count ~f t =
-    fold t ~init:0L ~f:(fun accum elm ->
+    fold t ~init:0 ~f:(fun accum elm ->
       match f elm with
       | false -> accum
       | true -> (Int64.succ accum)
@@ -269,10 +269,10 @@ module MakePolyLength (T : IPolyIter) : SPolyLengthGen
       | true -> index
       | false -> fn (Int64.succ index) (T.Cursor.succ cursor)
     end in
-    fn 0L (T.Cursor.hd t)
+    fn 0 (T.Cursor.hd t)
 
   let is_empty t =
-    (length t) = 0L
+    (length t) = 0
 end
 
 module MakeIPoly2Fold (T : IPolyFold) : IPoly2Fold
@@ -345,7 +345,7 @@ module MakePolyArray (T : IPolyIndex) : SPolyArrayGen
         end
     end in
     match T.length t with
-    | 0L -> [||]
+    | 0 -> [||]
     | l -> begin
         let cursor = T.Cursor.hd t in
         let elm0 = T.Cursor.rget cursor in
@@ -428,7 +428,7 @@ module MakePolyIndex (T : IPolyIndex) : SPolyIndexGen
   include T
 
   let is_empty t =
-    Stdlib.((Int64.compare (T.length t) 0L) = 0)
+    Stdlib.((Int64.compare (T.length t) 0) = 0)
 
   include MakePolyIter(T)
   include MakePolyArray(T)

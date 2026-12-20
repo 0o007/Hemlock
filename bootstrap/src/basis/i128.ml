@@ -4,15 +4,15 @@ open RudimentsFunctions
 module T = struct
   module U = struct
     type t = {w0: u64; w1: u64}
-    let word_length = 2L
+    let word_length = 2
 
     let init ~f =
-      {w0=f 0L; w1=f 1L}
+      {w0=f 0; w1=f 1}
 
     let get i t =
       match i with
-      | 0L -> t.w0
-      | 1L -> t.w1
+      | 0 -> t.w0
+      | 1 -> t.w1
       | _ -> not_reached ()
   end
   include U

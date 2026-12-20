@@ -21,6 +21,6 @@ let test () =
       end
   end in
   (* halts if we start with empty *)
-  fn 1L 4L (push_back 0L empty)
+  fn 1 4 (push_back 0 empty)
 
 let _ = test ()

@@ -7,7 +7,7 @@ let test () =
     match i <= n with
     | false -> ()
     | true -> begin
-        let t = init (0L =:< i) ~f:(fun i -> i) in
+        let t = init (0 =:< i) ~f:(fun i -> i) in
         let e = is_empty t in
         File.Fmt.stdout
         |> Fmt.fmt "is_empty "
@@ -19,6 +19,6 @@ let test () =
         test_is_empty_up_to (succ i) n
       end
   end in
-  test_is_empty_up_to 0L 3L
+  test_is_empty_up_to 0 3
 
 let _ = test ()

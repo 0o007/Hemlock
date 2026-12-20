@@ -6,8 +6,8 @@ module Make_wI_wZ (T : IntwIntf.SFI) (Z : IntwIntf.SVI) : IX with type t := T.t 
   let z_get_extend i x =
     match Stdlib.((Int64.compare i (Z.word_length x)) < 0), Z.is_negative x with
     | true, _ -> Z.get i x
-    | false, false -> 0L
-    | false, true -> 0xffff_ffff_ffff_ffffL
+    | false, false -> 0
+    | false, true -> 0xffff_ffff_ffff_ffff
 
   let trunc_of_x x =
     T.init ~f:(fun i -> z_get_extend i x)
@@ -32,18 +32,18 @@ module Make_wI_wN (T : IntwIntf.SFI) (N : IntwIntf.SVU) : IU with type t := T.t 
   let t_get_zpad i t =
     match Stdlib.((Int64.compare i T.word_length) < 0) with
     | true -> T.get i t
-    | false -> 0L
+    | false -> 0
 
   let n_get_zpad i u =
     match Stdlib.((Int64.compare i (N.word_length u)) < 0) with
     | true -> N.get i u
-    | false -> 0L
+    | false -> 0
 
   let trunc_of_u u =
     T.init ~f:(fun i -> n_get_zpad i u)
 
   let narrow_of_u_opt u =
-    let lsb = N.(bit_and (pred (bit_sl ~shift:Int64.(pred (mul T.word_length 64L)) one)) u) in
+    let lsb = N.(bit_and (pred (bit_sl ~shift:Int64.(pred (mul T.word_length 64)) one)) u) in
     match N.(u = lsb) with
     | false -> None
     | true -> Some (T.init ~f:(fun i -> n_get_zpad i u))
@@ -69,13 +69,13 @@ module Make_wU_wZ (T : IntwIntf.SFU) (Z : IntwIntf.SVI) : UX with type t := T.t 
   let t_get_zpad i t =
     match Stdlib.((Int64.compare i T.word_length) < 0) with
     | true -> T.get i t
-    | false -> 0L
+    | false -> 0
 
   let z_get_extend i x =
     match Stdlib.((Int64.compare i (Z.word_length x)) < 0), Z.is_negative x with
     | true, _ -> Z.get i x
-    | false, false -> 0L
-    | false, true -> 0xffff_ffff_ffff_ffffL
+    | false, false -> 0
+    | false, true -> 0xffff_ffff_ffff_ffff
 
   let trunc_of_x x =
     T.init ~f:(fun i -> z_get_extend i x)
@@ -100,10 +100,10 @@ module Make_wU_wN (T : IntwIntf.SFU) (N : IntwIntf.SVU) : UU with type t := T.t 
   let n_get_zpad i u =
     match Stdlib.((Int64.compare i (N.word_length u)) < 0) with
     | true -> N.get i u
-    | false -> 0L
+    | false -> 0
 
   let lsb_of_u u =
-    N.(bit_and (pred (bit_sl ~shift:Stdlib.Int64.(mul T.word_length 64L) one)) u)
+    N.(bit_and (pred (bit_sl ~shift:Stdlib.Int64.(mul T.word_length 64) one)) u)
 
   let narrow_of_u_opt u =
     let lsb = lsb_of_u u in
@@ -130,8 +130,8 @@ module Make_wI_wX (T : IntwIntf.SFI) (X : IntwIntf.SFI) : IX with type t := T.t 
 
   let extend_to_x t =
     let ws = match T.is_negative t with
-      | true -> 0xffff_ffff_ffff_ffffL
-      | false -> 0L
+      | true -> 0xffff_ffff_ffff_ffff
+      | false -> 0
     in
     X.init ~f:(fun i ->
       match Stdlib.((Int64.compare i T.word_length) < 0) with
@@ -157,7 +157,7 @@ module Make_wI_wU (T : IntwIntf.SFI) (U : IntwIntf.SFU) : IU with type t := T.t 
     T.init ~f:(fun i -> U.get i u)
 
   let narrow_of_u_opt u =
-    let lsb = U.(bit_and (pred (bit_sl ~shift:Int64.(pred (mul T.word_length 64L)) one)) u) in
+    let lsb = U.(bit_and (pred (bit_sl ~shift:Int64.(pred (mul T.word_length 64)) one)) u) in
     match U.(u = lsb) with
     | false -> None
     | true -> Some (T.init ~f:(fun i -> U.get i u))
@@ -170,7 +170,7 @@ module Make_wI_wU (T : IntwIntf.SFI) (U : IntwIntf.SFU) : IU with type t := T.t 
         U.init ~f:(fun i ->
           match Stdlib.((Int64.compare i T.word_length) < 0) with
           | true -> T.get i t
-          | false -> 0L
+          | false -> 0
         )
       )
 
@@ -194,7 +194,7 @@ module Make_wU_wX (T : IntwIntf.SFU) (X : IntwIntf.SFI) : UX with type t := T.t 
     X.init ~f:(fun i ->
       match Stdlib.((Int64.compare i T.word_length) < 0) with
       | true -> T.get i t
-      | false -> 0L
+      | false -> 0
     )
 
   let narrow_of_x_opt x =
@@ -212,7 +212,7 @@ end
 module Make_wU_wU (T : IntwIntf.SFU) (U : IntwIntf.SFU) : UU with type t := T.t with type u := U.t
 = struct
   let lsb_of_u u =
-    U.(bit_and (pred (bit_sl ~shift:Stdlib.Int64.(mul T.word_length 64L) one)) u)
+    U.(bit_and (pred (bit_sl ~shift:Stdlib.Int64.(mul T.word_length 64) one)) u)
 
   let narrow_of_u_opt u =
     let lsb = lsb_of_u u in
@@ -232,7 +232,7 @@ module Make_wU_wU (T : IntwIntf.SFU) (U : IntwIntf.SFU) : UU with type t := T.t 
     U.init ~f:(fun i ->
       match Stdlib.((Int64.compare i T.word_length) < 0) with
       | true -> T.get i t
-      | false -> 0L
+      | false -> 0
     )
 end
 
@@ -358,7 +358,7 @@ module Make_nbI_wZ (T : IntnbIntf.SI) (Z : IntwIntf.SVI) : IX with type t := T.t
     TI.trunc_of_sint (Z.to_u64 x)
 
   let extend_to_x t =
-    Z.init 1L ~f:(fun _ -> TI.extend_to_sint t)
+    Z.init 1 ~f:(fun _ -> TI.extend_to_sint t)
 
   let narrow_of_x_opt x =
     let t = trunc_of_x x in
@@ -413,7 +413,7 @@ module Make_nbU_wZ (T : IntnbIntf.SU) (Z : IntwIntf.SVI) : UX with type t := T.t
     TU.trunc_of_uns (Z.to_u64 x)
 
   let extend_to_x t =
-    Z.init 1L ~f:(fun _ -> TU.extend_to_uns t)
+    Z.init 1 ~f:(fun _ -> TU.extend_to_uns t)
 
   let narrow_of_x_opt x =
     let t = trunc_of_x x in
@@ -451,7 +451,7 @@ module Make_nbU_wN (T : IntnbIntf.SU) (N : IntwIntf.SVU) : UU with type t := T.t
     TU.trunc_of_uns (N.to_u64 u)
 
   let extend_to_u t =
-    N.init 1L ~f:(fun _ -> TU.extend_to_uns t)
+    N.init 1 ~f:(fun _ -> TU.extend_to_uns t)
 end
 
 module Make_nbI_wX (T : IntnbIntf.SI) (X : IntwIntf.SFI) : IX with type t := T.t with type x := X.t
@@ -465,12 +465,12 @@ module Make_nbI_wX (T : IntnbIntf.SI) (X : IntwIntf.SFI) : IX with type t := T.t
 
   let extend_to_x t =
     let ws = match T.is_negative t with
-      | true -> 0xffff_ffff_ffff_ffffL
-      | false -> 0L
+      | true -> 0xffff_ffff_ffff_ffff
+      | false -> 0
     in
     X.init ~f:(fun i ->
       match i with
-      | 0L -> TI.extend_to_sint t
+      | 0 -> TI.extend_to_sint t
       | _ -> ws
     )
 
@@ -529,8 +529,8 @@ module Make_nbU_wX (T : IntnbIntf.SU) (X : IntwIntf.SFI) : UX with type t := T.t
   let extend_to_x t =
     X.init ~f:(fun i ->
       match i with
-      | 0L -> TU.extend_to_uns t
-      | _ -> 0L
+      | 0 -> TU.extend_to_uns t
+      | _ -> 0
     )
 
   let narrow_of_x_opt x =
@@ -571,8 +571,8 @@ module Make_nbU_wU (T : IntnbIntf.SU) (U : IntwIntf.SFU) : UU with type t := T.t
   let extend_to_u t =
     U.init ~f:(fun i ->
       match i with
-      | 0L -> TU.extend_to_uns t
-      | _ -> 0L
+      | 0 -> TU.extend_to_uns t
+      | _ -> 0
     )
 end
 

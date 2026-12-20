@@ -4,7 +4,7 @@ open! Basis
 let test () =
   File.Fmt.stdout
   |> (fun formatter ->
-    List.fold U8.([kv 0L; kv 1L; kv 127L; kv 128L; kv 255L]) ~init:formatter ~f:(fun formatter u ->
+    List.fold U8.([kv 0; kv 1; kv 127; kv 128; kv 255]) ~init:formatter ~f:(fun formatter u ->
       formatter
       |> Fmt.fmt "extend_to_i512 "
       |> U8.pp u
@@ -15,7 +15,7 @@ let test () =
   )
   |> Fmt.fmt "\n"
   |> (fun formatter ->
-    List.fold I512.([of_i64 (-1L); of_i64 0L; of_i64 1L; of_i64 255L; of_i64 256L]) ~init:formatter
+    List.fold I512.([of_i64 (-1); of_i64 0; of_i64 1; of_i64 255; of_i64 256]) ~init:formatter
       ~f:(fun formatter i ->
         formatter
         |> Fmt.fmt "trunc_of_i512/narrow_of_i512_opt "

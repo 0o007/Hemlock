@@ -110,7 +110,7 @@ let rec filtered_preds_of_state_index adjs ~filter state_index d cache =
   | true -> Array.get d cache, cache
   | false -> begin
       let reachable_preds, cache = match d with
-        | 0L -> begin
+        | 0 -> begin
             let filter' = begin
               let reachable_isuccs = Ordset.empty (module State.Index) in
               filter reachable_isuccs
@@ -436,18 +436,18 @@ let gc_states io prods isocores states =
     io.log
     |> Fmt.fmt "hocc: " |> Uns.pp nunreachable |> Fmt.fmt " unreachable state"
     |> (fun formatter ->
-      match nunreachable with 1L -> formatter | _ -> formatter |> Fmt.fmt "s"
+      match nunreachable with 1 -> formatter | _ -> formatter |> Fmt.fmt "s"
     )
     |> Fmt.fmt "\n"
     |> Io.with_log io
   in
   match nunreachable with
-  | 0L -> io, isocores, states
+  | 0 -> io, isocores, states
   | _ -> begin
       let io =
         io.log
         |> Fmt.fmt "hocc: Reindexing " |> Uns.pp nreachable |> Fmt.fmt " LR(1) state"
-        |> (fun formatter -> match nreachable with 1L -> formatter | _ -> formatter |> Fmt.fmt "s")
+        |> (fun formatter -> match nreachable with 1 -> formatter | _ -> formatter |> Fmt.fmt "s")
         |> Io.with_log io
       in
       let remaining_state_indexes = Ordmap.fold ~init:(Ordset.empty (module State.Index))

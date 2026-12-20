@@ -2,7 +2,7 @@ open Basis
 open! Basis.Rudiments
 
 let line_raw_indentation line =
-  String.C.Slice.fold_until ~init:0L ~f:(fun col cp ->
+  String.C.Slice.fold_until ~init:0 ~f:(fun col cp ->
     match cp with
     | cp when Codepoint.(cp = of_char ' ') -> succ col, false
     | _ -> col, true
@@ -20,7 +20,7 @@ let line_context_raw_indentation line_context =
 let line_context_indentation line_context =
   let raw_indentation = line_context_raw_indentation line_context in
   (* Continuation lines have an extra 2 spaces; omit them from the result if present. *)
-  raw_indentation - (raw_indentation % 4L)
+  raw_indentation - (raw_indentation % 4)
 
 let indentation_of_hocc = function
   | Scan.Token.Tok_hocc {source} -> Hmc.Source.Slice.line_context source |> line_context_indentation
@@ -28,8 +28,8 @@ let indentation_of_hocc = function
 
 let macro_of_line line =
   let open String.C in
-  let ldangle = Codepoint.kv 0xabL (*'«'*) in
-  let rdangle = Codepoint.kv 0xbbL (*'»'*) in
+  let ldangle = Codepoint.kv 0xab (*'«'*) in
+  let rdangle = Codepoint.kv 0xbb (*'»'*) in
   match Slice.lfind ldangle line with
   | None -> None
   | Some base -> begin
@@ -89,7 +89,7 @@ let expand ~template_indentation template expanders formatter =
               |> (fun formatter ->
                 match first, String.C.Slice.length line with
                 | true, _
-                | _, 0L -> formatter
+                | _, 0 -> formatter
                 | _, _ -> Fmt.fmt ~width:template_indentation "" formatter
               )
               |> Fmt.fmt (String.C.Slice.to_string line)
@@ -420,7 +420,7 @@ let expand_hmi_starts symbols ~indentation formatter =
                 formatter
                 |> indent |> String.fmt name |> Fmt.fmt " = {\n"
                 |> (fun formatter ->
-                  let indentation = indentation + 4L in
+                  let indentation = indentation + 4 in
                   let indent = mk_indent indentation in
                   formatter
                   |> indent |> Fmt.fmt "boi: t\n"
@@ -444,7 +444,7 @@ let expand_hmi_template template_indentation template Spec.{symbols; _} formatte
 
 let generate_hmi conf Parse.(Hmhi {prelude; hocc_=HOCC {token=hocc_}; postlude;
   eoi=EOI {token=eoi}}) io spec =
-  assert (Spec.conflicts spec = 0L);
+  assert (Spec.conflicts spec = 0);
   let indentation = indentation_of_hocc hocc_ in
   let module_name = module_name conf in
   let hmhi_name = module_name ^ ".hmhi" in
@@ -1339,8 +1339,8 @@ let expand_hm_prec_sets precs ~indentation formatter =
           |> Fmt.fmt " ~doms:(Bitset."
           |> (fun formatter ->
             match Bitset.length doms with
-            | 0L -> formatter |> Fmt.fmt "empty"
-            | 1L ->
+            | 0 -> formatter |> Fmt.fmt "empty"
+            | 1 ->
               formatter |> Fmt.fmt "singleton " |> (Bitset.choose_hlt doms |> Prec.Index.pp)
             | _ -> begin
                 formatter
@@ -1355,7 +1355,7 @@ let expand_hm_prec_sets precs ~indentation formatter =
   let indent = mk_indent indentation in
   formatter
   |> indent |> Fmt.fmt "prec_sets = [|"
-  |> fmt_prec_sets ~indentation:(indentation+4L) |> Fmt.fmt "\n"
+  |> fmt_prec_sets ~indentation:(indentation+4) |> Fmt.fmt "\n"
   |> indent |> Fmt.fmt "  |]"
 
 let expand_hm_prods prods ~indentation formatter =
@@ -1389,7 +1389,7 @@ let expand_hm_prods prods ~indentation formatter =
   let indent = mk_indent indentation in
   formatter
   |> indent |> Fmt.fmt "prods = [|"
-  |> fmt_prods ~indentation:(indentation+4L) |> Fmt.fmt "\n"
+  |> fmt_prods ~indentation:(indentation+4) |> Fmt.fmt "\n"
   |> indent |> Fmt.fmt "  |]"
 
 let expand_hm_symbols symbols ~indentation formatter =
@@ -1426,9 +1426,9 @@ let expand_hm_symbols symbols ~indentation formatter =
           |> Fmt.fmt "\n" |> indent |> Fmt.fmt "  ~prods:("
           |> (fun formatter ->
             match Array.length prods with
-            | 0L -> formatter |> Fmt.fmt "Ordset.empty Prod"
-            | 1L -> begin
-                let Prod.{index; _} = Array.get 0L prods in
+            | 0 -> formatter |> Fmt.fmt "Ordset.empty Prod"
+            | 1 -> begin
+                let Prod.{index; _} = Array.get 0 prods in
                 formatter
                 |> Fmt.fmt "Ordset.singleton Prod (Array.get "
                 |> Prod.Index.pp index
@@ -1447,8 +1447,8 @@ let expand_hm_symbols symbols ~indentation formatter =
           |> Fmt.fmt "\n" |> indent |> Fmt.fmt "  ~first:"
           |> (fun formatter ->
             match Bitset.length first with
-            | 0L -> formatter |> Fmt.fmt "Bitset.empty"
-            | 1L -> begin
+            | 0 -> formatter |> Fmt.fmt "Bitset.empty"
+            | 1 -> begin
                 let symbol_index = Bitset.choose_hlt first in
                 formatter
                 |> Fmt.fmt "(Bitset.singleton " |> Prod.Index.pp symbol_index |> Fmt.fmt ")"
@@ -1463,8 +1463,8 @@ let expand_hm_symbols symbols ~indentation formatter =
           |> Fmt.fmt "\n" |> indent |> Fmt.fmt "  ~follow:"
           |> (fun formatter ->
             match Bitset.length follow with
-            | 0L -> formatter |> Fmt.fmt "Bitset.empty"
-            | 1L -> begin
+            | 0 -> formatter |> Fmt.fmt "Bitset.empty"
+            | 1 -> begin
                 let symbol_index = Bitset.choose_hlt follow in
                 formatter
                 |> Fmt.fmt "(Bitset.singleton " |> Prod.Index.pp symbol_index |> Fmt.fmt ")"
@@ -1482,7 +1482,7 @@ let expand_hm_symbols symbols ~indentation formatter =
   let indent = mk_indent indentation in
   formatter
   |> indent |> Fmt.fmt "symbols = [|"
-  |> fmt_symbols ~indentation:(indentation+4L) |> Fmt.fmt "\n"
+  |> fmt_symbols ~indentation:(indentation+4) |> Fmt.fmt "\n"
   |> indent |> Fmt.fmt "  |]"
 
 let expand_hm_lr1Itemset lr1itemset ~indentation formatter =
@@ -1492,14 +1492,14 @@ let expand_hm_lr1Itemset lr1itemset ~indentation formatter =
       formatter
       |> indent |> Fmt.fmt "Lr1Itemset.init [\n"
       |> (fun formatter ->
-        let indentation = indentation + 4L in
+        let indentation = indentation + 4 in
         let indent = mk_indent indentation in
         Lr1Itemset.fold ~init:formatter
           ~f:(fun formatter {lr0item={prod={index=prod_index; _}; dot}; follow} ->
             formatter
             |> indent |> Fmt.fmt "(\n"
             |> (fun formatter ->
-              let indentation = indentation + 4L in
+              let indentation = indentation + 4 in
               let indent = mk_indent indentation in
               formatter
               |> indent |> Fmt.fmt "let lr0item = Lr0Item.init ~prod:"
@@ -1507,14 +1507,14 @@ let expand_hm_lr1Itemset lr1itemset ~indentation formatter =
               |> Fmt.fmt " ~dot:" |> Uns.pp dot |> Fmt.fmt "\n"
               |> indent |> Fmt.fmt "let lr1item = Lr1Item.init ~lr0item ~follow:\n"
               |> (fun formatter ->
-                let indentation = indentation + 4L in
+                let indentation = indentation + 4 in
                 let indent = mk_indent indentation in
                 formatter
                 |> indent
                 |> (fun formatter ->
                   match Bitset.length follow with
-                  | 0L -> formatter |> Fmt.fmt "Bitset.empty"
-                  | 1L -> begin
+                  | 0 -> formatter |> Fmt.fmt "Bitset.empty"
+                  | 1 -> begin
                       let symbol_index = Bitset.choose_hlt follow in
                       formatter
                       |> Fmt.fmt "Bitset.singleton " |> Prod.Index.pp symbol_index
@@ -1550,26 +1550,26 @@ let expand_hm_states states ~indentation formatter =
           |> Fmt.fmt " *) State.init\n"
           |> indent |> Fmt.fmt "  ~lr1ItemsetClosure:\n"
           |> (fun formatter ->
-            let indentation = indentation + 4L in
+            let indentation = indentation + 4 in
             let indent = mk_indent indentation in
             formatter
             |> indent |> Fmt.fmt "Lr1ItemsetClosure.init\n"
             |> indent |> Fmt.fmt "  ~index:"
             |> Lr1ItemsetClosure.Index.pp index |> Fmt.fmt "\n"
             |> indent |> Fmt.fmt "  ~kernel:\n"
-            |> expand_hm_lr1Itemset kernel ~indentation:(indentation+4L)
+            |> expand_hm_lr1Itemset kernel ~indentation:(indentation+4)
           )
           |> indent |> Fmt.fmt "  ~actions:\n"
           |> (fun formatter ->
-            let indentation = indentation + 4L in
+            let indentation = indentation + 4 in
             let indent = mk_indent indentation in
             formatter
             |> indent |> Fmt.fmt "Map.of_alist Uns [\n"
             |> (fun formatter ->
-              let indentation = indentation + 4L in
+              let indentation = indentation + 4 in
               let indent = mk_indent indentation in
               Ordmap.fold ~init:formatter ~f:(fun formatter (symbol_index, action_set) ->
-                assert (State.ActionSet.length action_set = 1L);
+                assert (State.ActionSet.length action_set = 1);
                 let action = State.ActionSet.choose_hlt action_set in
                 formatter
                 |> indent
@@ -1583,14 +1583,14 @@ let expand_hm_states states ~indentation formatter =
           )
           |> indent |> Fmt.fmt "  ~gotos:\n"
           |> (fun formatter ->
-            let indentation = indentation + 4L in
+            let indentation = indentation + 4 in
             let indent = mk_indent indentation in
             match Ordmap.is_empty gotos with
             | false -> begin
                 formatter
                 |> indent |> Fmt.fmt "Map.of_alist Uns [\n"
                 |> (fun formatter ->
-                  let indentation = indentation + 4L in
+                  let indentation = indentation + 4 in
                   let indent = mk_indent indentation in
                   Ordmap.fold ~init:formatter ~f:(fun formatter (symbol_index, state_index) ->
                     formatter
@@ -1611,7 +1611,7 @@ let expand_hm_states states ~indentation formatter =
   let indent = mk_indent indentation in
   formatter
   |> indent |> Fmt.fmt "states = [|"
-  |> fmt_states ~indentation:(indentation+4L) |> Fmt.fmt "\n"
+  |> fmt_states ~indentation:(indentation+4) |> Fmt.fmt "\n"
   |> indent |> Fmt.fmt "  |]"
 
 let expand_hm_token_type symbols ~indentation formatter =
@@ -1667,7 +1667,7 @@ let expand_hm_token_index symbols ~indentation formatter =
 let expand_hm_token_protos hocc_block symbols ~indentation formatter =
   let indent = mk_indent indentation in
   let fmt_token_protos formatter = begin
-    let indent = mk_indent (indentation + 4L) in
+    let indent = mk_indent (indentation + 4) in
     Symbols.tokens_fold ~init:formatter
       ~f:(fun formatter {name; proto; _} ->
         formatter
@@ -1762,7 +1762,7 @@ let expand_hm_callbacks hocc_block symbols callbacks ~indentation formatter =
             match Option.is_empty code with
             | false -> begin
                 let underline = Codepoint.of_char '_' in
-                let overline = Codepoint.kv 0x203eL (*'‾'*) in
+                let overline = Codepoint.kv 0x203e (*'‾'*) in
                 let code = Option.value_hlt code in
                 let source = Parse.source_of_code code in
                 formatter
@@ -1812,14 +1812,14 @@ let expand_hm_callbacks hocc_block symbols callbacks ~indentation formatter =
                 |> Fmt.fmt "tl__hocc__ -> Symbol.Nonterm ("
                 |> Fmt.fmt lhs_name |> Fmt.fmt " (\n"
                 |> indent
-                |> String.fmt ~pad:underline ~just:Fmt.Left ~width:(100L - indentation) "  # "
+                |> String.fmt ~pad:underline ~just:Fmt.Left ~width:(100 - indentation) "  # "
                 |> Fmt.fmt "\n"
                 |> indent |> Fmt.fmt "  "
                 |> fmt_source_directive (Parse.indentation_of_code hocc_block code) source
                 |> Fmt.fmt (Hmc.Source.Slice.to_string source)
                 |> Fmt.fmt "[:]\n"
                 |> indent
-                |> String.fmt ~pad:overline ~just:Fmt.Left ~width:(100L - indentation) "  # "
+                |> String.fmt ~pad:overline ~just:Fmt.Left ~width:(100 - indentation) "  # "
                 |> Fmt.fmt "\n"
                 |> indent |> Fmt.fmt "  )), tl__hocc__"
                 |> (fun formatter ->
@@ -1837,7 +1837,7 @@ let expand_hm_callbacks hocc_block symbols callbacks ~indentation formatter =
   let indent = mk_indent indentation in
   formatter
   |> indent |> Fmt.fmt "callbacks = [|"
-  |> fmt_callbacks ~indentation:(indentation+4L) |> Fmt.fmt "\n"
+  |> fmt_callbacks ~indentation:(indentation+4) |> Fmt.fmt "\n"
   |> indent |> Fmt.fmt "  |]"
 
 let expand_hm_starts symbols states ~indentation formatter =
@@ -1862,17 +1862,17 @@ let expand_hm_starts symbols states ~indentation formatter =
             formatter
             |> indent |> String.fmt name |> Fmt.fmt " = {\n"
             |> (fun formatter ->
-              let indentation = indentation + 4L in
+              let indentation = indentation + 4 in
               let indent = mk_indent indentation in
               formatter
               |> indent |> Fmt.fmt "boi = {\n"
               |> (fun formatter ->
-                let indentation = indentation + 4L in
+                let indentation = indentation + 4 in
                 let indent = mk_indent indentation in
                 formatter
                 |> indent |> Fmt.fmt "stack=[{\n"
                 |> (fun formatter ->
-                  let indentation = indentation + 4L in
+                  let indentation = indentation + 4 in
                   let indent = mk_indent indentation in
                   formatter
                   |> indent |> Fmt.fmt "symbol=Token Token.EPSILON\n"
@@ -1910,7 +1910,7 @@ let expand_hm_template template_indentation template hocc_block
 let generate_hm conf
     Parse.(Hmh {prelude; hocc_=(Hocc {hocc_=HOCC {token=hocc_}; _} as hocc_block); postlude;
       eoi=EOI {token=eoi}}) io spec =
-  assert (Spec.conflicts spec = 0L);
+  assert (Spec.conflicts spec = 0);
   let indentation = indentation_of_hocc hocc_ in
   let module_name = module_name conf in
   let hmh_name = module_name ^ ".hmh" in
@@ -2307,7 +2307,7 @@ let expand_mli_starts symbols ~indentation formatter =
                 formatter
                 |> indent |> Fmt.fmt "module " |> String.fmt name |> Fmt.fmt " : sig\n"
                 |> (fun formatter ->
-                  let indentation = indentation + 4L in
+                  let indentation = indentation + 4 in
                   let indent = mk_indent indentation in
                   formatter
                   |> indent |> Fmt.fmt "val boi: t\n"
@@ -2331,7 +2331,7 @@ let expand_mli_template template_indentation template Spec.{symbols; _} formatte
 
 let generate_mli conf Parse.(Hmhi {prelude; hocc_=HOCC {token=hocc_}; postlude;
   eoi=EOI {token=eoi}}) io spec =
-  assert (Spec.conflicts spec = 0L);
+  assert (Spec.conflicts spec = 0);
   let indentation = indentation_of_hocc hocc_ in
   let module_name = module_name conf in
   let hmhi_name = module_name ^ ".hmhi" in
@@ -3265,8 +3265,8 @@ let expand_ml_prec_sets precs ~indentation formatter =
           |> Fmt.fmt " ~doms:(Bitset."
           |> (fun formatter ->
             match Bitset.length doms with
-            | 0L -> formatter |> Fmt.fmt "empty"
-            | 1L -> begin
+            | 0 -> formatter |> Fmt.fmt "empty"
+            | 1 -> begin
                 formatter
                 |> Fmt.fmt "singleton "
                 |> (Bitset.choose_hlt doms |> ml_uns_pp)
@@ -3287,7 +3287,7 @@ let expand_ml_prec_sets precs ~indentation formatter =
   let indent = mk_indent indentation in
   formatter
   |> indent |> Fmt.fmt "let prec_sets = [|\n"
-  |> fmt_prec_sets ~indentation:(indentation+4L) |> Fmt.fmt "\n"
+  |> fmt_prec_sets ~indentation:(indentation+4) |> Fmt.fmt "\n"
   |> indent |> Fmt.fmt "  |]"
 
 let expand_ml_prods prods ~indentation formatter =
@@ -3328,7 +3328,7 @@ let expand_ml_prods prods ~indentation formatter =
   let indent = mk_indent indentation in
   formatter
   |> indent |> Fmt.fmt "let prods = [|\n"
-  |> fmt_prods ~indentation:(indentation+4L) |> Fmt.fmt "\n"
+  |> fmt_prods ~indentation:(indentation+4) |> Fmt.fmt "\n"
   |> indent |> Fmt.fmt "  |]"
 
 let expand_ml_symbols symbols ~indentation formatter =
@@ -3370,9 +3370,9 @@ let expand_ml_symbols symbols ~indentation formatter =
           |> Fmt.fmt "\n" |> indent |> Fmt.fmt "  ~prods:("
           |> (fun formatter ->
             match Array.length prods with
-            | 0L -> formatter |> Fmt.fmt "Ordset.empty (module Prod)"
-            | 1L -> begin
-                let Prod.{index; _} = Array.get 0L prods in
+            | 0 -> formatter |> Fmt.fmt "Ordset.empty (module Prod)"
+            | 1 -> begin
+                let Prod.{index; _} = Array.get 0 prods in
                 formatter
                 |> Fmt.fmt "Ordset.singleton (module Prod) (Array.get "
                 |> ml_uns_pp index
@@ -3391,8 +3391,8 @@ let expand_ml_symbols symbols ~indentation formatter =
           |> Fmt.fmt "\n" |> indent |> Fmt.fmt "  ~first:"
           |> (fun formatter ->
             match Bitset.length first with
-            | 0L -> formatter |> Fmt.fmt "Bitset.empty"
-            | 1L -> begin
+            | 0 -> formatter |> Fmt.fmt "Bitset.empty"
+            | 1 -> begin
                 let symbol_index = Bitset.choose_hlt first in
                 formatter
                 |> Fmt.fmt "(Bitset.singleton " |> ml_uns_pp symbol_index |> Fmt.fmt ")"
@@ -3408,8 +3408,8 @@ let expand_ml_symbols symbols ~indentation formatter =
           |> Fmt.fmt "\n" |> indent |> Fmt.fmt "  ~follow:"
           |> (fun formatter ->
             match Bitset.length follow with
-            | 0L -> formatter |> Fmt.fmt "Bitset.empty"
-            | 1L -> begin
+            | 0 -> formatter |> Fmt.fmt "Bitset.empty"
+            | 1 -> begin
                 let symbol_index = Bitset.choose_hlt follow in
                 formatter
                 |> Fmt.fmt "(Bitset.singleton " |> ml_uns_pp symbol_index |> Fmt.fmt ")"
@@ -3431,7 +3431,7 @@ let expand_ml_symbols symbols ~indentation formatter =
   let indent = mk_indent indentation in
   formatter
   |> indent |> Fmt.fmt "let symbols = [|\n"
-  |> fmt_symbols ~indentation:(indentation+4L) |> Fmt.fmt "\n"
+  |> fmt_symbols ~indentation:(indentation+4) |> Fmt.fmt "\n"
   |> indent |> Fmt.fmt "  |]"
 
 let expand_ml_lr1Itemset lr1itemset ~indentation formatter =
@@ -3441,14 +3441,14 @@ let expand_ml_lr1Itemset lr1itemset ~indentation formatter =
       formatter
       |> indent |> Fmt.fmt "Lr1Itemset.init [\n"
       |> (fun formatter ->
-        let indentation = indentation + 4L in
+        let indentation = indentation + 4 in
         let indent = mk_indent indentation in
         Lr1Itemset.fold ~init:formatter
           ~f:(fun formatter {lr0item={prod={index=prod_index; _}; dot}; follow} ->
             formatter
             |> indent |> Fmt.fmt "(\n"
             |> (fun formatter ->
-              let indentation = indentation + 4L in
+              let indentation = indentation + 4 in
               let indent = mk_indent indentation in
               formatter
               |> indent |> Fmt.fmt "let lr0item = Lr0Item.init ~prod:"
@@ -3456,14 +3456,14 @@ let expand_ml_lr1Itemset lr1itemset ~indentation formatter =
               |> Fmt.fmt " ~dot:" |> ml_uns_pp dot |> Fmt.fmt " in\n"
               |> indent |> Fmt.fmt "let lr1item = Lr1Item.init ~lr0item ~follow:(\n"
               |> (fun formatter ->
-                let indentation = indentation + 4L in
+                let indentation = indentation + 4 in
                 let indent = mk_indent indentation in
                 formatter
                 |> indent
                 |> (fun formatter ->
                   match Bitset.length follow with
-                  | 0L -> formatter |> Fmt.fmt "Bitset.empty"
-                  | 1L -> begin
+                  | 0 -> formatter |> Fmt.fmt "Bitset.empty"
+                  | 1 -> begin
                       let symbol_index = Bitset.choose_hlt follow in
                       formatter
                       |> Fmt.fmt "Bitset.singleton " |> ml_uns_pp symbol_index |> Fmt.fmt ""
@@ -3501,28 +3501,28 @@ let expand_ml_states states ~indentation formatter =
         |> Fmt.fmt " *) State.init\n"
         |> indent |> Fmt.fmt "  ~lr1ItemsetClosure:(\n"
         |> (fun formatter ->
-          let indentation = indentation + 4L in
+          let indentation = indentation + 4 in
           let indent = mk_indent indentation in
           formatter
           |> indent |> Fmt.fmt "Lr1ItemsetClosure.init\n"
           |> indent |> Fmt.fmt "  ~index:"
           |> ml_uns_pp index |> Fmt.fmt "\n"
           |> indent |> Fmt.fmt "  ~kernel:(\n"
-          |> expand_ml_lr1Itemset kernel ~indentation:(indentation+4L)
+          |> expand_ml_lr1Itemset kernel ~indentation:(indentation+4)
           |> indent |> Fmt.fmt "  )\n"
         )
         |> indent |> Fmt.fmt "  )\n"
         |> indent |> Fmt.fmt "  ~actions:(\n"
         |> (fun formatter ->
-          let indentation = indentation + 4L in
+          let indentation = indentation + 4 in
           let indent = mk_indent indentation in
           formatter
           |> indent |> Fmt.fmt "Map.of_alist (module Uns) [\n"
           |> (fun formatter ->
-            let indentation = indentation + 4L in
+            let indentation = indentation + 4 in
             let indent = mk_indent indentation in
             Ordmap.fold ~init:formatter ~f:(fun formatter (symbol_index, action_set) ->
-              assert (State.ActionSet.length action_set = 1L);
+              assert (State.ActionSet.length action_set = 1);
               let action = State.ActionSet.choose_hlt action_set in
               formatter
               |> indent
@@ -3538,14 +3538,14 @@ let expand_ml_states states ~indentation formatter =
         |> indent |> Fmt.fmt "  )\n"
         |> indent |> Fmt.fmt "  ~gotos:(\n"
         |> (fun formatter ->
-          let indentation = indentation + 4L in
+          let indentation = indentation + 4 in
           let indent = mk_indent indentation in
           match Ordmap.is_empty gotos with
           | false -> begin
               formatter
               |> indent |> Fmt.fmt "Map.of_alist (module Uns) [\n"
               |> (fun formatter ->
-                let indentation = indentation + 4L in
+                let indentation = indentation + 4 in
                 let indent = mk_indent indentation in
                 Ordmap.fold ~init:formatter ~f:(fun formatter (symbol_index, state_index) ->
                   formatter
@@ -3569,7 +3569,7 @@ let expand_ml_states states ~indentation formatter =
   let indent = mk_indent indentation in
   formatter
   |> indent |> Fmt.fmt "let states = [|"
-  |> fmt_states ~indentation:(indentation+4L) |> Fmt.fmt "\n"
+  |> fmt_states ~indentation:(indentation+4) |> Fmt.fmt "\n"
   |> indent |> Fmt.fmt "  |]"
 
 let expand_ml_token_type symbols ~indentation formatter =
@@ -3624,7 +3624,7 @@ let expand_ml_token_index symbols ~indentation formatter =
 let expand_ml_token_protos symbols ~indentation formatter =
   let indent = mk_indent indentation in
   let fmt_token_indexes formatter = begin
-    let indent = mk_indent (indentation + 4L) in
+    let indent = mk_indent (indentation + 4) in
     let formatter, _first = Symbols.tokens_fold ~init:(formatter, true)
       ~f:(fun (formatter, first) {name; proto; _} ->
         formatter
@@ -3733,7 +3733,7 @@ let expand_ml_callbacks symbols callbacks ~indentation formatter =
             match Option.is_empty code with
             | false -> begin
                 let underline = Codepoint.of_char '_' in
-                let overline = Codepoint.kv 0x203eL (*'‾'*) in
+                let overline = Codepoint.kv 0x203e (*'‾'*) in
                 let code = Option.value_hlt code in
                 let source = Parse.source_of_code code in
                 formatter
@@ -3783,13 +3783,13 @@ let expand_ml_callbacks symbols callbacks ~indentation formatter =
                 |> Fmt.fmt "tl__hocc__ -> Symbol.Nonterm ("
                 |> Fmt.fmt lhs_name |> Fmt.fmt " (\n"
                 |> indent
-                |> String.fmt ~pad:underline ~just:Fmt.Left ~width:(98L - indentation) "  (*"
+                |> String.fmt ~pad:underline ~just:Fmt.Left ~width:(98 - indentation) "  (*"
                 |> Fmt.fmt "*)"
                 |> fmt_ml_source_directive source
                 |> Fmt.fmt (Hmc.Source.Slice.to_string source)
                 |> Fmt.fmt "\n"
                 |> indent
-                |> String.fmt ~pad:overline ~just:Fmt.Left ~width:(98L - indentation) "  (*"
+                |> String.fmt ~pad:overline ~just:Fmt.Left ~width:(98 - indentation) "  (*"
                 |> Fmt.fmt "*)\n"
                 |> indent |> Fmt.fmt "  )), tl__hocc__\n"
                 |> (fun formatter ->
@@ -3810,7 +3810,7 @@ let expand_ml_callbacks symbols callbacks ~indentation formatter =
   let indent = mk_indent indentation in
   formatter
   |> indent |> Fmt.fmt "let callbacks = [|\n"
-  |> fmt_callbacks ~indentation:(indentation+4L) |> Fmt.fmt "\n"
+  |> fmt_callbacks ~indentation:(indentation+4) |> Fmt.fmt "\n"
   |> indent |> Fmt.fmt "  |]"
 
 let expand_ml_starts symbols states ~indentation formatter =
@@ -3835,17 +3835,17 @@ let expand_ml_starts symbols states ~indentation formatter =
             formatter
             |> indent |> Fmt.fmt "module " |> String.fmt name |> Fmt.fmt " = struct\n"
             |> (fun formatter ->
-              let indentation = indentation + 4L in
+              let indentation = indentation + 4 in
               let indent = mk_indent indentation in
               formatter
               |> indent |> Fmt.fmt "let boi = {\n"
               |> (fun formatter ->
-                let indentation = indentation + 4L in
+                let indentation = indentation + 4 in
                 let indent = mk_indent indentation in
                 formatter
                 |> indent |> Fmt.fmt "stack=[{\n"
                 |> (fun formatter ->
-                  let indentation = indentation + 4L in
+                  let indentation = indentation + 4 in
                   let indent = mk_indent indentation in
                   formatter
                   |> indent |> Fmt.fmt "symbol=Token Token.EPSILON;\n"
@@ -3883,7 +3883,7 @@ let expand_ml_template template_indentation template
 let generate_ml conf
     Parse.(Hmh {prelude; hocc_=(Hocc {hocc_=HOCC {token=hocc_}; _} as hocc_block); postlude;
       eoi=EOI {token=eoi}}) io spec =
-  assert (Spec.conflicts spec = 0L);
+  assert (Spec.conflicts spec = 0);
   let indentation = indentation_of_hocc hocc_ in
   let module_name = module_name conf in
   let hmh_name = module_name ^ ".hmh" in

@@ -8,7 +8,7 @@ let test () =
     |> (pp Uns.pp) arr
     |> Fmt.fmt "\n"
     |> ignore;
-    Range.Uns.iter (0L =:= key_max) ~f:(fun probe ->
+    Range.Uns.iter (0 =:= key_max) ~f:(fun probe ->
       let open Cmp in
       File.Fmt.stdout
       |> Fmt.fmt "  "
@@ -46,14 +46,14 @@ let test () =
       |> ignore
     )
   end in
-  Range.Uns.iter (0L =:< 4L) ~f:(fun len ->
-    let arr = init (0L =:< len) ~f:(fun i -> i * 2L + 1L) in
-    let key_max = len * 2L in
+  Range.Uns.iter (0 =:< 4) ~f:(fun len ->
+    let arr = init (0 =:< len) ~f:(fun i -> i * 2 + 1) in
+    let key_max = len * 2 in
     test_search arr key_max
   );
-  Range.Uns.iter (1L =:< 4L) ~f:(fun hlen ->
-    let len = hlen * 2L in
-    let arr = init (0L =:< len) ~f:(fun i -> i + ((i + 1L) % 2L)) in
+  Range.Uns.iter (1 =:< 4) ~f:(fun hlen ->
+    let len = hlen * 2 in
+    let arr = init (0 =:< len) ~f:(fun i -> i + ((i + 1) % 2)) in
     let key_max = len in
     test_search arr key_max
   )

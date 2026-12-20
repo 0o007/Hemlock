@@ -12,9 +12,9 @@ module Action = struct
 
     let hash_fold t state =
       match t with
-      | ShiftPrefix index -> state |> Uns.hash_fold 0L |> Index.hash_fold index
-      | ShiftAccept index -> state |> Uns.hash_fold 1L |> Index.hash_fold index
-      | Reduce prod_index -> state |> Uns.hash_fold 2L |> Prod.Index.hash_fold prod_index
+      | ShiftPrefix index -> state |> Uns.hash_fold 0 |> Index.hash_fold index
+      | ShiftAccept index -> state |> Uns.hash_fold 1 |> Index.hash_fold index
+      | Reduce prod_index -> state |> Uns.hash_fold 2 |> Prod.Index.hash_fold prod_index
 
     let cmp t0 t1 =
       let open Cmp in
@@ -276,7 +276,7 @@ let resolve_symbol precs symbols prods symbol_index action_set =
     ) action_set
   end in
   match ActionSet.length action_set with
-  | 1L -> Resolvers.empty, action_set
+  | 1 -> Resolvers.empty, action_set
   | _ -> begin
       (* Compute the subset of actions with maximal precedence, if any. Disjoint precedences are
        * incomparable, i.e. there is no maximal precedence in the presence of disjoint
@@ -326,8 +326,8 @@ let resolve_symbol precs symbols prods symbol_index action_set =
         ) action_set
       in
       match ActionSet.length max_prec_action_set with
-      | 0L -> Resolvers.empty, action_set
-      | 1L -> resolvers_of_action_set symbol_index action_set, max_prec_action_set
+      | 0 -> Resolvers.empty, action_set
+      | 1 -> resolvers_of_action_set symbol_index action_set, max_prec_action_set
       | _ -> begin
           (* Determine whether the subset of actions with maximal precedence has homogeneous
            * associativity. *)
@@ -342,7 +342,7 @@ let resolve_symbol precs symbols prods symbol_index action_set =
           match homogeneous with
           | false -> Resolvers.empty, action_set
           | true -> begin
-              let resolvers = match Uns.(ActionSet.length max_prec_action_set > 1L) with
+              let resolvers = match Uns.(ActionSet.length max_prec_action_set > 1) with
                 | false -> resolvers_of_action_set symbol_index action_set
                 | true -> begin
                     ActionSet.fold ~init:(resolvers_of_action_set symbol_index action_set)
@@ -368,7 +368,7 @@ let resolve_symbol precs symbols prods symbol_index action_set =
               | None -> begin
                   (* Resolve a singleton. *)
                   match ActionSet.length max_prec_action_set with
-                  | 1L -> resolvers, max_prec_action_set
+                  | 1 -> resolvers, max_prec_action_set
                   | _ -> Resolvers.empty, action_set
                 end
               | Some Left -> begin
@@ -386,7 +386,7 @@ let resolve_symbol precs symbols prods symbol_index action_set =
                           end
                       ) max_prec_action_set in
                   match ActionSet.length reduce_action_set with
-                  | 1L -> resolvers, reduce_action_set
+                  | 1 -> resolvers, reduce_action_set
                   | _ -> Resolvers.empty, action_set
                 end
               | Some Right -> begin
@@ -401,7 +401,7 @@ let resolve_symbol precs symbols prods symbol_index action_set =
                         | Reduce _ -> shift_action_set, false
                       ) max_prec_action_set in
                   match ActionSet.length shift_action_set with
-                  | 1L -> resolvers, shift_action_set
+                  | 1 -> resolvers, shift_action_set
                   | _ -> Resolvers.empty, action_set
                 end
               | Some Nonassoc -> resolvers, ActionSet.empty
@@ -491,15 +491,15 @@ let start_symbol_index {statenub={lr1itemsetclosure={kernel; _}; _}; _} =
 let has_pseudo_end_conflict {actions; _} =
   match Ordmap.mem Symbol.pseudo_end.index actions, Ordmap.length actions with
   | false, _
-  | true, 1L (* A state with only an action on ⊥ is conflict-free. *)
+  | true, 1 (* A state with only an action on ⊥ is conflict-free. *)
     -> false
   | true, _ -> true
 
 let conflicts_alist ~resolve precs symbols prods {actions; _} =
   Ordmap.fold ~init:[] ~f:(fun symbol_index_actions (symbol_index, action_set) ->
     match ActionSet.length action_set with
-    | 0L -> not_reached ()
-    | 1L -> symbol_index_actions
+    | 0 -> not_reached ()
+    | 1 -> symbol_index_actions
     | _ -> (symbol_index, action_set) :: symbol_index_actions
   ) actions
   |> List.fold ~init:[] ~f:(fun symbol_index_conflict (symbol_index, action_set) ->
@@ -548,37 +548,37 @@ let conflicts ?(filter_pseudo_end=true) ({actions; _} as t) =
     (Ordmap.fold ~init:(Ordset.empty (module Symbol.Index))
         ~f:(fun symbol_indexes (symbol_index, action_set) ->
           match (ActionSet.length action_set) with
-          | 1L -> symbol_indexes
+          | 1 -> symbol_indexes
           | _ -> Ordset.insert symbol_index symbol_indexes
         ) actions)
   |> Ordset.length
 
 let sr_conflicts {actions; _} =
   Ordmap.count ~f:(fun (_, action_set) ->
-    let shifts, reduces = ActionSet.fold_until ~init:(0L, 0L) ~f:(fun (shifts, reduces) action ->
+    let shifts, reduces = ActionSet.fold_until ~init:(0, 0) ~f:(fun (shifts, reduces) action ->
       let open Action in
       let shifts', reduces' = match action with
         | ShiftPrefix _
         | ShiftAccept _ -> succ shifts, reduces
         | Reduce _ -> shifts, succ reduces
       in
-      (shifts', reduces'), Uns.(shifts' > 0L && reduces' > 0L)
+      (shifts', reduces'), Uns.(shifts' > 0 && reduces' > 0)
     ) action_set
     in
-    Uns.(shifts > 0L && reduces > 0L)
+    Uns.(shifts > 0 && reduces > 0)
   ) actions
 
 let rr_conflicts {actions; _} =
   Ordmap.count ~f:(fun (_, action_set) ->
-    let reduces = ActionSet.fold_until ~init:0L ~f:(fun reduces action ->
+    let reduces = ActionSet.fold_until ~init:0 ~f:(fun reduces action ->
       let open Action in
       let reduces' = match action with
         | ShiftPrefix _
         | ShiftAccept _ -> reduces
         | Reduce _ -> succ reduces
       in
-      reduces', Uns.(reduces' > 1L)
+      reduces', Uns.(reduces' > 1)
     ) action_set
     in
-    Uns.(reduces > 1L)
+    Uns.(reduces > 1)
   ) actions

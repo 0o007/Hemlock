@@ -9,12 +9,12 @@ let test () =
         File.Fmt.stdout
         |> pp x
         |> Fmt.fmt " "
-        |> fmt ~alt:true ~zpad:true ~width:8L ~radix:Radix.Hex ~pretty:true x
+        |> fmt ~alt:true ~zpad:true ~width:8 ~radix:Radix.Hex ~pretty:true x
         |> Fmt.fmt "\n"
         |> ignore;
         fn xs'
       end
   in
-  fn [kv 0L; kv 1L; kv 42L; kv 0x1_ffff_ffffL]
+  fn [kv 0; kv 1; kv 42; kv 0x1_ffff_ffff]
 
 let _ = test ()

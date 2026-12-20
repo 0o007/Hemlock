@@ -18,8 +18,8 @@ let test () =
   in
   let options = [
     None;
-    (Some 0L);
-    (Some 1L)
+    (Some 0);
+    (Some 1)
   ] in
   fn options
 

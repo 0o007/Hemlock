@@ -10,8 +10,8 @@ module UnsTestCmper = struct
     type nonrec t = t
     let hash_fold a _state =
       match a with
-      | 42L | 420L | 4200L -> Hash.State.of_u128 U128.zero
-      | 421L ->
+      | 42 | 420 | 4200 -> Hash.State.of_u128 U128.zero
+      | 421 ->
         (* Set the least significant consumed hash bit. *)
         Hash.State.of_u128 (U128.bit_sl ~shift:(bits_per_hash % bits_per_level) U128.one)
       | _ -> Uns.hash_fold a Hash.State.empty
@@ -40,7 +40,7 @@ let of_klist_v ks v =
   )
 
 let vsum v =
-  Bitset.fold ~init:0L ~f:(fun sum elm ->
+  Bitset.fold ~init:0 ~f:(fun sum elm ->
     sum + elm
   ) v
 

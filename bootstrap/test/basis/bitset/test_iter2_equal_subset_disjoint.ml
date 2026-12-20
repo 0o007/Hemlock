@@ -9,7 +9,7 @@ let test () =
     assert (equal bitset0 bitset1);
     assert (subset bitset0 bitset1);
     assert (subset bitset1 bitset0);
-    assert ((length bitset0 = 0L) || (not (disjoint bitset0 bitset1)));
+    assert ((length bitset0 = 0) || (not (disjoint bitset0 bitset1)));
     iter2 ~f:(fun a0_opt a1_opt ->
       match a0_opt, a1_opt with
       | Some _, Some _ -> ()
@@ -32,7 +32,7 @@ let test () =
     let bitset1 = of_list ms1 in
     assert (not (equal bitset0 bitset1));
     assert (not (subset bitset0 bitset1));
-    assert ((length bitset0 = 0L) || (not (subset bitset1 bitset0)));
+    assert ((length bitset0 = 0) || (not (subset bitset1 bitset0)));
     assert (disjoint bitset0 bitset1);
     iter2 ~f:(fun a0_opt a1_opt ->
       match a0_opt, a1_opt with
@@ -53,19 +53,19 @@ let test () =
   end in
   let test_lists = [
     [];
-    [0L];
-    [0L; 1L];
-    [0L; 1L; 2L];
-    [0L; 1L; 66L];
-    [0L; 1L; 66L; 91L];
+    [0];
+    [0; 1];
+    [0; 1; 2];
+    [0; 1; 66];
+    [0; 1; 66; 91];
   ] in
   let test_disjoint_list_pairs = [
-    ([], [0L]);
-    ([0L], [1L]);
-    ([0L], [1L; 2L]);
-    ([0L; 1L], [2L; 3L]);
-    ([0L; 1L], [2L; 3L; 4L]);
-    ([0L; 1L; 2L], [3L; 4L; 5L])
+    ([], [0]);
+    ([0], [1]);
+    ([0], [1; 2]);
+    ([0; 1], [2; 3]);
+    ([0; 1], [2; 3; 4]);
+    ([0; 1; 2], [3; 4; 5])
   ] in
   List.iter test_lists ~f:(fun ms ->
     test_equal ms ms;
@@ -80,9 +80,9 @@ let test () =
     test_disjoint (List.rev ms0) (List.rev ms1);
   );
   (* Overlapping but unequal bitsets are not disjoint, whereas empty bitsets are. *)
-  assert (not (disjoint (of_list [0L; 1L]) (of_list [1L; 2L])));
-  assert (not (disjoint (of_list [0L; 66L; 91L]) (of_list [66L; 128L])));
+  assert (not (disjoint (of_list [0; 1]) (of_list [1; 2])));
+  assert (not (disjoint (of_list [0; 66; 91]) (of_list [66; 128])));
   assert (disjoint empty empty);
-  assert (disjoint empty (of_list [0L]))
+  assert (disjoint empty (of_list [0]))
 
 let _ = test ()

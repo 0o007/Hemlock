@@ -3,8 +3,8 @@ open! Basis
 open List
 
 let test () =
-  let l = [0L; 1L] in
-  Range.Uns.iter (0L =:< 3L) ~f:(fun i ->
+  let l = [0; 1] in
+  Range.Uns.iter (0 =:< 3) ~f:(fun i ->
     match nth_opt i l with
     | None -> File.Fmt.stdout |> Uns.pp i |> Fmt.fmt " -> None\n" |> ignore
     | Some x ->

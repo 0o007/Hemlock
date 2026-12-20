@@ -4,7 +4,7 @@ open RudimentsInt0
 module T = struct
   module U = struct
     type t = sint
-    let bit_length = 32L
+    let bit_length = 32
   end
   include U
   include Intnb.MakeI(U)

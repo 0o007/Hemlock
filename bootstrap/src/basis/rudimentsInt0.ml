@@ -20,12 +20,12 @@ let sint_of_int t =
   Int64.of_int t
 
 let u128_init ~f =
-  {w0=f 0L; w1=f 1L}
+  {w0=f 0; w1=f 1}
 
 let u128_get i t =
   match i, t with
-  | 0L, {w0; w1=_} -> w0
-  | 1L, {w0=_; w1} -> w1
+  | 0, {w0; w1=_} -> w0
+  | 1, {w0=_; w1} -> w1
   | _ -> not_reached ()
 
 let u128_of_tup (w0, w1) =
@@ -40,22 +40,22 @@ let u128_of_uns u =
 let u128_pp_x t formatter =
   let rec fn x shift formatter = begin
     match shift with
-    | 0L -> formatter
+    | 0 -> formatter
     | _ -> begin
-        let shift' = Int64.(sub shift 16L) in
+        let shift' = Int64.(sub shift 16) in
         formatter
-        |> Fmt.fmt (if Stdlib.(Int64.(compare shift 64L) < 0) then "_" else "")
+        |> Fmt.fmt (if Stdlib.(Int64.(compare shift 64) < 0) then "_" else "")
         |> Fmt.fmt (Printf.sprintf "%04Lx" Int64.(logand (shift_right_logical x (to_int shift'))
-          0xffffL))
+          0xffff))
         |> fn x shift'
       end
   end in
   let t_lo, t_hi = u128_to_tup t in
   formatter
   |> Fmt.fmt "0x"
-  |> fn t_hi 64L
+  |> fn t_hi 64
   |> Fmt.fmt "_"
-  |> fn t_lo 64L
+  |> fn t_lo 64
   |> Fmt.fmt "u128"
 
 let u128_compare t0 t1 =
@@ -64,10 +64,10 @@ let u128_compare t0 t1 =
   sint_of_uns (
     match (Int64.unsigned_compare t0_hi t1_hi), (Int64.unsigned_compare t0_lo t1_lo) with
     | -1, _
-    | 0, -1 -> -1L
-    | 0, 0 -> 0L
+    | 0, -1 -> -1
+    | 0, 0 -> 0
     | 1, _
-    | 0, 1 -> 1L
+    | 0, 1 -> 1
     | _ -> not_reached ()
   )
 
@@ -82,33 +82,33 @@ let u128_bit_or t0 t1 =
 
 let u128_bit_sl ~shift t =
   let t_lo, t_hi = u128_to_tup t in
-  let i = Int64.(rem shift 128L) in
+  let i = Int64.(rem shift 128) in
   let hi = begin
-    if Stdlib.(Int64.(compare i 64L) >= 0) then Int64.(shift_left t_lo (to_int (sub i 64L)))
-    else if Stdlib.(Int64.(compare i 0L) > 0) then
-      Int64.(logor (shift_left t_hi (to_int i)) (shift_right_logical t_lo (to_int (sub 64L i))))
+    if Stdlib.(Int64.(compare i 64) >= 0) then Int64.(shift_left t_lo (to_int (sub i 64)))
+    else if Stdlib.(Int64.(compare i 0) > 0) then
+      Int64.(logor (shift_left t_hi (to_int i)) (shift_right_logical t_lo (to_int (sub 64 i))))
     else t_hi
   end in
   let lo = begin
-    if Stdlib.(Int64.(compare i 64L) >= 0) then Int64.zero
-    else if Stdlib.(Int64.(compare i 0L) > 0) then Int64.(shift_left t_lo (to_int i))
+    if Stdlib.(Int64.(compare i 64) >= 0) then Int64.zero
+    else if Stdlib.(Int64.(compare i 0) > 0) then Int64.(shift_left t_lo (to_int i))
     else t_lo
   end in
   u128_of_tup (lo, hi)
 
 let u128_bit_sr ~shift t =
   let t_lo, t_hi = u128_to_tup t in
-  let i = Int64.(rem shift 128L) in
+  let i = Int64.(rem shift 128) in
   let hi = begin
-    if Stdlib.(Int64.(compare i 64L) >= 0) then Int64.zero
-    else if Stdlib.(Int64.(compare i 0L) > 0) then Int64.(shift_right_logical t_hi (to_int i))
+    if Stdlib.(Int64.(compare i 64) >= 0) then Int64.zero
+    else if Stdlib.(Int64.(compare i 0) > 0) then Int64.(shift_right_logical t_hi (to_int i))
     else t_hi
   end in
   let lo = begin
-    if Stdlib.(Int64.(compare i 64L) >= 0) then
-      Int64.(shift_right_logical t_hi (to_int (sub i 64L)))
-    else if Stdlib.(Int64.(compare i 0L) > 0) then
-      Int64.(logor (shift_left t_hi (to_int (sub 64L i))) (shift_right_logical t_lo (to_int i)))
+    if Stdlib.(Int64.(compare i 64) >= 0) then
+      Int64.(shift_right_logical t_hi (to_int (sub i 64)))
+    else if Stdlib.(Int64.(compare i 0) > 0) then
+      Int64.(logor (shift_left t_hi (to_int (sub 64 i))) (shift_right_logical t_lo (to_int i)))
     else t_lo
   end in
   u128_of_tup (lo, hi)
@@ -217,7 +217,7 @@ let u128_of_string s =
             let ndigits' = ndigits + 1 in
             let accum, mult = hexadecimal s i' ndigits' len in
             let accum' = u128_add accum (u128_mul mult (d_of_c c)) in
-            let mult' = u128_mul mult (u128_of_uns 16L) in
+            let mult' = u128_mul mult (u128_of_uns 16) in
             accum', mult'
           end
         | 'u' -> begin
@@ -236,7 +236,7 @@ let u128_of_string s =
         | '0' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' -> begin
             let accum, mult = decimal s i' len in
             let accum' = u128_add accum (u128_mul mult (d_of_c c)) in
-            let mult' = u128_mul mult (u128_of_uns 10L) in
+            let mult' = u128_mul mult (u128_of_uns 10) in
             accum', mult'
           end
         | 'u' -> begin
@@ -260,7 +260,7 @@ let u128_of_string s =
             let ndigits' = ndigits + 1 in
             let accum, mult = binary s i' ndigits' len in
             let accum' = u128_add accum (u128_mul mult (d_of_c c)) in
-            let mult' = u128_mul mult (u128_of_uns 2L) in
+            let mult' = u128_mul mult (u128_of_uns 2) in
             accum', mult'
           end
         | 'u' -> begin

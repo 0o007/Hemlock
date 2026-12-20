@@ -14,7 +14,7 @@ let test () =
         |> Fmt.fmt ", e="
         |> Sint.pp e
         |> Fmt.fmt ", m="
-        |> Uns.fmt ~alt:true ~zpad:true ~width:13L ~radix:Radix.Hex m
+        |> Uns.fmt ~alt:true ~zpad:true ~width:13 ~radix:Radix.Hex m
         |> Fmt.fmt " -> "
         |> fmt ~alt:true ~radix:Radix.Hex f
         |> Fmt.fmt "\n"
@@ -24,34 +24,34 @@ let test () =
   end in
   fn [
     (* Infinite. *)
-    (true, Sint.kv 1024L, 0L);
-    (false, Sint.kv 1024L, 0L);
+    (true, Sint.kv 1024, 0);
+    (false, Sint.kv 1024, 0);
 
     (* Nan. *)
-    (false, Sint.kv 1024L, 1L);
-    (false, Sint.kv 1024L, 0x8_0000_0000_0001L);
-    (false, Sint.kv 1024L, 0xf_ffff_ffff_ffffL);
+    (false, Sint.kv 1024, 1);
+    (false, Sint.kv 1024, 0x8_0000_0000_0001);
+    (false, Sint.kv 1024, 0xf_ffff_ffff_ffff);
 
     (* Normal. *)
-    (true, Sint.kv 0L, 0L);
-    (false, Sint.kv (-1022L), 0L);
-    (false, Sint.kv (-52L), 1L);
-    (false, Sint.kv (-51L), 1L);
-    (false, Sint.kv (-1L), 0L);
-    (false, Sint.kv 0L, 0L);
-    (false, Sint.kv 1L, 0L);
-    (false, Sint.kv 1L, 0x8_0000_0000_0000L);
-    (false, Sint.kv 2L, 0L);
-    (false, Sint.kv 2L, 0x4_0000_0000_0000L);
-    (false, Sint.kv 1023L, 0xf_ffff_ffff_ffffL);
+    (true, Sint.kv 0, 0);
+    (false, Sint.kv (-1022), 0);
+    (false, Sint.kv (-52), 1);
+    (false, Sint.kv (-51), 1);
+    (false, Sint.kv (-1), 0);
+    (false, Sint.kv 0, 0);
+    (false, Sint.kv 1, 0);
+    (false, Sint.kv 1, 0x8_0000_0000_0000);
+    (false, Sint.kv 2, 0);
+    (false, Sint.kv 2, 0x4_0000_0000_0000);
+    (false, Sint.kv 1023, 0xf_ffff_ffff_ffff);
 
     (* Subnormal. *)
-    (false, Sint.kv (-1023L), 1L);
-    (false, Sint.kv (-1023L), 0xf_ffff_ffff_ffffL);
+    (false, Sint.kv (-1023), 1);
+    (false, Sint.kv (-1023), 0xf_ffff_ffff_ffff);
 
     (* Zero. *)
-    (true, Sint.kv (-1023L), 0L);
-    (false, Sint.kv (-1023L), 0L);
+    (true, Sint.kv (-1023), 0);
+    (false, Sint.kv (-1023), 0);
   ]
 
 let _ = test ()

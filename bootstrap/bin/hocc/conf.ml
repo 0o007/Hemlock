@@ -230,7 +230,7 @@ let of_argv argv =
                   usage true
                 end
             in
-            f {t with algorithm} argv (i + 2L)
+            f {t with algorithm} argv (i + 2)
           end
         | "-r" | "-resolve" -> begin
             let resolve_opt = match Bytes.to_string_replace (arg_arg argv i) with
@@ -242,7 +242,7 @@ let of_argv argv =
                   usage true
                 end
             in
-            f {t with resolve_opt} argv (i + 2L)
+            f {t with resolve_opt} argv (i + 2)
           end
         | "-m" | "-remerge" -> begin
             let remerge = match Bytes.to_string_replace (arg_arg argv i) with
@@ -254,7 +254,7 @@ let of_argv argv =
                   usage true
                 end
             in
-            f {t with remerge_opt=Some remerge} argv (i + 2L)
+            f {t with remerge_opt=Some remerge} argv (i + 2)
           end
         | "-g" | "-gc" -> begin
             let gc = match Bytes.to_string_replace (arg_arg argv i) with
@@ -267,7 +267,7 @@ let of_argv argv =
                   usage true
                 end
             in
-            f {t with gc} argv (i + 2L)
+            f {t with gc} argv (i + 2)
           end
         | "-hm" | "-hemlock" -> f {t with hemlock=true} argv (succ i)
         | "-ml" | "-ocaml" -> f {t with ocaml=true} argv (succ i)
@@ -297,11 +297,11 @@ let of_argv argv =
                   | true -> Some segment
                 end
             in
-            f {t with srcdir_opt; module_opt} argv (i + 2L)
+            f {t with srcdir_opt; module_opt} argv (i + 2)
           end
         | "-d" | "-dstdir" -> begin
             let dstdir = Path.of_bytes (Bytes.Slice.init (arg_arg argv i)) in
-            f {t with dstdir_opt=Some dstdir} argv (i + 2L)
+            f {t with dstdir_opt=Some dstdir} argv (i + 2)
           end
         | _ -> begin
             File.Fmt.stderr
@@ -313,7 +313,7 @@ let of_argv argv =
           end
       end
   end in
-  let t = f default argv 1L in
+  let t = f default argv 1 in
   match t.module_opt with
   | None -> begin
       File.Fmt.stderr |> Fmt.fmt "hocc: Source unspecified\n" |> ignore;

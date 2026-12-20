@@ -33,8 +33,8 @@ let scan_file path =
 
 let _ =
   match Array.length Os.argv with
-  | 0L | 1L -> halt "hmc usage: hmc <path>"
+  | 0 | 1 -> halt "hmc usage: hmc <path>"
   | _ -> begin
-      let path = Path.of_bytes (Bytes.Slice.init (Array.get 1L Os.argv)) in
+      let path = Path.of_bytes (Bytes.Slice.init (Array.get 1 Os.argv)) in
       scan_file path
     end

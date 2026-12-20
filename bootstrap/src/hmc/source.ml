@@ -138,7 +138,7 @@ module Cursor = struct
     let seek_fwd offset t =
       let rec fn offset t = begin
         match offset with
-        | 0L -> t
+        | 0 -> t
         | _ -> fn (Uns.pred offset) (succ t)
       end in
       fn offset t
@@ -146,13 +146,13 @@ module Cursor = struct
     let seek_rev offset t =
       let rec fn offset t = begin
         match offset with
-        | 0L -> t
+        | 0 -> t
         | _ -> fn (Uns.pred offset) (pred t)
       end in
       fn offset t
 
     let seek offset t =
-      if Sint.(offset < 0L) then seek_rev (Uns.bits_of_sint (Sint.neg offset)) t
+      if Sint.(offset < 0) then seek_rev (Uns.bits_of_sint (Sint.neg offset)) t
       else seek_fwd (Uns.bits_of_sint offset) t
 
     let lget t =
@@ -289,7 +289,7 @@ module Slice = struct
           end
       end in
       let rec contract_leftwards last_line cursor = begin
-        match Cursor.index cursor = 0L with
+        match Cursor.index cursor = 0 with
         | true -> cursor
         | false -> begin
             let cursor' = Cursor.pred cursor in
@@ -319,7 +319,7 @@ module Slice = struct
       end in
       let rec expand_leftwards first_line cursor past context = begin
         assert O.(Cursor.container cursor = (Cursor.container past));
-        match Cursor.index cursor = 0L with
+        match Cursor.index cursor = 0 with
         | true -> merge_context cursor past context
         | false -> begin
             let cursor' = Cursor.pred cursor in

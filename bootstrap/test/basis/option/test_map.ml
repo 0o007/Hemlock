@@ -3,7 +3,7 @@ open! Basis
 open Option
 
 let test () =
-  List.iter [Some 42L; None] ~f:(fun o ->
+  List.iter [Some 42; None] ~f:(fun o ->
     File.Fmt.stdout
     |> Fmt.fmt "map ("
     |> (pp Uns.pp) o

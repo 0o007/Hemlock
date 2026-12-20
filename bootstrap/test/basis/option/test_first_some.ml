@@ -3,8 +3,8 @@ open! Basis
 open Option
 
 let test () =
-  List.iter [Some 42L; None] ~f:(fun o0 ->
-    List.iter [Some 13L; None] ~f:(fun o1 ->
+  List.iter [Some 42; None] ~f:(fun o0 ->
+    List.iter [Some 13; None] ~f:(fun o1 ->
       File.Fmt.stdout
       |> Fmt.fmt "first_some ("
       |> (pp Uns.pp) o0

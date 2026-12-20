@@ -19,6 +19,6 @@ let test () =
         fn (succ i) n (push_back i t)
       end
   end in
-  fn 0L 1L empty
+  fn 0 1 empty
 
 let _ = test ()

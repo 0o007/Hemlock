@@ -17,10 +17,10 @@ let test () =
       end
   in
   let eithers = [
-    First 0L;
-    First 1L;
-    Second 0L;
-    Second 1L;
+    First 0;
+    First 1;
+    Second 0;
+    Second 1;
   ] in
   fn eithers
 

@@ -6,7 +6,7 @@ open Map
 let test () =
   let test ks = begin
     let map = of_klist ks in
-    let t_map, f_map = partition_tf map ~f:(fun (k, _) -> k % 2L = 0L) in
+    let t_map, f_map = partition_tf map ~f:(fun (k, _) -> k % 2 = 0) in
     let t_kvs = to_alist t_map in
     let f_kvs = to_alist f_map in
     File.Fmt.stdout
@@ -18,8 +18,8 @@ let test () =
     |> Fmt.fmt "\n"
     |> ignore
   end in
-  Range.Uns.iter (0L =:< 7L) ~f:(fun n ->
-    let ks = Array.(to_list (init (0L =:< n) ~f:(fun i -> i))) in
+  Range.Uns.iter (0 =:< 7) ~f:(fun n ->
+    let ks = Array.(to_list (init (0 =:< n) ~f:(fun i -> i))) in
     test ks
   )
 

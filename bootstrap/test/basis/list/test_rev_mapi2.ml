@@ -5,11 +5,11 @@ open List
 let test () =
   let list_pairs = [
     ([], []);
-    ([10L], [100L]);
-    ([10L; 20L], [100L; 200L]);
-    ([10L; 20L; 30L], [100L; 200L; 300L]);
+    ([10], [100]);
+    ([10; 20], [100; 200]);
+    ([10; 20; 30], [100; 200; 300]);
   ] in
-  let f i a b = (b + a + i + 1L) in
+  let f i a b = (b + a + i + 1) in
   iter list_pairs ~f:(fun (a, b) ->
     File.Fmt.stdout
     |> Fmt.fmt "    mapi2 "

@@ -6,7 +6,7 @@ open Ordmap
 let test () =
   let test arr = begin
     let ordmap = of_karray arr in
-    let t_ordmap, f_ordmap = partition_tf ordmap ~f:(fun (k, _) -> k % 2L = 0L) in
+    let t_ordmap, f_ordmap = partition_tf ordmap ~f:(fun (k, _) -> k % 2 = 0) in
     let t_arr = to_array t_ordmap in
     let f_arr = to_array f_ordmap in
     File.Fmt.stdout
@@ -18,8 +18,8 @@ let test () =
     |> Fmt.fmt "\n"
     |> ignore
   end in
-  Range.Uns.iter (0L =:< 7L) ~f:(fun n ->
-    let arr = Array.init (0L =:< n) ~f:(fun i -> i) in
+  Range.Uns.iter (0 =:< 7) ~f:(fun n ->
+    let arr = Array.init (0 =:< n) ~f:(fun i -> i) in
     test arr
   )
 

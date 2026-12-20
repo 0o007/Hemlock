@@ -8,7 +8,7 @@ let test () =
     | u :: us' -> begin
         File.Fmt.stdout
         |> Fmt.fmt "bit_{pop,clz,ctz} "
-        |> fmt ~alt:true ~zpad:true ~width:16L ~radix:Radix.Hex u
+        |> fmt ~alt:true ~zpad:true ~width:16 ~radix:Radix.Hex u
         |> Fmt.fmt " -> "
         |> Uns.pp (bit_pop u)
         |> Fmt.fmt ", "
@@ -21,10 +21,10 @@ let test () =
       end
   in
   let us = [
-    0L;
-    1L;
-    0x8000_0000_0000_0000L;
-    0xffff_ffff_ffff_ffffL
+    0;
+    1;
+    0x8000_0000_0000_0000;
+    0xffff_ffff_ffff_ffff
   ] in
   test_u64s us
 

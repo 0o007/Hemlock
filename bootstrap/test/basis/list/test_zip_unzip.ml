@@ -5,9 +5,9 @@ open List
 let test () =
   let list_pairs = [
     ([], []);
-    ([0L], [1L]);
-    ([0L; 1L], [2L; 3L]);
-    ([0L; 1L; 2L], [3L; 4L; 5L])
+    ([0], [1]);
+    ([0; 1], [2; 3]);
+    ([0; 1; 2], [3; 4; 5])
   ] in
   let pp_pair (a, b) formatter = begin
     formatter

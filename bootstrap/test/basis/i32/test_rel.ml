@@ -3,7 +3,7 @@ open! Basis
 open I32
 
 let pp_x x formatter =
-  formatter |> fmt ~alt:true ~zpad:true ~width:8L ~radix:Radix.Hex ~pretty:true x
+  formatter |> fmt ~alt:true ~zpad:true ~width:8 ~radix:Radix.Hex ~pretty:true x
 
 let test () =
   let fn x y formatter = begin
@@ -47,15 +47,15 @@ let test () =
     |> Fmt.fmt "\n"
   end in
   File.Fmt.stdout
-  |> fn (kv 0L) (kv (-0x8000_0000L))
+  |> fn (kv 0) (kv (-0x8000_0000))
   |> Fmt.fmt "\n"
-  |> fn (kv 0L) (kv (-1L))
+  |> fn (kv 0) (kv (-1))
   |> Fmt.fmt "\n"
-  |> fn (kv (-0x8000_0000L)) (kv (-1L))
-  |> fn2 (kv (-2L)) (kv (-1L)) (kv 0L)
-  |> fn2 (kv (-1L)) (kv (-1L)) (kv 0L)
-  |> fn2 (kv 0L) (kv (-1L)) (kv 0L)
-  |> fn2 (kv 1L) (kv (-1L)) (kv 0L)
+  |> fn (kv (-0x8000_0000)) (kv (-1))
+  |> fn2 (kv (-2)) (kv (-1)) (kv 0)
+  |> fn2 (kv (-1)) (kv (-1)) (kv 0)
+  |> fn2 (kv 0) (kv (-1)) (kv 0)
+  |> fn2 (kv 1) (kv (-1)) (kv 0)
   |> ignore
 
 let _ = test ()

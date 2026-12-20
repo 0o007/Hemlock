@@ -12,10 +12,10 @@ module T = struct
 
   let hash_fold {conflict_state_index; symbol_index; conflict; contrib; _} state =
     state
-    |> Uns.hash_fold 1L |> StateIndex.hash_fold conflict_state_index
-    |> Uns.hash_fold 2L |> Symbol.Index.hash_fold symbol_index
-    |> Uns.hash_fold 3L |> Contrib.hash_fold conflict
-    |> Uns.hash_fold 4L |> Contrib.hash_fold contrib
+    |> Uns.hash_fold 1 |> StateIndex.hash_fold conflict_state_index
+    |> Uns.hash_fold 2 |> Symbol.Index.hash_fold symbol_index
+    |> Uns.hash_fold 3 |> Contrib.hash_fold conflict
+    |> Uns.hash_fold 4 |> Contrib.hash_fold contrib
 
   let cmp
       {conflict_state_index=csi0; symbol_index=s0; conflict=x0; contrib=c0; _}
@@ -58,7 +58,7 @@ module T = struct
     |> Fmt.fmt "; contrib=" |> Contrib.pp contrib
     |> Fmt.fmt "}"
 
-  let fmt_hr precs symbols prods ?(alt=false) ?(width=0L)
+  let fmt_hr precs symbols prods ?(alt=false) ?(width=0)
     {conflict_state_index; symbol_index; conflict; isucc_lr1itemset; contrib} formatter =
     formatter
     |> Fmt.fmt "{conflict_state_index="

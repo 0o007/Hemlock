@@ -19,7 +19,7 @@ module T = struct
     |> Fmt.fmt "; core=" |> Lr0Itemset.pp core
     |> Fmt.fmt "}"
 
-  let fmt_hr precs symbols ?(alt=false) ?(width=0L) {items; _} formatter =
+  let fmt_hr precs symbols ?(alt=false) ?(width=0) {items; _} formatter =
     List.fmt ~alt ~width (fun (_lr0item, lr1item) formatter ->
       formatter
       |> Lr1Item.pp_hr precs symbols lr1item
@@ -188,13 +188,13 @@ let core {core; _} =
 
 let is_start {items; _} =
   Ordmap.fold_until ~init:false ~f:(fun _ (Lr0Item.{dot; _}, _lr1item) ->
-    let is_start = Uns.(dot = 0L) in
+    let is_start = Uns.(dot = 0) in
     is_start, is_start
   ) items
 
 let start_symbol_index {items; _} =
   Ordmap.fold_until ~init:None ~f:(fun _ (Lr0Item.{prod={lhs_index; _}; dot}, _lr1item) ->
-    let is_start = Uns.(dot = 0L) in
+    let is_start = Uns.(dot = 0) in
     match is_start with
     | false -> None, false
     | true -> Some lhs_index, true

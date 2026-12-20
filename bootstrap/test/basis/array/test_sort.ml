@@ -19,8 +19,8 @@ let elm_pp elm formatter =
 
 let test () =
   let gen_array len = begin
-    let key_limit = max 1L len in
-    init (0L =:< len) ~f:(fun i ->
+    let key_limit = max 1 len in
+    init (0 =:< len) ~f:(fun i ->
       {key=Uns.extend_of_int (Stdlib.Random.int (Int64.to_int key_limit)); sn=i})
   end in
   let cmp elm0 elm1 =
@@ -48,8 +48,8 @@ let test () =
     ));
   end in
   Stdlib.Random.init 0;
-  Range.Uns.iter (0L =:< 258L) ~f:(fun len ->
-    Range.Uns.iter (0L =:< 10L) ~f:(fun _ ->
+  Range.Uns.iter (0 =:< 258) ~f:(fun len ->
+    Range.Uns.iter (0 =:< 10) ~f:(fun _ ->
       test_sort (gen_array len)
     )
   )

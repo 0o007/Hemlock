@@ -29,7 +29,7 @@ module MakeDerived (T : IDerived) : SDerived with type t := T.t = struct
     | Gt -> begin
         let nb = T.bit_length in
         match T.bit_clz T.(t - one) with
-        | 0L -> T.zero
+        | 0 -> T.zero
         | lz -> T.bit_sl ~shift:Int64.(sub nb lz) T.one
       end
 
@@ -50,7 +50,7 @@ module MakeDerived (T : IDerived) : SDerived with type t := T.t = struct
   let ceil_lg t =
     match floor_lg_opt t with
     | None -> halt "Invalid input"
-    | Some x -> Int64.(add x (if is_pow2 t then 0L else 1L))
+    | Some x -> Int64.(add x (if is_pow2 t then 0 else 1))
 
   let min t0 t1 =
     if t0 <= t1 then t0 else t1
@@ -80,35 +80,35 @@ module MakeCommon (T : ICommon) : SCommon with type t := uns = struct
 
     let hash_fold t state =
       Hash.State.Gen.init state
-      |> Hash.State.Gen.fold_u64 1L ~f:(fun _ -> t)
+      |> Hash.State.Gen.fold_u64 1 ~f:(fun _ -> t)
       |> Hash.State.Gen.fini
 
     let widen t =
-      let nlb = Int64.(sub 64L T.bit_length) in
+      let nlb = Int64.(sub 64 T.bit_length) in
       match nlb with
-      | 0L -> t
+      | 0 -> t
       | _ -> begin
           match T.signed with
-          | false -> Int64.(logand (pred (shift_left 1L (to_int T.bit_length))) t)
+          | false -> Int64.(logand (pred (shift_left 1 (to_int T.bit_length))) t)
           | true -> Int64.(shift_right (shift_left t (to_int nlb)) (to_int nlb))
         end
 
     let narrow t =
-      let nlb = Int64.(sub 64L T.bit_length) in
+      let nlb = Int64.(sub 64 T.bit_length) in
       match nlb with
-      | 0L -> t
+      | 0 -> t
       | _ -> begin
           match T.signed with
-          | false -> Int64.(logand (pred (shift_left 1L (to_int T.bit_length))) t)
+          | false -> Int64.(logand (pred (shift_left 1 (to_int T.bit_length))) t)
           | true ->
             Int64.(logor (shift_left (shift_right t 63) (to_int (pred T.bit_length))) (logand (pred
-                (shift_left 1L (to_int (pred T.bit_length)))) t))
+                (shift_left 1 (to_int (pred T.bit_length)))) t))
         end
 
     let cmp t0 t1 =
       assert (Int64.(compare (narrow t0) t0) = 0);
       assert (Int64.(compare (narrow t1) t1) = 0);
-      match T.signed || Stdlib.(Int64.(compare 64L T.bit_length) > 0) with
+      match T.signed || Stdlib.(Int64.(compare 64 T.bit_length) > 0) with
       | true -> intnb_icmp t0 t1
       | false -> intnb_ucmp t0 t1
 
@@ -116,28 +116,28 @@ module MakeCommon (T : ICommon) : SCommon with type t := uns = struct
       match T.signed with
       | true -> narrow (uns_of_sint s)
       | false -> begin
-          let nlb = Int64.(sub 64L T.bit_length) in
+          let nlb = Int64.(sub 64 T.bit_length) in
           match nlb with
-          | 0L -> uns_of_sint s
-          | _ -> Int64.(logand (pred (shift_left 1L (to_int T.bit_length))) (uns_of_sint s))
+          | 0 -> uns_of_sint s
+          | _ -> Int64.(logand (pred (shift_left 1 (to_int T.bit_length))) (uns_of_sint s))
         end
 
     let narrow_of_unsigned u =
       match T.signed with
       | true -> begin
-          let nlb = Int64.(sub 64L T.bit_length) in
+          let nlb = Int64.(sub 64 T.bit_length) in
           match nlb with
-          | 0L -> u
+          | 0 -> u
           | _ -> Int64.(shift_right (shift_left u (to_int nlb)) (to_int nlb))
         end
       | false -> narrow u
 
     let lbfill t =
-      let nlb = Int64.(sub 64L T.bit_length) in
+      let nlb = Int64.(sub 64 T.bit_length) in
       match nlb with
-      | 0L -> t
+      | 0 -> t
       | _ -> begin
-          let mask = Int64.(pred (shift_left 1L (to_int T.bit_length))) in
+          let mask = Int64.(pred (shift_left 1 (to_int T.bit_length))) in
           let lb = Int64.(lognot mask) in
           Int64.(logor lb t)
         end
@@ -146,15 +146,15 @@ module MakeCommon (T : ICommon) : SCommon with type t := uns = struct
       match T.signed with
       | false -> t
       | true -> begin
-          let nlb = Int64.(sub 64L T.bit_length) in
+          let nlb = Int64.(sub 64 T.bit_length) in
           match nlb with
-          | 0L -> begin
+          | 0 -> begin
               (* Leading bits are already zeros. *)
               assert Stdlib.(Int64.(compare (narrow t) t) = 0);
               t
             end
           | _ -> begin
-              let mask = Int64.(pred (shift_left 1L (to_int T.bit_length))) in
+              let mask = Int64.(pred (shift_left 1 (to_int T.bit_length))) in
               Int64.(logand t mask)
             end
         end
@@ -164,13 +164,13 @@ module MakeCommon (T : ICommon) : SCommon with type t := uns = struct
        * bootstrapping. *)
       match T.signed || (r >= 0.) with
       | true -> narrow (Int64.of_float r)
-      | false -> 0L
+      | false -> 0
 
     let to_real t =
       assert Stdlib.(Int64.(compare (narrow t) t) = 0);
       match T.signed with
       | true -> Int64.to_float t
-      | false -> Int64.(to_float (shift_right_logical t 1)) *. 2. +. Int64.(to_float (logand t 1L))
+      | false -> Int64.(to_float (shift_right_logical t 1)) *. 2. +. Int64.(to_float (logand t 1))
 
     let of_string s =
       narrow (Int64.of_string s)
@@ -179,7 +179,7 @@ module MakeCommon (T : ICommon) : SCommon with type t := uns = struct
       ?(width=Fmt.width_default) ?(radix=Fmt.radix_default) ?(pretty=Fmt.pretty_default) t =
       assert Stdlib.(Int64.(compare (narrow t) t) = 0);
       let rec fn accum ndigits is_neg t = begin
-        match Stdlib.(Int64.(unsigned_compare t 0L) = 0)
+        match Stdlib.(Int64.(unsigned_compare t 0) = 0)
               && Stdlib.(not zpad || (ndigits >= (Int64.to_int width))) with
         | true -> begin
             (match sign, is_neg with
@@ -207,10 +207,10 @@ module MakeCommon (T : ICommon) : SCommon with type t := uns = struct
           end
         | _ -> begin
             let divisor, group = match radix with
-              | Bin -> 2L, 8
-              | Oct -> 8L, 3
-              | Dec -> 10L, 3
-              | Hex -> 16L, 4
+              | Bin -> 2, 8
+              | Oct -> 8, 3
+              | Dec -> 10, 3
+              | Hex -> 16, 4
             in
             let sep = match alt && Stdlib.(ndigits > 0) && Stdlib.((ndigits mod group) = 0) with
               | true -> ["_"]
@@ -222,7 +222,7 @@ module MakeCommon (T : ICommon) : SCommon with type t := uns = struct
             fn (digit :: (sep @ accum)) Stdlib.(succ ndigits) is_neg t'
           end
       end in
-      match T.signed && Stdlib.(Int64.(compare t 0L) < 0) with
+      match T.signed && Stdlib.(Int64.(compare t 0) < 0) with
       | false -> fn [] 0 false t
       | true -> fn [] 0 true (Stdlib.Int64.neg t)
 
@@ -232,9 +232,9 @@ module MakeCommon (T : ICommon) : SCommon with type t := uns = struct
     let pp t formatter =
       fmt ~alt:true ~pretty:true t formatter
 
-    let zero = 0L
+    let zero = 0
 
-    let one = 1L
+    let one = 1
 
     let min_value = zero
 
@@ -266,14 +266,14 @@ module MakeCommon (T : ICommon) : SCommon with type t := uns = struct
 
     let bit_pop t =
       let x = lbclear t in
-      let x = Int64.(sub x (logand (shift_right x 1) 0x5555_5555_5555_5555L)) in
-      let c3s = 0x3333_3333_3333_3333L in
+      let x = Int64.(sub x (logand (shift_right x 1) 0x5555_5555_5555_5555)) in
+      let c3s = 0x3333_3333_3333_3333 in
       let x = Int64.(add (logand x c3s) (logand (shift_right_logical x 2) c3s)) in
-      let x = Int64.(logand (add x (shift_right_logical x 4)) 0x0f0f_0f0f_0f0f_0f0fL) in
+      let x = Int64.(logand (add x (shift_right_logical x 4)) 0x0f0f_0f0f_0f0f_0f0f) in
       let x = Int64.(add x (shift_right_logical x 8)) in
       let x = Int64.(add x (shift_right_logical x 16)) in
       let x = Int64.(add x (shift_right_logical x 32)) in
-      Int64.(logand x 0x3fL)
+      Int64.(logand x 0x3f)
 
     let bit_clz t =
       let x = lbclear t in
@@ -306,30 +306,30 @@ module MakeCommon (T : ICommon) : SCommon with type t := uns = struct
 
     let ( ** ) t0 t1 =
       (* Decompose the exponent to limit algorithmic complexity. *)
-      let neg, n = if T.signed && Stdlib.(Int64.(compare t1 0L) < 0) then
+      let neg, n = if T.signed && Stdlib.(Int64.(compare t1 0) < 0) then
           true, Int64.(neg t1)
         else
           false, t1
       in
       let rec fn r p n = begin
         match n with
-        | 0L -> r
+        | 0 -> r
         | _ -> begin
-            let r' = match bit_and n 1L with
-              | 0L -> r
-              | 1L -> r * p
+            let r' = match bit_and n 1 with
+              | 0 -> r
+              | 1 -> r * p
               | _ -> assert false
             in
             let p' = Int64.(mul p p) in
-            let n' = bit_sr ~shift:1L n in
+            let n' = bit_sr ~shift:1 n in
             fn r' p' n'
           end
       end in
-      let r = fn 1L t0 n in
+      let r = fn 1 t0 n in
       narrow (
         match neg with
         | false -> r
-        | true -> Int64.(div 1L r)
+        | true -> Int64.(div 1 r)
       )
 
     let ( // ) t0 t1 =

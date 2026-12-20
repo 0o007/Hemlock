@@ -15,7 +15,7 @@ let test () =
         |> Fmt.fmt " "
         |> fmt ~alt:true ~radix:Radix.Hex ~pretty:true x
         |> Fmt.fmt " "
-        |> fmt ~alt:true ~zpad:true ~width:8L ~radix:Radix.Hex ~pretty:true x
+        |> fmt ~alt:true ~zpad:true ~width:8 ~radix:Radix.Hex ~pretty:true x
         |> Fmt.fmt "\n"
         |> ignore;
         fn xs'

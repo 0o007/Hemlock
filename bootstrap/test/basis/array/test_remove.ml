@@ -21,11 +21,11 @@ let test () =
           fn (succ i) n
         end
     end in
-    fn 0L (length arr);
+    fn 0 (length arr);
     File.Fmt.stdout |> Fmt.fmt "\n" |> ignore
   end in
-  test [|0L|];
-  test [|0L; 1L|];
-  test [|0L; 1L; 2L|]
+  test [|0|];
+  test [|0; 1|];
+  test [|0; 1; 2|]
 
 let _ = test ()

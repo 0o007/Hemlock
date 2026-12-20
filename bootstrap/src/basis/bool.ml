@@ -4,8 +4,8 @@ module T = struct
   type t = bool
 
   let to_uns = function
-    | false -> 0L
-    | true -> 1L
+    | false -> 0
+    | true -> 1
 
   let hash_fold t state =
     state
@@ -42,7 +42,7 @@ include T
 include Identifiable.Make(T)
 
 let of_uns = function
-  | 0L -> false
+  | 0 -> false
   | _ -> true
 
 let not = not

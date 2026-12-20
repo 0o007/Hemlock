@@ -74,9 +74,9 @@ let rec fn arr hd cursor tl =
 let test () =
   let arrs = [
     [||];
-    [|0L|];
-    [|0L; 1L|];
-    [|0L; 1L; 2L|];
+    [|0|];
+    [|0; 1|];
+    [|0; 1; 2|];
   ] in
   List.iter arrs ~f:(fun arr ->
     File.Fmt.stdout

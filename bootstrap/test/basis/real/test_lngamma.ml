@@ -3,13 +3,13 @@ open! Basis
 open Real
 
 let test () =
-  Range.Sint.(iter Sint.(kv 1L =:= kv 40L)) ~f:(fun n ->
+  Range.Sint.(iter Sint.(kv 1 =:= kv 40)) ~f:(fun n ->
     let x = (of_sint n) / 4. in
     File.Fmt.stdout
     |> Fmt.fmt "lngamma "
-    |> fmt ~pmode:Fmt.Fixed ~precision:2L ~notation:Fmt.RadixPoint x
+    |> fmt ~pmode:Fmt.Fixed ~precision:2 ~notation:Fmt.RadixPoint x
     |> Fmt.fmt " -> "
-    |> fmt ~pmode:Fmt.Fixed ~precision:9L ~notation:Fmt.RadixPoint (lngamma x)
+    |> fmt ~pmode:Fmt.Fixed ~precision:9 ~notation:Fmt.RadixPoint (lngamma x)
     |> Fmt.fmt "\n"
     |> ignore
   );
@@ -22,7 +22,7 @@ let test () =
         |> Fmt.fmt "lngamma "
         |> pp x
         |> Fmt.fmt " -> "
-        |> fmt ~pmode:Fmt.Fixed ~precision:5L ~notation:Fmt.Normalized (lngamma x)
+        |> fmt ~pmode:Fmt.Fixed ~precision:5 ~notation:Fmt.Normalized (lngamma x)
         |> Fmt.fmt "\n"
         |> ignore;
         fn xs'

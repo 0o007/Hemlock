@@ -41,36 +41,36 @@ let test () =
     |> Fmt.fmt "\n"
     |> ignore
   end in
-  test_blit2 (0L =:< 0L) [||] (0L =:< 0L) [||];
-  test_blit2 (0L =:< 1L) [|0L|] (0L =:< 1L) [|1L|];
-  test_blit2 (1L =:< 2L) [|0L; 1L|] (0L =:< 1L) [|2L|];
-  test_blit2 (0L =:< 1L) [|0L|] (1L =:< 2L) [|1L; 2L|];
-  test_blit2 (0L =:< 2L) [|0L; 1L|] (0L =:< 2L) [|2L; 3L|];
-  test_blit2 (1L =:< 3L) [|0L; 1L; 2L|] (0L =:< 2L) [|3L; 4L; 5L|];
-  test_blit2 (0L =:< 3L) [|0L; 1L; 2L|] (0L =:< 3L) [|3L; 4L; 5L|];
+  test_blit2 (0 =:< 0) [||] (0 =:< 0) [||];
+  test_blit2 (0 =:< 1) [|0|] (0 =:< 1) [|1|];
+  test_blit2 (1 =:< 2) [|0; 1|] (0 =:< 1) [|2|];
+  test_blit2 (0 =:< 1) [|0|] (1 =:< 2) [|1; 2|];
+  test_blit2 (0 =:< 2) [|0; 1|] (0 =:< 2) [|2; 3|];
+  test_blit2 (1 =:< 3) [|0; 1; 2|] (0 =:< 2) [|3; 4; 5|];
+  test_blit2 (0 =:< 3) [|0; 1; 2|] (0 =:< 3) [|3; 4; 5|];
 
-  let arr = [|0L; 1L; 2L; 3L|] in
-  test_blit1 (0L =:< 4L) (0L =:< 4L) arr;
-  test_blit1 (0L =:< 3L) (0L =:< 3L) arr;
-  test_blit1 (1L =:< 3L) (1L =:< 3L) arr;
-  test_blit1 (1L =:< 4L) (1L =:< 4L) arr;
+  let arr = [|0; 1; 2; 3|] in
+  test_blit1 (0 =:< 4) (0 =:< 4) arr;
+  test_blit1 (0 =:< 3) (0 =:< 3) arr;
+  test_blit1 (1 =:< 3) (1 =:< 3) arr;
+  test_blit1 (1 =:< 4) (1 =:< 4) arr;
 
-  let arr = [|0L; 1L; 2L; 3L|] in
-  test_blit1 (0L =:< 1L) (2L =:< 3L) arr;
+  let arr = [|0; 1; 2; 3|] in
+  test_blit1 (0 =:< 1) (2 =:< 3) arr;
 
-  let arr = [|0L; 1L; 2L; 3L|] in
-  test_blit1 (2L =:< 3L) (0L =:< 1L) arr;
+  let arr = [|0; 1; 2; 3|] in
+  test_blit1 (2 =:< 3) (0 =:< 1) arr;
 
-  let arr = [|0L; 1L; 2L; 3L|] in
-  test_blit1 (0L =:< 3L) (1L =:< 4L) arr;
+  let arr = [|0; 1; 2; 3|] in
+  test_blit1 (0 =:< 3) (1 =:< 4) arr;
 
-  let arr = [|0L; 1L; 2L; 3L|] in
-  test_blit1 (1L =:< 4L) (0L =:< 3L) arr;
+  let arr = [|0; 1; 2; 3|] in
+  test_blit1 (1 =:< 4) (0 =:< 3) arr;
 
-  let arr = [|0L; 1L; 2L; 3L; 4L|] in
-  test_blit1 (1L =:< 3L) (2L =:< 4L) arr;
+  let arr = [|0; 1; 2; 3; 4|] in
+  test_blit1 (1 =:< 3) (2 =:< 4) arr;
 
-  let arr = [|0L; 1L; 2L; 3L; 4L|] in
-  test_blit1 (2L =:< 4L) (1L =:< 3L) arr
+  let arr = [|0; 1; 2; 3; 4|] in
+  test_blit1 (2 =:< 4) (1 =:< 3) arr
 
 let _ = test ()

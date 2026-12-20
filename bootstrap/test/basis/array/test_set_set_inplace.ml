@@ -8,8 +8,8 @@ let test () =
       match i < n with
       | false -> ()
       | true -> begin
-          let arr = init (0L =:< len) ~f:(fun _ -> 0L) in
-          let arr' = set i 1L arr in
+          let arr = init (0 =:< len) ~f:(fun _ -> 0) in
+          let arr' = set i 1 arr in
           File.Fmt.stdout
           |> Fmt.fmt "set "
           |> Uns.pp i
@@ -18,7 +18,7 @@ let test () =
           |> Fmt.fmt " -> "
           |> (pp Uns.pp) arr'
           |> ignore;
-          set_inplace i 1L arr;
+          set_inplace i 1 arr;
           File.Fmt.stdout
           |> Fmt.fmt " -> set_inplace: "
           |> (pp Uns.pp) arr
@@ -28,7 +28,7 @@ let test () =
           |> Fmt.fmt " -> copy,set_inplace: "
           |> (pp Uns.pp) arr''
           |> ignore;
-          set_inplace i 2L arr'';
+          set_inplace i 2 arr'';
           File.Fmt.stdout
           |> Fmt.fmt " -> "
           |> (pp Uns.pp) arr''
@@ -37,10 +37,10 @@ let test () =
           fn (succ i) n
         end
     end in
-    fn 0L len
+    fn 0 len
   end in
-  test_set 1L;
-  test_set 2L;
-  test_set 3L
+  test_set 1;
+  test_set 2;
+  test_set 3
 
 let _ = test ()

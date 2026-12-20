@@ -8,7 +8,7 @@ let test () =
     |> fmt bitset
     |> Fmt.fmt "\n"
     |> ignore;
-    Range.Uns.iter (0L =:= key_max) ~f:(fun probe ->
+    Range.Uns.iter (0 =:= key_max) ~f:(fun probe ->
       File.Fmt.stdout
       |> Fmt.fmt "  "
       |> Uns.pp probe
@@ -45,10 +45,10 @@ let test () =
       |> ignore
     )
   end in
-  Range.Uns.iter (0L =:< 4L) ~f:(fun len ->
+  Range.Uns.iter (0 =:< 4) ~f:(fun len ->
     let bitset = of_array
-        (Array.init (0L =:< len) ~f:(fun i -> i * 2L + 1L)) in
-    let key_max = len * 2L in
+        (Array.init (0 =:< len) ~f:(fun i -> i * 2 + 1)) in
+    let key_max = len * 2 in
     test_search bitset key_max
   )
 

@@ -4,7 +4,7 @@ open Set
 
 let test () =
   File.Fmt.stdout
-  |> fmt (of_list (module Uns) [0L; 0L])
+  |> fmt (of_list (module Uns) [0; 0])
   |> Fmt.fmt "\n"
   |> ignore
 

@@ -5,7 +5,7 @@ open Result
 let test () =
   File.Fmt.stdout
   |> Fmt.fmt "Ok 42 -> "
-  |> (pp Uns.pp String.pp) (Ok 42L)
+  |> (pp Uns.pp String.pp) (Ok 42)
   |> Fmt.fmt "\nError \"bang\" -> "
   |> (pp Uns.pp String.pp) (Error "bang")
   |> Fmt.fmt "\n"

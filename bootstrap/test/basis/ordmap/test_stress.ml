@@ -3,7 +3,7 @@ open! Basis
 open! OrdmapTest
 open Ordmap
 
-let kshift = 128L
+let kshift = 128
 
 let test () =
   (* test is n^2 time complexity, so keep n small. *)
@@ -23,7 +23,7 @@ let test () =
       end
   end in
   let e = empty (module Uns) in
-  let _ = test 100L 0L e e in
+  let _ = test 100 0 e e in
   ()
 
 let _ = test ()

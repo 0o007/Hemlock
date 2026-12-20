@@ -17,7 +17,7 @@ let init ~remaining_state_indexes ~remergeable_index_map ~isocores_sn_of_state_i
     let isocores_sn = isocores_sn_of_state_index state_index in
     let isocore_set_sizes = Map.amend isocores_sn ~f:(fun set_size_opt ->
       match set_size_opt with
-      | None -> Some 1L
+      | None -> Some 1
       | Some set_size -> Some (succ set_size)
     ) isocore_set_sizes in
     let reindexed_state_index = Map.length t in

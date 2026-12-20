@@ -6,7 +6,7 @@ open Map
 let test () =
   let test ks = begin
     let map = of_klist ks in
-    let map' = filter map ~f:(fun (k, _) -> k % 2L = 0L) in
+    let map' = filter map ~f:(fun (k, _) -> k % 2 = 0) in
     let kvs = to_alist map' in
     File.Fmt.stdout
     |> (List.pp Uns.pp) ks
@@ -15,8 +15,8 @@ let test () =
     |> Fmt.fmt "\n"
     |> ignore
   end in
-  Range.Uns.iter (0L =:< 7L) ~f:(fun n ->
-    let ks = Array.(to_list (init (0L =:< n) ~f:(fun i -> i))) in
+  Range.Uns.iter (0 =:< 7) ~f:(fun n ->
+    let ks = Array.(to_list (init (0 =:< n) ~f:(fun i -> i))) in
     test ks
   )
 

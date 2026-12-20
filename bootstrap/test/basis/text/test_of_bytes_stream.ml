@@ -33,7 +33,7 @@ let test () =
     File.Fmt.stdout |> Fmt.fmt "\"\n" |> ignore;
 
     let rec rev_iter cursor = begin
-      match Cursor.index cursor > 0L with
+      match Cursor.index cursor > 0 with
       | false -> cursor
       | true -> begin
           let cp, cursor' = Cursor.prev cursor in

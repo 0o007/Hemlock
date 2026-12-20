@@ -12,11 +12,11 @@ let test () =
   ] in
   File.Fmt.stdout
   |> Basis.Fmt.fmt "init -> "
-  |> pp (init (0L =:< Array.length codepoints) ~f:(fun i ->
+  |> pp (init (0 =:< Array.length codepoints) ~f:(fun i ->
     Array.get i codepoints
   ))
   |> Basis.Fmt.fmt "\ninit (1 .. 3) -> "
-  |> pp (init (1L =:< 3L) ~f:(fun i ->
+  |> pp (init (1 =:< 3) ~f:(fun i ->
     Array.get i codepoints
   ))
   |> Basis.Fmt.fmt "\nof_codepoint -> "

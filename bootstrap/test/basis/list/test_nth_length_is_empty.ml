@@ -7,9 +7,9 @@ let test () =
     File.Fmt.stdout
     |> Fmt.fmt "["
     |> ignore;
-    Range.Uns.iter (0L =:< length lst) ~f:(fun i ->
+    Range.Uns.iter (0 =:< length lst) ~f:(fun i ->
       File.Fmt.stdout
-      |> Fmt.fmt (if i > 0L then "; " else "")
+      |> Fmt.fmt (if i > 0 then "; " else "")
       |> Uns.pp (nth i lst)
       |> ignore
     );
@@ -23,8 +23,8 @@ let test () =
     |> ignore
   end in
   test_length [];
-  test_length [0L];
-  test_length [0L; 1L];
-  test_length [0L; 1L; 2L]
+  test_length [0];
+  test_length [0; 1];
+  test_length [0; 1; 2]
 
 let _ = test ()

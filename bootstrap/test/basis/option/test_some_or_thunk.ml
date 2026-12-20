@@ -3,12 +3,12 @@ open! Basis
 open Option
 
 let test () =
-  List.iter [Some 42L; None] ~f:(fun o ->
+  List.iter [Some 42; None] ~f:(fun o ->
     File.Fmt.stdout
     |> Fmt.fmt "some_or_thunk ~f "
     |> pp Uns.pp o
     |> Fmt.fmt " -> "
-    |> (pp Uns.pp) (some_or_thunk ~f:(fun () -> Some 43L) o)
+    |> (pp Uns.pp) (some_or_thunk ~f:(fun () -> Some 43) o)
     |> Fmt.fmt "\n"
     |> ignore
   )

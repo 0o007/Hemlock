@@ -9,9 +9,9 @@ let test () =
     | x :: xs' -> begin
         File.Fmt.stdout
         |> Fmt.fmt "gamma "
-        |> fmt ~pmode:Fmt.Fixed ~precision:1L ~notation:Fmt.RadixPoint x
+        |> fmt ~pmode:Fmt.Fixed ~precision:1 ~notation:Fmt.RadixPoint x
         |> Fmt.fmt " -> "
-        |> fmt ~pmode:Fmt.Fixed ~precision:5L ~notation:Fmt.Normalized (gamma x)
+        |> fmt ~pmode:Fmt.Fixed ~precision:5 ~notation:Fmt.Normalized (gamma x)
         |> Fmt.fmt "\n"
         |> ignore;
         fn xs'

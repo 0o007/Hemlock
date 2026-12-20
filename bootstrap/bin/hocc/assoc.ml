@@ -8,9 +8,9 @@ module T = struct
     | Nonassoc
 
   let to_uns = function
-    | Left -> 0L
-    | Right -> 1L
-    | Nonassoc -> 2L
+    | Left -> 0
+    | Right -> 1
+    | Nonassoc -> 2
 
   let hash_fold t state =
     state |> Uns.hash_fold (to_uns t)

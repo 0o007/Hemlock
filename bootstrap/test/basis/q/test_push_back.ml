@@ -20,6 +20,6 @@ let test () =
         fn (succ i) n t'
       end
   end in
-  fn 0L 3L empty
+  fn 0 3 empty
 
 let _ = test ()

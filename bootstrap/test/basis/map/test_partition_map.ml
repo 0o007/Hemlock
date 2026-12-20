@@ -7,7 +7,7 @@ let test () =
   let test ks = begin
     let map = of_klist ks in
     let a_map, b_map = partition_map map ~f:(fun (k, v) ->
-      match k % 2L = 0L with
+      match k % 2 = 0 with
       | true -> First (v |> Bitset.to_nat |> Nat.to_string)
       | false -> Second (v |> Bitset.to_nat)
     ) in
@@ -22,8 +22,8 @@ let test () =
     |> Fmt.fmt "\n"
     |> ignore
   end in
-  Range.Uns.iter (0L =:< 7L) ~f:(fun n ->
-    let ks = Array.(to_list (init (0L =:< n) ~f:(fun i -> i))) in
+  Range.Uns.iter (0 =:< 7) ~f:(fun n ->
+    let ks = Array.(to_list (init (0 =:< n) ~f:(fun i -> i))) in
     test ks
   )
 

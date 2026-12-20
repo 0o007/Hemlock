@@ -30,15 +30,15 @@ let test () =
   let u128s_list = [
     [||];
 
-    [|u128_of_tup (0x0123456789abcdefL, 0xfedcba9876543210L)|];
+    [|u128_of_tup (0x0123456789abcdef, 0xfedcba9876543210)|];
 
     [|U128.zero|];
 
-    [|u128_of_tup (0xfedcba9876543210L, 0x0123456789abcdefL)|];
+    [|u128_of_tup (0xfedcba9876543210, 0x0123456789abcdef)|];
 
-    [|u128_of_tup (0x0123456789abcdefL, 0xfedcba9876543210L);
+    [|u128_of_tup (0x0123456789abcdef, 0xfedcba9876543210);
       U128.zero;
-      u128_of_tup (0xfedcba9876543210L, 0x0123456789abcdefL)|]
+      u128_of_tup (0xfedcba9876543210, 0x0123456789abcdef)|]
   ] in
   test_hash_fold u128s_list
 

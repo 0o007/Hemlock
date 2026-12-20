@@ -4,10 +4,10 @@ open Array
 
 let test () =
   let test_fold_map uarr = begin
-    let accum, sarr = fold_map uarr ~init:0L ~f:(fun accum elm ->
+    let accum, sarr = fold_map uarr ~init:0 ~f:(fun accum elm ->
       (accum + elm), (Uns.to_string elm)
     ) in
-    let accum2, sarr2 = foldi_map uarr ~init:0L ~f:(fun i accum elm ->
+    let accum2, sarr2 = foldi_map uarr ~init:0 ~f:(fun i accum elm ->
       (accum + i + elm),
       (String.Fmt.empty |> Fmt.fmt "[" |> Uns.pp i |> Fmt.fmt "]=" |> Uns.pp elm |> Fmt.to_string)
     ) in
@@ -25,8 +25,8 @@ let test () =
     |> ignore
   end in
   test_fold_map [||];
-  test_fold_map [|0L|];
-  test_fold_map [|1L; 0L|];
-  test_fold_map [|2L; 1L; 0L|]
+  test_fold_map [|0|];
+  test_fold_map [|1; 0|];
+  test_fold_map [|2; 1; 0|]
 
 let _ = test ()

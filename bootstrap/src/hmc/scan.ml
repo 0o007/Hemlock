@@ -95,7 +95,7 @@ let real_of_cp digit =
 let realer_of_nat nat =
   let sig_bits = (Nat.bit_length nat) - (Nat.bit_clz nat) in
   let exponent = match sig_bits with
-    | 0L -> Zint.zero
+    | 0 -> Zint.zero
     | _ -> Zint.of_uns (pred sig_bits)
   in
   Realer.create ~sign:Realer.Pos ~exponent ~mantissa:nat
@@ -894,7 +894,7 @@ module Token = struct
           |> Fmt.fmt "Tok_r32 {source="
           |> Source.Slice.pp source
           |> Fmt.fmt "; r32="
-          |> Rendition.pp Real.(fmt ~alt:true ~radix:Radix.Hex ~precision:6L
+          |> Rendition.pp Real.(fmt ~alt:true ~radix:Radix.Hex ~precision:6
               ~notation:Fmt.Normalized) r32
           |> Fmt.fmt "}"
         end
@@ -903,7 +903,7 @@ module Token = struct
           |> Fmt.fmt "Tok_r64 {source="
           |> Source.Slice.pp source
           |> Fmt.fmt "; r64="
-          |> Rendition.pp Real.(fmt ~alt:true ~radix:Radix.Hex ~precision:13L
+          |> Rendition.pp Real.(fmt ~alt:true ~radix:Radix.Hex ~precision:13
               ~notation:Fmt.Normalized) r64
           |> Fmt.fmt "}"
         end
@@ -1635,21 +1635,21 @@ module State = struct
     include Real_precise_dot
 
     let accum_digit digit t =
-      accum_digit_impl (Sint.kv 1L) digit t
+      accum_digit_impl (Sint.kv 1) digit t
   end
 
   module Real_oct_dot = struct
     include Real_precise_dot
 
     let accum_digit digit t =
-      accum_digit_impl (Sint.kv 3L) digit t
+      accum_digit_impl (Sint.kv 3) digit t
   end
 
   module Real_hex_dot = struct
     include Real_precise_dot
 
     let accum_digit digit t =
-      accum_digit_impl (Sint.kv 4L) digit t
+      accum_digit_impl (Sint.kv 4) digit t
   end
 
   module Real_dec_dot = struct
@@ -3188,7 +3188,7 @@ module Dfa = struct
             | Some path -> Some path
           in
           let line = match line with
-            | None -> Sint.(kv 1L)
+            | None -> Sint.(kv 1)
             | Some line -> line
           in
           let line_bias = Sint.((Uns.bits_to_sint line) - (Uns.bits_to_sint (Text.(Pos.line
@@ -3201,7 +3201,7 @@ module Dfa = struct
           let col_bias = Sint.((Uns.bits_to_sint col) - (Uns.bits_to_sint (Text.(Pos.col (Cursor.pos
               (Source.Cursor.text_cursor past)))))) in
           let source' = Source.bias ~path ~line_bias ~col_bias source in
-          (Source.Cursor.bias source' past), Level.embed (indent / 4L) level
+          (Source.Cursor.bias source' past), Level.embed (indent / 4) level
         end
       | Malformed _ -> past, level
     in
@@ -3316,8 +3316,8 @@ module Dfa = struct
       );
       eoi0=(fun view ({level; line_state; _} as y) ->
         match Level.level level, line_state with
-        | 0L, Line_begin -> accept_tok_incl (Tok_line_delim {source=source_incl view y}) view y
-        | 0L, _ ->  accept_tok_incl (Tok_end_of_input {source=source_incl view y}) view y
+        | 0, Line_begin -> accept_tok_incl (Tok_line_delim {source=source_incl view y}) view y
+        | 0, _ ->  accept_tok_incl (Tok_end_of_input {source=source_incl view y}) view y
         | _ -> begin
             accept_tok_incl (Tok_dedent {
               source=source_incl view y;
@@ -3330,7 +3330,7 @@ module Dfa = struct
   let node0_lparen = {
     edges0=map_of_cps_alist [
       ("|", fun view y -> accept_tok_incl (Tok_lcapture {source=source_incl view y}) view y);
-      ("*", advance (State_paren_comment_body (State.Paren_comment_body.init ~nesting:1L)));
+      ("*", advance (State_paren_comment_body (State.Paren_comment_body.init ~nesting:1)));
     ];
     default0=(fun view y -> accept_tok_excl (Tok_lparen {source=source_excl view y}) view y);
     eoi0=(fun view y -> accept_tok_incl (Tok_lparen {source=source_incl view y}) view y);
@@ -4188,20 +4188,20 @@ module Dfa = struct
 
     let accept_integer_bitwidth ~signedness ~bitwidth n radix cursor ({tok_base; _} as y) =
       let subtype_opt = match signedness, Nat.to_uns_opt bitwidth with
-        | Unsigned, Some 8L -> Some Subtype_u8
-        | Signed, Some 8L -> Some Subtype_i8
-        | Unsigned, Some 16L -> Some Subtype_u16
-        | Signed, Some 16L -> Some Subtype_i16
-        | Unsigned, Some 32L -> Some Subtype_u32
-        | Signed, Some 32L -> Some Subtype_i32
-        | Unsigned, Some 64L -> Some Subtype_u64
-        | Signed, Some 64L -> Some Subtype_i64
-        | Unsigned, Some 128L -> Some Subtype_u128
-        | Signed, Some 128L -> Some Subtype_i128
-        | Unsigned, Some 256L -> Some Subtype_u256
-        | Signed, Some 256L -> Some Subtype_i256
-        | Unsigned, Some 512L -> Some Subtype_u512
-        | Signed, Some 512L -> Some Subtype_i512
+        | Unsigned, Some 8 -> Some Subtype_u8
+        | Signed, Some 8 -> Some Subtype_i8
+        | Unsigned, Some 16 -> Some Subtype_u16
+        | Signed, Some 16 -> Some Subtype_i16
+        | Unsigned, Some 32 -> Some Subtype_u32
+        | Signed, Some 32 -> Some Subtype_i32
+        | Unsigned, Some 64 -> Some Subtype_u64
+        | Signed, Some 64 -> Some Subtype_i64
+        | Unsigned, Some 128 -> Some Subtype_u128
+        | Signed, Some 128 -> Some Subtype_i128
+        | Unsigned, Some 256 -> Some Subtype_u256
+        | Signed, Some 256 -> Some Subtype_i256
+        | Unsigned, Some 512 -> Some Subtype_u512
+        | Signed, Some 512 -> Some Subtype_i512
         | _ -> None
       in
       match subtype_opt with
@@ -4831,7 +4831,7 @@ module Dfa = struct
         ("(", fun state view y -> advance (State_paren_comment_lparen state) view y);
         (")", fun {nesting} view y ->
             match nesting with
-            | 1L -> begin
+            | 1 -> begin
                 accept_tok_incl (Tok_paren_comment {
                   source=source_incl view y;
                   paren_comment=Constant ()
@@ -4850,7 +4850,7 @@ module Dfa = struct
   module SrcDirective = struct
     (* Bound line, indentation, and omitted columns by 2^62, the magnitude of the minimum 63-bit
      * `sint`. *)
-    let max_abs_sint = Nat.of_u64 0x4000_0000_0000_0000L
+    let max_abs_sint = Nat.of_u64 0x4000_0000_0000_0000
 
     let render_source_directive ~mals ~path ~line ~indent ~omit =
       match mals with
@@ -5432,11 +5432,11 @@ module Dfa = struct
       in
       (* Compute level and alignement such that misaligned cases are rounded to the nearest level.
       *)
-      let level', alignment = match col / 4L, col % 4L with
-        | floor_level, 0L -> Level.update floor_level level, Aligned
-        | floor_level, 1L -> Level.update floor_level level, Misaligned
-        | floor_level, 2L -> Level.update floor_level level, Continued
-        | floor_level, 3L -> Level.update (succ floor_level) level, Misaligned
+      let level', alignment = match col / 4, col % 4 with
+        | floor_level, 0 -> Level.update floor_level level, Aligned
+        | floor_level, 1 -> Level.update floor_level level, Misaligned
+        | floor_level, 2 -> Level.update floor_level level, Continued
+        | floor_level, 3 -> Level.update (succ floor_level) level, Misaligned
         | _ -> not_reached ()
       in
       let level_change = match Level.cmp level level' with
@@ -5558,7 +5558,7 @@ module Dfa = struct
       default0=other_excl ~retry_state:State_start;
       eoi0=(fun view ({level; line_state; _} as y) ->
         match line_state, Level.level level with
-        | (Line_begin|Line_whitespace|Line_start_col _), 0L ->
+        | (Line_begin|Line_whitespace|Line_start_col _), 0 ->
           accept_tok_incl (Tok_end_of_input {source=source_incl view y}) view y
         | (Line_begin|Line_whitespace|Line_start_col _), t_level ->
           accept_tok_incl (Tok_dedent {source=source_incl view y; dedent=Constant ()}) view
@@ -5575,10 +5575,10 @@ module Dfa = struct
             | Line_whitespace -> begin
                 let col = Text.Pos.col (Source.Cursor.pos ppcursor) in
                 advance ~line_state:(Line_start_col col) (State_paren_comment_body
-                    (State.Paren_comment_body.init ~nesting:1L)) view y
+                    (State.Paren_comment_body.init ~nesting:1)) view y
               end
             | Line_start_col _ ->
-              advance (State_paren_comment_body (State.Paren_comment_body.init ~nesting:1L)) view y
+              advance (State_paren_comment_body (State.Paren_comment_body.init ~nesting:1)) view y
             | Line_body -> not_reached ()
         );
       ];
@@ -7312,7 +7312,7 @@ let rec next_impl y =
 let init text =
   let y = {
     tok_base=Source.Cursor.hd (Source.init text);
-    level=Level.init 0L;
+    level=Level.init 0;
     block_state=Block_primal;
     line_state=Line_begin;
     fstring_states=[];

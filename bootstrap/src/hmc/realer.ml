@@ -36,7 +36,7 @@ module T = struct
 
   let is_norm = function
     | N {sign=_; mag=Fin {exponent; mantissa}} -> begin
-        Nat.bit_ctz mantissa = 0L && (Nat.(mantissa <> zero) || Zint.(exponent = zero))
+        Nat.bit_ctz mantissa = 0 && (Nat.(mantissa <> zero) || Zint.(exponent = zero))
       end
     | N {sign=_; mag=Inf} -> true
     | Nan -> true
@@ -46,7 +46,7 @@ module T = struct
     match t with
     | N {sign; mag=Fin {exponent; mantissa}} -> begin
         match Nat.bit_ctz mantissa, Nat.(mantissa = zero) with
-        | 0L, false -> t
+        | 0, false -> t
         | tz, false -> N {sign; mag=Fin {exponent; mantissa=Nat.(bit_sr ~shift:tz mantissa)}}
         | _, true -> N {sign; mag=Fin {exponent=Zint.zero; mantissa=Nat.zero}}
       end
@@ -91,16 +91,16 @@ module T = struct
     let open Hash.State.Gen in
     let hash_fold_sign t state = begin
       state
-      |> Hash.State.Gen.fold_u64 1L ~f:(fun _ ->
+      |> Hash.State.Gen.fold_u64 1 ~f:(fun _ ->
         match t with
-        | Neg -> 0L
-        | Pos -> 2L
+        | Neg -> 0
+        | Pos -> 2
       )
     end in
     match t with
     | N {sign; mag=Fin {exponent; mantissa}} -> begin
         init state
-        |> fold_u64 1L ~f:(fun _ -> 0L)
+        |> fold_u64 1 ~f:(fun _ -> 0)
         |> hash_fold_sign sign
         |> fini
         |> Zint.hash_fold exponent
@@ -108,13 +108,13 @@ module T = struct
       end
     | N {sign; mag=Inf} -> begin
         init state
-        |> fold_u64 1L ~f:(fun _ -> 1L)
+        |> fold_u64 1 ~f:(fun _ -> 1)
         |> hash_fold_sign sign
         |> fini
       end
     | Nan -> begin
         init state
-        |> fold_u64 1L ~f:(fun _ -> 2L)
+        |> fold_u64 1 ~f:(fun _ -> 2)
         |> fini
       end
 
@@ -180,14 +180,14 @@ module T = struct
     end in
     let rec pp_frac hex_digits frac formatter = begin
       match hex_digits with
-      | 0L -> formatter
+      | 0 -> formatter
       | _ -> begin
           let digit = Nat.(bit_and frac k_f) in
           let int64_digit = match Nat.(digit = zero) with
             | true -> Int64.zero
-            | false -> Nat.get 0L digit
+            | false -> Nat.get 0 digit
           in
-          let frac' = Nat.bit_sr ~shift:4L frac in
+          let frac' = Nat.bit_sr ~shift:4 frac in
           formatter
           |> pp_frac (pred hex_digits) frac';
           |> Uns.fmt ~radix:Radix.Hex int64_digit
@@ -212,11 +212,11 @@ module T = struct
               |> Fmt.fmt "0x1p"
               |> Zint.fmt exponent
             | false -> begin
-                let rem = shift % 4L in
-                let hex_digits = shift / 4L in
-                let hex_digits', frac' = match rem = 0L with
+                let rem = shift % 4 in
+                let hex_digits = shift / 4 in
+                let hex_digits', frac' = match rem = 0 with
                   | true -> hex_digits, frac
-                  | false -> (succ hex_digits), Nat.bit_sl ~shift:(4L - rem) frac
+                  | false -> (succ hex_digits), Nat.bit_sl ~shift:(4 - rem) frac
                 in
                 formatter
                 |> pp_sign sign
@@ -372,26 +372,26 @@ type mbits =
  * `create_r32 ~neg ~exponent ~mantissa` creates an `r32`, where `-127 <= exponent <= 128` and
  * `mantissa <= 0x7f_ffff`. *)
 let create_r32 ~neg ~exponent ~mantissa =
-  assert Sint.(exponent >= (-127L));
-  assert Sint.(exponent <= 128L);
-  assert Uns.(mantissa <= 0x7f_ffffL);
-  let e, m = match Sint.(exponent = (-127L)) with
+  assert Sint.(exponent >= (-127));
+  assert Sint.(exponent <= 128);
+  assert Uns.(mantissa <= 0x7f_ffff);
+  let e, m = match Sint.(exponent = (-127)) with
     | true -> begin
         (* Subnormal. *)
         let sig_bits = Uns.((bit_pop max_value) - (bit_clz mantissa)) in
         (* Shift the to-be-implicit leading bit out of the mantissa. *)
-        let shift = Uns.(53L - sig_bits) in
-        let e = Sint.(exponent + sig_bits - 23L) in
-        let m = Uns.(bit_and (bit_sl ~shift mantissa) 0xf_ffff_ffff_ffffL) in
+        let shift = Uns.(53 - sig_bits) in
+        let e = Sint.(exponent + sig_bits - 23) in
+        let m = Uns.(bit_and (bit_sl ~shift mantissa) 0xf_ffff_ffff_ffff) in
         e, m
       end
     | false -> begin
         (* Normal or infinity. *)
-        let e = match Sint.(exponent = 128L) with
-          | true -> Sint.kv 1024L (* Infinity. *)
+        let e = match Sint.(exponent = 128) with
+          | true -> Sint.kv 1024 (* Infinity. *)
           | false -> exponent
         in
-        let m = Uns.bit_sl ~shift:29L mantissa in
+        let m = Uns.bit_sl ~shift:29 mantissa in
         e, m
       end
   in
@@ -400,8 +400,8 @@ let create_r32 ~neg ~exponent ~mantissa =
 let to_r_impl mbits t =
   assert (is_norm t);
   let emin, emax, create = match mbits with
-    | Mbits_53 -> Sint.(kv ~-1022L), Sint.kv 1023L, Real.create
-    | Mbits_24 -> Sint.(kv ~-126L), Sint.kv 127L, create_r32
+    | Mbits_53 -> Sint.(kv ~-1022), Sint.kv 1023, Real.create
+    | Mbits_24 -> Sint.(kv ~-126), Sint.kv 127, create_r32
   in
   let emin_z = Zint.of_sint emin in
   let emax_z = Zint.of_sint emax in
@@ -415,8 +415,8 @@ let to_r_impl mbits t =
           let e_subnormal_z = Zint.of_sint e_subnormal in
           let zpad_bits = Zint.(e_subnormal_z - exponent) in
           let max_mbits = match mbits with
-            | Mbits_53 -> 52L
-            | Mbits_24 -> 23L
+            | Mbits_53 -> 52
+            | Mbits_24 -> 23
           in
           let max_mbits_z = Zint.of_uns max_mbits in
           match Zint.(zpad_bits >= max_mbits_z) with
@@ -483,8 +483,8 @@ let to_r_impl mbits t =
                   in
                   let sig_bits = Uns.( - ) (Nat.bit_length mantissa) (Nat.bit_clz mantissa) in
                   let max_sig_bits, mask = match mbits with
-                    | Mbits_53 -> 53L, 0xf_ffff_ffff_ffffL
-                    | Mbits_24 -> 24L, 0x7f_ffffL
+                    | Mbits_53 -> 53, 0xf_ffff_ffff_ffff
+                    | Mbits_24 -> 24, 0x7f_ffff
                   in
                   let precision = match Uns.(sig_bits <= max_sig_bits) with
                     | true -> Precise

@@ -131,10 +131,10 @@ module T = struct
           let zero_pivot_mask = Nat.pred (singleton (succ pivot)) in
           let lo_pivot_mask = Nat.bit_xor zero_lo_mask zero_pivot_mask in
           let lo_pivot_pop = Nat.(bit_pop (bit_and lo_pivot_mask t)) in
-          match lo_pivot_pop = 0L with
+          match lo_pivot_pop = 0 with
           | true -> begin
               (* No members in (lo..pivot]. *)
-              let pivot = (pivot + hi) / 2L in
+              let pivot = (pivot + hi) / 2 in
               fn lo lo_i hi hi_i pivot i t
             end
           | false -> begin
@@ -146,24 +146,24 @@ module T = struct
                   (* i ϵ (lo_i..mid_i] *)
                   let hi = mid in
                   let hi_i = mid_i in
-                  let pivot = (lo + hi) / 2L in
+                  let pivot = (lo + hi) / 2 in
                   fn lo lo_i hi hi_i pivot i t
                 end
               | false -> begin
                   (* i ϵ (mid_i..hi_i] *)
                   let lo = mid in
                   let lo_i = mid_i in
-                  let pivot = (lo + hi) / 2L in
+                  let pivot = (lo + hi) / 2 in
                   fn lo lo_i hi hi_i pivot i t
                 end
             end
         end
     end in
     let lo = first t in
-    let lo_i = 0L in
+    let lo_i = 0 in
     let hi = last t in
     let hi_i = pred (length t) in
-    let pivot = (lo + hi) / 2L in
+    let pivot = (lo + hi) / 2 in
     fn lo lo_i hi hi_i pivot i t
 
   let nth i t =
@@ -193,7 +193,7 @@ module T = struct
     include Cmpable.Make(T)
 
     let hd bitset =
-      {bitset; i=0L; l_opt=None; r_opt=first_opt bitset}
+      {bitset; i=0; l_opt=None; r_opt=first_opt bitset}
 
     let tl bitset =
       {bitset; i=length bitset; l_opt=last_opt bitset; r_opt=None}
@@ -210,7 +210,7 @@ module T = struct
         end
 
     let pred {bitset; i; l_opt; r_opt=_} =
-      match Uns.(i > 0L) with
+      match Uns.(i > 0) with
       | false -> halt "Out of bounds"
       | true -> begin
           let l_opt' = match l_opt with
@@ -277,7 +277,7 @@ let psearch elm t =
           let mask = Nat.pred (singleton elm) in
           let bitset_lt = Nat.bit_and mask t in
           match is_empty bitset_lt with
-          | true -> Some (Cmp.Lt, 0L)
+          | true -> Some (Cmp.Lt, 0)
           | false -> begin
               let pelm = Nat.floor_lg bitset_lt in
               let mask = Nat.pred (singleton pelm) in
@@ -319,13 +319,13 @@ module SeqMonoFold2 = struct
   }
 
   let init container =
-    {bitset=container; i=0L; elm_opt=None}
+    {bitset=container; i=0; elm_opt=None}
 
   let length {bitset; i; elm_opt=_} =
     length bitset - i
 
   let next ({bitset; i; elm_opt} as t) =
-    assert (length t > 0L);
+    assert (length t > 0);
     let elm = match elm_opt with
       | None -> first bitset
       | Some elm -> next_gt elm bitset
@@ -333,7 +333,7 @@ module SeqMonoFold2 = struct
     elm, {bitset; i=succ i; elm_opt=Some elm}
 
   let next_opt ({bitset; i; elm_opt} as t) =
-    match length t = 0L with
+    match length t = 0 with
     | false -> begin
         let elm = match elm_opt with
           | None -> first bitset
@@ -445,7 +445,7 @@ let reduce ~f t =
   | true -> None
   | false -> begin
       let elm = first t in
-      Some (fn 1L elm elm t)
+      Some (fn 1 elm elm t)
     end
 
 let reduce_hlt ~f t =

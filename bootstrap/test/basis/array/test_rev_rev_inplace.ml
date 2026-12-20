@@ -19,9 +19,9 @@ let test () =
     |> Fmt.fmt "\n"
     |> ignore
   end in
-  test_rev [|0L|];
-  test_rev [|0L; 1L|];
-  test_rev [|0L; 1L; 2L|];
-  test_rev [|0L; 1L; 2L; 3L|]
+  test_rev [|0|];
+  test_rev [|0; 1|];
+  test_rev [|0; 1; 2|];
+  test_rev [|0; 1; 2; 3|]
 
 let _ = test ()

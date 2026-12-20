@@ -4,19 +4,19 @@ open! Basis
 let test () =
   File.Fmt.stdout
   |> (fun formatter ->
-    List.fold I16.([kv (-32768L); kv (-1L); kv 0L; kv 1L; kv 32767L]) ~init:formatter
+    List.fold I16.([kv (-32768); kv (-1); kv 0; kv 1; kv 32767]) ~init:formatter
       ~f:(fun formatter i ->
         formatter
         |> Fmt.fmt "extend_to_uns "
         |> I16.pp i
         |> Fmt.fmt " -> "
-        |> Uns.fmt ~alt:true ~zpad:true ~width:16L ~radix:Radix.Hex (I16.extend_to_uns i)
+        |> Uns.fmt ~alt:true ~zpad:true ~width:16 ~radix:Radix.Hex (I16.extend_to_uns i)
         |> Fmt.fmt "\n"
       )
   )
   |> Fmt.fmt "\n"
   |> (fun formatter ->
-    List.fold [0L; 1L; 32767L; 32768L; 65535L] ~init:formatter ~f:(fun formatter u ->
+    List.fold [0; 1; 32767; 32768; 65535] ~init:formatter ~f:(fun formatter u ->
       formatter
       |> Fmt.fmt "trunc_of_uns/narrow_of_uns_opt "
       |> Uns.pp u
@@ -29,7 +29,7 @@ let test () =
   )
   |> Fmt.fmt "\n"
   |> (fun formatter ->
-    List.fold I16.([kv (-32768L); kv (-1L); kv 0L; kv 1L; kv 32767L]) ~init:formatter
+    List.fold I16.([kv (-32768); kv (-1); kv 0; kv 1; kv 32767]) ~init:formatter
       ~f:(fun formatter u ->
         formatter
         |> Fmt.fmt "extend_to_sint "
@@ -41,8 +41,8 @@ let test () =
   )
   |> Fmt.fmt "\n"
   |> (fun formatter ->
-    List.fold Sint.([kv (-32769L); kv (-32768L); kv (-1L); kv 0L; kv 1L; kv 32767L; kv 32768L;
-      kv 65535L]) ~init:formatter ~f:(fun formatter i ->
+    List.fold Sint.([kv (-32769); kv (-32768); kv (-1); kv 0; kv 1; kv 32767; kv 32768;
+      kv 65535]) ~init:formatter ~f:(fun formatter i ->
       formatter
       |> Fmt.fmt "trunc_of_sint/narrow_of_sint_opt "
       |> Sint.pp i

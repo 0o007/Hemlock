@@ -15,8 +15,8 @@ let test () =
     |> Fmt.fmt "\n"
     |> ignore
   end in
-  Range.Uns.iter (0L =:< 7L) ~f:(fun n ->
-    let ks = Array.(to_list (init (0L =:< n) ~f:(fun i -> i))) in
+  Range.Uns.iter (0 =:< 7) ~f:(fun n ->
+    let ks = Array.(to_list (init (0 =:< n) ~f:(fun i -> i))) in
     test ks
   )
 

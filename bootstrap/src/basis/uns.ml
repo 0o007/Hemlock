@@ -7,7 +7,7 @@ module T = struct
 
     let hash_fold t state =
       Hash.State.Gen.init state
-      |> Hash.State.Gen.fold_u64 1L ~f:(fun _ -> t)
+      |> Hash.State.Gen.fold_u64 1 ~f:(fun _ -> t)
       |> Hash.State.Gen.fini
 
     let cmp t0 t1 =
@@ -24,7 +24,7 @@ module T = struct
     let to_string ?(sign=Fmt.sign_default) ?(alt=Fmt.alt_default) ?(zpad=Fmt.zpad_default)
       ?(width=Fmt.width_default) ?(radix=Fmt.radix_default) ?(pretty=Fmt.pretty_default) t =
       let rec fn accum ndigits t = begin
-        match Stdlib.(Int64.(unsigned_compare t 0L) = 0)
+        match Stdlib.(Int64.(unsigned_compare t 0) = 0)
               && Stdlib.(not zpad || (ndigits >= (Int64.to_int width))) with
         | true -> begin
             (match sign with Implicit -> "" | Explicit -> "+" | Space -> " ")
@@ -43,10 +43,10 @@ module T = struct
           end
         | _ -> begin
             let divisor, group = match radix with
-              | Bin -> 2L, 8
-              | Oct -> 8L, 3
-              | Dec -> 10L, 3
-              | Hex -> 16L, 4
+              | Bin -> 2, 8
+              | Oct -> 8, 3
+              | Dec -> 10, 3
+              | Hex -> 16, 4
             in
             let sep = match alt && Stdlib.(ndigits > 0) && Stdlib.((ndigits mod group) = 0) with
               | true -> ["_"]
@@ -78,9 +78,9 @@ module T = struct
         Int64.of_string ("0u" ^ s)
       end
 
-  let cf_ffff_ffff_ffff = 0xf_ffff_ffff_ffffL
-  let c7ff = 0x7ffL
-  let c10_0000_0000_0000 = 0x10_0000_0000_0000L
+  let cf_ffff_ffff_ffff = 0xf_ffff_ffff_ffff
+  let c7ff = 0x7ff
+  let c10_0000_0000_0000 = 0x10_0000_0000_0000
 
   let of_real r =
     match Float.classify_float r with
@@ -129,12 +129,12 @@ module T = struct
     t
 
   let like_of_i64_opt x =
-    match Stdlib.(Int64.(compare x 0L) < 0) with
+    match Stdlib.(Int64.(compare x 0) < 0) with
     | true -> None
     | false -> Some x
 
   let like_to_i64_opt t =
-    match t > 0x8000_0000_0000_0000L with
+    match t > 0x8000_0000_0000_0000 with
     | true -> None
     | false -> Some t
 
@@ -226,7 +226,7 @@ module T = struct
             | false -> r * p
           in
           let p' = p * p in
-          let n' = bit_sr ~shift:1L n in
+          let n' = bit_sr ~shift:1 n in
           fn r' p' n'
         end
     end in
@@ -242,7 +242,7 @@ module T = struct
   module V = struct
     type nonrec t = t
 
-    let bit_length = 64L
+    let bit_length = 64
 
     let cmp = cmp
     let zero = zero

@@ -57,7 +57,7 @@ let _ =
     | true -> Grammar.generate_yacc io spec
   in
   let nconflicts = Spec.conflicts spec in
-  let conflicts = nconflicts <> 0L in
+  let conflicts = nconflicts <> 0 in
   let exit_code = 0 in
   let io, exit_code = match Conf.hemlock conf with
     | false -> io, exit_code
@@ -75,7 +75,7 @@ let _ =
             let io =
               io.err
               |> Fmt.fmt "hocc: Hemlock code not generated due to conflict"
-              |> Fmt.fmt (match nconflicts with 1L -> "" | _ -> "s")
+              |> Fmt.fmt (match nconflicts with 1 -> "" | _ -> "s")
               |> Fmt.fmt "\n"
               |> Io.with_err io
             in
@@ -99,7 +99,7 @@ let _ =
             let io =
               io.err
               |> Fmt.fmt "hocc: OCaml code not generated due to conflict"
-              |> Fmt.fmt (match nconflicts with 1L -> "" | _ -> "s")
+              |> Fmt.fmt (match nconflicts with 1 -> "" | _ -> "s")
               |> Fmt.fmt "\n"
               |> Io.with_err io
             in

@@ -4,7 +4,7 @@ open Option
 
 let test () =
   List.iter [false; true] ~f:(fun b ->
-    let a = 42L in
+    let a = 42 in
     File.Fmt.stdout
     |> Fmt.fmt "some_if "
     |> Bool.pp b

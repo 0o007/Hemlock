@@ -7,13 +7,13 @@ let test () =
     | [] -> ()
     | x :: xs' -> begin
         File.Fmt.stdout
-        |> fmt ~alt:true ~zpad:true ~width:64L ~radix:Radix.Bin x
+        |> fmt ~alt:true ~zpad:true ~width:64 ~radix:Radix.Bin x
         |> Fmt.fmt " "
         |> fmt ~alt:true ~radix:Radix.Oct x
         |> Fmt.fmt " "
         |> pp x
         |> Fmt.fmt " "
-        |> fmt ~alt:true ~zpad:true ~width:16L ~radix:Radix.Hex x
+        |> fmt ~alt:true ~zpad:true ~width:16 ~radix:Radix.Hex x
         |> Fmt.fmt "\n"
         |> ignore;
         fn xs'

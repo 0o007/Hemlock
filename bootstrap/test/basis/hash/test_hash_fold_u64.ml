@@ -16,7 +16,7 @@ let test () =
     | u64s :: u64s_list' -> begin
         File.Fmt.stdout
         |> Fmt.fmt "hash_fold "
-        |> (Array.pp (Uns.fmt ~alt:true ~zpad:true ~width:16L ~radix:Radix.Hex)) u64s
+        |> (Array.pp (Uns.fmt ~alt:true ~zpad:true ~width:16 ~radix:Radix.Hex)) u64s
         |> Fmt.fmt " -> "
         |> pp (t_of_state State.(hash_fold u64s empty))
         |> Fmt.fmt "\n"
@@ -28,15 +28,15 @@ let test () =
   let u64s_list = [
     [||];
 
-    [|0x0123456789abcdefL; 0xfedcba9876543210L|];
+    [|0x0123456789abcdef; 0xfedcba9876543210|];
 
-    [|0L; 0L|];
+    [|0; 0|];
 
-    [|0xfedcba9876543210L; 0x0123456789abcdefL|];
+    [|0xfedcba9876543210; 0x0123456789abcdef|];
 
-    [|0x0123456789abcdefL; 0xfedcba9876543210L;
-      0L; 0L;
-      0xfedcba9876543210L; 0x0123456789abcdefL|]
+    [|0x0123456789abcdef; 0xfedcba9876543210;
+      0; 0;
+      0xfedcba9876543210; 0x0123456789abcdef|]
   ] in
   test_hash_fold u64s_list
 

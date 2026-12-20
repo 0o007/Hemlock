@@ -9,11 +9,11 @@ let test () =
     | [] -> ()
     | x :: xs' -> begin
         File.Fmt.stdout
-        |> fmt ~pmode:Fmt.Fixed ~precision:3L ~notation:Fmt.RadixPoint x
+        |> fmt ~pmode:Fmt.Fixed ~precision:3 ~notation:Fmt.RadixPoint x
         |> Fmt.fmt ": sqrt="
-        |> fmt ~pmode:Fmt.Fixed ~precision:6L ~notation:Fmt.RadixPoint (norm_nan (sqrt x))
+        |> fmt ~pmode:Fmt.Fixed ~precision:6 ~notation:Fmt.RadixPoint (norm_nan (sqrt x))
         |> Fmt.fmt " cbrt="
-        |> fmt ~pmode:Fmt.Fixed ~precision:6L ~notation:Fmt.RadixPoint (norm_nan (cbrt x))
+        |> fmt ~pmode:Fmt.Fixed ~precision:6 ~notation:Fmt.RadixPoint (norm_nan (cbrt x))
         |> Fmt.fmt "\n"
         |> ignore;
         fn xs'

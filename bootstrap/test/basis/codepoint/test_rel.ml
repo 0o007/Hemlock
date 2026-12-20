@@ -3,7 +3,7 @@ open! Basis
 open Codepoint
 
 let pp_uns_x u formatter =
-  formatter |> Uns.fmt ~alt:true ~zpad:true ~width:16L ~radix:Radix.Hex u
+  formatter |> Uns.fmt ~alt:true ~zpad:true ~width:16 ~radix:Radix.Hex u
 
 let pp_x cp formatter =
   formatter |> pp_uns_x (extend_to_uns cp)
@@ -50,15 +50,15 @@ let test () =
     |> Fmt.fmt "\n"
   end in
   File.Fmt.stdout
-  |> fn (kv 0L) (kv 0x10_0000L)
+  |> fn (kv 0) (kv 0x10_0000)
   |> Fmt.fmt "\n"
-  |> fn (kv 0L) (kv 0x10_ffffL)
+  |> fn (kv 0) (kv 0x10_ffff)
   |> Fmt.fmt "\n"
-  |> fn (kv 0x10_0000L) (kv 0x10_ffffL)
-  |> fn2 (kv 0x0f_fffeL) (kv 0x0f_ffffL) (kv 0x10_0001L)
-  |> fn2 (kv 0x0f_ffffL) (kv 0x0f_ffffL) (kv 0x10_0001L)
-  |> fn2 (kv 0x10_0000L) (kv 0x0f_ffffL) (kv 0x10_0001L)
-  |> fn2 (kv 0x10_0001L) (kv 0x0f_ffffL) (kv 0x10_0001L)
-  |> fn2 (kv 0x10_0002L) (kv 0x0f_ffffL) (kv 0x10_0001L)
+  |> fn (kv 0x10_0000) (kv 0x10_ffff)
+  |> fn2 (kv 0x0f_fffe) (kv 0x0f_ffff) (kv 0x10_0001)
+  |> fn2 (kv 0x0f_ffff) (kv 0x0f_ffff) (kv 0x10_0001)
+  |> fn2 (kv 0x10_0000) (kv 0x0f_ffff) (kv 0x10_0001)
+  |> fn2 (kv 0x10_0001) (kv 0x0f_ffff) (kv 0x10_0001)
+  |> fn2 (kv 0x10_0002) (kv 0x0f_ffff) (kv 0x10_0001)
 
 let _ = test ()

@@ -3,7 +3,7 @@ open! Basis
 open Codepoint
 
 let pp_uns_x u formatter =
-  formatter |> Uns.fmt ~alt:true ~zpad:true ~width:16L ~radix:Radix.Hex u
+  formatter |> Uns.fmt ~alt:true ~zpad:true ~width:16 ~radix:Radix.Hex u
 
 let pp_x cp formatter =
   formatter |> pp_uns_x (extend_to_uns cp)
@@ -31,7 +31,7 @@ let test () =
       end
   in
   File.Fmt.stdout
-  |> fn [Uns.max_value; 0L; 42L; 0xd800L; 0xdfffL; 0x10_ffffL; 0x11_0000L; 0x20_0000L; 0x20_0001L]
+  |> fn [Uns.max_value; 0; 42; 0xd800; 0xdfff; 0x10_ffff; 0x11_0000; 0x20_0000; 0x20_0001]
   |> ignore
 
 let _ = test ()

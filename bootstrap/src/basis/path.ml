@@ -203,7 +203,7 @@ let of_string s =
 
 let of_bytes bslice =
   match Bytes.Slice.length bslice with
-  | 0L -> []
+  | 0 -> []
   | _ -> begin
       let rec f accum base cursor past = begin
         match Bytes.Cursor.(<) cursor past with
