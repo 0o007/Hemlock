@@ -273,7 +273,7 @@ include struct
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 6)
-              ~follow:(Bitset.of_nat (Nat.of_string "0xbcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 7]);
             Symbol.init ~index:7 ~name:"EOI"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.empty (module Prod))
@@ -285,7 +285,7 @@ include struct
                 Array.get 0 prods;
                 Array.get 1 prods;
               ])
-              ~first:(Bitset.of_nat (Nat.of_string "0xcn"))
+              ~first:(Bitset.of_list [2; 3])
               ~follow:(Bitset.singleton 6);
             Symbol.init ~index:9 ~name:"AddOp"
               ~prec:None ~alias:None ~start:false
@@ -293,7 +293,7 @@ include struct
                 Array.get 2 prods;
                 Array.get 3 prods;
               ])
-              ~first:(Bitset.of_nat (Nat.of_string "0x30n"))
+              ~first:(Bitset.of_list [4; 5])
               ~follow:(Bitset.singleton 6);
             Symbol.init ~index:10 ~name:"Expr"
               ~prec:None ~alias:None ~start:false
@@ -303,7 +303,7 @@ include struct
                 Array.get 6 prods;
               ])
               ~first:(Bitset.singleton 6)
-              ~follow:(Bitset.of_nat (Nat.of_string "0xbcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 7]);
             Symbol.init ~index:11 ~name:"Answer"
               ~prec:None ~alias:None ~start:true
               ~prods:(Ordset.singleton (module Prod) (Array.get 7 prods))
@@ -650,7 +650,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 6 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0xbcn")
+                                Bitset.of_list [2; 3; 4; 5; 7]
                               ) in
                             lr0item, lr1item
                           );
@@ -678,14 +678,14 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 4 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0xbcn")
+                                Bitset.of_list [2; 3; 4; 5; 7]
                               ) in
                             lr0item, lr1item
                           );
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 5 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0xbcn")
+                                Bitset.of_list [2; 3; 4; 5; 7]
                               ) in
                             lr0item, lr1item
                           );
@@ -867,7 +867,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 4 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0xbcn")
+                                Bitset.of_list [2; 3; 4; 5; 7]
                               ) in
                             lr0item, lr1item
                           );
@@ -893,7 +893,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 5 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0xbcn")
+                                Bitset.of_list [2; 3; 4; 5; 7]
                               ) in
                             lr0item, lr1item
                           );
@@ -943,21 +943,21 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 4 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0xbcn")
+                                Bitset.of_list [2; 3; 4; 5; 7]
                               ) in
                             lr0item, lr1item
                           );
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 4 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0xbcn")
+                                Bitset.of_list [2; 3; 4; 5; 7]
                               ) in
                             lr0item, lr1item
                           );
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 5 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0xbcn")
+                                Bitset.of_list [2; 3; 4; 5; 7]
                               ) in
                             lr0item, lr1item
                           );
@@ -988,21 +988,21 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 4 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0xbcn")
+                                Bitset.of_list [2; 3; 4; 5; 7]
                               ) in
                             lr0item, lr1item
                           );
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 5 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0xbcn")
+                                Bitset.of_list [2; 3; 4; 5; 7]
                               ) in
                             lr0item, lr1item
                           );
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 5 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0xbcn")
+                                Bitset.of_list [2; 3; 4; 5; 7]
                               ) in
                             lr0item, lr1item
                           );

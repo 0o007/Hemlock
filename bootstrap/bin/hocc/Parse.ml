@@ -872,202 +872,202 @@ include struct
               ~prec:None ~alias:(Some "hocc") ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 2)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:3 ~name:"NONTERM"
               ~prec:None ~alias:(Some "nonterm") ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 3)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:4 ~name:"EPSILON_"
               ~prec:None ~alias:(Some "epsilon") ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 4)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:5 ~name:"START"
               ~prec:None ~alias:(Some "start") ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 5)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:6 ~name:"TOKEN"
               ~prec:None ~alias:(Some "token") ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 6)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:7 ~name:"NEUTRAL"
               ~prec:None ~alias:(Some "neutral") ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 7)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:8 ~name:"LEFT"
               ~prec:None ~alias:(Some "left") ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 8)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:9 ~name:"RIGHT"
               ~prec:None ~alias:(Some "right") ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 9)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:10 ~name:"NONASSOC"
               ~prec:None ~alias:(Some "nonassoc") ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 10)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:11 ~name:"PREC"
               ~prec:(Some (Prec.init ~name_index:0 ~prec_set_index:1))
               ~alias:(Some "prec") ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 11)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:12 ~name:"UIDENT"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 12)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:13 ~name:"CIDENT"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 13)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:14 ~name:"USCORE"
               ~prec:None ~alias:(Some "_") ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 14)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:15 ~name:"ISTRING"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 15)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:16 ~name:"COLON_COLON_EQ"
               ~prec:None ~alias:(Some "::=") ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 16)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:17 ~name:"OF"
               ~prec:None ~alias:(Some "of") ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 17)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:18 ~name:"COLON"
               ~prec:None ~alias:(Some ":") ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 18)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:19 ~name:"DOT"
               ~prec:(Some (Prec.init ~name_index:0 ~prec_set_index:3))
               ~alias:(Some ".") ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 19)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:20 ~name:"ARROW"
               ~prec:None ~alias:(Some "->") ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 20)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:21 ~name:"BAR"
               ~prec:None ~alias:(Some "|") ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 21)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:22 ~name:"LT"
               ~prec:None ~alias:(Some "<") ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 22)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:23 ~name:"EQ"
               ~prec:None ~alias:(Some "=") ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 23)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:24 ~name:"COMMA"
               ~prec:(Some (Prec.init ~name_index:0 ~prec_set_index:4))
               ~alias:(Some ",") ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 24)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:25 ~name:"SEMI"
               ~prec:(Some (Prec.init ~name_index:0 ~prec_set_index:5))
               ~alias:(Some ";") ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 25)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:26 ~name:"AS"
               ~prec:(Some (Prec.init ~name_index:0 ~prec_set_index:6))
               ~alias:(Some "as") ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 26)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:27 ~name:"LINE_DELIM"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 27)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:28 ~name:"INDENT"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 28)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:29 ~name:"DEDENT"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 29)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:30 ~name:"LPAREN"
               ~prec:None ~alias:(Some "(") ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 30)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:31 ~name:"RPAREN"
               ~prec:None ~alias:(Some ")") ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 31)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:32 ~name:"LCAPTURE"
               ~prec:None ~alias:(Some "(|") ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 32)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:33 ~name:"RCAPTURE"
               ~prec:None ~alias:(Some "|)") ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 33)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:34 ~name:"LBRACK"
               ~prec:None ~alias:(Some "[") ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 34)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:35 ~name:"RBRACK"
               ~prec:None ~alias:(Some "]") ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 35)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:36 ~name:"LARRAY"
               ~prec:None ~alias:(Some "[|") ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 36)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:37 ~name:"RARRAY"
               ~prec:None ~alias:(Some "|]") ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 37)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:38 ~name:"LCURLY"
               ~prec:None ~alias:(Some "{") ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 38)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:39 ~name:"RCURLY"
               ~prec:None ~alias:(Some "}") ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 39)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:40 ~name:"OTHER_TOKEN"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.empty (module Prod))
               ~first:(Bitset.singleton 40)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:41 ~name:"EOI"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.empty (module Prod))
@@ -1088,29 +1088,29 @@ include struct
                 Array.get 9 prods;
                 Array.get 10 prods;
               ])
-              ~first:(Bitset.of_nat (Nat.of_string "0x1ffcn"))
-              ~follow:(Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn"));
+              ~first:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12])
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]);
             Symbol.init ~index:43 ~name:"PrecsTl"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
                 Array.get 11 prods;
                 Array.get 12 prods;
               ])
-              ~first:(Bitset.of_nat (Nat.of_string "0x100_0001n"))
-              ~follow:(Bitset.of_nat (Nat.of_string "0x2840_0000n"));
+              ~first:(Bitset.of_list [0; 24])
+              ~follow:(Bitset.of_list [22; 27; 29]);
             Symbol.init ~index:44 ~name:"Precs"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.singleton (module Prod) (Array.get 13 prods))
-              ~first:(Bitset.of_nat (Nat.of_string "0x1ffcn"))
-              ~follow:(Bitset.of_nat (Nat.of_string "0x2840_0000n"));
+              ~first:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12])
+              ~follow:(Bitset.of_list [22; 27; 29]);
             Symbol.init ~index:45 ~name:"PrecRels"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
                 Array.get 14 prods;
                 Array.get 15 prods;
               ])
-              ~first:(Bitset.of_nat (Nat.of_string "0x40_0001n"))
-              ~follow:(Bitset.of_nat (Nat.of_string "0x2800_0000n"));
+              ~first:(Bitset.of_list [0; 22])
+              ~follow:(Bitset.of_list [27; 29]);
             Symbol.init ~index:46 ~name:"PrecType"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
@@ -1119,55 +1119,55 @@ include struct
                 Array.get 18 prods;
                 Array.get 19 prods;
               ])
-              ~first:(Bitset.of_nat (Nat.of_string "0x780n"))
-              ~follow:(Bitset.of_nat (Nat.of_string "0x1ffcn"));
+              ~first:(Bitset.of_list [7; 8; 9; 10])
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12]);
             Symbol.init ~index:47 ~name:"PrecSet"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.singleton (module Prod) (Array.get 20 prods))
-              ~first:(Bitset.of_nat (Nat.of_string "0x780n"))
-              ~follow:(Bitset.of_nat (Nat.of_string "0x2800_0000n"));
+              ~first:(Bitset.of_list [7; 8; 9; 10])
+              ~follow:(Bitset.of_list [27; 29]);
             Symbol.init ~index:48 ~name:"SymbolTypeQualifier"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
                 Array.get 21 prods;
                 Array.get 22 prods;
               ])
-              ~first:(Bitset.of_nat (Nat.of_string "0x2001n"))
-              ~follow:(Bitset.of_nat (Nat.of_string "0x1ffcn"));
+              ~first:(Bitset.of_list [0; 13])
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12]);
             Symbol.init ~index:49 ~name:"SymbolType"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.singleton (module Prod) (Array.get 23 prods))
               ~first:(Bitset.singleton 17)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x155_55df_fffcn"));
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 22; 23; 24; 26; 28; 30; 32; 34; 36; 38; 40]);
             Symbol.init ~index:50 ~name:"PrecRef"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
                 Array.get 24 prods;
                 Array.get 25 prods;
               ])
-              ~first:(Bitset.of_nat (Nat.of_string "0x801n"))
-              ~follow:(Bitset.of_nat (Nat.of_string "0x2831_0000n"));
+              ~first:(Bitset.of_list [0; 11])
+              ~follow:(Bitset.of_list [16; 20; 21; 27; 29]);
             Symbol.init ~index:51 ~name:"Alias"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
                 Array.get 26 prods;
                 Array.get 27 prods;
               ])
-              ~first:(Bitset.of_nat (Nat.of_string "0x8001n"))
-              ~follow:(Bitset.of_nat (Nat.of_string "0x2802_0800n"));
+              ~first:(Bitset.of_list [0; 15])
+              ~follow:(Bitset.of_list [11; 17; 27; 29]);
             Symbol.init ~index:52 ~name:"TokenType"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
                 Array.get 28 prods;
                 Array.get 29 prods;
               ])
-              ~first:(Bitset.of_nat (Nat.of_string "0x2_0001n"))
-              ~follow:(Bitset.of_nat (Nat.of_string "0x2800_0800n"));
+              ~first:(Bitset.of_list [0; 17])
+              ~follow:(Bitset.of_list [11; 27; 29]);
             Symbol.init ~index:53 ~name:"Token"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.singleton (module Prod) (Array.get 30 prods))
               ~first:(Bitset.singleton 6)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x2800_0000n"));
+              ~follow:(Bitset.of_list [27; 29]);
             Symbol.init ~index:54 ~name:"Sep"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
@@ -1175,29 +1175,29 @@ include struct
                 Array.get 32 prods;
                 Array.get 33 prods;
               ])
-              ~first:(Bitset.of_nat (Nat.of_string "0xa20_0000n"))
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~first:(Bitset.of_list [21; 25; 27])
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:55 ~name:"CodesTl"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
                 Array.get 34 prods;
                 Array.get 35 prods;
               ])
-              ~first:(Bitset.of_nat (Nat.of_string "0xa20_0001n"))
-              ~follow:(Bitset.of_nat (Nat.of_string "0xaa_a000_0000n"));
+              ~first:(Bitset.of_list [0; 21; 25; 27])
+              ~follow:(Bitset.of_list [29; 31; 33; 35; 37; 39]);
             Symbol.init ~index:56 ~name:"Codes"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.singleton (module Prod) (Array.get 36 prods))
-              ~first:(Bitset.of_nat (Nat.of_string "0x155_55df_fffcn"))
-              ~follow:(Bitset.of_nat (Nat.of_string "0xaa_a000_0000n"));
+              ~first:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 22; 23; 24; 26; 28; 30; 32; 34; 36; 38; 40])
+              ~follow:(Bitset.of_list [29; 31; 33; 35; 37; 39]);
             Symbol.init ~index:57 ~name:"Codes0"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
                 Array.get 37 prods;
                 Array.get 38 prods;
               ])
-              ~first:(Bitset.of_nat (Nat.of_string "0x155_55df_fffdn"))
-              ~follow:(Bitset.of_nat (Nat.of_string "0xaa_8000_0000n"));
+              ~first:(Bitset.of_list [0; 2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 22; 23; 24; 26; 28; 30; 32; 34; 36; 38; 40])
+              ~follow:(Bitset.of_list [31; 33; 35; 37; 39]);
             Symbol.init ~index:58 ~name:"Delimited"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
@@ -1208,8 +1208,8 @@ include struct
                 Array.get 43 prods;
                 Array.get 44 prods;
               ])
-              ~first:(Bitset.of_nat (Nat.of_string "0x55_5000_0000n"))
-              ~follow:(Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn"));
+              ~first:(Bitset.of_list [28; 30; 32; 34; 36; 38])
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]);
             Symbol.init ~index:59 ~name:"CodeToken"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
@@ -1228,8 +1228,8 @@ include struct
                 Array.get 57 prods;
                 Array.get 58 prods;
               ])
-              ~first:(Bitset.of_nat (Nat.of_string "0x100_05df_fffcn"))
-              ~follow:(Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn"));
+              ~first:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 22; 23; 24; 26; 40])
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]);
             Symbol.init ~index:60 ~name:"CodeTl"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
@@ -1237,24 +1237,24 @@ include struct
                 Array.get 60 prods;
                 Array.get 61 prods;
               ])
-              ~first:(Bitset.of_nat (Nat.of_string "0x155_55df_fffdn"))
-              ~follow:(Bitset.of_nat (Nat.of_string "0xaa_aa20_0800n"));
+              ~first:(Bitset.of_list [0; 2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 22; 23; 24; 26; 28; 30; 32; 34; 36; 38; 40])
+              ~follow:(Bitset.of_list [11; 21; 25; 27; 29; 31; 33; 35; 37; 39]);
             Symbol.init ~index:61 ~name:"Code"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
                 Array.get 62 prods;
                 Array.get 63 prods;
               ])
-              ~first:(Bitset.of_nat (Nat.of_string "0x155_55df_fffcn"))
-              ~follow:(Bitset.of_nat (Nat.of_string "0xaa_aa20_0800n"));
+              ~first:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 22; 23; 24; 26; 28; 30; 32; 34; 36; 38; 40])
+              ~follow:(Bitset.of_list [11; 21; 25; 27; 29; 31; 33; 35; 37; 39]);
             Symbol.init ~index:62 ~name:"PatternField"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
                 Array.get 64 prods;
                 Array.get 65 prods;
               ])
-              ~first:(Bitset.of_nat (Nat.of_string "0x1ffcn"))
-              ~follow:(Bitset.of_nat (Nat.of_string "0x80_0200_0000n"));
+              ~first:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12])
+              ~follow:(Bitset.of_list [25; 39]);
             Symbol.init ~index:63 ~name:"PatternFields"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
@@ -1262,15 +1262,15 @@ include struct
                 Array.get 67 prods;
                 Array.get 68 prods;
               ])
-              ~first:(Bitset.of_nat (Nat.of_string "0x1ffcn"))
-              ~follow:(Bitset.of_nat (Nat.of_string "0x80_0200_0000n"));
+              ~first:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12])
+              ~follow:(Bitset.of_list [25; 39]);
             Symbol.init ~index:64 ~name:"SemiSuffix"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
                 Array.get 69 prods;
                 Array.get 70 prods;
               ])
-              ~first:(Bitset.of_nat (Nat.of_string "0x200_0001n"))
+              ~first:(Bitset.of_list [0; 25])
               ~follow:(Bitset.singleton 39);
             Symbol.init ~index:65 ~name:"ModulePath"
               ~prec:None ~alias:None ~start:false
@@ -1293,16 +1293,16 @@ include struct
                 Array.get 80 prods;
                 Array.get 81 prods;
               ])
-              ~first:(Bitset.of_nat (Nat.of_string "0x40_4000_7ffcn"))
-              ~follow:(Bitset.of_nat (Nat.of_string "0x80_8700_0000n"));
+              ~first:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 30; 38])
+              ~follow:(Bitset.of_list [24; 25; 26; 31; 39]);
             Symbol.init ~index:67 ~name:"ProdParamSymbol"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
                 Array.get 82 prods;
                 Array.get 83 prods;
               ])
-              ~first:(Bitset.of_nat (Nat.of_string "0xa000n"))
-              ~follow:(Bitset.of_nat (Nat.of_string "0x40_6830_fffcn"));
+              ~first:(Bitset.of_list [13; 15])
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 20; 21; 27; 29; 30; 38]);
             Symbol.init ~index:68 ~name:"ProdParam"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
@@ -1314,75 +1314,75 @@ include struct
                 Array.get 89 prods;
                 Array.get 90 prods;
               ])
-              ~first:(Bitset.of_nat (Nat.of_string "0x40_4000_fffcn"))
-              ~follow:(Bitset.of_nat (Nat.of_string "0x40_6830_fffcn"));
+              ~first:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 30; 38])
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 20; 21; 27; 29; 30; 38]);
             Symbol.init ~index:69 ~name:"ProdParamsTl"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
                 Array.get 91 prods;
                 Array.get 92 prods;
               ])
-              ~first:(Bitset.of_nat (Nat.of_string "0x40_4000_fffdn"))
-              ~follow:(Bitset.of_nat (Nat.of_string "0x2830_0000n"));
+              ~first:(Bitset.of_list [0; 2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 30; 38])
+              ~follow:(Bitset.of_list [20; 21; 27; 29]);
             Symbol.init ~index:70 ~name:"ProdParams"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.singleton (module Prod) (Array.get 93 prods))
-              ~first:(Bitset.of_nat (Nat.of_string "0x40_4000_fffcn"))
-              ~follow:(Bitset.of_nat (Nat.of_string "0x2830_0000n"));
+              ~first:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 30; 38])
+              ~follow:(Bitset.of_list [20; 21; 27; 29]);
             Symbol.init ~index:71 ~name:"ProdPattern"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
                 Array.get 94 prods;
                 Array.get 95 prods;
               ])
-              ~first:(Bitset.of_nat (Nat.of_string "0x40_4000_fffcn"))
-              ~follow:(Bitset.of_nat (Nat.of_string "0x2830_0000n"));
+              ~first:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 30; 38])
+              ~follow:(Bitset.of_list [20; 21; 27; 29]);
             Symbol.init ~index:72 ~name:"Prod"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.singleton (module Prod) (Array.get 96 prods))
-              ~first:(Bitset.of_nat (Nat.of_string "0x40_4000_fffcn"))
-              ~follow:(Bitset.of_nat (Nat.of_string "0x2830_0000n"));
+              ~first:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 30; 38])
+              ~follow:(Bitset.of_list [20; 21; 27; 29]);
             Symbol.init ~index:73 ~name:"ProdsTl"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
                 Array.get 97 prods;
                 Array.get 98 prods;
               ])
-              ~first:(Bitset.of_nat (Nat.of_string "0x20_0001n"))
-              ~follow:(Bitset.of_nat (Nat.of_string "0x2810_0000n"));
+              ~first:(Bitset.of_list [0; 21])
+              ~follow:(Bitset.of_list [20; 27; 29]);
             Symbol.init ~index:74 ~name:"Prods"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
                 Array.get 99 prods;
                 Array.get 100 prods;
               ])
-              ~first:(Bitset.of_nat (Nat.of_string "0x40_4020_fffcn"))
-              ~follow:(Bitset.of_nat (Nat.of_string "0x2810_0000n"));
+              ~first:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 21; 30; 38])
+              ~follow:(Bitset.of_list [20; 27; 29]);
             Symbol.init ~index:75 ~name:"Reduction"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.singleton (module Prod) (Array.get 101 prods))
-              ~first:(Bitset.of_nat (Nat.of_string "0x40_4020_fffcn"))
-              ~follow:(Bitset.of_nat (Nat.of_string "0x2820_0000n"));
+              ~first:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 21; 30; 38])
+              ~follow:(Bitset.of_list [21; 27; 29]);
             Symbol.init ~index:76 ~name:"ReductionsTl"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
                 Array.get 102 prods;
                 Array.get 103 prods;
               ])
-              ~first:(Bitset.of_nat (Nat.of_string "0x20_0001n"))
-              ~follow:(Bitset.of_nat (Nat.of_string "0x2800_0000n"));
+              ~first:(Bitset.of_list [0; 21])
+              ~follow:(Bitset.of_list [27; 29]);
             Symbol.init ~index:77 ~name:"Reductions"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.singleton (module Prod) (Array.get 104 prods))
-              ~first:(Bitset.of_nat (Nat.of_string "0x40_4020_fffcn"))
-              ~follow:(Bitset.of_nat (Nat.of_string "0x2800_0000n"));
+              ~first:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 21; 30; 38])
+              ~follow:(Bitset.of_list [27; 29]);
             Symbol.init ~index:78 ~name:"NontermType"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
                 Array.get 105 prods;
                 Array.get 106 prods;
               ])
-              ~first:(Bitset.of_nat (Nat.of_string "0x28n"))
+              ~first:(Bitset.of_list [3; 5])
               ~follow:(Bitset.singleton 13);
             Symbol.init ~index:79 ~name:"Nonterm"
               ~prec:None ~alias:None ~start:false
@@ -1390,8 +1390,8 @@ include struct
                 Array.get 107 prods;
                 Array.get 108 prods;
               ])
-              ~first:(Bitset.of_nat (Nat.of_string "0x28n"))
-              ~follow:(Bitset.of_nat (Nat.of_string "0x2800_0000n"));
+              ~first:(Bitset.of_list [3; 5])
+              ~follow:(Bitset.of_list [27; 29]);
             Symbol.init ~index:80 ~name:"Stmt"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
@@ -1399,26 +1399,26 @@ include struct
                 Array.get 110 prods;
                 Array.get 111 prods;
               ])
-              ~first:(Bitset.of_nat (Nat.of_string "0x7e8n"))
-              ~follow:(Bitset.of_nat (Nat.of_string "0x2800_0000n"));
+              ~first:(Bitset.of_list [3; 5; 6; 7; 8; 9; 10])
+              ~follow:(Bitset.of_list [27; 29]);
             Symbol.init ~index:81 ~name:"StmtsTl"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
                 Array.get 112 prods;
                 Array.get 113 prods;
               ])
-              ~first:(Bitset.of_nat (Nat.of_string "0x800_0001n"))
+              ~first:(Bitset.of_list [0; 27])
               ~follow:(Bitset.singleton 29);
             Symbol.init ~index:82 ~name:"Stmts"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.singleton (module Prod) (Array.get 114 prods))
-              ~first:(Bitset.of_nat (Nat.of_string "0x7e8n"))
+              ~first:(Bitset.of_list [3; 5; 6; 7; 8; 9; 10])
               ~follow:(Bitset.singleton 29);
             Symbol.init ~index:83 ~name:"Hocc"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.singleton (module Prod) (Array.get 115 prods))
               ~first:(Bitset.singleton 2)
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fff8n"));
+              ~follow:(Bitset.of_list [3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:84 ~name:"MatterToken"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
@@ -1459,35 +1459,35 @@ include struct
                 Array.get 150 prods;
                 Array.get 151 prods;
               ])
-              ~first:(Bitset.of_nat (Nat.of_string "0x1ff_ffff_fff8n"))
-              ~follow:(Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn"));
+              ~first:(Bitset.of_list [3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40])
+              ~follow:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]);
             Symbol.init ~index:85 ~name:"Matter"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
                 Array.get 152 prods;
                 Array.get 153 prods;
               ])
-              ~first:(Bitset.of_nat (Nat.of_string "0x1ff_ffff_fff9n"))
-              ~follow:(Bitset.of_nat (Nat.of_string "0x200_0000_0004n"));
+              ~first:(Bitset.of_list [0; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40])
+              ~follow:(Bitset.of_list [2; 41]);
             Symbol.init ~index:86 ~name:"Hmh"
               ~prec:None ~alias:None ~start:true
               ~prods:(Ordset.singleton (module Prod) (Array.get 154 prods))
-              ~first:(Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn"))
+              ~first:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40])
               ~follow:(Bitset.singleton 1);
             Symbol.init ~index:87 ~name:"Hmh'"
               ~prec:None ~alias:None ~start:true
               ~prods:(Ordset.singleton (module Prod) (Array.get 155 prods))
-              ~first:(Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn"))
+              ~first:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40])
               ~follow:(Bitset.singleton 0);
             Symbol.init ~index:88 ~name:"Hmhi"
               ~prec:None ~alias:None ~start:true
               ~prods:(Ordset.singleton (module Prod) (Array.get 156 prods))
-              ~first:(Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn"))
+              ~first:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40])
               ~follow:(Bitset.singleton 1);
             Symbol.init ~index:89 ~name:"Hmhi'"
               ~prec:None ~alias:None ~start:true
               ~prods:(Ordset.singleton (module Prod) (Array.get 157 prods))
-              ~first:(Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn"))
+              ~first:(Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40])
               ~follow:(Bitset.singleton 0)
           |]
 
@@ -1932,7 +1932,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 117 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -1995,7 +1995,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 118 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -2058,7 +2058,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 119 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -2121,7 +2121,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 120 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -2184,7 +2184,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 121 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -2247,7 +2247,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 122 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -2310,7 +2310,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 123 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -2373,7 +2373,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 124 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -2436,7 +2436,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 125 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -2499,7 +2499,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 127 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -2562,7 +2562,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 128 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -2625,7 +2625,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 129 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -2688,7 +2688,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 130 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -2751,7 +2751,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 131 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -2814,7 +2814,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 133 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -2877,7 +2877,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 134 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -2940,7 +2940,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 135 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -3003,7 +3003,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 136 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -3066,7 +3066,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 33 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -3129,7 +3129,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 137 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -3192,7 +3192,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 138 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -3255,7 +3255,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 139 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -3318,7 +3318,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 32 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -3381,7 +3381,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 132 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -3444,7 +3444,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 31 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -3507,7 +3507,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 140 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -3570,7 +3570,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 141 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -3633,7 +3633,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 142 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -3696,7 +3696,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 143 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -3759,7 +3759,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 144 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -3822,7 +3822,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 145 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -3885,7 +3885,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 146 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -3948,7 +3948,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 147 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -4011,7 +4011,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 148 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -4074,7 +4074,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 149 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -4137,7 +4137,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 150 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -4200,7 +4200,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 151 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -4263,7 +4263,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 126 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -4326,7 +4326,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 116 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -4389,7 +4389,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 152 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x200_0000_0004n")
+                                Bitset.of_list [2; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -4554,7 +4554,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 152 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x200_0000_0004n")
+                                Bitset.of_list [2; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -4579,7 +4579,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 115 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fff8n")
+                                Bitset.of_list [3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -4783,7 +4783,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 115 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fff8n")
+                                Bitset.of_list [3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -4917,7 +4917,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 30 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2800_0000n")
+                                Bitset.of_list [27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -4941,7 +4941,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 16 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12]
                               ) in
                             lr0item, lr1item
                           );
@@ -4975,7 +4975,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 17 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12]
                               ) in
                             lr0item, lr1item
                           );
@@ -5009,7 +5009,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 18 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12]
                               ) in
                             lr0item, lr1item
                           );
@@ -5043,7 +5043,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 19 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12]
                               ) in
                             lr0item, lr1item
                           );
@@ -5077,7 +5077,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 20 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2800_0000n")
+                                Bitset.of_list [27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -5114,7 +5114,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 109 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2800_0000n")
+                                Bitset.of_list [27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -5139,7 +5139,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 110 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2800_0000n")
+                                Bitset.of_list [27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -5164,14 +5164,14 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 107 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2800_0000n")
+                                Bitset.of_list [27; 29]
                               ) in
                             lr0item, lr1item
                           );
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 108 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2800_0000n")
+                                Bitset.of_list [27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -5195,7 +5195,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 111 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2800_0000n")
+                                Bitset.of_list [27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -5247,7 +5247,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 115 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fff8n")
+                                Bitset.of_list [3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -5319,7 +5319,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 30 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2800_0000n")
+                                Bitset.of_list [27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -5349,7 +5349,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 0 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -5411,7 +5411,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 1 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -5473,7 +5473,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 2 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -5535,7 +5535,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 3 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -5597,7 +5597,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 4 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -5659,7 +5659,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 5 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -5721,7 +5721,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 6 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -5783,7 +5783,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 7 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -5845,7 +5845,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 8 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -5907,7 +5907,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 9 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -5969,7 +5969,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 10 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -6031,7 +6031,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 13 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2840_0000n")
+                                Bitset.of_list [22; 27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -6060,7 +6060,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 20 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2800_0000n")
+                                Bitset.of_list [27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -6088,14 +6088,14 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 107 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2800_0000n")
+                                Bitset.of_list [27; 29]
                               ) in
                             lr0item, lr1item
                           );
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 108 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2800_0000n")
+                                Bitset.of_list [27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -6185,7 +6185,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 115 prods) ~dot:4 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x3ff_ffff_fff8n")
+                                Bitset.of_list [3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40; 41]
                               ) in
                             lr0item, lr1item
                           );
@@ -6247,7 +6247,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 26 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2802_0800n")
+                                Bitset.of_list [11; 17; 27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -6274,7 +6274,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 30 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2800_0000n")
+                                Bitset.of_list [27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -6304,7 +6304,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 11 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2840_0000n")
+                                Bitset.of_list [22; 27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -6340,7 +6340,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 13 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2840_0000n")
+                                Bitset.of_list [22; 27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -6366,7 +6366,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 14 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2800_0000n")
+                                Bitset.of_list [27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -6403,7 +6403,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 20 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2800_0000n")
+                                Bitset.of_list [27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -6428,7 +6428,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 24 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2831_0000n")
+                                Bitset.of_list [16; 20; 21; 27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -6464,7 +6464,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 23 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x155_55df_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 22; 23; 24; 26; 28; 30; 32; 34; 36; 38; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -6501,7 +6501,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 108 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2800_0000n")
+                                Bitset.of_list [27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -6528,7 +6528,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 107 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2800_0000n")
+                                Bitset.of_list [27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -6579,7 +6579,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 28 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2800_0800n")
+                                Bitset.of_list [11; 27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -6637,7 +6637,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 30 prods) ~dot:4 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2800_0000n")
+                                Bitset.of_list [27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -6665,7 +6665,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 11 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2840_0000n")
+                                Bitset.of_list [22; 27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -6694,7 +6694,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 14 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2800_0000n")
+                                Bitset.of_list [27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -6719,7 +6719,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 24 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2831_0000n")
+                                Bitset.of_list [16; 20; 21; 27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -6747,7 +6747,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 21 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12]
                               ) in
                             lr0item, lr1item
                           );
@@ -6771,7 +6771,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 23 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x155_55df_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 22; 23; 24; 26; 28; 30; 32; 34; 36; 38; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -6807,7 +6807,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 108 prods) ~dot:4 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2800_0000n")
+                                Bitset.of_list [27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -6831,7 +6831,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 107 prods) ~dot:4 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2800_0000n")
+                                Bitset.of_list [27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -6904,7 +6904,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 47 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -6966,7 +6966,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 48 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -7028,7 +7028,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 49 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -7090,7 +7090,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 50 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -7152,7 +7152,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 52 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -7214,7 +7214,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 53 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -7276,7 +7276,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 54 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -7338,7 +7338,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 55 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -7400,7 +7400,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 56 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -7462,7 +7462,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 57 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -7524,7 +7524,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 58 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -7586,7 +7586,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 51 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -7648,7 +7648,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 39 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -7707,7 +7707,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 40 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -7768,7 +7768,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 41 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -7829,7 +7829,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 42 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -7890,7 +7890,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 43 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -7951,7 +7951,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 44 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -8012,7 +8012,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 45 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -8074,7 +8074,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 46 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -8136,7 +8136,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 62 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2800_0800n")
+                                Bitset.of_list [11; 27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -8196,7 +8196,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 63 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2800_0800n")
+                                Bitset.of_list [11; 27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -8256,7 +8256,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 28 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2800_0800n")
+                                Bitset.of_list [11; 27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -8282,7 +8282,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 30 prods) ~dot:5 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2800_0000n")
+                                Bitset.of_list [27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -8307,7 +8307,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 11 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2840_0000n")
+                                Bitset.of_list [22; 27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -8333,7 +8333,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 21 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12]
                               ) in
                             lr0item, lr1item
                           );
@@ -8370,7 +8370,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 23 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x155_55df_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 22; 23; 24; 26; 28; 30; 32; 34; 36; 38; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -8423,7 +8423,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 108 prods) ~dot:5 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2800_0000n")
+                                Bitset.of_list [27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -8481,7 +8481,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 95 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2830_0000n")
+                                Bitset.of_list [20; 21; 27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -8519,7 +8519,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 82 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 20; 21; 27; 29; 30; 38]
                               ) in
                             lr0item, lr1item
                           );
@@ -8563,7 +8563,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 89 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 20; 21; 27; 29; 30; 38]
                               ) in
                             lr0item, lr1item
                           );
@@ -8587,7 +8587,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 83 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 20; 21; 27; 29; 30; 38]
                               ) in
                             lr0item, lr1item
                           );
@@ -8630,7 +8630,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 99 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2810_0000n")
+                                Bitset.of_list [20; 27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -8677,7 +8677,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 85 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 20; 21; 27; 29; 30; 38]
                               ) in
                             lr0item, lr1item
                           );
@@ -8719,7 +8719,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 87 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 20; 21; 27; 29; 30; 38]
                               ) in
                             lr0item, lr1item
                           );
@@ -8757,7 +8757,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 84 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 20; 21; 27; 29; 30; 38]
                               ) in
                             lr0item, lr1item
                           );
@@ -8788,14 +8788,14 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 86 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 20; 21; 27; 29; 30; 38]
                               ) in
                             lr0item, lr1item
                           );
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 88 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 20; 21; 27; 29; 30; 38]
                               ) in
                             lr0item, lr1item
                           );
@@ -8819,7 +8819,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 90 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 20; 21; 27; 29; 30; 38]
                               ) in
                             lr0item, lr1item
                           );
@@ -8862,7 +8862,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 93 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2830_0000n")
+                                Bitset.of_list [20; 21; 27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -8912,7 +8912,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 94 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2830_0000n")
+                                Bitset.of_list [20; 21; 27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -8939,7 +8939,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 96 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2830_0000n")
+                                Bitset.of_list [20; 21; 27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -8966,7 +8966,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 100 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2810_0000n")
+                                Bitset.of_list [20; 27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -8995,7 +8995,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 107 prods) ~dot:5 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2800_0000n")
+                                Bitset.of_list [27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -9020,7 +9020,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 39 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -9044,7 +9044,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 62 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0xaa_aa20_0000n")
+                                Bitset.of_list [21; 25; 27; 29; 31; 33; 35; 37; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -9111,7 +9111,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 63 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0xaa_aa20_0000n")
+                                Bitset.of_list [21; 25; 27; 29; 31; 33; 35; 37; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -9178,7 +9178,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 36 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0xaa_a000_0000n")
+                                Bitset.of_list [29; 31; 33; 35; 37; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -9213,7 +9213,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 37 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0xaa_8000_0000n")
+                                Bitset.of_list [31; 33; 35; 37; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -9241,7 +9241,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 40 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -9265,7 +9265,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 41 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -9289,7 +9289,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 42 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -9313,7 +9313,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 43 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -9337,7 +9337,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 44 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -9361,7 +9361,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 59 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2800_0800n")
+                                Bitset.of_list [11; 27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -9421,7 +9421,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 60 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2800_0800n")
+                                Bitset.of_list [11; 27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -9481,7 +9481,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 62 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0xaa_aa20_0800n")
+                                Bitset.of_list [11; 21; 25; 27; 29; 31; 33; 35; 37; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -9514,7 +9514,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 63 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0xaa_aa20_0800n")
+                                Bitset.of_list [11; 21; 25; 27; 29; 31; 33; 35; 37; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -9547,7 +9547,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 21 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12]
                               ) in
                             lr0item, lr1item
                           );
@@ -9581,7 +9581,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 101 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2820_0000n")
+                                Bitset.of_list [21; 27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -9605,7 +9605,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 104 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2800_0000n")
+                                Bitset.of_list [27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -9633,7 +9633,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 108 prods) ~dot:6 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2800_0000n")
+                                Bitset.of_list [27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -9658,7 +9658,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 95 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2830_0000n")
+                                Bitset.of_list [20; 21; 27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -9685,7 +9685,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 89 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 20; 21; 27; 29; 30; 38]
                               ) in
                             lr0item, lr1item
                           );
@@ -9712,7 +9712,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 99 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2810_0000n")
+                                Bitset.of_list [20; 27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -9748,7 +9748,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 77 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
+                                Bitset.of_list [24; 25; 26; 31; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -9791,7 +9791,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 73 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
+                                Bitset.of_list [24; 25; 26; 31; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -9819,7 +9819,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 76 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
+                                Bitset.of_list [24; 25; 26; 31; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -9861,7 +9861,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 80 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
+                                Bitset.of_list [24; 25; 26; 31; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -9899,7 +9899,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 74 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
+                                Bitset.of_list [24; 25; 26; 31; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -9934,14 +9934,14 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 78 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
+                                Bitset.of_list [24; 25; 26; 31; 39]
                               ) in
                             lr0item, lr1item
                           );
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 81 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
+                                Bitset.of_list [24; 25; 26; 31; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -9965,21 +9965,21 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 75 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x8500_0000n")
+                                Bitset.of_list [24; 26; 31]
                               ) in
                             lr0item, lr1item
                           );
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 79 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x8500_0000n")
+                                Bitset.of_list [24; 26; 31]
                               ) in
                             lr0item, lr1item
                           );
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 85 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 20; 21; 27; 29; 30; 38]
                               ) in
                             lr0item, lr1item
                           );
@@ -10005,14 +10005,14 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 64 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_0200_0000n")
+                                Bitset.of_list [25; 39]
                               ) in
                             lr0item, lr1item
                           );
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 65 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_0200_0000n")
+                                Bitset.of_list [25; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -10038,21 +10038,21 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 66 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_0200_0000n")
+                                Bitset.of_list [25; 39]
                               ) in
                             lr0item, lr1item
                           );
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 67 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_0200_0000n")
+                                Bitset.of_list [25; 39]
                               ) in
                             lr0item, lr1item
                           );
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 68 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_0200_0000n")
+                                Bitset.of_list [25; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -10077,7 +10077,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 87 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 20; 21; 27; 29; 30; 38]
                               ) in
                             lr0item, lr1item
                           );
@@ -10104,7 +10104,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 84 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 20; 21; 27; 29; 30; 38]
                               ) in
                             lr0item, lr1item
                           );
@@ -10138,14 +10138,14 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 86 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 20; 21; 27; 29; 30; 38]
                               ) in
                             lr0item, lr1item
                           );
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 88 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 20; 21; 27; 29; 30; 38]
                               ) in
                             lr0item, lr1item
                           );
@@ -10180,7 +10180,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 24 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2830_0000n")
+                                Bitset.of_list [20; 21; 27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -10217,7 +10217,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 92 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2830_0000n")
+                                Bitset.of_list [20; 21; 27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -10244,7 +10244,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 91 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2830_0000n")
+                                Bitset.of_list [20; 21; 27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -10294,7 +10294,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 93 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2830_0000n")
+                                Bitset.of_list [20; 21; 27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -10321,7 +10321,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 97 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2810_0000n")
+                                Bitset.of_list [20; 27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -10368,7 +10368,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 100 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2810_0000n")
+                                Bitset.of_list [20; 27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -10394,7 +10394,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 39 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -10456,7 +10456,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 59 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0xaa_aa20_0000n")
+                                Bitset.of_list [21; 25; 27; 29; 31; 33; 35; 37; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -10523,7 +10523,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 60 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0xaa_aa20_0000n")
+                                Bitset.of_list [21; 25; 27; 29; 31; 33; 35; 37; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -10590,7 +10590,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 34 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0xaa_a000_0000n")
+                                Bitset.of_list [29; 31; 33; 35; 37; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -10648,7 +10648,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 36 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0xaa_a000_0000n")
+                                Bitset.of_list [29; 31; 33; 35; 37; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -10677,7 +10677,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 40 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -10739,7 +10739,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 41 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -10801,7 +10801,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 42 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -10863,7 +10863,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 43 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -10925,7 +10925,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 44 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x1ff_ffff_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20; 21; 22; 23; 24; 25; 26; 27; 28; 29; 30; 31; 32; 33; 34; 35; 36; 37; 38; 39; 40]
                               ) in
                             lr0item, lr1item
                           );
@@ -10987,7 +10987,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 59 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0xaa_aa20_0800n")
+                                Bitset.of_list [11; 21; 25; 27; 29; 31; 33; 35; 37; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -11020,7 +11020,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 60 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0xaa_aa20_0800n")
+                                Bitset.of_list [11; 21; 25; 27; 29; 31; 33; 35; 37; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -11053,7 +11053,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 101 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2820_0000n")
+                                Bitset.of_list [21; 27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -11111,7 +11111,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 102 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2800_0000n")
+                                Bitset.of_list [27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -11161,7 +11161,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 104 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2800_0000n")
+                                Bitset.of_list [27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -11186,7 +11186,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 82 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 20; 21; 27; 29; 30; 38]
                               ) in
                             lr0item, lr1item
                           );
@@ -11229,7 +11229,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 89 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 20; 21; 27; 29; 30; 38]
                               ) in
                             lr0item, lr1item
                           );
@@ -11272,7 +11272,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 99 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2810_0000n")
+                                Bitset.of_list [20; 27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -11298,21 +11298,21 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 75 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
+                                Bitset.of_list [24; 25; 26; 31; 39]
                               ) in
                             lr0item, lr1item
                           );
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 77 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
+                                Bitset.of_list [24; 25; 26; 31; 39]
                               ) in
                             lr0item, lr1item
                           );
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 79 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
+                                Bitset.of_list [24; 25; 26; 31; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -11340,21 +11340,21 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 75 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x8500_0000n")
+                                Bitset.of_list [24; 26; 31]
                               ) in
                             lr0item, lr1item
                           );
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 76 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
+                                Bitset.of_list [24; 25; 26; 31; 39]
                               ) in
                             lr0item, lr1item
                           );
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 79 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x8500_0000n")
+                                Bitset.of_list [24; 26; 31]
                               ) in
                             lr0item, lr1item
                           );
@@ -11380,7 +11380,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 80 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
+                                Bitset.of_list [24; 25; 26; 31; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -11414,14 +11414,14 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 78 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
+                                Bitset.of_list [24; 25; 26; 31; 39]
                               ) in
                             lr0item, lr1item
                           );
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 81 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
+                                Bitset.of_list [24; 25; 26; 31; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -11449,7 +11449,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 79 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
+                                Bitset.of_list [24; 25; 26; 31; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -11491,7 +11491,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 75 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
+                                Bitset.of_list [24; 25; 26; 31; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -11527,7 +11527,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 85 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 20; 21; 27; 29; 30; 38]
                               ) in
                             lr0item, lr1item
                           );
@@ -11551,7 +11551,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 65 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_0200_0000n")
+                                Bitset.of_list [25; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -11593,14 +11593,14 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 67 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_0200_0000n")
+                                Bitset.of_list [25; 39]
                               ) in
                             lr0item, lr1item
                           );
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 68 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_0200_0000n")
+                                Bitset.of_list [25; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -11663,7 +11663,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 87 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 20; 21; 27; 29; 30; 38]
                               ) in
                             lr0item, lr1item
                           );
@@ -11687,7 +11687,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 84 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 20; 21; 27; 29; 30; 38]
                               ) in
                             lr0item, lr1item
                           );
@@ -11754,7 +11754,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 86 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 20; 21; 27; 29; 30; 38]
                               ) in
                             lr0item, lr1item
                           );
@@ -11796,7 +11796,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 88 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 20; 21; 27; 29; 30; 38]
                               ) in
                             lr0item, lr1item
                           );
@@ -11865,7 +11865,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 91 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2830_0000n")
+                                Bitset.of_list [20; 21; 27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -11892,7 +11892,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 97 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2810_0000n")
+                                Bitset.of_list [20; 27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -11921,7 +11921,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 34 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0xaa_a000_0000n")
+                                Bitset.of_list [29; 31; 33; 35; 37; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -11956,7 +11956,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 101 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2820_0000n")
+                                Bitset.of_list [21; 27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -11982,7 +11982,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 102 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2800_0000n")
+                                Bitset.of_list [27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -12010,7 +12010,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 76 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
+                                Bitset.of_list [24; 25; 26; 31; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -12038,7 +12038,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 80 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
+                                Bitset.of_list [24; 25; 26; 31; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -12062,7 +12062,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 78 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
+                                Bitset.of_list [24; 25; 26; 31; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -12104,7 +12104,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 81 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
+                                Bitset.of_list [24; 25; 26; 31; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -12142,21 +12142,21 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 75 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
+                                Bitset.of_list [24; 25; 26; 31; 39]
                               ) in
                             lr0item, lr1item
                           );
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 79 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
+                                Bitset.of_list [24; 25; 26; 31; 39]
                               ) in
                             lr0item, lr1item
                           );
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 79 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
+                                Bitset.of_list [24; 25; 26; 31; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -12184,7 +12184,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 75 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
+                                Bitset.of_list [24; 25; 26; 31; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -12212,7 +12212,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 85 prods) ~dot:4 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 20; 21; 27; 29; 30; 38]
                               ) in
                             lr0item, lr1item
                           );
@@ -12239,21 +12239,21 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 65 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_0200_0000n")
+                                Bitset.of_list [25; 39]
                               ) in
                             lr0item, lr1item
                           );
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 75 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_0700_0000n")
+                                Bitset.of_list [24; 25; 26; 39]
                               ) in
                             lr0item, lr1item
                           );
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 79 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_0700_0000n")
+                                Bitset.of_list [24; 25; 26; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -12280,7 +12280,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 67 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_0200_0000n")
+                                Bitset.of_list [25; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -12305,7 +12305,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 68 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_0200_0000n")
+                                Bitset.of_list [25; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -12330,7 +12330,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 87 prods) ~dot:4 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 20; 21; 27; 29; 30; 38]
                               ) in
                             lr0item, lr1item
                           );
@@ -12354,21 +12354,21 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 75 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x8500_0000n")
+                                Bitset.of_list [24; 26; 31]
                               ) in
                             lr0item, lr1item
                           );
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 79 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x8500_0000n")
+                                Bitset.of_list [24; 26; 31]
                               ) in
                             lr0item, lr1item
                           );
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 86 prods) ~dot:4 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 20; 21; 27; 29; 30; 38]
                               ) in
                             lr0item, lr1item
                           );
@@ -12394,7 +12394,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 88 prods) ~dot:4 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 20; 21; 27; 29; 30; 38]
                               ) in
                             lr0item, lr1item
                           );
@@ -12421,7 +12421,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 97 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2810_0000n")
+                                Bitset.of_list [20; 27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -12447,7 +12447,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 34 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0xaa_a000_0000n")
+                                Bitset.of_list [29; 31; 33; 35; 37; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -12476,7 +12476,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 102 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x2800_0000n")
+                                Bitset.of_list [27; 29]
                               ) in
                             lr0item, lr1item
                           );
@@ -12501,7 +12501,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 80 prods) ~dot:4 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
+                                Bitset.of_list [24; 25; 26; 31; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -12529,21 +12529,21 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 75 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x8500_0000n")
+                                Bitset.of_list [24; 26; 31]
                               ) in
                             lr0item, lr1item
                           );
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 78 prods) ~dot:4 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
+                                Bitset.of_list [24; 25; 26; 31; 39]
                               ) in
                             lr0item, lr1item
                           );
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 79 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x8500_0000n")
+                                Bitset.of_list [24; 26; 31]
                               ) in
                             lr0item, lr1item
                           );
@@ -12569,7 +12569,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 81 prods) ~dot:4 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
+                                Bitset.of_list [24; 25; 26; 31; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -12596,7 +12596,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 85 prods) ~dot:5 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 20; 21; 27; 29; 30; 38]
                               ) in
                             lr0item, lr1item
                           );
@@ -12639,7 +12639,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 87 prods) ~dot:5 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 20; 21; 27; 29; 30; 38]
                               ) in
                             lr0item, lr1item
                           );
@@ -12666,7 +12666,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 86 prods) ~dot:5 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 20; 21; 27; 29; 30; 38]
                               ) in
                             lr0item, lr1item
                           );
@@ -12690,7 +12690,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 88 prods) ~dot:5 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 20; 21; 27; 29; 30; 38]
                               ) in
                             lr0item, lr1item
                           );
@@ -12714,7 +12714,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 78 prods) ~dot:5 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
+                                Bitset.of_list [24; 25; 26; 31; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -12742,7 +12742,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 81 prods) ~dot:5 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
+                                Bitset.of_list [24; 25; 26; 31; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -12766,7 +12766,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 87 prods) ~dot:6 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 20; 21; 27; 29; 30; 38]
                               ) in
                             lr0item, lr1item
                           );
@@ -12809,7 +12809,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 86 prods) ~dot:6 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 20; 21; 27; 29; 30; 38]
                               ) in
                             lr0item, lr1item
                           );
@@ -12836,7 +12836,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 88 prods) ~dot:6 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 20; 21; 27; 29; 30; 38]
                               ) in
                             lr0item, lr1item
                           );
@@ -12860,7 +12860,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 81 prods) ~dot:6 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x80_8700_0000n")
+                                Bitset.of_list [24; 25; 26; 31; 39]
                               ) in
                             lr0item, lr1item
                           );
@@ -12888,7 +12888,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 86 prods) ~dot:7 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 20; 21; 27; 29; 30; 38]
                               ) in
                             lr0item, lr1item
                           );
@@ -12931,7 +12931,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 88 prods) ~dot:7 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 20; 21; 27; 29; 30; 38]
                               ) in
                             lr0item, lr1item
                           );
@@ -12958,7 +12958,7 @@ include struct
                         (
                             let lr0item = Lr0Item.init ~prod:(Array.get 88 prods) ~dot:8 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.of_nat (Nat.of_string "0x40_6830_fffcn")
+                                Bitset.of_list [2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 20; 21; 27; 29; 30; 38]
                               ) in
                             lr0item, lr1item
                           );

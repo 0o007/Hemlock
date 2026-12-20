@@ -1988,6 +1988,24 @@ let ml_uns_pp u formatter =
   formatter
   |> Uns.fmt ~alt:false u
 
+(* Emit [bitset] as a list of its elements, so that the generated parser builds it from native
+ * integers rather than parsing a hexadecimal `Nat` string at startup. *)
+let ml_bitset_pp bitset formatter =
+  let formatter, _ =
+    formatter
+    |> Fmt.fmt "Bitset.of_list ["
+    |> (fun formatter ->
+      Bitset.fold ~init:(formatter, true) ~f:(fun (formatter, is_first) symbol_index ->
+        let formatter = match is_first with
+          | true -> formatter
+          | false -> formatter |> Fmt.fmt "; "
+        in
+        (formatter |> ml_uns_pp symbol_index), false
+      ) bitset
+    )
+  in
+  formatter |> Fmt.fmt "]"
+
 let mli_template = {|sig
     module Spec : sig
         module Algorithm : sig
@@ -3398,10 +3416,7 @@ let expand_ml_symbols symbols ~indentation formatter =
               end
             | _ -> begin
                 formatter
-                |> Fmt.fmt "(Bitset.of_nat (Nat.of_string "
-                |> String.pp (Nat.to_string ~alt:true ~radix:Radix.Hex ~pretty:true
-                    (Bitset.to_nat first))
-                |> Fmt.fmt "))"
+                |> Fmt.fmt "(" |> ml_bitset_pp first |> Fmt.fmt ")"
               end
           )
           |> Fmt.fmt "\n" |> indent |> Fmt.fmt "  ~follow:"
@@ -3415,10 +3430,7 @@ let expand_ml_symbols symbols ~indentation formatter =
               end
             | _ -> begin
                 formatter
-                |> Fmt.fmt "(Bitset.of_nat (Nat.of_string "
-                |> String.pp (Nat.to_string ~alt:true ~radix:Radix.Hex ~pretty:true
-                    (Bitset.to_nat follow))
-                |> Fmt.fmt "))"
+                |> Fmt.fmt "(" |> ml_bitset_pp follow |> Fmt.fmt ")"
               end
           )
         ),
@@ -3469,10 +3481,7 @@ let expand_ml_lr1Itemset lr1itemset ~indentation formatter =
                     end
                   | _ -> begin
                       formatter
-                      |> Fmt.fmt "Bitset.of_nat (Nat.of_string "
-                      |> String.pp (Nat.to_string ~alt:true ~radix:Radix.Hex ~pretty:true
-                          (Bitset.to_nat follow))
-                      |> Fmt.fmt ")"
+                      |> ml_bitset_pp follow
                     end
                 )
                 |> Fmt.fmt "\n"
