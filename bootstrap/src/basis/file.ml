@@ -46,22 +46,26 @@ let stderr =
 let fd t =
   t
 
-external user_data_decref: uns -> unit = "hemlock_basis_executor_user_data_decref"
-external complete_inner: uns -> sint = "hemlock_basis_executor_complete_inner"
+(* io_uring user data handle. The pointer is boxed so that a finalizer can be attached to it; the C
+ * stubs read the pointer from field 0. *)
+type user_data = {user_data: uns} [@@boxed] [@@warning "-69"]
+
+external user_data_decref: user_data -> unit = "hemlock_basis_executor_user_data_decref"
+external complete_inner: user_data -> sint = "hemlock_basis_executor_complete_inner"
 
 let register_user_data_finalizer user_data =
-  match user_data = 0L with
-  | true -> user_data
-  | false -> begin
-      let () = Stdlib.Gc.finalise user_data_decref user_data in
-      user_data
-    end
+  let t = {user_data} in
+  let () = match user_data = 0L with
+    | true -> ()
+    | false -> Stdlib.Gc.finalise user_data_decref t
+  in
+  t
 
 module Open = struct
   type file = t
-  type t = uns
+  type t = user_data
 
-  external submit_inner: Flag.t -> uns -> Stdlib.Bytes.t -> (sint * t) =
+  external submit_inner: Flag.t -> uns -> Stdlib.Bytes.t -> (sint * uns) =
     "hemlock_basis_file_open_submit_inner"
 
   let submit ?(flag=Flag.R_O) ?(mode=0o660L) path =
@@ -99,9 +103,9 @@ let of_path_hlt ?flag ?mode path =
 
 module Close = struct
   type file = t
-  type t = uns
+  type t = user_data
 
-  external submit_inner: file -> (sint * t) = "hemlock_basis_file_close_submit_inner"
+  external submit_inner: file -> (sint * uns) = "hemlock_basis_file_close_submit_inner"
 
   let submit file =
     let value, t = submit_inner file in
@@ -137,7 +141,7 @@ let close_hlt t =
 
 module Read = struct
   type file = t
-  type inner = uns
+  type inner = user_data
   type t = {
     inner: inner;
     buffer: Bytes.Slice.t;
@@ -145,7 +149,7 @@ module Read = struct
 
   let default_n = 1024L
 
-  external submit_inner: uns -> file -> (sint * inner) = "hemlock_basis_file_read_submit_inner"
+  external submit_inner: uns -> file -> (sint * uns) = "hemlock_basis_file_read_submit_inner"
 
   let submit ?n ?buffer file =
     let n, buffer = begin
@@ -208,13 +212,13 @@ let read_hlt ?n ?buffer t =
 
 module Write = struct
   type file = t
-  type inner = uns
+  type inner = user_data
   type t = {
     inner: inner;
     buffer: Bytes.Slice.t;
   }
 
-  external submit_inner: Stdlib.Bytes.t -> file -> (sint * inner) =
+  external submit_inner: Stdlib.Bytes.t -> file -> (sint * uns) =
     "hemlock_basis_file_write_submit_inner"
 
   let submit buffer file =

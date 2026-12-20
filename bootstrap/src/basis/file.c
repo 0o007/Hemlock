@@ -84,7 +84,7 @@ hemlock_basis_file_seek_tl_inner(value a_i, value a_fd) {
 // hemlock_basis_file_read_complete_inner: !&Stdlib.Bytes.t -> Basis.File.Read.inner >{os}-> int
 CAMLprim value
 hemlock_basis_file_read_complete_inner(value a_bytes, value a_user_data) {
-    hemlock_user_data_t *user_data = (hemlock_user_data_t *)Int64_val(a_user_data);
+    hemlock_user_data_t *user_data = (hemlock_user_data_t *)Int64_val(Field(a_user_data, 0));
 
     int64_t res = hemlock_ioring_user_data_complete(user_data, &hemlock_executor_get()->ioring);
 
