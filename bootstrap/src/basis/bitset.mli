@@ -1,6 +1,7 @@
-(** Bitset, where the underlying implementation is a {!type:Nat.t}. The least significant bit is bit
-    0, and 0 is a set member iff bit 0 is set, 1 is a set member iff the adjacent bit is set,
-    etc. *)
+(** Bitset, where the underlying implementation is an array of native words. Conceptually the bitset
+    is a {!type:Nat.t} whose least significant bit is bit 0, and 0 is a set member iff bit 0 is set,
+    1 is a set member iff the adjacent bit is set, etc. Comparison and hashing are consistent with
+    the equivalent {!type:Nat.t}. *)
 
 open Rudiments0
 
