@@ -31,6 +31,10 @@ end
 include T
 include Identifiable.Make(T)
 
+(* Restore [cmp], which [Identifiable.Make] re-exports as an unknown function, so that callers in other
+ * modules (e.g. [Lr0Item.cmp]) call it directly. *)
+let cmp = T.cmp
+
 let init ~index ~lhs_index ~rhs_indexes ~prec ~stmt ~callback =
   {index; lhs_index; rhs_indexes; prec; stmt; callback}
 
