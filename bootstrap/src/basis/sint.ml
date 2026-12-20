@@ -6,9 +6,7 @@ module T = struct
     type t = sint
 
     let hash_fold t state =
-      Hash.State.Gen.init state
-      |> Hash.State.Gen.fold_u64 1 ~f:(fun _ -> Int64.of_int t)
-      |> Hash.State.Gen.fini
+      Hash.State.hash_u64 (Int64.of_int t) state
 
     let cmp (t0:t) (t1:t) =
       match Stdlib.(t0 < t1), Stdlib.(t0 = t1) with

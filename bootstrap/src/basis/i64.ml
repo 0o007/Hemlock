@@ -6,9 +6,7 @@ module T = struct
     type t = i64
 
     let hash_fold t state =
-      Hash.State.Gen.init state
-      |> Hash.State.Gen.fold_u64 1 ~f:(fun _ -> t)
-      |> Hash.State.Gen.fini
+      Hash.State.hash_u64 t state
 
     let cmp t0 t1 =
       let open Cmp in

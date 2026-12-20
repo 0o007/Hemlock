@@ -6,9 +6,7 @@ module T = struct
     type t = uns
 
     let hash_fold t state =
-      Hash.State.Gen.init state
-      |> Hash.State.Gen.fold_u64 1 ~f:(fun _ -> Intnb.native_uzext t)
-      |> Hash.State.Gen.fini
+      Hash.State.hash_u64 (Intnb.native_uzext t) state
 
     let cmp (t0:t) (t1:t) =
       (* Unsigned comparison via sign bit inversion. *)

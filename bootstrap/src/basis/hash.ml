@@ -44,13 +44,13 @@ module State = struct
         nrem=0;
       }
 
-    let rotl x r =
+    let[@inline] rotl x r =
       Int64.logor (Int64.shift_left x r) (Int64.shift_right_logical x (64 - r))
 
     let fmix_c1 = 0xff51afd7ed558ccdL
     let fmix_c2 = 0xc4ceb9fe1a85ec53L
 
-    let fmix k =
+    let[@inline] fmix k =
       let k = Int64.(logxor k (shift_right_logical k 33)) in
       let k = Int64.(mul k fmix_c1) in
       let k = Int64.(logxor k (shift_right_logical k 33)) in
@@ -203,7 +203,43 @@ module State = struct
       let h2 = Int64.add h2 h1 in
 
       u128_of_tup (h1, h2)
+
+    (* Mixed k2 for a remainder whose high word is 1. *)
+    let k2_one =
+      let k2 = Int64.mul Int64.one hash_c2 in
+      let k2 = rotl k2 33 in
+      Int64.mul k2 hash_c1
+
+    (* Equivalent to [init state |> fold_u64 1 ~f:(fun _ -> u) |> fini]. Folding a single u64 leaves
+     * it in the remainder, and [fini] appends a byte with value 1, so no blocks are hashed, the
+     * remainder is (u, 1), and the length is 9. *)
+    let hash_u64 u state =
+      let h1, h2 = u128_to_tup state in
+      let len = 9L in
+
+      let h2 = Int64.logxor h2 k2_one in
+
+      let k1 = Int64.mul u hash_c1 in
+      let k1 = rotl k1 31 in
+      let k1 = Int64.mul k1 hash_c2 in
+      let h1 = Int64.logxor h1 k1 in
+
+      let h1 = Int64.(logxor h1 len) in
+      let h2 = Int64.(logxor h2 len) in
+
+      let h1 = Int64.add h1 h2 in
+      let h2 = Int64.add h2 h1 in
+
+      let h1 = fmix h1 in
+      let h2 = fmix h2 in
+
+      let h1 = Int64.add h1 h2 in
+      let h2 = Int64.add h2 h1 in
+
+      u128_of_tup (h1, h2)
   end
+
+  let hash_u64 = Gen.hash_u64
 end
 
 let t_of_state (state:State.t) : t =

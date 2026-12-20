@@ -61,6 +61,10 @@ module State : sig
         provided to [fold_*], thus ensuring that the resulting hash state always permutes the input
         state. *)
   end
+
+  val hash_u64: u64 -> t -> t
+  (** [hash_u64 u t] is equivalent to [Gen.(init t |> fold_u64 1 ~f:(fun _ -> u) |> fini)], but
+      faster. *)
 end
 
 val t_of_state: State.t -> t
