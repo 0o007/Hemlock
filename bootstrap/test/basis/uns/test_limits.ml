@@ -1,0 +1,14 @@
+open! Basis.Rudiments
+open! Basis
+open Uns
+
+let test () =
+  File.Fmt.stdout
+  |> Fmt.fmt "min_value="
+  |> fmt ~alt:true ~zpad:true ~width:16 ~radix:Radix.Hex min_value
+  |> Fmt.fmt "\nmax_value="
+  |> fmt ~alt:true ~zpad:true ~width:16 ~radix:Radix.Hex max_value
+  |> Fmt.fmt "\n"
+  |> ignore
+
+let _ = test ()

@@ -1,0 +1,4 @@
+hash_fold 0x0000_0000_0000_0000i -> 0x1536_6f87_b0ad_2078_a696_ac1a_95da_a601u128
+hash_fold 0x0000_0000_0000_0001i -> 0x337d_25f6_5b51_9c76_35a2_ca94_d0a1_72cfu128
+hash_fold -0x4000_0000_0000_0000i -> 0x6be3_2724_e11c_6fed_5829_c745_1dc3_512bu128
+hash_fold 0x3fff_ffff_ffff_ffffi -> 0x6ce5_5cb2_b1b4_f3fc_cf3c_edea_0849_2240u128

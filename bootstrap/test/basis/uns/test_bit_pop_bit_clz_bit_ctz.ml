@@ -1,0 +1,31 @@
+open! Basis.Rudiments
+open! Basis
+open Uns
+
+let test () =
+  let rec test_u64s = function
+    | [] -> ()
+    | u :: us' -> begin
+        File.Fmt.stdout
+        |> Fmt.fmt "bit_{pop,clz,ctz} "
+        |> fmt ~alt:true ~zpad:true ~width:16 ~radix:Radix.Hex u
+        |> Fmt.fmt " -> "
+        |> Uns.pp (bit_pop u)
+        |> Fmt.fmt ", "
+        |> Uns.pp (bit_clz u)
+        |> Fmt.fmt ", "
+        |> Uns.pp (bit_ctz u)
+        |> Fmt.fmt "\n"
+        |> ignore;
+        test_u64s us'
+      end
+  in
+  let us = [
+    0;
+    1;
+    0x4000_0000_0000_0000;
+    0x7fff_ffff_ffff_ffff
+  ] in
+  test_u64s us
+
+let _ = test ()
