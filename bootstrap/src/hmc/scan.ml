@@ -4848,7 +4848,9 @@ module Dfa = struct
   end
 
   module SrcDirective = struct
-    let max_abs_i64 = Nat.like_of_zint_hlt (Zint.abs I64.(extend_to_zint min_value))
+    (* Bound line, indentation, and omitted columns by 2^62, the magnitude of the minimum 63-bit
+     * `sint`. *)
+    let max_abs_sint = Nat.of_u64 0x4000_0000_0000_0000L
 
     let render_source_directive ~mals ~path ~line ~indent ~omit =
       match mals with
@@ -4859,12 +4861,12 @@ module Dfa = struct
           in
           let line = match line with
             | None -> None
-            | Some line -> Some (Nat.to_u64_hlt line)
+            | Some line -> Some (Nat.to_uns_hlt line)
           in
           let io = match indent, omit with
             | None, None -> None
             | Some indent, Some omit ->
-              Some Token.{indent=(Nat.to_u64_hlt indent); omit=(Nat.to_u64_hlt omit)}
+              Some Token.{indent=(Nat.to_uns_hlt indent); omit=(Nat.to_uns_hlt omit)}
             | Some _, None
             | None, Some _ -> not_reached ()
           in
@@ -5131,13 +5133,13 @@ module Dfa = struct
       let validate_line {mals; line_cursor; line; _} View.{pcursor; _} = begin
         match line with
         | Some line -> begin
-            match Nat.(line > max_abs_i64) with
+            match Nat.(line > max_abs_sint) with
             | false -> mals, Some line
             | true -> begin
                 let description =
                   String.Fmt.empty
                   |> Fmt.fmt "Line exceeds "
-                  |> Nat.fmt ~alt:true max_abs_i64
+                  |> Nat.fmt ~alt:true max_abs_sint
                   |> Fmt.to_string
                 in
                 let mal = malformation ~base:line_cursor ~past:pcursor description in
@@ -5229,13 +5231,13 @@ module Dfa = struct
                     (mal :: mals)
                   end
               in
-              let mals, indent = match Nat.(indent > max_abs_i64) with
+              let mals, indent = match Nat.(indent > max_abs_sint) with
                 | false -> mals, Some indent
                 | true -> begin
                     let description =
                       String.Fmt.empty
                       |> Fmt.fmt "Indentation exceeds "
-                      |> Nat.fmt ~alt:true max_abs_i64
+                      |> Nat.fmt ~alt:true max_abs_sint
                       |> Fmt.to_string
                     in
                     let mal = malformation ~base:indent_cursor ~past:pcursor description in
@@ -5339,13 +5341,13 @@ module Dfa = struct
               advance (State_src_directive_omit (state |> accum_omit digit)) view y
           );
           ("]", fun {mals; path; line; indent; omit_cursor; omit} ({pcursor; _} as view) y ->
-              let mals, omit = match Nat.(omit > max_abs_i64) with
+              let mals, omit = match Nat.(omit > max_abs_sint) with
                 | false -> mals, Some omit
                 | true -> begin
                     let description =
                       String.Fmt.empty
                       |> Fmt.fmt "Omitted columns exceeds "
-                      |> Nat.fmt ~alt:true max_abs_i64
+                      |> Nat.fmt ~alt:true max_abs_sint
                       |> Fmt.to_string
                     in
                     let mal = malformation ~base:omit_cursor ~past:pcursor description in

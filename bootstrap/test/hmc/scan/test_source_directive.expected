@@ -108,13 +108,19 @@ b``
   (Tok_source_directive {source=[1:0..1:20); source_directive=(Malformed ["[1:17..1:18): Unexpected codepoint in source directive"; "[1:18..1:19): Unexpected codepoint in source directive"])})
   (Tok_end_of_input {source=[1:20..1:20)})
 ``[:"Foo.hm":9999999999999999999]``
-  (Tok_source_directive {source=[1:0..1:31); source_directive=(Malformed ["[1:11..1:30): Line exceeds 9_223_372_036_854_775_808"])})
+  (Tok_source_directive {source=[1:0..1:31); source_directive=(Malformed ["[1:11..1:30): Line exceeds 4_611_686_018_427_387_904"])})
+  (Tok_end_of_input {source=[1:31..1:31)})
+``[:"Foo.hm":9223372036854775808]``
+  (Tok_source_directive {source=[1:0..1:31); source_directive=(Malformed ["[1:11..1:30): Line exceeds 4_611_686_018_427_387_904"])})
+  (Tok_end_of_input {source=[1:31..1:31)})
+``[:"Foo.hm":4611686018427387905]``
+  (Tok_source_directive {source=[1:0..1:31); source_directive=(Malformed ["[1:11..1:30): Line exceeds 4_611_686_018_427_387_904"])})
   (Tok_end_of_input {source=[1:31..1:31)})
 ``[:"Foo.hm":1:9999999999999999996+0]``
-  (Tok_source_directive {source=[1:0..1:35); source_directive=(Malformed ["[1:13..1:32): Indentation exceeds 9_223_372_036_854_775_808"])})
+  (Tok_source_directive {source=[1:0..1:35); source_directive=(Malformed ["[1:13..1:32): Indentation exceeds 4_611_686_018_427_387_904"])})
   (Tok_end_of_input {source=[1:35..1:35)})
 ``[:"Foo.hm":1:0+9999999999999999999]``
-  (Tok_source_directive {source=[1:0..1:35); source_directive=(Malformed ["[1:15..1:34): Omitted columns exceeds 9_223_372_036_854_775_808"])})
+  (Tok_source_directive {source=[1:0..1:35); source_directive=(Malformed ["[1:15..1:34): Omitted columns exceeds 4_611_686_018_427_387_904"])})
   (Tok_end_of_input {source=[1:35..1:35)})
 ``[:0]``
   (Tok_source_directive {source=[1:0..1:4); source_directive=(Malformed ["[1:2..1:3): Unexpected codepoint in source directive"])})
