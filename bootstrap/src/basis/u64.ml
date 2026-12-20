@@ -71,6 +71,42 @@ module T = struct
   include Cmpable.MakeZero(U)
   include Identifiable.Make(U)
 
+  (* Native comparison functions, which are much faster than those derived from [cmp]. Unlike values
+   * re-exported by functors, these are known functions, so callers in other modules call (or
+   * inline) them directly. *)
+  module NativeCmp = struct
+    let cmp = U.cmp
+
+    let ( >= ) (t0:t) (t1:t) =
+      Stdlib.((Int64.unsigned_compare t0 t1) >= 0)
+
+    let ( <= ) (t0:t) (t1:t) =
+      Stdlib.((Int64.unsigned_compare t0 t1) <= 0)
+
+    let ( = ) (t0:t) (t1:t) =
+      Int64.equal t0 t1
+
+    let ( > ) (t0:t) (t1:t) =
+      Stdlib.((Int64.unsigned_compare t0 t1) > 0)
+
+    let ( < ) (t0:t) (t1:t) =
+      Stdlib.((Int64.unsigned_compare t0 t1) < 0)
+
+    let ( <> ) (t0:t) (t1:t) =
+      Stdlib.not (Int64.equal t0 t1)
+
+    let min (t0:t) (t1:t) =
+      match t0 <= t1 with
+      | true -> t0
+      | false -> t1
+
+    let max (t0:t) (t1:t) =
+      match t0 < t1 with
+      | true -> t1
+      | false -> t0
+  end
+  include NativeCmp
+
   let of_string s =
     match Stdlib.String.split_on_char 'x' s with
     | "0" :: _ -> Int64.of_string s (* Has 0x prefix. *)
@@ -247,6 +283,9 @@ module T = struct
     let bit_clz = bit_clz
   end
   include Intnb.MakeDerived(V)
+
+  (* Restore the native comparison functions shadowed by [Intnb.MakeDerived]. *)
+  include NativeCmp
 end
 include T
 
