@@ -93,14 +93,14 @@ module T = struct
       state
       |> Hash.State.Gen.fold_u64 1 ~f:(fun _ ->
         match t with
-        | Neg -> 0
-        | Pos -> 2
+        | Neg -> 0L
+        | Pos -> 2L
       )
     end in
     match t with
     | N {sign; mag=Fin {exponent; mantissa}} -> begin
         init state
-        |> fold_u64 1 ~f:(fun _ -> 0)
+        |> fold_u64 1 ~f:(fun _ -> 0L)
         |> hash_fold_sign sign
         |> fini
         |> Zint.hash_fold exponent
@@ -108,13 +108,13 @@ module T = struct
       end
     | N {sign; mag=Inf} -> begin
         init state
-        |> fold_u64 1 ~f:(fun _ -> 1)
+        |> fold_u64 1 ~f:(fun _ -> 1L)
         |> hash_fold_sign sign
         |> fini
       end
     | Nan -> begin
         init state
-        |> fold_u64 1 ~f:(fun _ -> 2)
+        |> fold_u64 1 ~f:(fun _ -> 2L)
         |> fini
       end
 
@@ -190,7 +190,7 @@ module T = struct
           let frac' = Nat.bit_sr ~shift:4 frac in
           formatter
           |> pp_frac (pred hex_digits) frac';
-          |> Uns.fmt ~radix:Radix.Hex int64_digit
+          |> U64.fmt ~radix:Radix.Hex int64_digit
         end
     end in
     match t with

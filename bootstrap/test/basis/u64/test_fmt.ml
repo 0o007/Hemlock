@@ -45,7 +45,7 @@ let test () =
                         )
                         |> Fmt.fmt (match alt with false -> "" | true -> "#")
                         |> Fmt.fmt (match zpad with false -> "" | true -> "0")
-                        |> (match width with 0 -> Fmt.fmt "" | _ -> fmt width)
+                        |> (match width with 0 -> Fmt.fmt "" | _ -> Uns.fmt width)
                         |> Fmt.fmt (
                           match radix with
                           | Radix.Bin -> "b"
@@ -68,8 +68,8 @@ let test () =
     fn [
       zero;
       one;
-      42;
-      0xfedc_ba98_7654_3210;
+      42L;
+      0xfedc_ba98_7654_3210L;
       max_value;
     ]
     |> Fmt.to_string

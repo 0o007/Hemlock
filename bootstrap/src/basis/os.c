@@ -9,16 +9,16 @@
 
 CAMLprim value
 hm_basis_os_at_fdcwd_inner(value a_unit) {
-    return caml_copy_int64(AT_FDCWD);
+    return Val_long(AT_FDCWD);
 }
 
 CAMLprim value
 hm_basis_os_mkdirat_inner(value a_dirfd, value a_pathname, value a_mode) {
-    int dirfd = Int64_val(a_dirfd);
+    int dirfd = Long_val(a_dirfd);
     // XXX Allocate a copy when transitioning to io_uring, since the I/O may be in flight during
     // subsequent GCs.
     const char *pathname = String_val(a_pathname);
-    size_t mode = Int64_val(a_mode);
+    size_t mode = Long_val(a_mode);
 
     // XXX Use io_uring once Linux 5.15 is in use.
     int result = 0;
@@ -26,5 +26,5 @@ hm_basis_os_mkdirat_inner(value a_dirfd, value a_pathname, value a_mode) {
         result = errno;
     }
 
-    return caml_copy_int64(result);
+    return Val_long(result);
 }

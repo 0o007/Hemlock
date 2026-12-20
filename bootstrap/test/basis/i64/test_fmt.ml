@@ -70,8 +70,8 @@ let test () =
       neg_one;
       zero;
       one;
-      42;
-      0xfedc_ba98_7654_3210;
+      42L;
+      0xfedc_ba98_7654_3210L;
       max_value;
     ]
     |> Fmt.to_string

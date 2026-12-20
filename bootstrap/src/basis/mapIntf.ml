@@ -44,7 +44,7 @@ module type S = sig
 
   (** {1 Formatting} *)
 
-  val fmt: ?alt:bool -> ?width:int64 -> ('v -> (module Fmt.Formatter) -> (module Fmt.Formatter))
+  val fmt: ?alt:bool -> ?width:uns -> ('v -> (module Fmt.Formatter) -> (module Fmt.Formatter))
     -> ('k, 'v, 'cmp) t -> (module Fmt.Formatter) -> (module Fmt.Formatter)
   (** [fmt ~alt ~width fmt_v t formatter] uses the [fmt_v] formatter to format a syntactically valid
       associative list representation of [t]. If [~alt=true], the output is broken across multiple

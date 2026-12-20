@@ -35,13 +35,13 @@ hemlock_basis_executor_finalize_result(int result) {
         result = -errno;
     }
 
-    return caml_copy_int64(result);
+    return Val_long(result);
 }
 
 // hemlock_basis_executor_user_data_decref: !&Basis.File.{Open|Close|Read|Write}.t >{os}-> unit
 CAMLprim value
 hemlock_basis_executor_user_data_decref(value a_user_data) {
-    hemlock_user_data_decref((hemlock_user_data_t *)Int64_val(Field(a_user_data, 0)));
+    hemlock_user_data_decref((hemlock_user_data_t *)Long_val(Field(a_user_data, 0)));
 
     return Val_unit;
 }
@@ -50,8 +50,8 @@ hemlock_basis_executor_user_data_decref(value a_user_data) {
     // Basis.File.t -> &Basis.File.{Open|Close|Read|Write}.t >{os}-> unit
 CAMLprim value
 hemlock_basis_executor_user_data_pp(value a_fd, value a_user_data) {
-    hemlock_user_data_t *user_data = (hemlock_user_data_t *)Int64_val(Field(a_user_data, 0));
-    int fd = Int64_val(a_fd);
+    hemlock_user_data_t *user_data = (hemlock_user_data_t *)Long_val(Field(a_user_data, 0));
+    int fd = Long_val(a_fd);
 
     hemlock_user_data_pp(fd, 0, user_data);
 
@@ -61,18 +61,18 @@ hemlock_basis_executor_user_data_pp(value a_fd, value a_user_data) {
 // hemlock_basis_executor_complete_inner: !&Basis.File.{Open|Close|Write}.t >{os}-> int
 CAMLprim value
 hemlock_basis_executor_complete_inner(value a_user_data) {
-    hemlock_user_data_t *user_data = (hemlock_user_data_t *)Int64_val(Field(a_user_data, 0));
+    hemlock_user_data_t *user_data = (hemlock_user_data_t *)Long_val(Field(a_user_data, 0));
 
     int64_t res = hemlock_ioring_user_data_complete(user_data, &hemlock_executor_get()->ioring);
 
-    return caml_copy_int64(res);
+    return Val_long(res);
 }
 
 CAMLprim value
 hemlock_basis_executor_submit_out(hemlock_opt_error_t oe, hemlock_user_data_t *user_data) {
     value a_ret = caml_alloc_tuple(2);
-    Store_field(a_ret, 0, caml_copy_int64((uint64_t)oe));
-    Store_field(a_ret, 1, caml_copy_int64((uint64_t)user_data));
+    Store_field(a_ret, 0, Val_long((uint64_t)oe));
+    Store_field(a_ret, 1, Val_long((uint64_t)user_data));
 
     return a_ret;
 }
@@ -92,7 +92,7 @@ LABEL_OUT:
 // hemlock_basis_executor_setup_inner: unit >{os}-> int
 CAMLprim value
 hemlock_basis_executor_setup_inner(value a_unit) {
-    return caml_copy_int64(hemlock_executor_setup(hemlock_executor_get()));
+    return Val_long(hemlock_executor_setup(hemlock_executor_get()));
 }
 
 // hemlock_basis_executor_teardown_inner: unit >{os}-> unit
@@ -106,7 +106,7 @@ hemlock_basis_executor_teardown_inner(value a_unit) {
 // hemlock_basis_executor_cqring_pp: Basis.File.t >{os}-> unit
 CAMLprim value
 hemlock_basis_executor_cqring_pp(value a_fd) {
-    int fd = Int64_val(a_fd);
+    int fd = Long_val(a_fd);
     hemlock_cqring_pp(fd, 0, &hemlock_executor_get()->ioring.cqring);
 
     return Val_unit;
@@ -115,7 +115,7 @@ hemlock_basis_executor_cqring_pp(value a_fd) {
 // hemlock_basis_executor_sqring_pp: Basis.File.t >{os}-> unit
 CAMLprim value
 hemlock_basis_executor_sqring_pp(value a_fd) {
-    int fd = Int64_val(a_fd);
+    int fd = Long_val(a_fd);
     hemlock_sqring_pp(fd, 0, &hemlock_executor_get()->ioring.sqring);
 
     return Val_unit;
@@ -124,7 +124,7 @@ hemlock_basis_executor_sqring_pp(value a_fd) {
 // hemlock_basis_executor_ioring_pp: Basis.File.t >{os}-> unit
 CAMLprim value
 hemlock_basis_executor_ioring_pp(value a_fd) {
-    int fd = Int64_val(a_fd);
+    int fd = Long_val(a_fd);
     hemlock_ioring_pp(fd, 0, &hemlock_executor_get()->ioring);
 
     return Val_unit;

@@ -24,8 +24,8 @@ type t = uns
 let bytes_of_slice slice =
   let base = (Bytes.Cursor.index (Bytes.Slice.base slice)) in
   let container = (Bytes.Slice.container slice) in
-  Stdlib.Bytes.init (Int64.to_int (Bytes.Slice.length slice)) (fun i ->
-    Char.chr (Uns.trunc_to_int (U8.extend_to_uns (Array.get (base + (Int64.of_int i)) container)))
+  Stdlib.Bytes.init (Bytes.Slice.length slice) (fun i ->
+    Char.chr (Uns.trunc_to_int (U8.extend_to_uns (Array.get (base + i) container)))
   )
 
 external stdin_inner: unit -> t = "hemlock_basis_file_stdin_inner"
@@ -182,7 +182,7 @@ module Read = struct
 
   let complete t =
     let base = Bytes.(Cursor.index (Slice.base t.buffer)) in
-    let bytes = Stdlib.Bytes.create (Int64.to_int (Bytes.Slice.length t.buffer)) in
+    let bytes = Stdlib.Bytes.create (Bytes.Slice.length t.buffer) in
     let value = complete_inner bytes t.inner in
     match Sint.(value < kv 0) with
     | true -> Error (error_of_neg_errno value)
@@ -190,7 +190,7 @@ module Read = struct
         let range = (base =:< (base + (Uns.bits_of_sint value))) in
         let container = Bytes.Slice.container t.buffer in
         Range.Uns.iter range ~f:(fun i ->
-          Array.set_inplace i (U8.of_char (Stdlib.Bytes.get bytes (Int64.to_int (i - base))))
+          Array.set_inplace i (U8.of_char (Stdlib.Bytes.get bytes (i - base)))
             container
         );
         Ok (Bytes.Slice.init ~range (Bytes.Slice.container t.buffer))

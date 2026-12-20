@@ -4848,9 +4848,8 @@ module Dfa = struct
   end
 
   module SrcDirective = struct
-    (* Bound line, indentation, and omitted columns by 2^62, the magnitude of the minimum 63-bit
-     * `sint`. *)
-    let max_abs_sint = Nat.of_u64 0x4000_0000_0000_0000
+    (* Bound line, indentation, and omitted columns by the magnitude of the minimum `sint`. *)
+    let max_abs_sint = Nat.like_of_zint_hlt (Zint.abs Sint.(extend_to_zint min_value))
 
     let render_source_directive ~mals ~path ~line ~indent ~omit =
       match mals with

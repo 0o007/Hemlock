@@ -21,7 +21,7 @@ let test () =
   let gen_array len = begin
     let key_limit = max 1 len in
     init (0 =:< len) ~f:(fun i ->
-      {key=Uns.extend_of_int (Stdlib.Random.int (Int64.to_int key_limit)); sn=i})
+      {key=Uns.extend_of_int (Stdlib.Random.int key_limit); sn=i})
   end in
   let cmp elm0 elm1 =
     Uns.cmp elm0.key elm1.key

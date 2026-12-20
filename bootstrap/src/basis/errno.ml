@@ -411,7 +411,7 @@ let to_uns = function
 
 let to_string t =
   let n = to_string_get_length t in
-  let bytes = Stdlib.Bytes.create (Int64.to_int n) in
+  let bytes = Stdlib.Bytes.create n in
   let () = to_string_inner n bytes t in
   Stdlib.Bytes.to_string bytes
 

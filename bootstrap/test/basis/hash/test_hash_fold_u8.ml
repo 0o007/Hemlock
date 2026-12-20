@@ -5,8 +5,8 @@ open Hash
 let test () =
   let hash_fold u8s t = begin
     State.Gen.init t
-    |> State.Gen.fold_u8 Stdlib.(Int64.of_int (Array.length u8s)) ~f:(fun i ->
-      Stdlib.(Array.get u8s Int64.(to_int i))
+    |> State.Gen.fold_u8 Stdlib.(Array.length u8s) ~f:(fun i ->
+      Stdlib.(Array.get u8s i)
     )
     |> State.Gen.fini
   end in

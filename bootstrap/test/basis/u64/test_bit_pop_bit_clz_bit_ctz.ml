@@ -21,10 +21,10 @@ let test () =
       end
   in
   let us = [
-    0;
-    1;
-    0x8000_0000_0000_0000;
-    0xffff_ffff_ffff_ffff
+    0L;
+    1L;
+    0x8000_0000_0000_0000L;
+    0xffff_ffff_ffff_ffffL
   ] in
   test_u64s us
 

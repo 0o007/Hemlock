@@ -5,11 +5,11 @@ module T = struct
   let min_word_length = 0
   let max_word_length = 0x400_0000_0000_0000 (* 2**64 bits. *)
   let init n ~f =
-    Stdlib.Array.init (Stdlib.Int64.to_int n) (fun i -> f (Stdlib.Int64.of_int i))
+    Stdlib.Array.init n (fun i -> f i)
   let word_length t =
-    Stdlib.Int64.of_int (Stdlib.Array.length t)
+    (Stdlib.Array.length t)
   let get i t =
-    Stdlib.Array.get t (Stdlib.Int64.to_int i)
+    Stdlib.Array.get t i
 end
 include T
 include Intw.MakeVU(T)
@@ -23,9 +23,9 @@ let pred t =
   t - one
 
 let get_extend i t =
-  let l = Stdlib.Int64.of_int (Stdlib.Array.length t) in
-  match Stdlib.((Int64.unsigned_compare i l) < 0) with
-  | false -> 0
+  let l = (Stdlib.Array.length t) in
+  match Stdlib.((i lxor min_int) < (l lxor min_int)) with
+  | false -> 0L
   | true -> get i t
 
 let bits_of_zint z =
@@ -45,7 +45,7 @@ let like_of_zint_hlt z =
   | Some t -> t
 
 let like_to_zint_hlt t =
-  Zint.init (Stdlib.Int64.succ (word_length t)) ~f:(fun i -> get_extend i t)
+  Zint.init (Stdlib.succ (word_length t)) ~f:(fun i -> get_extend i t)
 
 let like_to_zint_opt t =
   Some (like_to_zint_hlt t)

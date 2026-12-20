@@ -15,7 +15,7 @@ let test () =
   )
   |> Fmt.fmt "\n"
   |> (fun formatter ->
-    List.fold I512.([of_i64 (-1); of_i64 0; of_i64 1; of_i64 255; of_i64 256]) ~init:formatter
+    List.fold I512.([of_i64 (-1L); of_i64 0L; of_i64 1L; of_i64 255L; of_i64 256L]) ~init:formatter
       ~f:(fun formatter i ->
         formatter
         |> Fmt.fmt "trunc_of_i512/narrow_of_i512_opt "

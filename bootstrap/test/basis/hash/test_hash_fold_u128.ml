@@ -7,8 +7,8 @@ let u128_of_tup = RudimentsInt0.u128_of_tup
 let test () =
   let hash_fold u128s t = begin
     State.Gen.init t
-    |> State.Gen.fold_u128 Stdlib.(Int64.of_int (Array.length u128s)) ~f:(fun i ->
-      Stdlib.(Array.get u128s Int64.(to_int i))
+    |> State.Gen.fold_u128 Stdlib.(Array.length u128s) ~f:(fun i ->
+      Stdlib.(Array.get u128s i)
     )
     |> State.Gen.fini
   end in
@@ -30,15 +30,15 @@ let test () =
   let u128s_list = [
     [||];
 
-    [|u128_of_tup (0x0123456789abcdef, 0xfedcba9876543210)|];
+    [|u128_of_tup (0x0123456789abcdefL, 0xfedcba9876543210L)|];
 
     [|U128.zero|];
 
-    [|u128_of_tup (0xfedcba9876543210, 0x0123456789abcdef)|];
+    [|u128_of_tup (0xfedcba9876543210L, 0x0123456789abcdefL)|];
 
-    [|u128_of_tup (0x0123456789abcdef, 0xfedcba9876543210);
+    [|u128_of_tup (0x0123456789abcdefL, 0xfedcba9876543210L);
       U128.zero;
-      u128_of_tup (0xfedcba9876543210, 0x0123456789abcdef)|]
+      u128_of_tup (0xfedcba9876543210L, 0x0123456789abcdefL)|]
   ] in
   test_hash_fold u128s_list
 

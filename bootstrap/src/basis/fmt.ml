@@ -66,10 +66,10 @@ let fmt ?(pad=pad_default) ?(just=just_default) ?(width=width_default) s
   (module struct
     type t = T.t
     let state = T.state |> T.fmt (
-      match Stdlib.(Int64.(unsigned_compare width (of_int (clength s))) <= 0) with
+      match Stdlib.((width lxor min_int) <= ((clength s) lxor min_int)) with
       | true -> s
       | _ -> begin
-          let npad = Stdlib.(Int64.(to_int width) - (clength s)) in
+          let npad = Stdlib.(width - (clength s)) in
           match just with
           | Left -> s ^ (padding npad pad)
           | Center -> begin

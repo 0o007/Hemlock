@@ -16,8 +16,8 @@ let test () =
   )
   |> Fmt.fmt "\n"
   |> (fun formatter ->
-    List.fold U512.([of_u64 0; of_u64 1; of_u64 32767; of_u64 32768; of_u64 65535;
-      of_u64 65536; of_u64 131071]) ~init:formatter ~f:(fun formatter u ->
+    List.fold U512.([of_u64 0L; of_u64 1L; of_u64 32767L; of_u64 32768L; of_u64 65535L;
+      of_u64 65536L; of_u64 131071L]) ~init:formatter ~f:(fun formatter u ->
       formatter
       |> Fmt.fmt "trunc_of_u512/narrow_of_u512_opt "
       |> U512.pp u

@@ -15,7 +15,7 @@ let test () =
   )
   |> Fmt.fmt "\n"
   |> (fun formatter ->
-    List.fold Nat.([of_u64 0; of_u64 1; of_u64 255; of_u64 256; of_u64 511]) ~init:formatter
+    List.fold Nat.([of_u64 0L; of_u64 1L; of_u64 255L; of_u64 256L; of_u64 511L]) ~init:formatter
       ~f:(fun formatter u ->
         formatter
         |> Fmt.fmt "trunc_of_nat/narrow_of_nat_opt "

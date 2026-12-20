@@ -1,23 +1,28 @@
 #include <stddef.h>
+#include <stdint.h>
 #include <caml/mlvalues.h>
-#include <caml/alloc.h>
 
-// val hemlock_intnb_icmp: sint -> sint -> Cmp.t
+/* Bit operations on native (Sys.int_size-bit) integers. The tag bit is shifted out, so the
+ * operand is treated as an unsigned value with no more than 63 significant bits. */
+
+// val hemlock_intnb_bit_pop: int -> int
 CAMLprim value
-hemlock_intnb_icmp(value a_a, value a_b) {
-    ssize_t a = Int64_val(a_a);
-    ssize_t b = Int64_val(a_b);
-    int rel = (a > b) - (a < b);
-    // Cmp.t is {Lt,Eq,Gt} = {0,1,2}.
-    return Val_long(rel + 1);
+hemlock_intnb_bit_pop(value a_x) {
+    uint64_t x = (uint64_t)Unsigned_long_val(a_x);
+    return Val_long(__builtin_popcountl(x));
 }
 
-// val hemlock_intnb_ucmp: uns -> uns -> Cmp.t
+// val hemlock_intnb_bit_clz: int -> int
 CAMLprim value
-hemlock_intnb_ucmp(value a_a, value a_b) {
-    size_t a = Int64_val(a_a);
-    size_t b = Int64_val(a_b);
-    int rel = (a > b) - (a < b);
-    // Cmp.t is {Lt,Eq,Gt} = {0,1,2}.
-    return Val_long(rel + 1);
+hemlock_intnb_bit_clz(value a_x) {
+    uint64_t x = (uint64_t)Unsigned_long_val(a_x);
+    // The most significant bit of x is always 0, so discount it.
+    return Val_long((x == 0) ? 63 : __builtin_clzl(x) - 1);
+}
+
+// val hemlock_intnb_bit_ctz: int -> int
+CAMLprim value
+hemlock_intnb_bit_ctz(value a_x) {
+    uint64_t x = (uint64_t)Unsigned_long_val(a_x);
+    return Val_long((x == 0) ? 63 : __builtin_ctzl(x));
 }

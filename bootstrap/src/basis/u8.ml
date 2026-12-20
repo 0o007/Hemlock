@@ -94,4 +94,4 @@ let like_of_i8_hlt = UI8.like_of_x_hlt
 let like_to_i8_hlt = UI8.like_to_x_hlt
 
 let of_char c =
-  Stdlib.(Int64.of_int (Char.code c))
+  Stdlib.(Char.code c)

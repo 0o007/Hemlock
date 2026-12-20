@@ -12,6 +12,16 @@ module Make_wU_wX (T : IntwIntf.SFU) (X : IntwIntf.SFI) : UX with type t := T.t 
 module Make_wU_wU (T : IntwIntf.SFU) (U : IntwIntf.SFU) : UU with type t := T.t with type u := U.t
 module Make_wU_wI (T : IntwIntf.SFU) (X : IntwIntf.SFU) : UI with type t := T.t with type x := X.t
 
+module Make_wbI_wZ (T : IW) (Z : IntwIntf.SVI) : IX with type t := T.t with type x := Z.t
+module Make_wbI_wN (T : IW) (N : IntwIntf.SVU) : IU with type t := T.t with type u := N.t
+module Make_wbU_wZ (T : IW) (Z : IntwIntf.SVI) : UX with type t := T.t with type x := Z.t
+module Make_wbU_wN (T : IW) (N : IntwIntf.SVU) : UU with type t := T.t with type u := N.t
+
+module Make_wbI_wX (T : IW) (X : IntwIntf.SFI) : IX with type t := T.t with type x := X.t
+module Make_wbI_wU (T : IW) (U : IntwIntf.SFU) : IU with type t := T.t with type u := U.t
+module Make_wbU_wX (T : IW) (X : IntwIntf.SFI) : UX with type t := T.t with type x := X.t
+module Make_wbU_wU (T : IW) (U : IntwIntf.SFU) : UU with type t := T.t with type u := U.t
+
 module Make_nbI (T : IntnbIntf.SI) : Nb with type t := T.t
 module Make_nbU (T : IntnbIntf.SU) : Nb with type t := T.t
 

@@ -1987,7 +1987,6 @@ let fmt_ml_source_directive source formatter =
 let ml_uns_pp u formatter =
   formatter
   |> Uns.fmt ~alt:false u
-  |> Fmt.fmt "L"
 
 let mli_template = {|sig
     module Spec : sig
@@ -2379,11 +2378,11 @@ let ml_template = {|struct
                   | Lalr
 
                 let index = function
-                  | Aplr -> 0L
-                  | Ielr -> 1L
-                  | Lr -> 2L
-                  | Pgm -> 3L
-                  | Lalr -> 4L
+                  | Aplr -> 0
+                  | Ielr -> 1
+                  | Lr -> 2
+                  | Pgm -> 3
+                  | Lalr -> 4
 
                 let hash_fold t state =
                     state |> Uns.hash_fold (index t)
@@ -2415,9 +2414,9 @@ let ml_template = {|struct
                   | Nonassoc
 
                 let index = function
-                  | Left -> 0L
-                  | Right -> 1L
-                  | Nonassoc -> 2L
+                  | Left -> 0
+                  | Right -> 1
+                  | Nonassoc -> 2
 
                 let hash_fold t state =
                     state |> Uns.hash_fold (index t)
@@ -2647,7 +2646,7 @@ let ml_template = {|struct
              * Similarly, if all symbols contain "ε", merge the follow set (excluding "ε"). Merge
              * "ε" if all symbols' first sets and the follow set contain "ε". *)
             let first symbols {lr0item; follow} =
-                let epsilon = Array.get 0L symbols in
+                let epsilon = Array.get 0 symbols in
                 assert String.(Symbol.(epsilon.name) = "EPSILON");
                 let append_symbol_set first merge_epsilon symbol_set = begin
                     let symbol_set_sans_epsilon = Bitset.remove epsilon.index symbol_set in
@@ -2770,7 +2769,7 @@ let ml_template = {|struct
                                   ~follow) in
                                 let lr1itemset', added' = Ordset.fold ~init:(lr1itemset', added)
                                   ~f:(fun (lr1itemset, added) prod ->
-                                    let lr0item = Lr0Item.init ~prod ~dot:0L in
+                                    let lr0item = Lr0Item.init ~prod ~dot:0 in
                                     let lr1item = Lr1Item.init ~lr0item ~follow:follow' in
                                     match Lr1Itemset.mem lr1item added with
                                       | true -> lr1itemset, added
@@ -2802,9 +2801,9 @@ let ml_template = {|struct
                   | Reduce of uns
 
                 let constructor_index = function
-                  | ShiftPrefix _ -> 0L
-                  | ShiftAccept _ -> 1L
-                  | Reduce _ -> 2L
+                  | ShiftPrefix _ -> 0
+                  | ShiftAccept _ -> 1
+                  | Reduce _ -> 2
 
                 let arg_index = function
                   | ShiftPrefix arg_index
@@ -3006,7 +3005,7 @@ let ml_template = {|struct
 
         type t = Elm.t list
 
-        let fmt ?(alt=false) ?(width=0L) t formatter =
+        let fmt ?(alt=false) ?(width=0) t formatter =
             formatter |> List.fmt ~alt ~width Elm.pp t
 
         let pp t formatter =
@@ -3068,11 +3067,11 @@ let ml_template = {|struct
               | Accept of Nonterm.t
 
             let constructor_index = function
-              | ShiftPrefix _ -> 0L
-              | ShiftAccept _ -> 1L
-              | Reduce _ -> 2L
-              | Prefix -> 3L
-              | Accept _ -> 4L
+              | ShiftPrefix _ -> 0
+              | ShiftAccept _ -> 1
+              | Reduce _ -> 2
+              | Prefix -> 3
+              | Accept _ -> 4
 
             let hash_fold t state =
                 state
@@ -3530,7 +3529,7 @@ let expand_ml_states states ~indentation formatter =
               |> ml_uns_pp symbol_index
               |> Fmt.fmt ", Action."
               |> State.Action.pp action
-              |> Fmt.fmt "L);\n"
+              |> Fmt.fmt ");\n"
             ) actions
           )
           |> indent |> Fmt.fmt "  ]\n"

@@ -1,4 +1,4 @@
-(** 64-bit signed integer type.
+(** 63-bit signed integer type, represented as a native OCaml integer.
 
     See {!module:ConvertIntf} for documentation on conversion functions. *)
 
@@ -55,7 +55,20 @@ val widen_to_u128_hlt: t -> U128.t
 
 (**************************************************************************************************)
 
-val kv: int64 -> t
+val trunc_of_i64: i64 -> t
+val extend_to_i64: t -> i64
+val narrow_of_i64_opt: i64 -> t option
+val narrow_of_i64_hlt: i64 -> t
+
+val trunc_of_u64: u64 -> t
+val narrow_of_u64_opt: u64 -> t option
+val widen_to_u64_opt: t -> u64 option
+val narrow_of_u64_hlt: u64 -> t
+val widen_to_u64_hlt: t -> u64
+
+(**************************************************************************************************)
+
+val kv: int -> t
 (** Create a constant value. *)
 
 val extend_of_int: int -> t

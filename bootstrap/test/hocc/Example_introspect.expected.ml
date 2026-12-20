@@ -14,11 +14,11 @@ include struct
                   | Lalr
 
                 let index = function
-                  | Aplr -> 0L
-                  | Ielr -> 1L
-                  | Lr -> 2L
-                  | Pgm -> 3L
-                  | Lalr -> 4L
+                  | Aplr -> 0
+                  | Ielr -> 1
+                  | Lr -> 2
+                  | Pgm -> 3
+                  | Lalr -> 4
 
                 let hash_fold t state =
                     state |> Uns.hash_fold (index t)
@@ -50,9 +50,9 @@ include struct
                   | Nonassoc
 
                 let index = function
-                  | Left -> 0L
-                  | Right -> 1L
-                  | Nonassoc -> 2L
+                  | Left -> 0
+                  | Right -> 1
+                  | Nonassoc -> 2
 
                 let hash_fold t state =
                     state |> Uns.hash_fold (index t)
@@ -106,8 +106,8 @@ include struct
           end
 
         let prec_sets = [|
-            PrecSet.init ~index:0L ~names:[|"mul"|] ~assoc:(Some Left) ~doms:(Bitset.empty);
-            PrecSet.init ~index:1L ~names:[|"add"|] ~assoc:(Some Left) ~doms:(Bitset.singleton 0L)
+            PrecSet.init ~index:0 ~names:[|"mul"|] ~assoc:(Some Left) ~doms:(Bitset.empty);
+            PrecSet.init ~index:1 ~names:[|"add"|] ~assoc:(Some Left) ~doms:(Bitset.singleton 0)
           |]
 
         module Prec = struct
@@ -172,24 +172,24 @@ include struct
           end
 
         let prods = [|
-            Prod.init ~index:0L ~lhs_index:8L ~rhs_indexes:[|2L|]
-              ~prec:None ~callback:0L;
-            Prod.init ~index:1L ~lhs_index:8L ~rhs_indexes:[|3L|]
-              ~prec:None ~callback:1L;
-            Prod.init ~index:2L ~lhs_index:9L ~rhs_indexes:[|4L|]
-              ~prec:None ~callback:2L;
-            Prod.init ~index:3L ~lhs_index:9L ~rhs_indexes:[|5L|]
-              ~prec:None ~callback:3L;
-            Prod.init ~index:4L ~lhs_index:10L ~rhs_indexes:[|10L; 8L; 10L|]
-              ~prec:(Some (Prec.init ~name_index:0L ~prec_set_index:0L)) ~callback:4L;
-            Prod.init ~index:5L ~lhs_index:10L ~rhs_indexes:[|10L; 9L; 10L|]
-              ~prec:(Some (Prec.init ~name_index:0L ~prec_set_index:1L)) ~callback:5L;
-            Prod.init ~index:6L ~lhs_index:10L ~rhs_indexes:[|6L|]
-              ~prec:None ~callback:6L;
-            Prod.init ~index:7L ~lhs_index:11L ~rhs_indexes:[|10L; 7L|]
-              ~prec:None ~callback:7L;
-            Prod.init ~index:8L ~lhs_index:12L ~rhs_indexes:[|11L; 1L|]
-              ~prec:None ~callback:8L
+            Prod.init ~index:0 ~lhs_index:8 ~rhs_indexes:[|2|]
+              ~prec:None ~callback:0;
+            Prod.init ~index:1 ~lhs_index:8 ~rhs_indexes:[|3|]
+              ~prec:None ~callback:1;
+            Prod.init ~index:2 ~lhs_index:9 ~rhs_indexes:[|4|]
+              ~prec:None ~callback:2;
+            Prod.init ~index:3 ~lhs_index:9 ~rhs_indexes:[|5|]
+              ~prec:None ~callback:3;
+            Prod.init ~index:4 ~lhs_index:10 ~rhs_indexes:[|10; 8; 10|]
+              ~prec:(Some (Prec.init ~name_index:0 ~prec_set_index:0)) ~callback:4;
+            Prod.init ~index:5 ~lhs_index:10 ~rhs_indexes:[|10; 9; 10|]
+              ~prec:(Some (Prec.init ~name_index:0 ~prec_set_index:1)) ~callback:5;
+            Prod.init ~index:6 ~lhs_index:10 ~rhs_indexes:[|6|]
+              ~prec:None ~callback:6;
+            Prod.init ~index:7 ~lhs_index:11 ~rhs_indexes:[|10; 7|]
+              ~prec:None ~callback:7;
+            Prod.init ~index:8 ~lhs_index:12 ~rhs_indexes:[|11; 1|]
+              ~prec:None ~callback:8
           |]
 
         module Symbol = struct
@@ -234,85 +234,85 @@ include struct
           end
 
         let symbols = [|
-            Symbol.init ~index:0L ~name:"EPSILON"
+            Symbol.init ~index:0 ~name:"EPSILON"
               ~prec:None ~alias:(Some "ε") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 0L)
+              ~first:(Bitset.singleton 0)
               ~follow:Bitset.empty;
-            Symbol.init ~index:1L ~name:"PSEUDO_END"
+            Symbol.init ~index:1 ~name:"PSEUDO_END"
               ~prec:None ~alias:(Some "⊥") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 1L)
-              ~follow:(Bitset.singleton 0L);
-            Symbol.init ~index:2L ~name:"STAR"
-              ~prec:(Some (Prec.init ~name_index:0L ~prec_set_index:0L))
+              ~first:(Bitset.singleton 1)
+              ~follow:(Bitset.singleton 0);
+            Symbol.init ~index:2 ~name:"STAR"
+              ~prec:(Some (Prec.init ~name_index:0 ~prec_set_index:0))
               ~alias:(Some "*") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 2L)
-              ~follow:(Bitset.singleton 6L);
-            Symbol.init ~index:3L ~name:"SLASH"
-              ~prec:(Some (Prec.init ~name_index:0L ~prec_set_index:0L))
+              ~first:(Bitset.singleton 2)
+              ~follow:(Bitset.singleton 6);
+            Symbol.init ~index:3 ~name:"SLASH"
+              ~prec:(Some (Prec.init ~name_index:0 ~prec_set_index:0))
               ~alias:(Some "/") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 3L)
-              ~follow:(Bitset.singleton 6L);
-            Symbol.init ~index:4L ~name:"PLUS"
-              ~prec:(Some (Prec.init ~name_index:0L ~prec_set_index:1L))
+              ~first:(Bitset.singleton 3)
+              ~follow:(Bitset.singleton 6);
+            Symbol.init ~index:4 ~name:"PLUS"
+              ~prec:(Some (Prec.init ~name_index:0 ~prec_set_index:1))
               ~alias:(Some "+") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 4L)
-              ~follow:(Bitset.singleton 6L);
-            Symbol.init ~index:5L ~name:"MINUS"
-              ~prec:(Some (Prec.init ~name_index:0L ~prec_set_index:1L))
+              ~first:(Bitset.singleton 4)
+              ~follow:(Bitset.singleton 6);
+            Symbol.init ~index:5 ~name:"MINUS"
+              ~prec:(Some (Prec.init ~name_index:0 ~prec_set_index:1))
               ~alias:(Some "-") ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 5L)
-              ~follow:(Bitset.singleton 6L);
-            Symbol.init ~index:6L ~name:"INT"
+              ~first:(Bitset.singleton 5)
+              ~follow:(Bitset.singleton 6);
+            Symbol.init ~index:6 ~name:"INT"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 6L)
+              ~first:(Bitset.singleton 6)
               ~follow:(Bitset.of_nat (Nat.of_string "0xbcn"));
-            Symbol.init ~index:7L ~name:"EOI"
+            Symbol.init ~index:7 ~name:"EOI"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.empty (module Prod))
-              ~first:(Bitset.singleton 7L)
-              ~follow:(Bitset.singleton 1L);
-            Symbol.init ~index:8L ~name:"MulOp"
+              ~first:(Bitset.singleton 7)
+              ~follow:(Bitset.singleton 1);
+            Symbol.init ~index:8 ~name:"MulOp"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
-                Array.get 0L prods;
-                Array.get 1L prods;
+                Array.get 0 prods;
+                Array.get 1 prods;
               ])
               ~first:(Bitset.of_nat (Nat.of_string "0xcn"))
-              ~follow:(Bitset.singleton 6L);
-            Symbol.init ~index:9L ~name:"AddOp"
+              ~follow:(Bitset.singleton 6);
+            Symbol.init ~index:9 ~name:"AddOp"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
-                Array.get 2L prods;
-                Array.get 3L prods;
+                Array.get 2 prods;
+                Array.get 3 prods;
               ])
               ~first:(Bitset.of_nat (Nat.of_string "0x30n"))
-              ~follow:(Bitset.singleton 6L);
-            Symbol.init ~index:10L ~name:"Expr"
+              ~follow:(Bitset.singleton 6);
+            Symbol.init ~index:10 ~name:"Expr"
               ~prec:None ~alias:None ~start:false
               ~prods:(Ordset.of_list (module Prod) [
-                Array.get 4L prods;
-                Array.get 5L prods;
-                Array.get 6L prods;
+                Array.get 4 prods;
+                Array.get 5 prods;
+                Array.get 6 prods;
               ])
-              ~first:(Bitset.singleton 6L)
+              ~first:(Bitset.singleton 6)
               ~follow:(Bitset.of_nat (Nat.of_string "0xbcn"));
-            Symbol.init ~index:11L ~name:"Answer"
+            Symbol.init ~index:11 ~name:"Answer"
               ~prec:None ~alias:None ~start:true
-              ~prods:(Ordset.singleton (module Prod) (Array.get 7L prods))
-              ~first:(Bitset.singleton 6L)
-              ~follow:(Bitset.singleton 1L);
-            Symbol.init ~index:12L ~name:"Answer'"
+              ~prods:(Ordset.singleton (module Prod) (Array.get 7 prods))
+              ~first:(Bitset.singleton 6)
+              ~follow:(Bitset.singleton 1);
+            Symbol.init ~index:12 ~name:"Answer'"
               ~prec:None ~alias:None ~start:true
-              ~prods:(Ordset.singleton (module Prod) (Array.get 8L prods))
-              ~first:(Bitset.singleton 6L)
-              ~follow:(Bitset.singleton 0L)
+              ~prods:(Ordset.singleton (module Prod) (Array.get 8 prods))
+              ~first:(Bitset.singleton 6)
+              ~follow:(Bitset.singleton 0)
           |]
 
         module Lr0Item = struct
@@ -384,7 +384,7 @@ include struct
              * Similarly, if all symbols contain "ε", merge the follow set (excluding "ε"). Merge
              * "ε" if all symbols' first sets and the follow set contain "ε". *)
             let first symbols {lr0item; follow} =
-                let epsilon = Array.get 0L symbols in
+                let epsilon = Array.get 0 symbols in
                 assert String.(Symbol.(epsilon.name) = "EPSILON");
                 let append_symbol_set first merge_epsilon symbol_set = begin
                     let symbol_set_sans_epsilon = Bitset.remove epsilon.index symbol_set in
@@ -507,7 +507,7 @@ include struct
                                   ~follow) in
                                 let lr1itemset', added' = Ordset.fold ~init:(lr1itemset', added)
                                   ~f:(fun (lr1itemset, added) prod ->
-                                    let lr0item = Lr0Item.init ~prod ~dot:0L in
+                                    let lr0item = Lr0Item.init ~prod ~dot:0 in
                                     let lr1item = Lr1Item.init ~lr0item ~follow:follow' in
                                     match Lr1Itemset.mem lr1item added with
                                       | true -> lr1itemset, added
@@ -539,9 +539,9 @@ include struct
                   | Reduce of uns
 
                 let constructor_index = function
-                  | ShiftPrefix _ -> 0L
-                  | ShiftAccept _ -> 1L
-                  | Reduce _ -> 2L
+                  | ShiftPrefix _ -> 0
+                  | ShiftAccept _ -> 1
+                  | Reduce _ -> 2
 
                 let arg_index = function
                   | ShiftPrefix arg_index
@@ -616,13 +616,13 @@ include struct
             (* 0 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:0L
+                  ~index:0
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 8L prods) ~dot:0L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 8 prods) ~dot:0 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 0L
+                                Bitset.singleton 0
                               ) in
                             lr0item, lr1item
                           );
@@ -631,23 +631,23 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (6L, Action.ShiftPrefix 1L);
+                    (6, Action.ShiftPrefix 1);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (10L, 2L);
-                    (11L, 3L);
+                    (10, 2);
+                    (11, 3);
                   ]
               );
             (* 1 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:1L
+                  ~index:1
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 6L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 6 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0xbcn")
                               ) in
@@ -658,11 +658,11 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 6L);
-                    (3L, Action.Reduce 6L);
-                    (4L, Action.Reduce 6L);
-                    (5L, Action.Reduce 6L);
-                    (7L, Action.Reduce 6L);
+                    (2, Action.Reduce 6);
+                    (3, Action.Reduce 6);
+                    (4, Action.Reduce 6);
+                    (5, Action.Reduce 6);
+                    (7, Action.Reduce 6);
                   ]
               )
               ~gotos:(
@@ -671,27 +671,27 @@ include struct
             (* 2 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:2L
+                  ~index:2
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 4L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 4 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0xbcn")
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 5L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 5 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0xbcn")
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 7L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 7 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 1L
+                                Bitset.singleton 1
                               ) in
                             lr0item, lr1item
                           );
@@ -700,29 +700,29 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 4L);
-                    (3L, Action.ShiftPrefix 5L);
-                    (4L, Action.ShiftPrefix 6L);
-                    (5L, Action.ShiftPrefix 7L);
-                    (7L, Action.ShiftAccept 8L);
+                    (2, Action.ShiftPrefix 4);
+                    (3, Action.ShiftPrefix 5);
+                    (4, Action.ShiftPrefix 6);
+                    (5, Action.ShiftPrefix 7);
+                    (7, Action.ShiftAccept 8);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (8L, 9L);
-                    (9L, 10L);
+                    (8, 9);
+                    (9, 10);
                   ]
               );
             (* 3 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:3L
+                  ~index:3
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 8L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 8 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 0L
+                                Bitset.singleton 0
                               ) in
                             lr0item, lr1item
                           );
@@ -731,7 +731,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (1L, Action.ShiftPrefix 11L);
+                    (1, Action.ShiftPrefix 11);
                   ]
               )
               ~gotos:(
@@ -740,13 +740,13 @@ include struct
             (* 4 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:4L
+                  ~index:4
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 0L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 0 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 6L
+                                Bitset.singleton 6
                               ) in
                             lr0item, lr1item
                           );
@@ -755,7 +755,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (6L, Action.Reduce 0L);
+                    (6, Action.Reduce 0);
                   ]
               )
               ~gotos:(
@@ -764,13 +764,13 @@ include struct
             (* 5 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:5L
+                  ~index:5
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 1L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 1 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 6L
+                                Bitset.singleton 6
                               ) in
                             lr0item, lr1item
                           );
@@ -779,7 +779,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (6L, Action.Reduce 1L);
+                    (6, Action.Reduce 1);
                   ]
               )
               ~gotos:(
@@ -788,13 +788,13 @@ include struct
             (* 6 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:6L
+                  ~index:6
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 2L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 2 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 6L
+                                Bitset.singleton 6
                               ) in
                             lr0item, lr1item
                           );
@@ -803,7 +803,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (6L, Action.Reduce 2L);
+                    (6, Action.Reduce 2);
                   ]
               )
               ~gotos:(
@@ -812,13 +812,13 @@ include struct
             (* 7 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:7L
+                  ~index:7
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 3L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 3 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 6L
+                                Bitset.singleton 6
                               ) in
                             lr0item, lr1item
                           );
@@ -827,7 +827,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (6L, Action.Reduce 3L);
+                    (6, Action.Reduce 3);
                   ]
               )
               ~gotos:(
@@ -836,13 +836,13 @@ include struct
             (* 8 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:8L
+                  ~index:8
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 7L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 7 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 1L
+                                Bitset.singleton 1
                               ) in
                             lr0item, lr1item
                           );
@@ -851,7 +851,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (1L, Action.Reduce 7L);
+                    (1, Action.Reduce 7);
                   ]
               )
               ~gotos:(
@@ -860,11 +860,11 @@ include struct
             (* 9 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:9L
+                  ~index:9
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 4L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 4 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0xbcn")
                               ) in
@@ -875,22 +875,22 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (6L, Action.ShiftPrefix 1L);
+                    (6, Action.ShiftPrefix 1);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (10L, 12L);
+                    (10, 12);
                   ]
               );
             (* 10 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:10L
+                  ~index:10
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 5L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 5 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0xbcn")
                               ) in
@@ -901,24 +901,24 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (6L, Action.ShiftPrefix 1L);
+                    (6, Action.ShiftPrefix 1);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (10L, 13L);
+                    (10, 13);
                   ]
               );
             (* 11 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:11L
+                  ~index:11
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 8L prods) ~dot:2L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 8 prods) ~dot:2 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
-                                Bitset.singleton 0L
+                                Bitset.singleton 0
                               ) in
                             lr0item, lr1item
                           );
@@ -927,7 +927,7 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (0L, Action.Reduce 8L);
+                    (0, Action.Reduce 8);
                   ]
               )
               ~gotos:(
@@ -936,25 +936,25 @@ include struct
             (* 12 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:12L
+                  ~index:12
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 4L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 4 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0xbcn")
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 4L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 4 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0xbcn")
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 5L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 5 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0xbcn")
                               ) in
@@ -965,41 +965,41 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.Reduce 4L);
-                    (3L, Action.Reduce 4L);
-                    (4L, Action.Reduce 4L);
-                    (5L, Action.Reduce 4L);
-                    (7L, Action.Reduce 4L);
+                    (2, Action.Reduce 4);
+                    (3, Action.Reduce 4);
+                    (4, Action.Reduce 4);
+                    (5, Action.Reduce 4);
+                    (7, Action.Reduce 4);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (8L, 9L);
-                    (9L, 10L);
+                    (8, 9);
+                    (9, 10);
                   ]
               );
             (* 13 *) State.init
               ~lr1ItemsetClosure:(
                 Lr1ItemsetClosure.init
-                  ~index:13L
+                  ~index:13
                   ~kernel:(
                     Lr1Itemset.init [
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 4L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 4 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0xbcn")
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 5L prods) ~dot:1L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 5 prods) ~dot:1 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0xbcn")
                               ) in
                             lr0item, lr1item
                           );
                         (
-                            let lr0item = Lr0Item.init ~prod:(Array.get 5L prods) ~dot:3L in
+                            let lr0item = Lr0Item.init ~prod:(Array.get 5 prods) ~dot:3 in
                             let lr1item = Lr1Item.init ~lr0item ~follow:(
                                 Bitset.of_nat (Nat.of_string "0xbcn")
                               ) in
@@ -1010,17 +1010,17 @@ include struct
               )
               ~actions:(
                 Map.of_alist (module Uns) [
-                    (2L, Action.ShiftPrefix 4L);
-                    (3L, Action.ShiftPrefix 5L);
-                    (4L, Action.Reduce 5L);
-                    (5L, Action.Reduce 5L);
-                    (7L, Action.Reduce 5L);
+                    (2, Action.ShiftPrefix 4);
+                    (3, Action.ShiftPrefix 5);
+                    (4, Action.Reduce 5);
+                    (5, Action.Reduce 5);
+                    (7, Action.Reduce 5);
                   ]
               )
               ~gotos:(
                 Map.of_alist (module Uns) [
-                    (8L, 9L);
-                    (9L, 10L);
+                    (8, 9);
+                    (9, 10);
                   ]
               );
           |]
@@ -1039,14 +1039,14 @@ include struct
               | EOI
 
             let index = function
-              | EPSILON -> 0L
-              | PSEUDO_END -> 1L
-              | STAR -> 2L
-              | SLASH -> 3L
-              | PLUS -> 4L
-              | MINUS -> 5L
-              | INT _ -> 6L
-              | EOI -> 7L
+              | EPSILON -> 0
+              | PSEUDO_END -> 1
+              | STAR -> 2
+              | SLASH -> 3
+              | PLUS -> 4
+              | MINUS -> 5
+              | INT _ -> 6
+              | EOI -> 7
 
             let protos = [|
                 EPSILON;
@@ -1087,11 +1087,11 @@ include struct
               | Answer' of Zint.t
 
             let index = function
-              | MulOp _ -> 8L
-              | AddOp _ -> 9L
-              | Expr _ -> 10L
-              | Answer _ -> 11L
-              | Answer' _ -> 12L
+              | MulOp _ -> 8
+              | AddOp _ -> 9
+              | Expr _ -> 10
+              | Answer _ -> 11
+              | Answer' _ -> 12
 
             let hash_fold t state =
                 state |> Uns.hash_fold (index t)
@@ -1196,7 +1196,7 @@ include struct
 
         type t = Elm.t list
 
-        let fmt ?(alt=false) ?(width=0L) t formatter =
+        let fmt ?(alt=false) ?(width=0) t formatter =
             formatter |> List.fmt ~alt ~width Elm.pp t
 
         let pp t formatter =
@@ -1351,11 +1351,11 @@ e
               | Accept of Nonterm.t
 
             let constructor_index = function
-              | ShiftPrefix _ -> 0L
-              | ShiftAccept _ -> 1L
-              | Reduce _ -> 2L
-              | Prefix -> 3L
-              | Accept _ -> 4L
+              | ShiftPrefix _ -> 0
+              | ShiftAccept _ -> 1
+              | Reduce _ -> 2
+              | Prefix -> 3
+              | Accept _ -> 4
 
             let hash_fold t state =
                 state
@@ -1437,7 +1437,7 @@ e
             let boi = {
                 stack=[{
                     symbol=Token Token.EPSILON;
-                    state=State.init 0L;
+                    state=State.init 0;
                   }];
                 status=Prefix;
               }

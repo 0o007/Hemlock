@@ -1,4 +1,4 @@
-(** 64-bit unsigned integer type.
+(** 63-bit unsigned integer type, represented as a native OCaml integer.
 
     See {!module:ConvertIntf} for documentation on conversion functions. *)
 
@@ -50,27 +50,15 @@ val narrow_of_u128_hlt: U128.t -> t
 
 (**************************************************************************************************)
 
-val bits_of_i64: sint -> t
-(** [bits_of_i64 x] converts [x] to a bitwise identical {!type:u64} value. *)
+val trunc_of_u64: u64 -> t
+val extend_to_u64: t -> u64
+val narrow_of_u64_opt: u64 -> t option
+val narrow_of_u64_hlt: u64 -> t
 
-val bits_to_i64: t -> sint
-(** [to_i64_bits t] converts [t] to a bitwise identical {!type:i64} value. *)
-
-val like_of_i64_opt: sint -> t option
-(** [like_of_i64_opt x] converts [x] to an equivalent {!type:u64} value, or [None] if [x] is outside
-    the {!type:u64} range. *)
-
-val like_to_i64_opt: t -> sint option
-(** [like_to_i64_opt t] converts [t] to an equivalent {!type:i64} value, or [None] if [t] is outside
-    the {!type:i64} range. *)
-
-val like_of_i64_hlt: sint -> t
-(** [like_of_i64_hlt x] converts [x] to an equivalent {!type:u64} value, or halts if [x] is outside
-    the {!type:u64} range. *)
-
-val like_to_i64_hlt: t -> sint
-(** [like_to_i64_hlt t] converts [t] to an equivalent {!type:i64} value, or halts if [t] is outside
-    the {!type:i64} range. *)
+val trunc_of_i64: i64 -> t
+val extend_to_i64: t -> i64
+val narrow_of_i64_opt: i64 -> t option
+val narrow_of_i64_hlt: i64 -> t
 
 (**************************************************************************************************)
 
@@ -81,16 +69,16 @@ val bits_to_sint: t -> sint
 (** [bits_to_sint t] converts [t] to a bitwise identical {!type:sint} value. *)
 
 val like_of_sint_opt: sint -> t option
-(** [like_of_sint_opt x] converts [x] to an equivalent {!type:u64} value, or [None] if [x] is
-    outside the {!type:u64} range. *)
+(** [like_of_sint_opt x] converts [x] to an equivalent {!type:uns} value, or [None] if [x] is
+    outside the {!type:uns} range. *)
 
 val like_to_sint_opt: t -> sint option
 (** [like_to_sint_opt t] converts [t] to an equivalent {!type:sint} value, or [None] if [t] is
     outside the {!type:sint} range. *)
 
 val like_of_sint_hlt: sint -> t
-(** [like_of_sint_hlt x] converts [x] to an equivalent {!type:u64} value, or halts if [x] is outside
-    the {!type:u64} range. *)
+(** [like_of_sint_hlt x] converts [x] to an equivalent {!type:uns} value, or halts if [x] is outside
+    the {!type:uns} range. *)
 
 val like_to_sint_hlt: t -> sint
 (** [like_to_sint_hlt t] converts [t] to an equivalent {!type:sint} value, or halts if [t] is

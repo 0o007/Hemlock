@@ -16,8 +16,8 @@ let test () =
   )
   |> Fmt.fmt "\n"
   |> (fun formatter ->
-    List.fold Zint.([of_i64 (-32769); of_i64 (-32768); of_i64 (-1); of_i64 0; of_i64 1;
-      of_i64 32767; of_i64 32768]) ~init:formatter ~f:(fun formatter u ->
+    List.fold Zint.([of_i64 (-32769L); of_i64 (-32768L); of_i64 (-1L); of_i64 0L; of_i64 1L;
+      of_i64 32767L; of_i64 32768L]) ~init:formatter ~f:(fun formatter u ->
       formatter
       |> Fmt.fmt "trunc_of_zint/narrow_of_zint_opt "
       |> Zint.pp u

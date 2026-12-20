@@ -3,7 +3,7 @@ open IntwIntf
 type real = float
 
 let uns_max a b =
-  match Stdlib.(Int64.(unsigned_compare a b) >= 0) with
+  match Stdlib.((a lxor min_int) >= (b lxor min_int)) with
   | true -> a
   | false -> b
 
@@ -36,15 +36,15 @@ module MakeVCommon (T : IVCommon) : SVCommon with type t := T.t = struct
     let get = T.get
 
     let bit_length t =
-      Int64.(mul (T.word_length t) 64)
+      Stdlib.((T.word_length t) * 64)
 
     let of_arr a =
-      init (Stdlib.(Int64.of_int (Stdlib.Array.length a))) ~f:(fun i ->
-        Stdlib.Array.get a (Int64.to_int i))
+      init (Stdlib.Array.length a) ~f:(fun i ->
+        Stdlib.Array.get a i)
 
     let to_arr t =
-      Stdlib.Array.init (Stdlib.Int64.to_int (word_length t)) (fun i ->
-        get (Stdlib.Int64.of_int i) t
+      Stdlib.Array.init (word_length t) (fun i ->
+        get i t
       )
 
     let hash_fold t state =
@@ -75,7 +75,7 @@ module MakeVCommon (T : IVCommon) : SVCommon with type t := T.t = struct
     let is_neg t =
       match word_length t with
       | 0 -> false
-      | _ -> T.signed && (Int64.(compare (get (sub (word_length t) 1) t) zero)) < 0
+      | _ -> T.signed && Stdlib.((Int64.compare (get (pred (word_length t)) t) 0L) < 0)
 
     let to_u64 t =
       match word_length t with
@@ -84,13 +84,13 @@ module MakeVCommon (T : IVCommon) : SVCommon with type t := T.t = struct
 
     let to_u64_opt t =
       let rec fn i t = begin
-        match Stdlib.(Int64.(unsigned_compare i (word_length t)) < 0) with
+        match Stdlib.(i < (word_length t)) with
         | false -> false
         | true -> begin
             let u = get i t in
             match Stdlib.(Int64.(unsigned_compare u zero) <> 0) with
             | true -> true
-            | false -> fn (Int64.succ i) t
+            | false -> fn (Stdlib.succ i) t
           end
       end in
       match fn 1 t with
@@ -106,7 +106,7 @@ module MakeVCommon (T : IVCommon) : SVCommon with type t := T.t = struct
       match Stdlib.(Int64.(unsigned_compare u zero) = 0), T.min_word_length with
       | true, 0 -> init 0 ~f:(fun _ -> Int64.zero)
       | _ -> begin
-          let n = match T.signed && Stdlib.(Int64.(unsigned_compare u 0x8000_0000_0000_0000) >= 0)
+          let n = match T.signed && Stdlib.(Int64.(unsigned_compare u 0x8000_0000_0000_0000L) >= 0)
             with
             | true -> 2
             | false -> 1
@@ -117,13 +117,22 @@ module MakeVCommon (T : IVCommon) : SVCommon with type t := T.t = struct
           )
         end
 
-    let to_uns = to_u64
+    let to_uns t =
+      Int64.to_int (to_u64 t)
 
-    let to_uns_opt = to_u64_opt
+    let to_uns_opt t =
+      match to_u64_opt t with
+      | Some u when Stdlib.(Int64.compare u 0L >= 0) -> Some (Int64.to_int u)
+      | Some _
+      | None -> None
 
-    let to_uns_hlt = to_u64_hlt
+    let to_uns_hlt t =
+      match to_uns_opt t with
+      | None -> halt "Lossy conversion"
+      | Some u -> u
 
-    let of_uns = of_u64
+    let of_uns u =
+      of_u64 Int64.(logand (of_int u) max_int)
 
     external intw_ubit_and: int64 array -> int64 array -> uns -> uns -> int64 array =
       "hm_basis_intw_u_bit_and"
@@ -349,9 +358,9 @@ module MakeVCommon (T : IVCommon) : SVCommon with type t := T.t = struct
       match Stdlib.(Int64.(compare x zero) = 0), T.min_word_length with
       | true, 0 -> init 0 ~f:(fun _ -> Int64.zero)
       | _ -> begin
-          let ws = match Stdlib.(Int64.(compare x 0) < 0) with
-            | true -> 0xffff_ffff_ffff_ffff
-            | false -> 0
+          let ws = match Stdlib.(Int64.(compare x 0L) < 0) with
+            | true -> 0xffff_ffff_ffff_ffffL
+            | false -> 0L
           in
           init (uns_max T.min_word_length 1) ~f:(fun i -> match i with
             | 0 -> x
@@ -359,13 +368,24 @@ module MakeVCommon (T : IVCommon) : SVCommon with type t := T.t = struct
           )
         end
 
-    let to_sint = to_i64
+    let to_sint t =
+      Int64.to_int (to_i64 t)
 
-    let to_sint_opt = to_i64_opt
+    let to_sint_opt t =
+      match to_i64_opt t with
+      | Some x when Stdlib.((Int64.compare x (Int64.of_int min_int)) >= 0
+                            && (Int64.compare x (Int64.of_int max_int)) <= 0) -> Some (Int64.to_int x)
+      | Some _
+      | None -> None
 
-    let to_sint_hlt = to_i64_hlt
+    let to_sint_hlt t =
+      assert T.signed;
+      match to_sint_opt t with
+      | None -> halt "Lossy conversion"
+      | Some x -> x
 
-    let of_sint = of_i64
+    let of_sint x =
+      of_i64 (Int64.of_int x)
 
     external intw_i_of_real: real -> uns -> uns -> int64 array = "hm_basis_intw_i_of_real"
     external intw_u_of_real: real -> uns -> uns -> int64 array = "hm_basis_intw_u_of_real"
@@ -396,7 +416,7 @@ module MakeVCommon (T : IVCommon) : SVCommon with type t := T.t = struct
       let getc_opt s i len = begin
         match i < len with
         | false -> None
-        | true -> Some ((Stdlib.String.get s (Int64.to_int i)), Int64.(succ i))
+        | true -> Some ((Stdlib.String.get s i), Stdlib.succ i)
       end in
       let getc s i len = begin
         match getc_opt s i len with
@@ -406,9 +426,9 @@ module MakeVCommon (T : IVCommon) : SVCommon with type t := T.t = struct
       let d_of_c c = begin
         match c with
         | '0' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' ->
-          of_uns Int64.(of_int Stdlib.(Char.(code c - code '0')))
+          of_uns Stdlib.(Char.(code c - code '0'))
         | 'a' | 'b' | 'c' | 'd' | 'e' | 'f' ->
-          of_uns Int64.(of_int Stdlib.(10 + Char.(code c - code 'a')))
+          of_uns Stdlib.(10 + Char.(code c - code 'a'))
         | _ -> not_reached ()
       end in
       let suffix s i len = begin
@@ -419,17 +439,17 @@ module MakeVCommon (T : IVCommon) : SVCommon with type t := T.t = struct
               match j' < len with
               | true -> fn s i j' len
               | false -> begin
-                  let suf = Stdlib.String.sub s Int64.(to_int i) Int64.(to_int (sub j' i)) in
-                  let nbits = Int64.of_int (int_of_string suf) in
-                  match Stdlib.(Int64.(unsigned_compare T.min_word_length T.max_word_length) = 0 &&
-                                Int64.(unsigned_compare nbits (mul T.min_word_length 64)) = 0) with
+                  let suf = Stdlib.String.sub s i Stdlib.(j' - i) in
+                  let nbits = int_of_string suf in
+                  match Stdlib.(T.min_word_length = T.max_word_length &&
+                                nbits = T.min_word_length * 64) with
                   | false -> halt "Malformed string"
                   | true -> j'
                 end
             end
           | _ -> halt "Malformed string"
         end in
-        match Stdlib.(Int64.(unsigned_compare T.min_word_length T.max_word_length) = 0) with
+        match Stdlib.(T.min_word_length = T.max_word_length) with
         | true -> fn s i i len
         | false -> begin
             (* n/z *)
@@ -449,7 +469,7 @@ module MakeVCommon (T : IVCommon) : SVCommon with type t := T.t = struct
             match T.signed, c with
             | _, '_' -> hexadecimal s i' ndigits len
             | _, ('0'|'1'|'2'|'3'|'4'|'5'|'6'|'7'|'8'|'9'|'a'|'b'|'c'|'d'|'e'|'f') -> begin
-                let ndigits' = Int64.succ ndigits in
+                let ndigits' = Stdlib.succ ndigits in
                 let accum, mult = hexadecimal s i' ndigits' len in
                 let accum' = accum + mult * (d_of_c c) in
                 let mult' = mult * (of_uns 16) in
@@ -494,7 +514,7 @@ module MakeVCommon (T : IVCommon) : SVCommon with type t := T.t = struct
             match T.signed, c with
             | _, '_' -> octal s i' ndigits len
             | _, ('0'|'1'|'2'|'3'|'4'|'5'|'6'|'7') -> begin
-                let ndigits' = Int64.succ ndigits in
+                let ndigits' = Stdlib.succ ndigits in
                 let accum, mult = octal s i' ndigits' len in
                 let accum' = accum + mult * (d_of_c c) in
                 let mult' = mult * (of_uns 8) in
@@ -519,7 +539,7 @@ module MakeVCommon (T : IVCommon) : SVCommon with type t := T.t = struct
             match T.signed, c with
             | _, '_' -> binary s i' ndigits len
             | _, ('0'|'1') -> begin
-                let ndigits' = Int64.succ ndigits in
+                let ndigits' = Stdlib.succ ndigits in
                 let accum, mult = binary s i' ndigits' len in
                 let accum' = accum + mult * (d_of_c c) in
                 let mult' = mult * (of_uns 2) in
@@ -585,12 +605,12 @@ module MakeVCommon (T : IVCommon) : SVCommon with type t := T.t = struct
           end
         | _ -> halt "Malformed string"
       end in
-      prefix0 s 0 (Int64.of_int (Stdlib.String.length s))
+      prefix0 s 0 (Stdlib.String.length s)
 
     let to_string ?(sign=Fmt.sign_default) ?(alt=Fmt.alt_default) ?(zpad=Fmt.zpad_default)
       ?(width=Fmt.width_default) ?(radix=Fmt.radix_default) ?(pretty=Fmt.pretty_default) t =
       let rec fn accum ndigits is_neg t = begin
-        match t = zero && (not zpad || (ndigits >= (Int64.to_int width))) with
+        match t = zero && (not zpad || Stdlib.(ndigits >= width)) with
         | true -> begin
             (match sign, is_neg with
               | Implicit, false -> ""
@@ -609,16 +629,15 @@ module MakeVCommon (T : IVCommon) : SVCommon with type t := T.t = struct
               | false -> ""
             )
             ^ (Stdlib.String.concat "" (match ndigits with 0 -> ["0"] | _ -> accum))
-            ^ (match pretty,
-                Stdlib.(Int64.(unsigned_compare T.min_word_length T.max_word_length) = 0) with
-            | false, _ -> ""
-            | true, true -> begin
-                (match T.signed with false -> "u" | true -> "i")
-                ^ (Int64.to_string (bit_length t))
-              end
-            | true, false -> begin
-                (match T.signed with false -> "n" | true -> "z")
-              end
+            ^ (match pretty, Stdlib.(T.min_word_length = T.max_word_length) with
+              | false, _ -> ""
+              | true, true -> begin
+                  (match T.signed with false -> "u" | true -> "i")
+                  ^ (Stdlib.string_of_int (bit_length t))
+                end
+              | true, false -> begin
+                  (match T.signed with false -> "n" | true -> "z")
+                end
             )
           end
         | _ -> begin
@@ -663,7 +682,7 @@ module MakeVCommon (T : IVCommon) : SVCommon with type t := T.t = struct
   let is_pow2 t =
     match t > zero with
     | false -> false
-    | true -> Stdlib.(Int64.(unsigned_compare (bit_pop t) 1) = 0)
+    | true -> Stdlib.((bit_pop t) = 1)
 
   let floor_pow2 t =
     match cmp t one with
@@ -671,7 +690,7 @@ module MakeVCommon (T : IVCommon) : SVCommon with type t := T.t = struct
     | Eq -> t
     | Gt -> begin
         let nb = bit_length t in let lz = bit_clz t in
-        bit_sl ~shift:Int64.(pred (sub nb lz)) one
+        bit_sl ~shift:Stdlib.(pred (nb - lz)) one
       end
 
   let ceil_pow2 t =
@@ -680,10 +699,9 @@ module MakeVCommon (T : IVCommon) : SVCommon with type t := T.t = struct
     | Eq -> t
     | Gt -> begin
         let pred_t = t - one in
-        match Stdlib.(Int64.(unsigned_compare T.min_word_length T.max_word_length) = 0),
-          bit_clz pred_t with
+        match Stdlib.(T.min_word_length = T.max_word_length), bit_clz pred_t with
         | true, 0 -> zero
-        | _, lz -> bit_sl ~shift:Int64.(sub (bit_length pred_t) lz) one
+        | _, lz -> bit_sl ~shift:Stdlib.((bit_length pred_t) - lz) one
       end
 
   let floor_lg_opt t =
@@ -692,7 +710,7 @@ module MakeVCommon (T : IVCommon) : SVCommon with type t := T.t = struct
     | Gt -> begin
         let nb = bit_length t in
         let lz = bit_clz t in
-        Some Int64.(pred (sub nb lz))
+        Some Stdlib.(pred (nb - lz))
       end
 
   let floor_lg t =
@@ -703,7 +721,7 @@ module MakeVCommon (T : IVCommon) : SVCommon with type t := T.t = struct
   let ceil_lg t =
     match floor_lg_opt t with
     | None -> halt "Invalid input"
-    | Some x -> Int64.(add x (if is_pow2 t then 0 else 1))
+    | Some x -> Stdlib.(x + (match is_pow2 t with true -> 0 | false -> 1))
 
   let min t0 t1 =
     if t0 <= t1 then t0 else t1
@@ -762,7 +780,7 @@ module MakeFCommon (T : IFCommon) : SFCommon with type t := T.t = struct
 
   let init = T.init
   let word_length = T.word_length
-  let bit_length = Int64.mul word_length 64
+  let bit_length = Stdlib.(word_length * 64)
 
   let max_value =
     match T.signed with
@@ -771,7 +789,7 @@ module MakeFCommon (T : IFCommon) : SFCommon with type t := T.t = struct
 
   let min_value =
     match T.signed with
-    | true -> bit_sl ~shift:Int64.(pred (mul word_length 64)) one
+    | true -> bit_sl ~shift:Stdlib.(pred (word_length * 64)) one
     | false -> zero
 end
 

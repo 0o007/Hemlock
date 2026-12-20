@@ -69,7 +69,7 @@ module T = struct
       Int64.of_int (int_of_sint Sint.(exponent + 1023)) in
     let bits =
       Int64.logor (Int64.shift_left sign 63)
-        (Int64.logor (Int64.shift_left biased_exponent 52) mantissa)
+        (Int64.logor (Int64.shift_left biased_exponent 52) (Int64.of_int mantissa))
     in
     Int64.float_of_bits bits
 
@@ -81,12 +81,12 @@ module T = struct
   let exponent t =
     let bits = Int64.bits_of_float t in
     let biased_exponent = sint_of_int (Int64.to_int (
-      Int64.logand (Int64.shift_right_logical bits 52) 0x7ff)) in
+      Int64.logand (Int64.shift_right_logical bits 52) 0x7ffL)) in
     Sint.(biased_exponent - 1023)
 
   let mantissa t =
     let bits = Int64.bits_of_float t in
-    Int64.logand bits (Int64.of_int 0xf_ffff_ffff_ffff)
+    Int64.to_int (Int64.logand bits 0xf_ffff_ffff_ffffL)
 
   let m2x t =
     let f, x = frexp t in
@@ -1091,6 +1091,7 @@ module T = struct
                * exponent. This transformation allows all subsequent operations on
                * {Normal,Subnormal} inputs to be coded identically. *)
               let m_subnormal = mantissa t in
+              (* Shift the leading 1 bit to bit 52, the position of the implicit leading bit. *)
               (* Shift the leading 1 bit to bit 52, the position of the implicit leading bit. *)
               let shift = Uns.(sig_bits - floor_lg m_subnormal) in
               let mask = pred (bit_sl ~shift:sig_bits 1) in

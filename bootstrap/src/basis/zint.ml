@@ -3,11 +3,11 @@ module T = struct
   let min_word_length = 0
   let max_word_length = 0x400_0000_0000_0000 (* 2**64 bits. *)
   let init n ~f =
-    Stdlib.Array.init (Stdlib.Int64.to_int n) (fun i -> f (Stdlib.Int64.of_int i))
+    Stdlib.Array.init n (fun i -> f i)
   let word_length t =
-    Stdlib.Int64.of_int (Stdlib.Array.length t)
+    (Stdlib.Array.length t)
   let get i t =
-    Stdlib.Array.get t (Stdlib.Int64.to_int i)
+    Stdlib.Array.get t i
 end
 include T
 include Intw.MakeVI(T)

@@ -10,7 +10,7 @@ module MakePoly3Fold (T : IPoly3Fold) : SPoly3IterGen
   let foldi_until ~init ~f t =
     let _, accum = fold_until t ~init:(0, init)
       ~f:(fun (i, accum) elm ->
-        let i' = (Int64.succ i) in
+        let i' = (Stdlib.succ i) in
         let accum', until = f i accum elm in
         (i', accum'), until
       ) in
@@ -38,7 +38,7 @@ module MakePoly3Fold (T : IPoly3Fold) : SPoly3IterGen
     fold t ~init:0 ~f:(fun accum elm ->
       match f elm with
       | false -> accum
-      | true -> (Int64.succ accum)
+      | true -> (Stdlib.succ accum)
     )
 
   let for_any ~f t =
@@ -121,7 +121,7 @@ module MakePoly3Array (T : IPoly3Index) : SPoly3ArrayGen
     match T.fold_until t ~init:None ~f:(fun _ elm0 -> Some elm0, true) with
     | None -> [||]
     | Some elm0 -> begin
-        let l_int = Int64.to_int (T.length t) in
+        let l_int = (T.length t) in
         let arr = Stdlib.Array.make l_int elm0 in
         let _ = T.fold_until t ~init:(arr, 0) ~f:(fun (arr, i) elm ->
           let () = Stdlib.Array.set arr i elm in
@@ -140,7 +140,7 @@ module MakePoly2Fold (T : IPoly2Fold) : SPoly2IterGen
   let foldi_until ~init ~f t =
     let _, accum = fold_until t ~init:(0, init)
       ~f:(fun (i, accum) elm ->
-        let i' = (Int64.succ i) in
+        let i' = (Stdlib.succ i) in
         let accum', until = f i accum elm in
         (i', accum'), until
       ) in
@@ -168,7 +168,7 @@ module MakePoly2Fold (T : IPoly2Fold) : SPoly2IterGen
     fold t ~init:0 ~f:(fun accum elm ->
       match f elm with
       | false -> accum
-      | true -> (Int64.succ accum)
+      | true -> (Stdlib.succ accum)
     )
 
   let for_any ~f t =
@@ -250,7 +250,7 @@ module MakePoly2Array (T : IPoly2Index) : SPoly2ArrayGen
     match T.fold_until t ~init:None ~f:(fun _ elm0 -> Some elm0, true) with
     | None -> [||]
     | Some elm0 -> begin
-        let l_int = Int64.to_int (T.length t) in
+        let l_int = (T.length t) in
         let arr = Stdlib.Array.make l_int elm0 in
         let _ = T.fold_until t ~init:(arr, 0) ~f:(fun (arr, i) elm ->
           let () = Stdlib.Array.set arr i elm in
@@ -267,7 +267,7 @@ module MakePolyLength (T : IPolyIter) : SPolyLengthGen
     let rec fn index cursor = begin
       match T.Cursor.(cursor = (tl t)) with
       | true -> index
-      | false -> fn (Int64.succ index) (T.Cursor.succ cursor)
+      | false -> fn (Stdlib.succ index) (T.Cursor.succ cursor)
     end in
     fn 0 (T.Cursor.hd t)
 
@@ -349,7 +349,7 @@ module MakePolyArray (T : IPolyIndex) : SPolyArrayGen
     | l -> begin
         let cursor = T.Cursor.hd t in
         let elm0 = T.Cursor.rget cursor in
-        let l_int = Int64.to_int l in
+        let l_int = l in
         let arr = Stdlib.Array.make l_int elm0 in
         fn arr (T.Cursor.succ cursor) 1 l_int
       end
@@ -428,7 +428,7 @@ module MakePolyIndex (T : IPolyIndex) : SPolyIndexGen
   include T
 
   let is_empty t =
-    Stdlib.((Int64.compare (T.length t) 0) = 0)
+    Stdlib.((T.length t) = 0)
 
   include MakePolyIter(T)
   include MakePolyArray(T)

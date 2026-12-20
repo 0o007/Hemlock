@@ -157,8 +157,13 @@ module Make_w (T : IntwIntf.SFCommon) (L : IntwIntf.SFU)
       end
 end
 
-module Make (T : IntnbIntf.S) (L : IntnbIntf.SU)
-    (TL : TL with type t := T.t with type l := L.t)
+module type TLU = sig
+  include TL
+  val uns_of_l: l -> RudimentsInt0.uns
+end
+
+module Make (T : IntnbIntf.S) (L : IntnbIntf.S)
+    (TL : TLU with type t := T.t with type l := L.t)
 = struct
   module U = struct
     type t =
@@ -254,7 +259,7 @@ module Make (T : IntnbIntf.S) (L : IntnbIntf.SU)
       let length t =
         match U.length t with
         | RangeIntf.Overflow -> Uns.max_value
-        | RangeIntf.Length l -> L.widen l
+        | RangeIntf.Length l -> TL.uns_of_l l
     end
 
     include Container.MakeMonoLength(W)
@@ -429,8 +434,10 @@ module I256 = Make_w(I256)(U256)
   (struct let to_l = U256.bits_of_i256 let of_l = U256.bits_to_i256 end)
 module I128 = Make_w(I128)(U128)
   (struct let to_l = U128.bits_of_i128 let of_l = U128.bits_to_i128 end)
-module I64 = Make(I64)(U64)(struct let to_l = U64.bits_of_sint let of_l = U64.bits_to_sint end)
-module Sint = I64
+module I64 = Make(I64)(U64)
+  (struct let to_l = U64.bits_of_i64 let of_l = U64.bits_to_i64 let uns_of_l = Int64.to_int end)
+module Sint = Make(Sint)(Uns)
+  (struct let to_l = Uns.bits_of_sint let of_l = Uns.bits_to_sint let uns_of_l l = l end)
 module I32 = Make_nb(I32)(U32)(struct let to_l = U32.bits_of_i32 let of_l = U32.bits_to_i32 end)
 module I16 = Make_nb(I16)(U16)(struct let to_l = U16.bits_of_i16 let of_l = U16.bits_to_i16 end)
 module I8 = Make_nb(I8)(U8)(struct let to_l = U8.bits_of_i8 let of_l = U8.bits_to_i8 end)
@@ -438,8 +445,8 @@ module I8 = Make_nb(I8)(U8)(struct let to_l = U8.bits_of_i8 let of_l = U8.bits_t
 module U512 = Make_w(U512)(U512)(struct let to_l t = t let of_l t = t end)
 module U256 = Make_w(U256)(U256)(struct let to_l t = t let of_l t = t end)
 module U128 = Make_w(U128)(U128)(struct let to_l t = t let of_l t = t end)
-module U64 = Make(U64)(U64)(struct let to_l t = t let of_l t = t end)
-module Uns = U64
+module U64 = Make(U64)(U64)(struct let to_l t = t let of_l t = t let uns_of_l = Int64.to_int end)
+module Uns = Make(Uns)(Uns)(struct let to_l t = t let of_l t = t let uns_of_l l = l end)
 module U32 = Make_nb(U32)(U32)(struct let to_l t = t let of_l t = t end)
 module U16 = Make_nb(U16)(U16)(struct let to_l t = t let of_l t = t end)
 module U8 = Make_nb(U8)(U8)(struct let to_l t = t let of_l t = t end)

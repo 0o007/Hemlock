@@ -32,24 +32,24 @@ int flags_of_hemlock_file_flag[] = {
 
 CAMLprim value
 hemlock_basis_file_stdin_inner(value a_unit) {
-    return caml_copy_int64(STDIN_FILENO);
+    return Val_long(STDIN_FILENO);
 }
 
 CAMLprim value
 hemlock_basis_file_stdout_inner(value a_unit) {
-    return caml_copy_int64(STDOUT_FILENO);
+    return Val_long(STDOUT_FILENO);
 }
 
 CAMLprim value
 hemlock_basis_file_stderr_inner(value a_unit) {
-    return caml_copy_int64(STDERR_FILENO);
+    return Val_long(STDERR_FILENO);
 }
 
 CAMLprim value
 hemlock_basis_file_write_inner(value a_bytes, value a_fd) {
     uint8_t *bytes = (uint8_t *)Bytes_val(a_bytes);
     size_t n = caml_string_length(a_bytes);
-    int fd = Int64_val(a_fd);
+    int fd = Long_val(a_fd);
 
     assert(n > 0);
     int result = write(fd, bytes, n);
@@ -59,24 +59,24 @@ hemlock_basis_file_write_inner(value a_bytes, value a_fd) {
 
 CAMLprim value
 hemlock_basis_file_seek_inner(value a_i, value a_fd) {
-    size_t i = Int64_val(a_i);
-    int fd = Int64_val(a_fd);
+    size_t i = Long_val(a_i);
+    int fd = Long_val(a_fd);
 
     return hemlock_basis_executor_finalize_result(lseek(fd, i, SEEK_CUR));
 }
 
 CAMLprim value
 hemlock_basis_file_seek_hd_inner(value a_i, value a_fd) {
-    size_t i = Int64_val(a_i);
-    int fd = Int64_val(a_fd);
+    size_t i = Long_val(a_i);
+    int fd = Long_val(a_fd);
 
     return hemlock_basis_executor_finalize_result(lseek(fd, i, SEEK_SET));
 }
 
 CAMLprim value
 hemlock_basis_file_seek_tl_inner(value a_i, value a_fd) {
-    size_t i = Int64_val(a_i);
-    int fd = Int64_val(a_fd);
+    size_t i = Long_val(a_i);
+    int fd = Long_val(a_fd);
 
     return hemlock_basis_executor_finalize_result(lseek(fd, i, SEEK_END));
 }
@@ -84,7 +84,7 @@ hemlock_basis_file_seek_tl_inner(value a_i, value a_fd) {
 // hemlock_basis_file_read_complete_inner: !&Stdlib.Bytes.t -> Basis.File.Read.inner >{os}-> int
 CAMLprim value
 hemlock_basis_file_read_complete_inner(value a_bytes, value a_user_data) {
-    hemlock_user_data_t *user_data = (hemlock_user_data_t *)Int64_val(Field(a_user_data, 0));
+    hemlock_user_data_t *user_data = (hemlock_user_data_t *)Long_val(Field(a_user_data, 0));
 
     int64_t res = hemlock_ioring_user_data_complete(user_data, &hemlock_executor_get()->ioring);
 
@@ -93,7 +93,7 @@ hemlock_basis_file_read_complete_inner(value a_bytes, value a_user_data) {
         memcpy(bytes, user_data->buffer, res);
     }
 
-    return caml_copy_int64(res);
+    return Val_long(res);
 }
 
 // hemlock_basis_file_open_submit_inner: Basis.File.Flag.t -> uns -> Stdlib.Bytes.t >{os}->
@@ -101,7 +101,7 @@ hemlock_basis_file_read_complete_inner(value a_bytes, value a_user_data) {
 CAMLprim value
 hemlock_basis_file_open_submit_inner(value a_flag, value a_mode, value a_bytes) {
     size_t flag = Long_val(a_flag);
-    size_t mode = Int64_val(a_mode);
+    size_t mode = Long_val(a_mode);
     uint8_t *bytes = (uint8_t *)Bytes_val(a_bytes);
     size_t n = caml_string_length(a_bytes);
 
@@ -129,7 +129,7 @@ LABEL_OUT:
 // hemlock_basis_file_close_submit_inner: Basis.File.t >{os}-> (int * &Basis.File.Close.t)
 CAMLprim value
 hemlock_basis_file_close_submit_inner(value a_fd) {
-    int fd = Int64_val(a_fd);
+    int fd = Long_val(a_fd);
 
     hemlock_opt_error_t oe = HEMLOCK_OE_NONE;
 
@@ -143,8 +143,8 @@ LABEL_OUT:
 // hemlock_basis_file_read_submit_inner: uns -> Basis.File.t >{os}-> (int * &Basis.File.Read.inner)
 CAMLprim value
 hemlock_basis_file_read_submit_inner(value a_n, value a_fd) {
-    uint64_t n = Int64_val(a_n);
-    int fd = Int64_val(a_fd);
+    uint64_t n = Long_val(a_n);
+    int fd = Long_val(a_fd);
 
     uint8_t *buffer = (uint8_t *)malloc(sizeof(uint8_t) * n);
     assert(buffer != NULL);
@@ -167,7 +167,7 @@ hemlock_basis_file_write_submit_inner(value a_bytes, value a_fd) {
     hemlock_opt_error_t oe = HEMLOCK_OE_NONE;
     uint8_t *bytes = (uint8_t *)Bytes_val(a_bytes);
     size_t n = caml_string_length(a_bytes);
-    int fd = Int64_val(a_fd);
+    int fd = Long_val(a_fd);
 
     uint8_t *buffer = (uint8_t *)malloc(sizeof(uint8_t) * n);
     assert(buffer != NULL);
@@ -180,8 +180,8 @@ hemlock_basis_file_write_submit_inner(value a_bytes, value a_fd) {
 
 LABEL_OUT:
     value a_ret = caml_alloc_tuple(2);
-    Store_field(a_ret, 0, caml_copy_int64((uint64_t)oe));
-    Store_field(a_ret, 1, caml_copy_int64((uint64_t)user_data));
+    Store_field(a_ret, 0, Val_long((uint64_t)oe));
+    Store_field(a_ret, 1, Val_long((uint64_t)user_data));
 
     return a_ret;
 }

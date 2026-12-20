@@ -27,7 +27,7 @@ include T
 include Convert.Make_nbU(T)
 
 let of_char c =
-  Int64.of_int (Stdlib.Char.code c)
+  (Stdlib.Char.code c)
 
 let nul = 0x00
 let soh = 0x01
@@ -81,7 +81,7 @@ module Utf8 = struct
       2; 2; 2; 2;                 (* [8..11] *)
       3; 3; 3; 3; 3;             (* [12..16] *)
       4; 4; 4; 4; 4;             (* [17..21] *)
-    |] (Int64.to_int sigbits)
+    |] sigbits
 
   let of_codepoint cp =
     assert (cp <= max_codepoint);
@@ -226,9 +226,9 @@ let escape t =
   | t when (t = (of_char '%')) -> "'%'"
   | _ -> begin
       let utf8_str = Utf8.(escape (of_codepoint t)) in
-      let len = (Int64.of_int (Stdlib.String.length utf8_str)) + 2 in
-      Stdlib.String.init (Int64.to_int len) (fun i ->
-        if Stdlib.(i = 0) || i == (Int64.to_int (pred len)) then
+      let len = (Stdlib.String.length utf8_str) + 2 in
+      Stdlib.String.init len (fun i ->
+        if Stdlib.(i = 0) || i == (pred len) then
           '\''
         else
           Stdlib.String.get utf8_str Stdlib.(i - 1)
