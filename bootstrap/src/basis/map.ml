@@ -99,9 +99,16 @@ let shift_of_level level =
   bits_per_hash - (level + 1) * bits_per_level
 
 let present_index_at_level hash level =
+  (* Extract bits [shift..shift+bits_per_level) of the 128-bit hash directly from its 64-bit words,
+   * which avoids the overhead of general multi-word integer operations. *)
   let shift = shift_of_level level in
-  let mask = U128.of_uns (elms_per_level - 1) in
-  U128.(to_uns (bit_and mask (bit_sr ~shift hash)))
+  let lo, hi = RudimentsInt0.u128_to_tup hash in
+  let bits = match Stdlib.(shift >= 64), Stdlib.(shift = 0) with
+    | true, _ -> Int64.shift_right_logical hi Stdlib.(shift - 64)
+    | false, true -> lo
+    | false, false -> Int64.(logor (shift_right_logical lo shift) (shift_left hi Stdlib.(64 - shift)))
+  in
+  Stdlib.((Int64.to_int bits) land (elms_per_level - 1))
 
 let present_bit_of_index index =
   Bitset.bit_sl ~shift:index Bitset.one
@@ -689,10 +696,10 @@ module SeqPoly3Fold2 = struct
     let open Cmp in
     let k0_hash = Hash.State.seed |> cmper.hash_fold k0 |> Hash.t_of_state in
     let k1_hash = Hash.State.seed |> cmper.hash_fold k1 |> Hash.t_of_state in
-    match U128.cmp k0_hash k1_hash with
-    | Lt -> Lt
-    | Eq -> cmper.cmp k0 k1
-    | Gt -> Gt
+    match RudimentsInt0.u128_compare k0_hash k1_hash with
+    | -1 -> Lt
+    | 0 -> cmper.cmp k0 k1
+    | _ -> Gt
 end
 include Seq.MakePoly3Fold2(SeqPoly3Fold2)
 module Seq = SeqPoly3Fold2
