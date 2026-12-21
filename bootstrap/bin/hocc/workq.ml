@@ -2,14 +2,14 @@ open Basis
 open! Basis.Rudiments
 
 type ('a, 'cmp) t = {
-  q: (i64, 'a, I64.cmper_witness) Ordmap.t;
+  q: (sint, 'a, Sint.cmper_witness) Ordmap.t;
   set: ('a, 'cmp) Set.t;
 }
 
 type ('a, 'cmp) cmper = (module Cmper.SMono with type t = 'a and type cmper_witness = 'cmp)
 
 let empty m = {
-  q=Ordmap.empty (module I64);
+  q=Ordmap.empty (module Sint);
   set=Set.empty m;
 }
 
@@ -22,10 +22,10 @@ let is_empty {set; _} =
 let push elm {q; set} =
   assert (not (Set.mem elm set));
   let k = match Ordmap.length q with
-    | 0 -> I64.zero
+    | 0 -> Sint.zero
     | _ -> begin
         let kmin, _elm = Ordmap.nth 0 q in
-        I64.pred kmin
+        Sint.pred kmin
       end
   in
   {
@@ -36,10 +36,10 @@ let push elm {q; set} =
 let push_back elm {q; set} =
   assert (not (Set.mem elm set));
   let k = match Ordmap.length q with
-    | 0 -> I64.zero
+    | 0 -> Sint.zero
     | l -> begin
         let kmax, _elm = Ordmap.nth (pred l) q in
-        I64.succ kmax
+        Sint.succ kmax
       end
   in
   {

@@ -118,13 +118,11 @@ module MakeCommon (T : ICommon) : SCommon with type t := uns = struct
     let () = assert Stdlib.(nlb >= 0)
 
     let hash_fold t state =
-      Hash.State.Gen.init state
-      |> Hash.State.Gen.fold_u64 1 ~f:(fun _ ->
-        match T.signed with
+      let u = match T.signed with
         | true -> Int64.of_int t
         | false -> native_uzext t
-      )
-      |> Hash.State.Gen.fini
+      in
+      Hash.State.hash_u64 u state
 
     let widen t =
       match nlb with

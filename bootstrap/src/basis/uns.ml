@@ -6,12 +6,17 @@ module T = struct
     type t = uns
 
     let hash_fold t state =
-      Hash.State.Gen.init state
-      |> Hash.State.Gen.fold_u64 1 ~f:(fun _ -> Intnb.native_uzext t)
-      |> Hash.State.Gen.fini
+      Hash.State.hash_u64 (Intnb.native_uzext t) state
 
-    let cmp t0 t1 =
-      Intnb.native_ucmp t0 t1
+    let cmp (t0:t) (t1:t) =
+      match Stdlib.(t0 = t1) with
+      | true -> Cmp.Eq
+      | false -> begin
+          (* Unsigned comparison via sign bit inversion. *)
+          match Stdlib.((t0 lxor min_int) < (t1 lxor min_int)) with
+          | true -> Cmp.Lt
+          | false -> Cmp.Gt
+        end
 
     let zero = 0
 
@@ -66,8 +71,11 @@ module T = struct
   include Identifiable.Make(U)
 
   (* Unsigned comparison via sign bit inversion, which is much faster than deriving the comparison
-   * operators from [cmp]. *)
+   * operators from [cmp]. Unlike values re-exported by functors, these are known functions, so
+   * callers in other modules call (or inline) them directly. *)
   module NativeCmp = struct
+    let cmp = U.cmp
+
     let ( >= ) (t0:t) (t1:t) =
       Stdlib.((t0 lxor min_int) >= (t1 lxor min_int))
 
@@ -85,6 +93,16 @@ module T = struct
 
     let ( <> ) (t0:t) (t1:t) =
       Stdlib.(t0 <> t1)
+
+    let min (t0:t) (t1:t) =
+      match t0 <= t1 with
+      | true -> t0
+      | false -> t1
+
+    let max (t0:t) (t1:t) =
+      match t0 < t1 with
+      | true -> t1
+      | false -> t0
   end
   include NativeCmp
 
@@ -277,7 +295,7 @@ module T = struct
   end
   include Intnb.MakeDerived(V)
 
-  (* Restore the native comparison operators shadowed by [Intnb.MakeDerived]. *)
+  (* Restore the native comparison functions shadowed by [Intnb.MakeDerived]. *)
   include NativeCmp
 
   let narrow_of_signed x =
