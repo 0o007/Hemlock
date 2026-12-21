@@ -1,3 +1,5 @@
+# ocp-indent is pinned to the version that `bootstrap/Dockerfile` installs, which
+# `bootstrap/script/ocp_indent.sh` checks.
 FROM ubuntu AS dev
 ARG HEMLOCK_EXTRA_APT_PACKAGES
 ARG HEMLOCK_EXTRA_OPAM_PACKAGES
@@ -13,7 +15,7 @@ RUN --mount=type=bind,source=/bootstrap/Hemlock.opam,target=/Hemlock.opam \
     && apt-get clean \
     && echo "hemlock ALL=(ALL:ALL) NOPASSWD: ALL" >> /etc/sudoers \
     && sudo -u hemlock opam init -a -y --disable-sandboxing --switch="${HEMLOCK_OPAMSWITCH}" \
-    && sudo -u hemlock opam install -y ocp-indent ${HEMLOCK_EXTRA_OPAM_PACKAGES} \
+    && sudo -u hemlock opam install -y ocp-indent.1.10.0 ${HEMLOCK_EXTRA_OPAM_PACKAGES} \
     && sudo -u hemlock opam install -y --deps-only . \
     && sudo -u hemlock mkdir -p /home/hemlock/Hemlock
 USER hemlock
