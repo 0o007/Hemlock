@@ -91,186 +91,28 @@ module T = struct
   let is_empty t =
     (length t) = 0
 
-  (* Path to node. Incapable of expressing "no path". Seek operations are incremental, such that
-   * complete tree traversal is ϴ(n). *)
-  module Path = struct
-    type ('k, 'v) elm = {
-      node: ('k, 'v) node;
-      index: uns;
-    }
-    type ('k, 'v) t = ('k, 'v) elm list
+  (* In-order enumeration of the mappings which have yet to be visited, as a stack. Each element
+   * comprises a mapping and its right subtree, all of which precede the elements beneath. Advancing
+   * is amortized O(1), such that complete tree traversal is ϴ(n). *)
+  module Enum = struct
+    type ('k, 'v) t =
+      | End
+      | More of {
+          k: 'k;
+          v: 'v;
+          r: ('k, 'v) node;
+          up: ('k, 'v) t;
+        }
 
-    (* Record node's index in path, where base is the index of the leftmost node in the subtree
-     * rooted at node. Terminate when the path reaches the node at index. *)
-    let rec descend ~index base node path =
-      assert ((index - base) < (nnodes node));
+    (* Prepend all of node's mappings to t. *)
+    let rec push node t =
       match node with
-      | Leaf _ ->
-        assert (index = base);
-        {node; index} :: path
-      | Node {l=Empty; k=_; v=_; n=_; h=_; r} -> begin
-          let node_index = base in
-          match Uns.cmp index node_index with
-          | Lt -> not_reached ()
-          | Eq -> {node; index} :: path
-          | Gt -> descend ~index (succ node_index) r ({node; index=node_index} :: path)
-        end
-      | Node {l; k=_; v=_; n=_; h=_; r=Empty} -> begin
-          let node_index = base + (nnodes l) in
-          match Uns.cmp index node_index with
-          | Lt -> descend ~index base l ({node; index=node_index} :: path)
-          | Eq -> {node; index} :: path
-          | Gt -> not_reached ()
-        end
-      | Node {l; k=_; v=_; n=_; h=_; r} -> begin
-          let node_index = base + (nnodes l) in
-          match Uns.cmp index node_index with
-          | Lt -> descend ~index base l ({node; index=node_index} :: path)
-          | Eq -> {node; index} :: path
-          | Gt -> descend ~index (succ node_index) r ({node; index=node_index} :: path)
-        end
-      | Empty -> not_reached ()
+      | Empty -> t
+      | Leaf {k; v} -> More {k; v; r=Empty; up=t}
+      | Node {l; k; v; n=_; h=_; r} -> push l (More {k; v; r; up=t})
 
-    let init index ordmap =
-      descend ~index 0 ordmap.root []
-
-    let index = function
-      | [] -> not_reached ()
-      | elm :: _ -> elm.index
-
-    (* Ascend until the desired index is beneath node, then descend into the appropriate subtree. *)
-    let rec seek_nth index path =
-      match path with
-      | [] -> not_reached ()
-      | elm :: tl -> begin
-          match Uns.cmp index elm.index with
-          | Lt -> begin
-              match elm.node with
-              | Empty
-              | Leaf _ -> seek_nth index tl
-              | Node {l; k=_; v=_; n=_; h=_; r=_} -> begin
-                  let base = elm.index - (nnodes l) in
-                  match index >= base with
-                  | true -> descend ~index base l path
-                  | false -> seek_nth index tl
-                end
-            end
-          | Eq -> path
-          | Gt -> begin
-              match elm.node with
-              | Empty
-              | Leaf _ -> seek_nth index tl
-              | Node {l=_; k=_; v=_; n=_; h=_; r} -> begin
-                  let base = succ elm.index in
-                  match index < base + (nnodes r) with
-                  | true -> descend ~index base r path
-                  | false -> seek_nth index tl
-                end
-            end
-        end
-
-    let seek_left offset t =
-      seek_nth ((index t) - offset) t
-
-    let seek_right offset t =
-      seek_nth ((index t) + offset) t
-
-    let pred t =
-      seek_left 1 t
-
-    let succ t =
-      seek_right 1 t
-
-    let kv = function
-      | [] -> not_reached ()
-      | elm :: _ -> begin
-          match elm.node with
-          | Leaf {k; v}
-          | Node {l=_; k; v; n=_; h=_; r=_} -> k, v
-          | Empty -> not_reached ()
-        end
-  end
-
-  (* Path-based cursor. If this were based on just index and calls to nth, complete traversals would
-   * be Θ(n lg n) rather than Θ(n). *)
-  module Cursor = struct
-    module T = struct
-      type ('k, 'v, 'cmp) container = ('k, 'v, 'cmp) t
-      type ('k, 'v, 'cmp) t = {
-        ordmap: ('k, 'v, 'cmp) container;
-        index: uns;
-        (* Separate paths to the nodes to the left and right of the cursor efficiently handle edge
-         * conditions near the minimum/maximum nodes, and they ensure that lget/rget are O(1). *)
-        lpath_opt: ('k, 'v) Path.t option;
-        rpath_opt: ('k, 'v) Path.t option;
-      }
-
-      let cmp t0 t1 =
-        assert ((length t0.ordmap) = (length t1.ordmap));
-        Uns.cmp t0.index t1.index
-
-      let hd ordmap =
-        let rpath_opt = match length ordmap with
-          | 0 -> None
-          | _ -> Some (Path.init 0 ordmap)
-        in
-        {ordmap; index=0; lpath_opt=None; rpath_opt}
-
-      let seek i t =
-        match Sint.cmp i (Sint.kv 0) with
-        | Lt -> begin
-            let u = (Uns.bits_of_sint Sint.(neg i)) in
-            match Uns.cmp t.index u with
-            | Lt -> halt "Cannot seek before beginning of ordered map"
-            | Eq -> begin
-                {t with
-                  index=0;
-                  lpath_opt=None;
-                  rpath_opt=Some (Path.seek_left (pred u) (Option.value_hlt t.lpath_opt))
-                }
-              end
-            | Gt -> begin
-                let rpath' = Path.seek_left (pred u) (Option.value_hlt t.lpath_opt) in
-                let lpath' = Path.pred rpath' in
-                {t with index=pred t.index; lpath_opt=Some lpath'; rpath_opt=Some rpath'}
-              end
-          end
-        | Eq -> t
-        | Gt -> begin
-            let u = Uns.bits_of_sint i in
-            let index' = t.index + u in
-            match Uns.cmp index' (length t.ordmap) with
-            | Lt -> begin
-                let lpath' = Path.seek_right (pred u) (Option.value_hlt t.rpath_opt) in
-                let rpath' = Path.succ lpath' in
-                {t with index=index'; lpath_opt=Some lpath'; rpath_opt=Some rpath'}
-              end
-            | Eq -> begin
-                {t with
-                  index=index';
-                  lpath_opt= Some (Path.seek_right (pred u) (Option.value_hlt t.rpath_opt));
-                  rpath_opt=None
-                }
-              end
-            | Gt -> halt "Cannot seek past end of ordered map"
-          end
-
-      let succ t =
-        seek Sint.one t
-
-      let rget t =
-        match t.rpath_opt with
-        | None -> halt "Out of bounds"
-        | Some rpath -> Path.kv rpath
-
-      let container t =
-        t.ordmap
-
-      let index t =
-        t.index
-    end
-    include T
-    include Cmpable.MakePoly3(T)
+    let init node =
+      push node End
   end
 
   let fold_until ~init ~f t =
@@ -314,6 +156,46 @@ end
 include T
 include Container.MakePoly3Fold(T)
 include Container.MakePoly3Array(T)
+
+(* Override the most heavily used folds, which are otherwise implemented via [fold_until], and
+ * therefore allocate an (accum, until) tuple for every mapping. *)
+
+let fold ~init ~f t =
+  let rec fn f accum = function
+    | Empty -> accum
+    | Leaf {k; v} -> f accum (k, v)
+    | Node {l; k; v; n=_; h=_; r} -> begin
+        let accum = fn f accum l in
+        let accum = f accum (k, v) in
+        fn f accum r
+      end
+  in
+  fn f init t.root
+
+let fold_right ~init ~f t =
+  let rec fn f accum = function
+    | Empty -> accum
+    | Leaf {k; v} -> f accum (k, v)
+    | Node {l; k; v; n=_; h=_; r} -> begin
+        let accum = fn f accum r in
+        let accum = f accum (k, v) in
+        fn f accum l
+      end
+  in
+  fn f init t.root
+
+let foldi ~init ~f t =
+  let rec fn f base accum = function
+    | Empty -> accum
+    | Leaf {k; v} -> f base accum (k, v)
+    | Node {l; k; v; n=_; h=_; r} -> begin
+        let index = base + (nnodes l) in
+        let accum = fn f base accum l in
+        let accum = f index accum (k, v) in
+        fn f (succ index) accum r
+      end
+  in
+  fn f 0 init t.root
 
 let hash_fold hash_fold_v t state =
   foldi t ~init:state ~f:(fun i state (k, v) ->
@@ -500,40 +382,28 @@ let nsearch a t =
   search_impl a t.cmper Cmp.Gt t.root
 
 (* Seq. *)
-module SeqPoly3Fold2 = struct
+module Seq = struct
   type ('k, 'v, 'cmp) container = ('k, 'v, 'cmp) t
-  type 'k key = 'k
-  type 'v value = 'v
   type ('k, 'v, 'cmp) t = {
-    cursor_opt: ('k, 'v, 'cmp) Cursor.t option;
+    length: uns;
+    enum: ('k, 'v) Enum.t;
   }
 
   let init ordmap =
-    match length ordmap with
-    | 0 -> {cursor_opt=None}
-    | _ -> {cursor_opt=Some (Cursor.hd ordmap)}
-
-  let index t =
-    match t.cursor_opt with
-    | None -> 0
-    | Some cursor -> Cursor.index cursor
+    {length=length ordmap; enum=Enum.init ordmap.root}
 
   let length t =
-    match t.cursor_opt with
-    | None -> 0
-    | Some cursor -> (length (Cursor.container cursor)) - (index t)
-
-  let next t =
-    assert (length t > 0);
-    let cursor = Option.value_hlt t.cursor_opt in
-    let (k, v) = Cursor.rget cursor in
-    let cursor' = Cursor.succ cursor in
-    (k, v), {cursor_opt=Some cursor'}
+    t.length
 
   let next_opt t =
-    match (length t > 0) with
-    | false -> None
-    | true -> Some (next t)
+    match t.enum with
+    | End -> None
+    | More {k; v; r; up} -> Some ((k, v), {length=pred t.length; enum=Enum.push r up})
+
+  let next t =
+    match t.enum with
+    | End -> not_reached ()
+    | More {k; v; r; up} -> (k, v), {length=pred t.length; enum=Enum.push r up}
 
   let cmper = cmper
 
@@ -541,42 +411,86 @@ module SeqPoly3Fold2 = struct
     let open Cmper in
     cmper.cmp k0 k1
 end
-include Seq.MakePoly3Fold2(SeqPoly3Fold2)
-module Seq = SeqPoly3Fold2
 
+let fold2_until ~init ~f t0 t1 =
+  let open Cmp in
+  let rec fn cmp f accum enum0 enum1 = begin
+    match enum0, enum1 with
+    | Enum.End, Enum.End -> accum
+    | Enum.More {k; v; r; up}, Enum.End -> left cmp f accum k v r up enum1
+    | Enum.End, Enum.More {k; v; r; up} -> right cmp f accum enum0 k v r up
+    | Enum.More {k=k0; v=v0; r=r0; up=up0}, Enum.More {k=k1; v=v1; r=r1; up=up1} -> begin
+        match cmp k0 k1 with
+        | Lt -> left cmp f accum k0 v0 r0 up0 enum1
+        | Eq -> begin
+            let accum', until = f accum (Some (k0, v0)) (Some (k1, v1)) in
+            match until with
+            | true -> accum'
+            | false -> fn cmp f accum' (Enum.push r0 up0) (Enum.push r1 up1)
+          end
+        | Gt -> right cmp f accum enum0 k1 v1 r1 up1
+      end
+  end
+  and left cmp f accum k v r up enum1 = begin
+    let accum', until = f accum (Some (k, v)) None in
+    match until with
+    | true -> accum'
+    | false -> fn cmp f accum' (Enum.push r up) enum1
+  end
+  and right cmp f accum enum0 k v r up = begin
+    let accum', until = f accum None (Some (k, v)) in
+    match until with
+    | true -> accum'
+    | false -> fn cmp f accum' enum0 (Enum.push r up)
+  end in
+  fn t0.cmper.cmp f init (Enum.init t0.root) (Enum.init t1.root)
+
+let fold2 ~init ~f t0 t1 =
+  fold2_until ~init ~f:(fun accum kv0_opt kv1_opt -> (f accum kv0_opt kv1_opt), false) t0 t1
+
+let iter2 ~f t0 t1 =
+  fold2 ~init:() ~f:(fun _ kv0_opt kv1_opt -> f kv0_opt kv1_opt) t0 t1
+
+(* Order maps according to their first difference. If only one of the maps contains the least key
+ * for which they differ, order that map first. *)
 let cmp vcmp t0 t1 =
   let open Cmp in
-  fold2_until ~init:Eq ~f:(fun _ kv0_opt kv1_opt ->
-    match kv0_opt, kv1_opt with
-    | Some (_, v0), Some (_, v1) -> begin
-        match vcmp v0 v1 with
-        | Lt -> Lt, true
-        | Eq -> Eq, false
-        | Gt -> Gt, true
+  let rec fn kcmp vcmp enum0 enum1 = begin
+    match enum0, enum1 with
+    | Enum.End, Enum.End -> Eq
+    | Enum.More _, Enum.End -> Lt
+    | Enum.End, Enum.More _ -> Gt
+    | Enum.More {k=k0; v=v0; r=r0; up=up0}, Enum.More {k=k1; v=v1; r=r1; up=up1} -> begin
+        match kcmp k0 k1 with
+        | Lt -> Lt
+        | Gt -> Gt
+        | Eq -> begin
+            match vcmp v0 v1 with
+            | Lt -> Lt
+            | Eq -> fn kcmp vcmp (Enum.push r0 up0) (Enum.push r1 up1)
+            | Gt -> Gt
+          end
       end
-    | Some _, None -> Lt, true
-    | None, Some _ -> Gt, true
-    | None, None -> not_reached ()
-  ) t0 t1
+  end in
+  match t0.root == t1.root with
+  | true -> Eq
+  | false -> fn t0.cmper.cmp vcmp (Enum.init t0.root) (Enum.init t1.root)
 
 let equal ~vequal t0 t1 =
-  match (length t0) = (length t1) with
-  | false -> false
-  | true -> begin
-      (* Equal AVL trees may have different internal structure. fold2_until is structure-agnostic,
-       * so the following produces correct results even when coupled recursive traversal would fail.
-       *)
-      fold2_until ~init:true ~f:(fun _ kv0_opt kv1_opt ->
-        match kv0_opt, kv1_opt with
-        | Some (k, v0), Some (_k, v1) -> begin
-            let eq = vequal k v0 v1 in
-            eq, (not eq)
-          end
-        | Some _, None -> false, true
-        | None, Some _ -> false, true
-        | None, None -> not_reached ()
-      ) t0 t1
-    end
+  (* Equal AVL trees may have different internal structure. Enumeration is structure-agnostic, so
+   * the following produces correct results even when coupled recursive traversal would fail. *)
+  let rec fn kcmp vequal enum0 enum1 = begin
+    match enum0, enum1 with
+    | Enum.End, Enum.End -> true
+    | Enum.More _, Enum.End
+    | Enum.End, Enum.More _ -> false
+    | Enum.More {k=k0; v=v0; r=r0; up=up0}, Enum.More {k=k1; v=v1; r=r1; up=up1} ->
+      Cmp.is_eq (kcmp k0 k1)
+      && vequal k0 v0 v1
+      && fn kcmp vequal (Enum.push r0 up0) (Enum.push r1 up1)
+  end in
+  (length t0) = (length t1)
+  && fn t0.cmper.cmp vequal (Enum.init t0.root) (Enum.init t1.root)
 
 (* Join AVL trees (l, (singleton m ~k ~v), r) to form an AVL tree representing their union, where l
  * and r are AVL trees containing mappings strictly preceding/following k in the total key ordering,
