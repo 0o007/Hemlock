@@ -143,9 +143,7 @@ let compat_ielr ~resolve precs symbols prods
   | false -> false
   | true -> begin
       (* Test per kernel attrib compatibility. *)
-      let core0 = Lr1Itemset.core il0 in
-      let core1 = Lr1Itemset.core il1 in
-      match Lr0Itemset.subset core0 core1, Lr0Itemset.subset core1 core0 with
+      match Lr1Itemset.core_subset il0 il1, Lr1Itemset.core_subset il1 il0 with
       | true, true -> begin
           (* core0 = core1 *)
           true

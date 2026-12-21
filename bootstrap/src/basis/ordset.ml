@@ -18,6 +18,17 @@ include T
 include Container.MakePoly2Fold(T)
 include Container.MakePoly2Array(T)
 
+(* Override the most heavily used folds, as [Ordmap] does. *)
+
+let fold ~init ~f t =
+  Ordmap.fold ~init ~f:(fun accum (k, _) -> f accum k) t
+
+let fold_right ~init ~f t =
+  Ordmap.fold_right ~init ~f:(fun accum (k, _) -> f accum k) t
+
+let foldi ~init ~f t =
+  Ordmap.foldi ~init ~f:(fun i accum (k, _) -> f i accum k) t
+
 let hash_fold t state =
   Ordmap.hash_fold Unit.hash_fold t state
 
@@ -118,6 +129,9 @@ let split a t =
 
 let union t0 t1 =
   Ordmap.union ~vunion:(fun _ _ _ -> ()) t0 t1
+
+let of_ordmap_keys ordmap =
+  Ordmap.map ~f:(fun _ -> ()) ordmap
 
 let of_array m arr =
   match arr with

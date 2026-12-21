@@ -73,12 +73,12 @@ module T = struct
     | Leaf _ -> 1
     | Node {l=_; k=_; v=_; n=_; h; r=_} -> h
 
-  let leaf_init (k, v) =
+  let leaf_init k v =
     Leaf {k; v}
 
-  let node_init l (k, v) r =
+  let node_init l k v r =
     match l, r with
-    | Empty, Empty -> leaf_init (k, v)
+    | Empty, Empty -> leaf_init k v
     | _, _ -> begin
         let n = (nnodes l) + 1 + (nnodes r) in
         let h = succ (max (height l) (height r)) in
@@ -91,186 +91,28 @@ module T = struct
   let is_empty t =
     (length t) = 0
 
-  (* Path to node. Incapable of expressing "no path". Seek operations are incremental, such that
-   * complete tree traversal is ϴ(n). *)
-  module Path = struct
-    type ('k, 'v) elm = {
-      node: ('k, 'v) node;
-      index: uns;
-    }
-    type ('k, 'v) t = ('k, 'v) elm list
+  (* In-order enumeration of the mappings which have yet to be visited, as a stack. Each element
+   * comprises a mapping and its right subtree, all of which precede the elements beneath. Advancing
+   * is amortized O(1), such that complete tree traversal is ϴ(n). *)
+  module Enum = struct
+    type ('k, 'v) t =
+      | End
+      | More of {
+          k: 'k;
+          v: 'v;
+          r: ('k, 'v) node;
+          up: ('k, 'v) t;
+        }
 
-    (* Record node's index in path, where base is the index of the leftmost node in the subtree
-     * rooted at node. Terminate when the path reaches the node at index. *)
-    let rec descend ~index base node path =
-      assert ((index - base) < (nnodes node));
+    (* Prepend all of node's mappings to t. *)
+    let rec push node t =
       match node with
-      | Leaf _ ->
-        assert (index = base);
-        {node; index} :: path
-      | Node {l=Empty; k=_; v=_; n=_; h=_; r} -> begin
-          let node_index = base in
-          match Uns.cmp index node_index with
-          | Lt -> not_reached ()
-          | Eq -> {node; index} :: path
-          | Gt -> descend ~index (succ node_index) r ({node; index=node_index} :: path)
-        end
-      | Node {l; k=_; v=_; n=_; h=_; r=Empty} -> begin
-          let node_index = base + (nnodes l) in
-          match Uns.cmp index node_index with
-          | Lt -> descend ~index base l ({node; index=node_index} :: path)
-          | Eq -> {node; index} :: path
-          | Gt -> not_reached ()
-        end
-      | Node {l; k=_; v=_; n=_; h=_; r} -> begin
-          let node_index = base + (nnodes l) in
-          match Uns.cmp index node_index with
-          | Lt -> descend ~index base l ({node; index=node_index} :: path)
-          | Eq -> {node; index} :: path
-          | Gt -> descend ~index (succ node_index) r ({node; index=node_index} :: path)
-        end
-      | Empty -> not_reached ()
+      | Empty -> t
+      | Leaf {k; v} -> More {k; v; r=Empty; up=t}
+      | Node {l; k; v; n=_; h=_; r} -> push l (More {k; v; r; up=t})
 
-    let init index ordmap =
-      descend ~index 0 ordmap.root []
-
-    let index = function
-      | [] -> not_reached ()
-      | elm :: _ -> elm.index
-
-    (* Ascend until the desired index is beneath node, then descend into the appropriate subtree. *)
-    let rec seek_nth index path =
-      match path with
-      | [] -> not_reached ()
-      | elm :: tl -> begin
-          match Uns.cmp index elm.index with
-          | Lt -> begin
-              match elm.node with
-              | Empty
-              | Leaf _ -> seek_nth index tl
-              | Node {l; k=_; v=_; n=_; h=_; r=_} -> begin
-                  let base = elm.index - (nnodes l) in
-                  match index >= base with
-                  | true -> descend ~index base l path
-                  | false -> seek_nth index tl
-                end
-            end
-          | Eq -> path
-          | Gt -> begin
-              match elm.node with
-              | Empty
-              | Leaf _ -> seek_nth index tl
-              | Node {l=_; k=_; v=_; n=_; h=_; r} -> begin
-                  let base = succ elm.index in
-                  match index < base + (nnodes r) with
-                  | true -> descend ~index base r path
-                  | false -> seek_nth index tl
-                end
-            end
-        end
-
-    let seek_left offset t =
-      seek_nth ((index t) - offset) t
-
-    let seek_right offset t =
-      seek_nth ((index t) + offset) t
-
-    let pred t =
-      seek_left 1 t
-
-    let succ t =
-      seek_right 1 t
-
-    let kv = function
-      | [] -> not_reached ()
-      | elm :: _ -> begin
-          match elm.node with
-          | Leaf {k; v}
-          | Node {l=_; k; v; n=_; h=_; r=_} -> k, v
-          | Empty -> not_reached ()
-        end
-  end
-
-  (* Path-based cursor. If this were based on just index and calls to nth, complete traversals would
-   * be Θ(n lg n) rather than Θ(n). *)
-  module Cursor = struct
-    module T = struct
-      type ('k, 'v, 'cmp) container = ('k, 'v, 'cmp) t
-      type ('k, 'v, 'cmp) t = {
-        ordmap: ('k, 'v, 'cmp) container;
-        index: uns;
-        (* Separate paths to the nodes to the left and right of the cursor efficiently handle edge
-         * conditions near the minimum/maximum nodes, and they ensure that lget/rget are O(1). *)
-        lpath_opt: ('k, 'v) Path.t option;
-        rpath_opt: ('k, 'v) Path.t option;
-      }
-
-      let cmp t0 t1 =
-        assert ((length t0.ordmap) = (length t1.ordmap));
-        Uns.cmp t0.index t1.index
-
-      let hd ordmap =
-        let rpath_opt = match length ordmap with
-          | 0 -> None
-          | _ -> Some (Path.init 0 ordmap)
-        in
-        {ordmap; index=0; lpath_opt=None; rpath_opt}
-
-      let seek i t =
-        match Sint.cmp i (Sint.kv 0) with
-        | Lt -> begin
-            let u = (Uns.bits_of_sint Sint.(neg i)) in
-            match Uns.cmp t.index u with
-            | Lt -> halt "Cannot seek before beginning of ordered map"
-            | Eq -> begin
-                {t with
-                  index=0;
-                  lpath_opt=None;
-                  rpath_opt=Some (Path.seek_left (pred u) (Option.value_hlt t.lpath_opt))
-                }
-              end
-            | Gt -> begin
-                let rpath' = Path.seek_left (pred u) (Option.value_hlt t.lpath_opt) in
-                let lpath' = Path.pred rpath' in
-                {t with index=pred t.index; lpath_opt=Some lpath'; rpath_opt=Some rpath'}
-              end
-          end
-        | Eq -> t
-        | Gt -> begin
-            let u = Uns.bits_of_sint i in
-            let index' = t.index + u in
-            match Uns.cmp index' (length t.ordmap) with
-            | Lt -> begin
-                let lpath' = Path.seek_right (pred u) (Option.value_hlt t.rpath_opt) in
-                let rpath' = Path.succ lpath' in
-                {t with index=index'; lpath_opt=Some lpath'; rpath_opt=Some rpath'}
-              end
-            | Eq -> begin
-                {t with
-                  index=index';
-                  lpath_opt= Some (Path.seek_right (pred u) (Option.value_hlt t.rpath_opt));
-                  rpath_opt=None
-                }
-              end
-            | Gt -> halt "Cannot seek past end of ordered map"
-          end
-
-      let succ t =
-        seek Sint.one t
-
-      let rget t =
-        match t.rpath_opt with
-        | None -> halt "Out of bounds"
-        | Some rpath -> Path.kv rpath
-
-      let container t =
-        t.ordmap
-
-      let index t =
-        t.index
-    end
-    include T
-    include Cmpable.MakePoly3(T)
+    let init node =
+      push node End
   end
 
   let fold_until ~init ~f t =
@@ -315,6 +157,46 @@ include T
 include Container.MakePoly3Fold(T)
 include Container.MakePoly3Array(T)
 
+(* Override the most heavily used folds, which are otherwise implemented via [fold_until], and
+ * therefore allocate an (accum, until) tuple for every mapping. *)
+
+let fold ~init ~f t =
+  let rec fn f accum = function
+    | Empty -> accum
+    | Leaf {k; v} -> f accum (k, v)
+    | Node {l; k; v; n=_; h=_; r} -> begin
+        let accum = fn f accum l in
+        let accum = f accum (k, v) in
+        fn f accum r
+      end
+  in
+  fn f init t.root
+
+let fold_right ~init ~f t =
+  let rec fn f accum = function
+    | Empty -> accum
+    | Leaf {k; v} -> f accum (k, v)
+    | Node {l; k; v; n=_; h=_; r} -> begin
+        let accum = fn f accum r in
+        let accum = f accum (k, v) in
+        fn f accum l
+      end
+  in
+  fn f init t.root
+
+let foldi ~init ~f t =
+  let rec fn f base accum = function
+    | Empty -> accum
+    | Leaf {k; v} -> f base accum (k, v)
+    | Node {l; k; v; n=_; h=_; r} -> begin
+        let index = base + (nnodes l) in
+        let accum = fn f base accum l in
+        let accum = f index accum (k, v) in
+        fn f (succ index) accum r
+      end
+  in
+  fn f 0 init t.root
+
 let hash_fold hash_fold_v t state =
   foldi t ~init:state ~f:(fun i state (k, v) ->
     state
@@ -342,33 +224,66 @@ let empty m =
   {cmper=m_cmper m; root=Empty}
 
 let singleton m ~k ~v =
-  {cmper=m_cmper m; root=leaf_init (k, v)}
+  {cmper=m_cmper m; root=leaf_init k v}
 
-let rec get_node a cmper node =
-  let open Cmper in
+let rec get_node a cmp node =
+  let open Cmp in
   match node with
   | Empty -> None
   | Leaf {k; v} -> begin
-      match Cmp.is_eq (cmper.cmp a k) with
-      | false -> None
-      | true -> Some v
+      match cmp a k with
+      | Eq -> Some v
+      | Lt
+      | Gt -> None
     end
-  | Node {l; k; v; n=_; h=_; r} ->
-    match cmper.cmp a k with
-    | Lt -> get_node a cmper l
-    | Eq -> Some v
-    | Gt -> get_node a cmper r
+  | Node {l; k; v; n=_; h=_; r} -> begin
+      match cmp a k with
+      | Lt -> get_node a cmp l
+      | Eq -> Some v
+      | Gt -> get_node a cmp r
+    end
+
+(* Find the subtree of which a is the root key, or Empty if a is not in the tree. In contrast to
+ * get_node, this provides access to the tree's own copy of the key, without allocating. *)
+let rec find_node a cmp node =
+  let open Cmp in
+  match node with
+  | Empty -> Empty
+  | Leaf {k; v=_} -> begin
+      match cmp a k with
+      | Eq -> node
+      | Lt
+      | Gt -> Empty
+    end
+  | Node {l; k; v=_; n=_; h=_; r} -> begin
+      match cmp a k with
+      | Lt -> find_node a cmp l
+      | Eq -> node
+      | Gt -> find_node a cmp r
+    end
 
 let get a t =
-  get_node a t.cmper t.root
+  get_node a t.cmper.cmp t.root
 
 let get_hlt a t =
-  match get_node a t.cmper t.root with
+  match get a t with
   | Some v -> v
   | None -> halt "Key not found"
 
+let rec mem_node a cmp node =
+  let open Cmp in
+  match node with
+  | Empty -> false
+  | Leaf {k; v=_} -> Cmp.is_eq (cmp a k)
+  | Node {l; k; v=_; n=_; h=_; r} -> begin
+      match cmp a k with
+      | Lt -> mem_node a cmp l
+      | Eq -> true
+      | Gt -> mem_node a cmp r
+    end
+
 let mem a t =
-  Option.is_some (get a t)
+  mem_node a t.cmper.cmp t.root
 
 let choose t =
   let rec fn = function
@@ -486,40 +401,28 @@ let nsearch a t =
   search_impl a t.cmper Cmp.Gt t.root
 
 (* Seq. *)
-module SeqPoly3Fold2 = struct
+module Seq = struct
   type ('k, 'v, 'cmp) container = ('k, 'v, 'cmp) t
-  type 'k key = 'k
-  type 'v value = 'v
   type ('k, 'v, 'cmp) t = {
-    cursor_opt: ('k, 'v, 'cmp) Cursor.t option;
+    length: uns;
+    enum: ('k, 'v) Enum.t;
   }
 
   let init ordmap =
-    match length ordmap with
-    | 0 -> {cursor_opt=None}
-    | _ -> {cursor_opt=Some (Cursor.hd ordmap)}
-
-  let index t =
-    match t.cursor_opt with
-    | None -> 0
-    | Some cursor -> Cursor.index cursor
+    {length=length ordmap; enum=Enum.init ordmap.root}
 
   let length t =
-    match t.cursor_opt with
-    | None -> 0
-    | Some cursor -> (length (Cursor.container cursor)) - (index t)
-
-  let next t =
-    assert (length t > 0);
-    let cursor = Option.value_hlt t.cursor_opt in
-    let (k, v) = Cursor.rget cursor in
-    let cursor' = Cursor.succ cursor in
-    (k, v), {cursor_opt=Some cursor'}
+    t.length
 
   let next_opt t =
-    match (length t > 0) with
-    | false -> None
-    | true -> Some (next t)
+    match t.enum with
+    | End -> None
+    | More {k; v; r; up} -> Some ((k, v), {length=pred t.length; enum=Enum.push r up})
+
+  let next t =
+    match t.enum with
+    | End -> not_reached ()
+    | More {k; v; r; up} -> (k, v), {length=pred t.length; enum=Enum.push r up}
 
   let cmper = cmper
 
@@ -527,119 +430,185 @@ module SeqPoly3Fold2 = struct
     let open Cmper in
     cmper.cmp k0 k1
 end
-include Seq.MakePoly3Fold2(SeqPoly3Fold2)
-module Seq = SeqPoly3Fold2
 
+let fold2_until ~init ~f t0 t1 =
+  let open Cmp in
+  let rec fn cmp f accum enum0 enum1 = begin
+    match enum0, enum1 with
+    | Enum.End, Enum.End -> accum
+    | Enum.More {k; v; r; up}, Enum.End -> left cmp f accum k v r up enum1
+    | Enum.End, Enum.More {k; v; r; up} -> right cmp f accum enum0 k v r up
+    | Enum.More {k=k0; v=v0; r=r0; up=up0}, Enum.More {k=k1; v=v1; r=r1; up=up1} -> begin
+        match cmp k0 k1 with
+        | Lt -> left cmp f accum k0 v0 r0 up0 enum1
+        | Eq -> begin
+            let accum', until = f accum (Some (k0, v0)) (Some (k1, v1)) in
+            match until with
+            | true -> accum'
+            | false -> fn cmp f accum' (Enum.push r0 up0) (Enum.push r1 up1)
+          end
+        | Gt -> right cmp f accum enum0 k1 v1 r1 up1
+      end
+  end
+  and left cmp f accum k v r up enum1 = begin
+    let accum', until = f accum (Some (k, v)) None in
+    match until with
+    | true -> accum'
+    | false -> fn cmp f accum' (Enum.push r up) enum1
+  end
+  and right cmp f accum enum0 k v r up = begin
+    let accum', until = f accum None (Some (k, v)) in
+    match until with
+    | true -> accum'
+    | false -> fn cmp f accum' enum0 (Enum.push r up)
+  end in
+  fn t0.cmper.cmp f init (Enum.init t0.root) (Enum.init t1.root)
+
+let fold2 ~init ~f t0 t1 =
+  fold2_until ~init ~f:(fun accum kv0_opt kv1_opt -> (f accum kv0_opt kv1_opt), false) t0 t1
+
+let iter2 ~f t0 t1 =
+  fold2 ~init:() ~f:(fun _ kv0_opt kv1_opt -> f kv0_opt kv1_opt) t0 t1
+
+(* Order maps according to their first difference. If only one of the maps contains the least key
+ * for which they differ, order that map first. *)
 let cmp vcmp t0 t1 =
   let open Cmp in
-  fold2_until ~init:Eq ~f:(fun _ kv0_opt kv1_opt ->
-    match kv0_opt, kv1_opt with
-    | Some (_, v0), Some (_, v1) -> begin
-        match vcmp v0 v1 with
-        | Lt -> Lt, true
-        | Eq -> Eq, false
-        | Gt -> Gt, true
+  let rec fn kcmp vcmp enum0 enum1 = begin
+    match enum0, enum1 with
+    | Enum.End, Enum.End -> Eq
+    | Enum.More _, Enum.End -> Lt
+    | Enum.End, Enum.More _ -> Gt
+    | Enum.More {k=k0; v=v0; r=r0; up=up0}, Enum.More {k=k1; v=v1; r=r1; up=up1} -> begin
+        match kcmp k0 k1 with
+        | Lt -> Lt
+        | Gt -> Gt
+        | Eq -> begin
+            match vcmp v0 v1 with
+            | Lt -> Lt
+            | Eq -> fn kcmp vcmp (Enum.push r0 up0) (Enum.push r1 up1)
+            | Gt -> Gt
+          end
       end
-    | Some _, None -> Lt, true
-    | None, Some _ -> Gt, true
-    | None, None -> not_reached ()
-  ) t0 t1
+  end in
+  match t0.root == t1.root with
+  | true -> Eq
+  | false -> fn t0.cmper.cmp vcmp (Enum.init t0.root) (Enum.init t1.root)
 
 let equal ~vequal t0 t1 =
-  match (length t0) = (length t1) with
-  | false -> false
-  | true -> begin
-      (* Equal AVL trees may have different internal structure. fold2_until is structure-agnostic,
-       * so the following produces correct results even when coupled recursive traversal would fail.
-       *)
-      fold2_until ~init:true ~f:(fun _ kv0_opt kv1_opt ->
-        match kv0_opt, kv1_opt with
-        | Some (k, v0), Some (_k, v1) -> begin
-            let eq = vequal k v0 v1 in
-            eq, (not eq)
-          end
-        | Some _, None -> false, true
-        | None, Some _ -> false, true
-        | None, None -> not_reached ()
-      ) t0 t1
-    end
-
-let expose = function
-  | Leaf {k; v} -> Empty, (k, v), Empty
-  | Node {l; k; v; n=_; h=_; r} -> l, (k, v), r
-  | Empty -> not_reached ()
+  (* Equal AVL trees may have different internal structure. Enumeration is structure-agnostic, so
+   * the following produces correct results even when coupled recursive traversal would fail. *)
+  let rec fn kcmp vequal enum0 enum1 = begin
+    match enum0, enum1 with
+    | Enum.End, Enum.End -> true
+    | Enum.More _, Enum.End
+    | Enum.End, Enum.More _ -> false
+    | Enum.More {k=k0; v=v0; r=r0; up=up0}, Enum.More {k=k1; v=v1; r=r1; up=up1} ->
+      Cmp.is_eq (kcmp k0 k1)
+      && vequal k0 v0 v1
+      && fn kcmp vequal (Enum.push r0 up0) (Enum.push r1 up1)
+  end in
+  (length t0) = (length t1)
+  && fn t0.cmper.cmp vequal (Enum.init t0.root) (Enum.init t1.root)
 
 (* Join AVL trees (l, (singleton m ~k ~v), r) to form an AVL tree representing their union, where l
  * and r are AVL trees containing mappings strictly preceding/following k in the total key ordering,
- * respectively. *)
-let join l kv r =
-  let rec join_left_tall l kv r = begin
-    let ll, l_kv, lr = expose l in
-    match (height lr) <= (height r) + 1 with
-    | true -> begin
-        match (max (height lr) (height r)) <= (height ll) with
-        | true -> node_init ll l_kv (node_init lr kv r)
-        | false -> begin
-            let n0, lr_kv, n1 = expose lr in
-            node_init (node_init ll l_kv n0) lr_kv (node_init n1 kv r)
-          end
-      end
-    | false -> begin
-        let lr' = join_left_tall lr kv r in
-        match (height lr') <= (height ll) + 1 with
-        | true -> node_init ll l_kv lr'
-        | false -> begin
-            let n0, lr_kv', n1 = expose lr' in
-            node_init (node_init ll l_kv n0) lr_kv' n1
-          end
-      end
-  end in
-  let rec join_right_tall l kv r = begin
-    let rl, r_kv, rr = expose r in
-    match (height rl) <= (height l) + 1 with
-    | true -> begin
-        match (max (height l) (height rl)) <= (height rr) with
-        | true -> node_init (node_init l kv rl) r_kv rr
-        | false -> begin
-            let n0, rl_kv, n1 = expose rl in
-            node_init (node_init l kv n0) rl_kv (node_init n1 r_kv rr)
-          end
-      end
-    | false -> begin
-        let rl' = join_right_tall l kv rl in
-        match (height rl') <= (height rr) + 1 with
-        | true -> node_init rl' r_kv rr
-        | false -> begin
-            let n0, rl_kv', n1 = expose rl' in
-            node_init n0 rl_kv' (node_init n1 r_kv rr)
-          end
-      end
-  end in
+ * respectively.
+ *
+ * The functions on which insertion and removal are based are defined at the top level with separate
+ * key and value parameters, because closures and (k, v) tuples would otherwise be allocated for
+ * every node along the path from the modified node to the root. *)
+
+(* Doubly rotate, such that the root of the inner subtree m becomes the root of the result. *)
+let rotate_inner l lk lv m rk rv r =
+  match m with
+  | Empty -> not_reached ()
+  | Leaf {k; v} -> node_init (node_init l lk lv Empty) k v (node_init Empty rk rv r)
+  | Node {l=ml; k; v; n=_; h=_; r=mr} -> node_init (node_init l lk lv ml) k v (node_init mr rk rv r)
+
+let rec join_left_tall l k v r =
+  match l with
+  | Empty
+  | Leaf _ -> not_reached ()
+  | Node {l=ll; k=lk; v=lv; n=_; h=_; r=lr} -> begin
+      match (height lr) <= (height r) + 1 with
+      | true -> begin
+          match (max (height lr) (height r)) <= (height ll) with
+          | true -> node_init ll lk lv (node_init lr k v r)
+          | false -> rotate_inner ll lk lv lr k v r
+        end
+      | false -> begin
+          let lr' = join_left_tall lr k v r in
+          match (height lr') <= (height ll) + 1 with
+          | true -> node_init ll lk lv lr'
+          | false -> begin
+              match lr' with
+              | Empty
+              | Leaf _ -> not_reached ()
+              | Node {l=lrl; k=lrk; v=lrv; n=_; h=_; r=lrr} ->
+                node_init (node_init ll lk lv lrl) lrk lrv lrr
+            end
+        end
+    end
+
+let rec join_right_tall l k v r =
+  match r with
+  | Empty
+  | Leaf _ -> not_reached ()
+  | Node {l=rl; k=rk; v=rv; n=_; h=_; r=rr} -> begin
+      match (height rl) <= (height l) + 1 with
+      | true -> begin
+          match (max (height l) (height rl)) <= (height rr) with
+          | true -> node_init (node_init l k v rl) rk rv rr
+          | false -> rotate_inner l k v rl rk rv rr
+        end
+      | false -> begin
+          let rl' = join_right_tall l k v rl in
+          match (height rl') <= (height rr) + 1 with
+          | true -> node_init rl' rk rv rr
+          | false -> begin
+              match rl' with
+              | Empty
+              | Leaf _ -> not_reached ()
+              | Node {l=rll; k=rlk; v=rlv; n=_; h=_; r=rlr} ->
+                node_init rll rlk rlv (node_init rlr rk rv rr)
+            end
+        end
+    end
+
+let join l k v r =
   let lh = height l in
   let rh = height r in
-  match (lh > rh + 1), (lh + 1 < rh) with
-  | true, _ -> join_left_tall l kv r
-  | _, true -> join_right_tall l kv r
-  | false, false -> node_init l kv r
+  match lh > rh + 1 with
+  | true -> join_left_tall l k v r
+  | false -> begin
+      match rh > lh + 1 with
+      | true -> join_right_tall l k v r
+      | false -> begin
+          match l, r with
+          | Empty, Empty -> leaf_init k v
+          | _, _ -> Node {l; k; v; n=(nnodes l) + 1 + (nnodes r); h=succ (max lh rh); r}
+        end
+    end
 
 (* Join AVL trees (l, r) to form an AVL tree representing their union, where l's keys strictly
  * precede r's keys in the total key ordering. *)
+let rec split_rightmost = function
+  | Leaf {k; v} -> Empty, k, v
+  | Node {l; k; v; n=_; h=_; r=Empty} -> l, k, v
+  | Node {l; k; v; n=_; h=_; r} -> begin
+      let r', k', v' = split_rightmost r in
+      (join l k v r'), k', v'
+    end
+  | Empty -> not_reached ()
+
 let join2 l r =
-  let rec split_rightmost = function
-    | Leaf {k; v} -> Empty, (k, v)
-    | Node {l; k; v; n=_; h=_; r=Empty} -> l, (k, v)
-    | Node {l; k; v; n=_; h=_; r} -> begin
-        let r', (k', v') = split_rightmost r in
-        (join l (k, v) r'), (k', v')
-      end
-    | Empty -> not_reached ()
-  in
   match l, r with
   | Empty, _ -> r
   | _, Empty -> l
   | _, _ -> begin
-      let l', (k, v) = split_rightmost l in
-      join l' (k, v) r
+      let l', k, v = split_rightmost l in
+      join l' k v r
     end
 
 (* Split an AVL tree into (l, Some (a, v), r) if key a is in the tree, (l, None, r) otherwise, where
@@ -661,33 +630,38 @@ let rec split_node a cmper node =
           let ll, kv_opt, lr = split_node a cmper l in
           match ll, kv_opt with
           | Empty, None -> Empty, None, node
-          | _, _ -> ll, kv_opt, (join lr (k, v) r)
+          | _, _ -> ll, kv_opt, (join lr k v r)
         end
       | Eq -> l, Some (k, v), r
       | Gt -> begin
           let rl, kv_opt, rr = split_node a cmper r in
           match kv_opt, rr with
           | None, Empty -> node, None, Empty
-          | _, _ -> (join l (k, v) rl), kv_opt, rr
+          | _, _ -> (join l k v rl), kv_opt, rr
         end
     end
 
 let subset ~vsubset t0 t1 =
   let rec fn cmper vsubset node0 node1 = begin
-    match node1 with
-    | Empty -> true
-    | Leaf {k; v} -> begin
-        let _, kv_of_opt, _ = split_node k cmper node0 in
-        match kv_of_opt with
-        | None -> false
-        | Some (_, v0) -> vsubset k v0 v
-      end
-    | Node {l; k; v; n=_; h=_; r} -> begin
-        let l0, kv_of_opt, r0 = split_node k cmper node0 in
-        match kv_of_opt with
-        | None -> false
-        | Some (_, v0) ->
-          (vsubset k v0 v) && (fn cmper vsubset l0 l) && (fn cmper vsubset r0 r)
+    (* The keys in node1 cannot all be in node0 if there are more of them. *)
+    match (nnodes node1) <= (nnodes node0) with
+    | false -> false
+    | true -> begin
+        match node1 with
+        | Empty -> true
+        | Leaf {k; v} -> begin
+            match find_node k cmper.Cmper.cmp node0 with
+            | Empty -> false
+            | Leaf {k=_; v=v0}
+            | Node {l=_; k=_; v=v0; n=_; h=_; r=_} -> vsubset k v0 v
+          end
+        | Node {l; k; v; n=_; h=_; r} -> begin
+            let l0, kv_of_opt, r0 = split_node k cmper node0 in
+            match kv_of_opt with
+            | None -> false
+            | Some (_, v0) ->
+              (vsubset k v0 v) && (fn cmper vsubset l0 l) && (fn cmper vsubset r0 r)
+          end
       end
   end in
   fn t0.cmper vsubset t0.root t1.root
@@ -718,7 +692,7 @@ let rec split2_node ka cmper va vdisjoint node =
           | Some (ll, lr) -> begin
               match ll with
               | Empty -> Some (Empty, node)
-              | _ -> Some (ll, (join lr (k, v) r))
+              | _ -> Some (ll, (join lr k v r))
             end
         end
       | Eq -> begin
@@ -732,7 +706,7 @@ let rec split2_node ka cmper va vdisjoint node =
           | Some (rl, rr) -> begin
               match rr with
               | Empty -> Some (node, Empty)
-              | _ -> Some ((join l (k, v) rl), rr)
+              | _ -> Some ((join l k v rl), rr)
             end
         end
     end
@@ -743,7 +717,7 @@ let disjoint ~vdisjoint t0 t1 =
     | _, Empty
     | Empty, _ -> true
     | Leaf {k; v=v0}, _ -> begin
-        match get_node k cmper node1 with
+        match get_node k cmper.Cmper.cmp node1 with
         | None -> true
         | Some v1 -> vdisjoint k v0 v1
       end
@@ -755,192 +729,200 @@ let disjoint ~vdisjoint t0 t1 =
   end in
   fn t0.cmper vdisjoint t0.root t1.root
 
-let insert_node cmper ~k ~v node =
-  let open Cmper in
+(* The following *_node functions return the input node itself if there is no change to make, which
+ * callers detect via physical equality. This is unambiguous because any change to a subtree
+ * reallocates its root, or in the case of removing a leaf, replaces it with Empty. *)
+
+let rec insert_node cmp k_in v_in node =
   let open Cmp in
-  let rec fn cmper (k_in, v_in) node = begin
-    match node with
-    | Empty -> Some (leaf_init (k, v))
-    | Leaf {k; v=_} -> begin
-        match cmper.cmp k_in k with
-        | Lt -> Some (node_init Empty (k_in, v_in) node)
-        | Eq -> None
-        | Gt -> Some (node_init node (k_in, v_in) Empty)
-      end
-    | Node {l; k; v; n=_; h=_; r} -> begin
-        match cmper.cmp k_in k with
-        | Lt -> begin
-            match fn cmper (k_in, v_in) l with
-            | None -> None
-            | Some l' -> Some (join l' (k, v) r)
-          end
-        | Eq -> None
-        | Gt -> begin
-            match fn cmper (k_in, v_in) r with
-            | None -> None
-            | Some r' -> Some (join l (k, v) r')
-          end
-      end
-  end in
-  fn cmper (k, v) node
+  match node with
+  | Empty -> leaf_init k_in v_in
+  | Leaf {k; v=_} -> begin
+      match cmp k_in k with
+      | Lt -> node_init Empty k_in v_in node
+      | Eq -> node
+      | Gt -> node_init node k_in v_in Empty
+    end
+  | Node {l; k; v; n=_; h=_; r} -> begin
+      match cmp k_in k with
+      | Lt -> begin
+          let l' = insert_node cmp k_in v_in l in
+          match l' == l with
+          | true -> node
+          | false -> join l' k v r
+        end
+      | Eq -> node
+      | Gt -> begin
+          let r' = insert_node cmp k_in v_in r in
+          match r' == r with
+          | true -> node
+          | false -> join l k v r'
+        end
+    end
 
 let insert ~k ~v t =
-  match insert_node t.cmper ~k ~v t.root with
-  | None -> t
-  | Some root -> {t with root}
+  let root = insert_node t.cmper.cmp k v t.root in
+  match root == t.root with
+  | true -> t
+  | false -> {t with root}
 
 let insert_hlt ~k ~v t =
-  match insert_node t.cmper ~k ~v t.root with
-  | None -> halt "Key already bound in map"
-  | Some root -> {t with root}
+  let root = insert_node t.cmper.cmp k v t.root in
+  match root == t.root with
+  | true -> halt "Key already bound in map"
+  | false -> {t with root}
+
+let rec upsert_node cmp k_in v_in node =
+  let open Cmp in
+  match node with
+  | Empty -> leaf_init k_in v_in
+  | Leaf {k; v=_} -> begin
+      match cmp k_in k with
+      | Lt -> node_init Empty k_in v_in node
+      | Eq -> leaf_init k_in v_in
+      | Gt -> node_init node k_in v_in Empty
+    end
+  | Node {l; k; v; n; h; r} -> begin
+      match cmp k_in k with
+      | Lt -> join (upsert_node cmp k_in v_in l) k v r
+      | Eq -> Node {l; k=k_in; v=v_in; n; h; r}
+      | Gt -> join l k v (upsert_node cmp k_in v_in r)
+    end
 
 let upsert ~k ~v t =
-  let open Cmper in
-  let open Cmp in
-  let rec fn cmper (k_in, v_in) node = begin
-    match node with
-    | Empty -> leaf_init (k_in, v_in)
-    | Leaf {k; v=_} -> begin
-        match cmper.cmp k_in k with
-        | Lt -> node_init Empty (k_in, v_in) node
-        | Eq -> leaf_init (k_in, v_in)
-        | Gt -> node_init node (k_in, v_in) Empty
-      end
-    | Node {l; k; v; n=_; h=_; r} -> begin
-        match cmper.cmp k_in k with
-        | Lt -> join (fn cmper (k_in, v_in) l) (k, v) r
-        | Eq -> node_init l (k_in, v_in) r
-        | Gt -> join l (k, v) (fn cmper (k_in, v_in) r)
-      end
-  end in
-  {t with root=fn t.cmper (k, v) t.root}
+  {t with root=upsert_node t.cmper.cmp k v t.root}
 
-let update_node cmper ~k ~v node =
-  let open Cmper in
+(* Updating a value does not change the tree's structure, so there is no need to join. *)
+let rec update_node cmp k_in v_in node =
   let open Cmp in
-  let rec fn cmper (k_in, v_in) = function
-    | Empty -> None
-    | Leaf {k; v=_} -> begin
-        match cmper.cmp k_in k with
-        | Lt -> None
-        | Eq -> Some (leaf_init (k_in, v_in))
-        | Gt -> None
-      end
-    | Node {l; k; v; n=_; h=_; r} -> begin
-        match cmper.cmp k_in k with
-        | Lt -> begin
-            match fn cmper (k_in, v_in) l with
-            | None -> None
-            | Some l' -> Some (join l' (k, v) r)
-          end
-        | Eq -> Some (node_init l (k_in, v_in) r)
-        | Gt -> begin
-            match fn cmper (k_in, v_in) r with
-            | None -> None
-            | Some r' -> Some (join l (k, v) r')
-          end
-      end
-  in
-  fn cmper (k, v) node
+  match node with
+  | Empty -> node
+  | Leaf {k; v=_} -> begin
+      match cmp k_in k with
+      | Eq -> leaf_init k_in v_in
+      | Lt
+      | Gt -> node
+    end
+  | Node {l; k; v; n; h; r} -> begin
+      match cmp k_in k with
+      | Lt -> begin
+          let l' = update_node cmp k_in v_in l in
+          match l' == l with
+          | true -> node
+          | false -> Node {l=l'; k; v; n; h; r}
+        end
+      | Eq -> Node {l; k=k_in; v=v_in; n; h; r}
+      | Gt -> begin
+          let r' = update_node cmp k_in v_in r in
+          match r' == r with
+          | true -> node
+          | false -> Node {l; k; v; n; h; r=r'}
+        end
+    end
 
 let update ~k ~v t =
-  match update_node t.cmper ~k ~v t.root with
-  | Some root -> {t with root}
-  | None -> t
+  let root = update_node t.cmper.cmp k v t.root in
+  match root == t.root with
+  | true -> t
+  | false -> {t with root}
 
 let update_hlt ~k ~v t =
-  match update_node t.cmper ~k ~v t.root with
-  | Some root -> {t with root}
-  | None -> halt "Key not bound in map"
+  let root = update_node t.cmper.cmp k v t.root in
+  match root == t.root with
+  | true -> halt "Key not bound in map"
+  | false -> {t with root}
 
-let remove_node cmper k node =
-  let open Cmper in
+let rec remove_node cmp k_in node =
   let open Cmp in
-  let rec fn cmper k_in = function
-    | Empty -> None
-    | Leaf {k; v=_} -> begin
-        match cmper.cmp k_in k with
-        | Lt -> None
-        | Eq -> Some Empty
-        | Gt -> None
-      end
-    | Node {l; k; v; n=_; h=_; r} -> begin
-        match cmper.cmp k_in k with
-        | Lt -> begin
-            match fn cmper k_in l with
-            | None -> None
-            | Some l' -> Some (join l' (k, v) r)
-          end
-        | Eq -> Some (join2 l r)
-        | Gt -> begin
-            match fn cmper k_in r with
-            | None -> None
-            | Some r' -> Some (join l (k, v) r')
-          end
-      end
-  in
-  fn cmper k node
+  match node with
+  | Empty -> node
+  | Leaf {k; v=_} -> begin
+      match cmp k_in k with
+      | Eq -> Empty
+      | Lt
+      | Gt -> node
+    end
+  | Node {l; k; v; n=_; h=_; r} -> begin
+      match cmp k_in k with
+      | Lt -> begin
+          let l' = remove_node cmp k_in l in
+          match l' == l with
+          | true -> node
+          | false -> join l' k v r
+        end
+      | Eq -> join2 l r
+      | Gt -> begin
+          let r' = remove_node cmp k_in r in
+          match r' == r with
+          | true -> node
+          | false -> join l k v r'
+        end
+    end
 
 let remove k t =
-  match remove_node t.cmper k t.root with
-  | Some root -> {t with root}
-  | None -> t
+  let root = remove_node t.cmper.cmp k t.root in
+  match root == t.root with
+  | true -> t
+  | false -> {t with root}
 
 let remove_hlt k t =
-  match remove_node t.cmper k t.root with
-  | Some root -> {t with root}
-  | None -> halt "Key not bound in map"
+  let root = remove_node t.cmper.cmp k t.root in
+  match root == t.root with
+  | true -> halt "Key not bound in map"
+  | false -> {t with root}
+
+let rec amend_node cmp k_in f node =
+  let open Cmp in
+  match node with
+  | Empty -> begin
+      match f None with
+      | None -> node
+      | Some v' -> leaf_init k_in v'
+    end
+  | Leaf {k; v} -> begin
+      match cmp k_in k with
+      | Lt -> begin
+          match f None with
+          | None -> node
+          | Some v' -> node_init Empty k_in v' node
+        end
+      | Eq -> begin
+          match f (Some v) with
+          | None -> Empty
+          | Some v' -> leaf_init k_in v'
+        end
+      | Gt -> begin
+          match f None with
+          | None -> node
+          | Some v' -> node_init node k_in v' Empty
+        end
+    end
+  | Node {l; k; v; n; h; r} -> begin
+      match cmp k_in k with
+      | Lt -> begin
+          let l' = amend_node cmp k_in f l in
+          match l' == l with
+          | true -> node
+          | false -> join l' k v r
+        end
+      | Eq -> begin
+          match f (Some v) with
+          | None -> join2 l r
+          | Some v' -> Node {l; k=k_in; v=v'; n; h; r}
+        end
+      | Gt -> begin
+          let r' = amend_node cmp k_in f r in
+          match r' == r with
+          | true -> node
+          | false -> join l k v r'
+        end
+    end
 
 let amend k ~f t =
-  let open Cmper in
-  let open Cmp in
-  let rec fn cmper k_in ~f node = begin
-    match node with
-    | Empty -> begin
-        match f None with
-        | None -> None
-        | Some v -> Some (leaf_init (k_in, v))
-      end
-    | Leaf {k; v} -> begin
-        match cmper.cmp k_in k with
-        | Lt -> begin
-            match f None with
-            | None -> None
-            | Some v' -> Some (node_init Empty (k_in, v') node)
-          end
-        | Eq -> begin
-            match f (Some v) with
-            | None -> Some Empty
-            | Some v' -> Some (leaf_init (k_in, v'))
-          end
-        | Gt -> begin
-            match f None with
-            | None -> None
-            | Some v' -> Some (node_init node (k_in, v') Empty)
-          end
-      end
-    | Node {l; k; v; n=_; h=_; r} -> begin
-        match cmper.cmp k_in k with
-        | Lt -> begin
-            match fn cmper k_in ~f l with
-            | None -> None
-            | Some l' -> Some (join l' (k, v) r)
-          end
-        | Eq -> begin
-            match f (Some v) with
-            | None -> Some (join2 l r)
-            | Some v' -> Some (node_init l (k_in, v') r)
-          end
-        | Gt -> begin
-            match fn cmper k_in ~f r with
-            | None -> None
-            | Some r' -> Some (join l (k, v) r')
-          end
-      end
-  end in
-  match fn t.cmper k ~f t.root with
-  | Some root -> {t with root}
-  | None -> t
+  let root = amend_node t.cmper.cmp k f t.root in
+  match root == t.root with
+  | true -> t
+  | false -> {t with root}
 
 let of_alist m kvs =
   match kvs with
@@ -964,32 +946,75 @@ let split a t =
   let l, a_opt, r = split_node a t.cmper t.root in
   {t with root=l}, a_opt, {t with root=r}
 
+(* Compute the union of node0 and the singleton (k1, v1). Return node0 itself if there is no change
+ * to make. *)
+let rec union_singleton cmp vunion node0 k1 v1 =
+  let open Cmp in
+  match node0 with
+  | Empty -> leaf_init k1 v1
+  | Leaf {k; v} -> begin
+      match cmp k1 k with
+      | Lt -> node_init (leaf_init k1 v1) k v Empty
+      | Eq -> begin
+          let v' = vunion k v v1 in
+          match v' == v with
+          | true -> node0
+          | false -> leaf_init k v'
+        end
+      | Gt -> node_init Empty k v (leaf_init k1 v1)
+    end
+  | Node {l; k; v; n; h; r} -> begin
+      match cmp k1 k with
+      | Lt -> begin
+          let l' = union_singleton cmp vunion l k1 v1 in
+          match l' == l with
+          | true -> node0
+          | false -> join l' k v r
+        end
+      | Eq -> begin
+          let v' = vunion k v v1 in
+          match v' == v with
+          | true -> node0
+          | false -> Node {l; k; v=v'; n; h; r}
+        end
+      | Gt -> begin
+          let r' = union_singleton cmp vunion r k1 v1 in
+          match r' == r with
+          | true -> node0
+          | false -> join l k v r'
+        end
+    end
+
+(* Reuse subtrees of node0 to which node1 contributes nothing. *)
+let rec union_node cmper vunion node0 node1 =
+  match node0, node1 with
+  | _, Empty -> node0
+  | Empty, _ -> node1
+  | _, Leaf {k=k1; v=v1} -> union_singleton cmper.Cmper.cmp vunion node0 k1 v1
+  | Leaf {k; v}, _ -> begin
+      amend_node cmper.Cmper.cmp k (function
+        | None -> Some v
+        | Some v1 -> Some (vunion k v v1)
+      ) node1
+    end
+  | Node {l; k; v; n=_; h=_; r}, _ -> begin
+      let l1, kv1_opt, r1 = split_node k cmper node1 in
+      let v' = match kv1_opt with
+        | None -> v
+        | Some (_, v1) -> vunion k v v1
+      in
+      let l' = union_node cmper vunion l l1 in
+      let r' = union_node cmper vunion r r1 in
+      match l' == l && v' == v && r' == r with
+      | true -> node0
+      | false -> join l' k v' r'
+    end
+
 let union ~vunion t0 t1 =
-  let rec fn cmper vunion node0 node1 = begin
-    match node0, node1 with
-    | _, Empty -> node0
-    | Empty, _ -> node1
-    | Leaf {k; v}, _ -> begin
-        let l1, kv1_opt, r1 = split_node k cmper node1 in
-        let v' = match kv1_opt with
-          | None -> v
-          | Some (_, v1) -> vunion k v v1
-        in
-        join l1 (k, v') r1
-      end
-    | Node {l; k; v; n=_; h=_; r}, _ -> begin
-        let l1, kv1_opt, r1 = split_node k cmper node1 in
-        let v' = match kv1_opt with
-          | None -> v
-          | Some (_, v1) -> vunion k v v1
-        in
-        let l' = fn cmper vunion l l1 in
-        let r' = fn cmper vunion r r1 in
-        join l' (k, v') r'
-      end
-  end in
-  let root' = fn t0.cmper vunion t0.root t1.root in
-  {t0 with root=root'}
+  let root = union_node t0.cmper vunion t0.root t1.root in
+  match root == t0.root with
+  | true -> t0
+  | false -> {t0 with root}
 
 let of_array m arr =
   match arr with
@@ -1005,14 +1030,24 @@ let inter ~vinter t0 t1 =
     | _, Empty
     | Empty, _ -> Empty
     | Leaf {k; v}, _ -> begin
-        let _, kv1_opt, _ = split_node k cmper node1 in
-        match kv1_opt with
-        | Some (_, v1) -> begin
+        match find_node k cmper.Cmper.cmp node1 with
+        | Empty -> Empty
+        | Leaf {k=_; v=v1}
+        | Node {l=_; k=_; v=v1; n=_; h=_; r=_} -> begin
             match vinter k v v1 with
             | None -> Empty
-            | Some v' -> leaf_init (k, v')
+            | Some v' -> leaf_init k v'
           end
-        | None -> Empty
+      end
+    | Node _, Leaf {k=k1; v=v1} -> begin
+        match find_node k1 cmper.Cmper.cmp node0 with
+        | Empty -> Empty
+        | Leaf {k; v}
+        | Node {l=_; k; v; n=_; h=_; r=_} -> begin
+            match vinter k v v1 with
+            | None -> Empty
+            | Some v' -> leaf_init k v'
+          end
       end
     | Node {l; k; v; n=_; h=_; r}, _ -> begin
         let l1, kv1_opt, r1 = split_node k cmper node1 in
@@ -1022,7 +1057,7 @@ let inter ~vinter t0 t1 =
         | Some (_, v1) -> begin
             match vinter k v v1 with
             | None -> join2 l' r'
-            | Some v' -> join l' (k, v') r'
+            | Some v' -> join l' k v' r'
           end
         | None -> join2 l' r'
       end
@@ -1036,14 +1071,10 @@ let diff ~vdiff t0 t1 =
     | _, Empty -> node0
     | Empty, _ -> Empty
     | _, Leaf {k; v} -> begin
-        let l0, kv0_opt, r0 = split_node k cmper node0 in
-        match kv0_opt with
-        | None -> join2 l0 r0
-        | Some (_k0, v0) -> begin
-            match vdiff k v0 v with
-            | None -> join2 l0 r0
-            | Some v' -> join l0 (k, v') r0
-          end
+        amend_node cmper.Cmper.cmp k (function
+          | None -> None
+          | Some v0 -> vdiff k v0 v
+        ) node0
       end
     | _, Node {r; k; v; n=_; h=_; l} -> begin
         let l0, kv0_opt, r0 = split_node k cmper node0 in
@@ -1054,7 +1085,7 @@ let diff ~vdiff t0 t1 =
         | Some (_k0, v0) -> begin
             match vdiff k v0 v with
             | None -> join2 l' r'
-            | Some v' -> join l' (k, v') r'
+            | Some v' -> join l' k v' r'
           end
       end
   end in
@@ -1066,13 +1097,13 @@ let map ~f t =
     | Empty -> Empty
     | Leaf {k; v} -> begin
         let v2 = f (k, v) in
-        leaf_init (k, v2)
+        leaf_init k v2
       end
-    | Node {l; k; v; n=_; h=_; r} -> begin
+    | Node {l; k; v; n; h; r} -> begin
         let l' = fn ~f l in
         let r' = fn ~f r in
         let v2 = f (k, v) in
-        join l' (k, v2) r'
+        Node {l=l'; k; v=v2; n; h; r=r'}
       end
   in
   {t with root=fn ~f t.root}
@@ -1082,13 +1113,13 @@ let fold_map ~init ~f t =
     | Empty -> accum, Empty
     | Leaf {k; v} -> begin
         let accum, v2 = f accum (k, v) in
-        accum, leaf_init (k, v2)
+        accum, leaf_init k v2
       end
-    | Node {l; k; v; n=_; h=_; r} -> begin
+    | Node {l; k; v; n; h; r} -> begin
         let accum, l' = fn ~f accum l in
         let accum, r' = fn ~f accum r in
         let accum, v2 = f accum (k, v) in
-        accum, join l' (k, v2) r'
+        accum, Node {l=l'; k; v=v2; n; h; r=r'}
       end
   in
   let accum, root = fn ~f init t.root in
@@ -1107,7 +1138,7 @@ let filter ~f t =
         let l' = fn ~f l in
         let r' = fn ~f r in
         match f (k, v) with
-        | true -> join l' (k, v) r'
+        | true -> join l' k v r'
         | false -> join2 l' r'
       end
   end in
@@ -1118,14 +1149,14 @@ let filter_map ~f t =
     | Empty -> Empty
     | Leaf {k; v} -> begin
         match f (k, v) with
-        | Some v2 -> leaf_init (k, v2)
+        | Some v2 -> leaf_init k v2
         | None -> Empty
       end
     | Node {l; k; v; n=_; h=_; r} -> begin
         let l' = fn ~f l in
         let r' = fn ~f r in
         match f (k, v) with
-        | Some v2 -> join l' (k, v2) r'
+        | Some v2 -> join l' k v2 r'
         | None -> join2 l' r'
       end
   in
@@ -1145,7 +1176,7 @@ let filteri ~f t =
         let l' = fn ~f base l in
         let r' = fn ~f (succ index) r in
         match f index (k, v) with
-        | true -> join l' (k, v) r'
+        | true -> join l' k v r'
         | false -> join2 l' r'
       end
   end in
@@ -1156,14 +1187,14 @@ let mapi ~f t =
     | Empty -> Empty
     | Leaf {k; v} -> begin
         let v2 = f base (k, v) in
-        leaf_init (k, v2)
+        leaf_init k v2
       end
-    | Node {l; k; v; n=_; h=_; r} -> begin
+    | Node {l; k; v; n; h; r} -> begin
         let index = base + (nnodes l) in
         let l' = fn ~f base l in
         let r' = fn ~f (succ index) r in
         let v2 = f index (k, v) in
-        join l' (k, v2) r'
+        Node {l=l'; k; v=v2; n; h; r=r'}
       end
   in
   {t with root=fn ~f 0 t.root}
@@ -1173,14 +1204,14 @@ let foldi_map ~init ~f t =
     | Empty -> accum, Empty
     | Leaf {k; v} -> begin
         let accum, v2 = f base accum (k, v) in
-        accum, leaf_init (k, v2)
+        accum, leaf_init k v2
       end
-    | Node {l; k; v; n=_; h=_; r} -> begin
+    | Node {l; k; v; n; h; r} -> begin
         let index = base + (nnodes l) in
         let accum, l' = fn ~f accum base l in
         let accum, r' = fn ~f accum (succ index) r in
         let accum, v2 = f index accum (k, v) in
-        accum, join l' (k, v2) r'
+        accum, Node {l=l'; k; v=v2; n; h; r=r'}
       end
   in
   let accum, root = fn ~f init 0 t.root in
@@ -1191,7 +1222,7 @@ let filteri_map ~f t =
     | Empty -> Empty
     | Leaf {k; v} -> begin
         match f base (k, v) with
-        | Some v2 -> leaf_init (k, v2)
+        | Some v2 -> leaf_init k v2
         | None -> Empty
       end
     | Node {l; k; v; n=_; h=_; r} -> begin
@@ -1199,7 +1230,7 @@ let filteri_map ~f t =
         let l' = fn ~f base l in
         let r' = fn ~f (succ index) r in
         match f index (k, v) with
-        | Some v2 -> join l' (k, v2) r'
+        | Some v2 -> join l' k v2 r'
         | None -> join2 l' r'
       end
   in
@@ -1218,8 +1249,8 @@ let partition_tf ~f t =
         let t_l', f_l' = fn ~f l in
         let t_r', f_r' = fn ~f r in
         match f (k, v) with
-        | true -> (join t_l' (k, v) t_r'), (join2 f_l' f_r')
-        | false -> (join2 t_l' t_r'), (join f_l' (k, v) f_r')
+        | true -> (join t_l' k v t_r'), (join2 f_l' f_r')
+        | false -> (join2 t_l' t_r'), (join f_l' k v f_r')
       end
   end in
   let t_root, f_root = fn ~f t.root in
@@ -1239,8 +1270,8 @@ let partitioni_tf ~f t =
         let t_l', f_l' = fn ~f base l in
         let t_r', f_r' = fn ~f (succ index) r in
         match f index (k, v) with
-        | true -> (join t_l' (k, v) t_r'), (join2 f_l' f_r')
-        | false -> (join2 t_l' t_r'), (join f_l' (k, v) f_r')
+        | true -> (join t_l' k v t_r'), (join2 f_l' f_r')
+        | false -> (join2 t_l' t_r'), (join f_l' k v f_r')
       end
   end in
   let t_root, f_root = fn ~f 0 t.root in
@@ -1252,15 +1283,15 @@ let partition_map ~f t =
     | Empty -> Empty, Empty
     | Leaf {k; v} -> begin
         match f (k, v) with
-        | First v2 -> (leaf_init (k, v2)), Empty
-        | Second v3 -> Empty, (leaf_init (k, v3))
+        | First v2 -> (leaf_init k v2), Empty
+        | Second v3 -> Empty, (leaf_init k v3)
       end
     | Node {l; k; v; n=_; h=_; r} -> begin
         let a_l', b_l' = fn ~f l in
         let a_r', b_r' = fn ~f r in
         match f (k, v) with
-        | First v2 -> (join a_l' (k, v2) a_r'), (join2 b_l' b_r')
-        | Second v3 -> (join2 a_l' a_r'), (join b_l' (k, v3) b_r')
+        | First v2 -> (join a_l' k v2 a_r'), (join2 b_l' b_r')
+        | Second v3 -> (join2 a_l' a_r'), (join b_l' k v3 b_r')
       end
   in
   let a_root, b_root = fn ~f t.root in
@@ -1272,16 +1303,16 @@ let partitioni_map ~f t =
     | Empty -> Empty, Empty
     | Leaf {k; v} -> begin
         match f base (k, v) with
-        | First v2 -> (leaf_init (k, v2)), Empty
-        | Second v3 -> Empty, (leaf_init (k, v3))
+        | First v2 -> (leaf_init k v2), Empty
+        | Second v3 -> Empty, (leaf_init k v3)
       end
     | Node {l; k; v; n=_; h=_; r} -> begin
         let index = base + (nnodes l) in
         let a_l', b_l' = fn ~f base l in
         let a_r', b_r' = fn ~f (succ index) r in
         match f index (k, v) with
-        | First v2 -> (join a_l' (k, v2) a_r'), (join2 b_l' b_r')
-        | Second v3 -> (join2 a_l' a_r'), (join b_l' (k, v3) b_r')
+        | First v2 -> (join a_l' k v2 a_r'), (join2 b_l' b_r')
+        | Second v3 -> (join2 a_l' a_r'), (join b_l' k v3 b_r')
       end
   in
   let a_root, b_root = fn ~f 0 t.root in
@@ -1383,6 +1414,11 @@ let fmt_internals ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) fmt_v t form
   |> Fmt.fmt "}"
 
 let validate t =
+  let root_key = function
+    | Leaf {k; v=_}
+    | Node {l=_; k; v=_; n=_; h=_; r=_} -> k
+    | Empty -> not_reached ()
+  in
   let rec fn = function
     | Empty -> ()
     | Leaf _ -> ()
@@ -1391,17 +1427,11 @@ let validate t =
         fn r;
         let () = match l with
           | Empty -> ()
-          | _ -> begin
-              let _, (l_k, _), _ = expose l in
-              assert (Cmp.is_lt (t.cmper.cmp l_k k));
-            end
+          | _ -> assert (Cmp.is_lt (t.cmper.cmp (root_key l) k))
         in
         let () = match r with
           | Empty -> ()
-          | _ -> begin
-              let _, (r_k, _), _ = expose r in
-              assert (Cmp.is_lt (t.cmper.cmp k r_k));
-            end
+          | _ -> assert (Cmp.is_lt (t.cmper.cmp k (root_key r)))
         in
         assert (n = (nnodes l) + 1 + (nnodes r));
         let lh = height l in

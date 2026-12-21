@@ -90,6 +90,9 @@ val fold: init:'accum -> f:('accum -> Lr1Item.t -> 'accum) -> t -> 'accum
 val core: t -> Lr0Itemset.t
 (** [core t] returns the LR(0) item set corresponding to [t], i.e. [t] with no lookahead. *)
 
+val core_subset: t -> t -> bool
+(** [core_subset t0 t1] returns true if all LR(0) items in [core t1] are also in [core t0]. *)
+
 val is_accept: t -> bool
 (** [is_accept t] returns true iff [t] contains only LR(1) items which are compatible with an accept
     state. *)
