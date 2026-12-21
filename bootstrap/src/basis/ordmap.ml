@@ -243,6 +243,25 @@ let rec get_node a cmp node =
       | Gt -> get_node a cmp r
     end
 
+(* Find the subtree of which a is the root key, or Empty if a is not in the tree. In contrast to
+ * get_node, this provides access to the tree's own copy of the key, without allocating. *)
+let rec find_node a cmp node =
+  let open Cmp in
+  match node with
+  | Empty -> Empty
+  | Leaf {k; v=_} -> begin
+      match cmp a k with
+      | Eq -> node
+      | Lt
+      | Gt -> Empty
+    end
+  | Node {l; k; v=_; n=_; h=_; r} -> begin
+      match cmp a k with
+      | Lt -> find_node a cmp l
+      | Eq -> node
+      | Gt -> find_node a cmp r
+    end
+
 let get a t =
   get_node a t.cmper.cmp t.root
 
@@ -620,20 +639,25 @@ let rec split_node a cmper node =
 
 let subset ~vsubset t0 t1 =
   let rec fn cmper vsubset node0 node1 = begin
-    match node1 with
-    | Empty -> true
-    | Leaf {k; v} -> begin
-        let _, kv_of_opt, _ = split_node k cmper node0 in
-        match kv_of_opt with
-        | None -> false
-        | Some (_, v0) -> vsubset k v0 v
-      end
-    | Node {l; k; v; n=_; h=_; r} -> begin
-        let l0, kv_of_opt, r0 = split_node k cmper node0 in
-        match kv_of_opt with
-        | None -> false
-        | Some (_, v0) ->
-          (vsubset k v0 v) && (fn cmper vsubset l0 l) && (fn cmper vsubset r0 r)
+    (* The keys in node1 cannot all be in node0 if there are more of them. *)
+    match (nnodes node1) <= (nnodes node0) with
+    | false -> false
+    | true -> begin
+        match node1 with
+        | Empty -> true
+        | Leaf {k; v} -> begin
+            match find_node k cmper.Cmper.cmp node0 with
+            | Empty -> false
+            | Leaf {k=_; v=v0}
+            | Node {l=_; k=_; v=v0; n=_; h=_; r=_} -> vsubset k v0 v
+          end
+        | Node {l; k; v; n=_; h=_; r} -> begin
+            let l0, kv_of_opt, r0 = split_node k cmper node0 in
+            match kv_of_opt with
+            | None -> false
+            | Some (_, v0) ->
+              (vsubset k v0 v) && (fn cmper vsubset l0 l) && (fn cmper vsubset r0 r)
+          end
       end
   end in
   fn t0.cmper vsubset t0.root t1.root
@@ -918,32 +942,75 @@ let split a t =
   let l, a_opt, r = split_node a t.cmper t.root in
   {t with root=l}, a_opt, {t with root=r}
 
+(* Compute the union of node0 and the singleton (k1, v1). Return node0 itself if there is no change
+ * to make. *)
+let rec union_singleton cmp vunion node0 k1 v1 =
+  let open Cmp in
+  match node0 with
+  | Empty -> leaf_init k1 v1
+  | Leaf {k; v} -> begin
+      match cmp k1 k with
+      | Lt -> node_init (leaf_init k1 v1) k v Empty
+      | Eq -> begin
+          let v' = vunion k v v1 in
+          match v' == v with
+          | true -> node0
+          | false -> leaf_init k v'
+        end
+      | Gt -> node_init Empty k v (leaf_init k1 v1)
+    end
+  | Node {l; k; v; n; h; r} -> begin
+      match cmp k1 k with
+      | Lt -> begin
+          let l' = union_singleton cmp vunion l k1 v1 in
+          match l' == l with
+          | true -> node0
+          | false -> join l' k v r
+        end
+      | Eq -> begin
+          let v' = vunion k v v1 in
+          match v' == v with
+          | true -> node0
+          | false -> Node {l; k; v=v'; n; h; r}
+        end
+      | Gt -> begin
+          let r' = union_singleton cmp vunion r k1 v1 in
+          match r' == r with
+          | true -> node0
+          | false -> join l k v r'
+        end
+    end
+
+(* Reuse subtrees of node0 to which node1 contributes nothing. *)
+let rec union_node cmper vunion node0 node1 =
+  match node0, node1 with
+  | _, Empty -> node0
+  | Empty, _ -> node1
+  | _, Leaf {k=k1; v=v1} -> union_singleton cmper.Cmper.cmp vunion node0 k1 v1
+  | Leaf {k; v}, _ -> begin
+      amend_node cmper.Cmper.cmp k (function
+        | None -> Some v
+        | Some v1 -> Some (vunion k v v1)
+      ) node1
+    end
+  | Node {l; k; v; n=_; h=_; r}, _ -> begin
+      let l1, kv1_opt, r1 = split_node k cmper node1 in
+      let v' = match kv1_opt with
+        | None -> v
+        | Some (_, v1) -> vunion k v v1
+      in
+      let l' = union_node cmper vunion l l1 in
+      let r' = union_node cmper vunion r r1 in
+      match l' == l && v' == v && r' == r with
+      | true -> node0
+      | false -> join l' k v' r'
+    end
+
 let union ~vunion t0 t1 =
-  let rec fn cmper vunion node0 node1 = begin
-    match node0, node1 with
-    | _, Empty -> node0
-    | Empty, _ -> node1
-    | Leaf {k; v}, _ -> begin
-        let l1, kv1_opt, r1 = split_node k cmper node1 in
-        let v' = match kv1_opt with
-          | None -> v
-          | Some (_, v1) -> vunion k v v1
-        in
-        join l1 k v' r1
-      end
-    | Node {l; k; v; n=_; h=_; r}, _ -> begin
-        let l1, kv1_opt, r1 = split_node k cmper node1 in
-        let v' = match kv1_opt with
-          | None -> v
-          | Some (_, v1) -> vunion k v v1
-        in
-        let l' = fn cmper vunion l l1 in
-        let r' = fn cmper vunion r r1 in
-        join l' k v' r'
-      end
-  end in
-  let root' = fn t0.cmper vunion t0.root t1.root in
-  {t0 with root=root'}
+  let root = union_node t0.cmper vunion t0.root t1.root in
+  match root == t0.root with
+  | true -> t0
+  | false -> {t0 with root}
 
 let of_array m arr =
   match arr with
@@ -959,14 +1026,24 @@ let inter ~vinter t0 t1 =
     | _, Empty
     | Empty, _ -> Empty
     | Leaf {k; v}, _ -> begin
-        let _, kv1_opt, _ = split_node k cmper node1 in
-        match kv1_opt with
-        | Some (_, v1) -> begin
+        match find_node k cmper.Cmper.cmp node1 with
+        | Empty -> Empty
+        | Leaf {k=_; v=v1}
+        | Node {l=_; k=_; v=v1; n=_; h=_; r=_} -> begin
             match vinter k v v1 with
             | None -> Empty
             | Some v' -> leaf_init k v'
           end
-        | None -> Empty
+      end
+    | Node _, Leaf {k=k1; v=v1} -> begin
+        match find_node k1 cmper.Cmper.cmp node0 with
+        | Empty -> Empty
+        | Leaf {k; v}
+        | Node {l=_; k; v; n=_; h=_; r=_} -> begin
+            match vinter k v v1 with
+            | None -> Empty
+            | Some v' -> leaf_init k v'
+          end
       end
     | Node {l; k; v; n=_; h=_; r}, _ -> begin
         let l1, kv1_opt, r1 = split_node k cmper node1 in
@@ -990,14 +1067,10 @@ let diff ~vdiff t0 t1 =
     | _, Empty -> node0
     | Empty, _ -> Empty
     | _, Leaf {k; v} -> begin
-        let l0, kv0_opt, r0 = split_node k cmper node0 in
-        match kv0_opt with
-        | None -> join2 l0 r0
-        | Some (_k0, v0) -> begin
-            match vdiff k v0 v with
-            | None -> join2 l0 r0
-            | Some v' -> join l0 k v' r0
-          end
+        amend_node cmper.Cmper.cmp k (function
+          | None -> None
+          | Some v0 -> vdiff k v0 v
+        ) node0
       end
     | _, Node {r; k; v; n=_; h=_; l} -> begin
         let l0, kv0_opt, r0 = split_node k cmper node0 in
