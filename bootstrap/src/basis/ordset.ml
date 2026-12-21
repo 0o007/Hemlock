@@ -119,6 +119,9 @@ let split a t =
 let union t0 t1 =
   Ordmap.union ~vunion:(fun _ _ _ -> ()) t0 t1
 
+let of_ordmap_keys ordmap =
+  Ordmap.map ~f:(fun _ -> ()) ordmap
+
 let of_array m arr =
   match arr with
   | [||] -> empty m
