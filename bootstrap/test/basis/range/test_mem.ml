@@ -16,14 +16,14 @@ let print_mem i range =
   |> ignore
 
 let test () =
-  Range.Uns.iter (0L =:< 4L) ~f:(fun i -> print_mem i (1L =:< 3L));
+  Range.Uns.iter (0 =:< 4) ~f:(fun i -> print_mem i (1 =:< 3));
   print "\n";
-  Range.Uns.iter (0L =:< 4L) ~f:(fun i -> print_mem i (3L =:< 1L));
+  Range.Uns.iter (0 =:< 4) ~f:(fun i -> print_mem i (3 =:< 1));
   print "\n";
-  Range.Uns.iter (0L =:< 5L) ~f:(fun i -> print_mem i (1L =:= 3L));
+  Range.Uns.iter (0 =:< 5) ~f:(fun i -> print_mem i (1 =:= 3));
   print "\n";
-  Range.Uns.iter (0L =:< 3L) ~f:(fun i -> print_mem i (1L =:= 1L));
+  Range.Uns.iter (0 =:< 3) ~f:(fun i -> print_mem i (1 =:= 1));
   print "\n";
-  Range.Uns.iter (0L =:< 5L) ~f:(fun i -> print_mem i (3L =:= 1L))
+  Range.Uns.iter (0 =:< 5) ~f:(fun i -> print_mem i (3 =:= 1))
 
 let _ = test ()

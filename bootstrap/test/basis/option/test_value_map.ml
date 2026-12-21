@@ -3,9 +3,9 @@ open! Basis
 open Option
 
 let test () =
-  let default = 13L in
-  let replacement = 43L in
-  List.iter [Some 42L; None] ~f:(fun o ->
+  let default = 13 in
+  let replacement = 43 in
+  List.iter [Some 42; None] ~f:(fun o ->
     File.Fmt.stdout
     |> Fmt.fmt "value_map "
     |> (pp Uns.pp) o

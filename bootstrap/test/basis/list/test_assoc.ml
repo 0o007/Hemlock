@@ -5,13 +5,13 @@ open List
 let test () =
   let assocs = [
     [];
-    [(0L, 10L)];
-    [(0L, 10L); (1L, 11L)];
+    [(0, 10)];
+    [(0, 10); (1, 11)];
 
-    [(0L, 10L); (0L, 11L); (1L, 12L)];
-    [(0L, 10L); (1L, 11L); (0L, 12L)];
-    [(1L, 10L); (0L, 11L); (0L, 12L)];
-    [(0L, 10L); (1L, 11L); (1L, 12L); (2L, 13L)];
+    [(0, 10); (0, 11); (1, 12)];
+    [(0, 10); (1, 11); (0, 12)];
+    [(1, 10); (0, 11); (0, 12)];
+    [(0, 10); (1, 11); (1, 12); (2, 13)];
   ] in
   let pp_assoc (a, b) formatter = begin
     formatter
@@ -21,7 +21,7 @@ let test () =
     |> Uns.pp b
     |> Fmt.fmt ")"
   end in
-  let missing = 3L in
+  let missing = 3 in
   let cmp = Uns.cmp in
   iter assocs ~f:(fun assoc ->
     File.Fmt.stdout
@@ -68,7 +68,7 @@ let test () =
     |> Fmt.fmt " -> "
     |> (pp pp_assoc) (Assoc.remove missing ~cmp assoc)
     |> Fmt.fmt "\nmap -> "
-    |> (pp pp_assoc) (Assoc.map assoc ~f:(fun v -> v * 2L))
+    |> (pp pp_assoc) (Assoc.map assoc ~f:(fun v -> v * 2))
     |> Fmt.fmt "\ninverse -> "
     |> (pp pp_assoc) (Assoc.inverse assoc)
     |> Fmt.fmt "\n\n"

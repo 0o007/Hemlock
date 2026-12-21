@@ -5,20 +5,20 @@ open List
 let test () =
   let list_pairs = [
     ([], []);
-    ([0L; 1L], []);
-    ([0L], [1L]);
-    ([], [0L; 1L]);
+    ([0; 1], []);
+    ([0], [1]);
+    ([], [0; 1]);
 
-    ([0L; 1L; 2L], []);
-    ([0L; 1L], [2L]);
-    ([0L], [1L; 2L]);
-    ([], [1L; 2L; 3L]);
+    ([0; 1; 2], []);
+    ([0; 1], [2]);
+    ([0], [1; 2]);
+    ([], [1; 2; 3]);
 
-    ([0L; 1L; 2L; 3L], []);
-    ([0L; 1L; 2L], [3L]);
-    ([0L; 1L], [2L; 3L]);
-    ([0L], [1L; 2L; 3L]);
-    ([], [0L; 1L; 2L; 3L])
+    ([0; 1; 2; 3], []);
+    ([0; 1; 2], [3]);
+    ([0; 1], [2; 3]);
+    ([0], [1; 2; 3]);
+    ([], [0; 1; 2; 3])
   ] in
   iter list_pairs ~f:(fun (a, b) ->
     File.Fmt.stdout
@@ -27,7 +27,7 @@ let test () =
     |> Fmt.fmt " "
     |> (pp Uns.pp) b
     |> Fmt.fmt " -> "
-    |> (pp Uns.pp) (rev_map_concat a b ~f:(fun elm -> elm + 10L))
+    |> (pp Uns.pp) (rev_map_concat a b ~f:(fun elm -> elm + 10))
     |> Fmt.fmt "\n"
     |> ignore
   )

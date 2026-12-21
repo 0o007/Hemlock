@@ -27,7 +27,7 @@ let test () =
     |> pp s
     |> Basis.Fmt.fmt ":"
     |> ignore;
-    fn 0L;
+    fn 0;
     File.Fmt.stdout |> Basis.Fmt.fmt "\n" |> ignore
   )
 

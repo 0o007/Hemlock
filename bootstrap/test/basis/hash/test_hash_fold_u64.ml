@@ -5,8 +5,8 @@ open Hash
 let test () =
   let hash_fold u64s t = begin
     State.Gen.init t
-    |> State.Gen.fold_u64 Stdlib.(Int64.of_int (Array.length u64s)) ~f:(fun i ->
-      Stdlib.(Array.get u64s Int64.(to_int i))
+    |> State.Gen.fold_u64 Stdlib.(Array.length u64s) ~f:(fun i ->
+      Stdlib.(Array.get u64s i)
     )
     |> State.Gen.fini
   end in
@@ -16,7 +16,7 @@ let test () =
     | u64s :: u64s_list' -> begin
         File.Fmt.stdout
         |> Fmt.fmt "hash_fold "
-        |> (Array.pp (Uns.fmt ~alt:true ~zpad:true ~width:16L ~radix:Radix.Hex)) u64s
+        |> (Array.pp (U64.fmt ~alt:true ~zpad:true ~width:16 ~radix:Radix.Hex)) u64s
         |> Fmt.fmt " -> "
         |> pp (t_of_state State.(hash_fold u64s empty))
         |> Fmt.fmt "\n"

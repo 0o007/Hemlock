@@ -52,7 +52,7 @@ let get_isocore_set_hlt core {isocores; _} =
 
 let get_core_hlt core t =
   let indexes = get_isocore_set_hlt core t in
-  assert (Uns.(=) (Ordset.length indexes) 1L);
+  assert (Uns.(=) (Ordset.length indexes) 1);
   Ordset.choose_hlt indexes
 
 let insert symbols (GotoNub.{isocores_sn_opt; _} as gotonub) ({isocores; statenubs_map; _} as t) =
@@ -62,7 +62,7 @@ let insert symbols (GotoNub.{isocores_sn_opt; _} as gotonub) ({isocores; statenu
   match Map.get core isocores with
   | None -> begin
       (* Create a new state nub; unique core. *)
-      let isocore_set_sn = 0L in
+      let isocore_set_sn = 0 in
       let isocores_sn = match isocores_sn_opt with
         | None -> Map.length isocores
         | Some isocores_sn -> isocores_sn
@@ -117,7 +117,7 @@ let remove_hlt remove_statenub ({isocores; statenubs_map; _} as t) =
   assert (Ordset.mem remove_statenub isocore_set);
   let isocore_set' = Ordset.remove remove_statenub isocore_set in
   let isocores' = match Ordset.length isocore_set' with
-    | 0L -> Map.remove_hlt core isocores
+    | 0 -> Map.remove_hlt core isocores
     | _ -> begin
         let v' = {v with isocore_set=isocore_set'} in
         Map.update_hlt ~k:core ~v:v' isocores
@@ -181,10 +181,10 @@ let fold ~init ~f {statenubs_map; _} =
 let fold_non_singleton_isocore_sets ~init ~f {isocores; _} =
   let vs, nvs =
     isocores
-    |> Map.fold ~init:([], 0L) ~f:(fun (vs, nvs) (_k, ({isocore_set; _} as v)) ->
+    |> Map.fold ~init:([], 0) ~f:(fun (vs, nvs) (_k, ({isocore_set; _} as v)) ->
       match Ordset.length isocore_set with
-      | 0L -> not_reached ()
-      | 1L -> vs, nvs
+      | 0 -> not_reached ()
+      | 1 -> vs, nvs
       | _ -> v :: vs, succ nvs
     )
   in

@@ -37,7 +37,7 @@ let length t =
     | lazy Nil -> i
     | lazy (Cons(_, t')) -> fn t' (succ i)
   end in
-  fn t 0L
+  fn t 0
 
 let is_empty = function
   | lazy Nil -> true
@@ -72,7 +72,7 @@ end
 let rec take n t =
   lazy begin
     match t, n with
-    | _, 0L -> Nil
+    | _, 0 -> Nil
     | lazy Nil, _ -> Lazy.force t
     | lazy (Cons(elm, t')), _ -> push' elm (take (pred n) t')
   end
@@ -80,7 +80,7 @@ let rec take n t =
 let drop n t =
   let rec drop' n t = begin
     match t, n with
-    | _, 0L -> Lazy.force t
+    | _, 0 -> Lazy.force t
     | lazy Nil, _ -> Lazy.force t
     | lazy (Cons(_, t')), _ -> drop' (pred n) t'
   end in

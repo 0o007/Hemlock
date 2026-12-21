@@ -23,30 +23,30 @@ let test () =
     nan;
     neg zero; neg one; neg inf;
     create ~sign:Pos ~exponent:Zint.zero ~mantissa:Nat.one;
-    create ~sign:Pos ~exponent:Zint.zero ~mantissa:Nat.(of_uns 0x3L);
-    create ~sign:Pos ~exponent:Zint.zero ~mantissa:Nat.(of_uns 0x1fL);
-    create ~sign:Pos ~exponent:Zint.zero ~mantissa:Nat.(of_uns 0xffff_ffL);
-    create ~sign:Pos ~exponent:Zint.zero ~mantissa:Nat.(of_uns 0x1_ffff_ffL);
-    create ~sign:Pos ~exponent:Zint.zero ~mantissa:Nat.(of_uns 0x1_ffff_ffff_fffffL);
-    create ~sign:Pos ~exponent:Zint.zero ~mantissa:Nat.(of_uns 0x3_ffff_ffffff_fffL);
-    create ~sign:Pos ~exponent:Zint.(one + one) ~mantissa:Nat.(of_uns 0x156L);
+    create ~sign:Pos ~exponent:Zint.zero ~mantissa:Nat.(of_uns 0x3);
+    create ~sign:Pos ~exponent:Zint.zero ~mantissa:Nat.(of_uns 0x1f);
+    create ~sign:Pos ~exponent:Zint.zero ~mantissa:Nat.(of_uns 0xffff_ff);
+    create ~sign:Pos ~exponent:Zint.zero ~mantissa:Nat.(of_uns 0x1_ffff_ff);
+    create ~sign:Pos ~exponent:Zint.zero ~mantissa:Nat.(of_uns 0x1_ffff_ffff_fffff);
+    create ~sign:Pos ~exponent:Zint.zero ~mantissa:Nat.(of_uns 0x3_ffff_ffffff_fff);
+    create ~sign:Pos ~exponent:Zint.(one + one) ~mantissa:Nat.(of_uns 0x156);
 
-    create ~sign:Pos ~exponent:(Zint.of_sint Sint.(kv ~-126L)) ~mantissa:Nat.(of_uns 0xff_ffffL);
-    create ~sign:Pos ~exponent:(Zint.of_sint Sint.(kv ~-126L)) ~mantissa:Nat.(of_uns 0x1ff_ffffL);
+    create ~sign:Pos ~exponent:(Zint.of_sint Sint.(kv ~-126)) ~mantissa:Nat.(of_uns 0xff_ffff);
+    create ~sign:Pos ~exponent:(Zint.of_sint Sint.(kv ~-126)) ~mantissa:Nat.(of_uns 0x1ff_ffff);
 
-    create ~sign:Pos ~exponent:(Zint.of_sint Sint.(kv ~-127L)) ~mantissa:Nat.(of_uns 0x7f_ffffL);
-    create ~sign:Pos ~exponent:(Zint.of_sint Sint.(kv ~-127L)) ~mantissa:Nat.(of_uns 0xff_ffffL);
+    create ~sign:Pos ~exponent:(Zint.of_sint Sint.(kv ~-127)) ~mantissa:Nat.(of_uns 0x7f_ffff);
+    create ~sign:Pos ~exponent:(Zint.of_sint Sint.(kv ~-127)) ~mantissa:Nat.(of_uns 0xff_ffff);
 
-    create ~sign:Pos ~exponent:(Zint.of_sint Sint.(kv ~-149L)) ~mantissa:Nat.(of_uns 0x1L);
-    create ~sign:Pos ~exponent:(Zint.of_sint Sint.(kv ~-150L)) ~mantissa:Nat.(of_uns 0x1L);
+    create ~sign:Pos ~exponent:(Zint.of_sint Sint.(kv ~-149)) ~mantissa:Nat.(of_uns 0x1);
+    create ~sign:Pos ~exponent:(Zint.of_sint Sint.(kv ~-150)) ~mantissa:Nat.(of_uns 0x1);
 
-    create ~sign:Pos ~exponent:(Zint.of_sint Sint.(kv ~-1023L))
-      ~mantissa:Nat.(of_uns 0xffff_ffff_ffff_fL);
-    create ~sign:Pos ~exponent:(Zint.of_sint Sint.(kv ~-1023L))
-      ~mantissa:Nat.(of_uns 0x1_ffff_ffff_fffffL);
+    create ~sign:Pos ~exponent:(Zint.of_sint Sint.(kv ~-1023))
+      ~mantissa:Nat.(of_uns 0xffff_ffff_ffff_f);
+    create ~sign:Pos ~exponent:(Zint.of_sint Sint.(kv ~-1023))
+      ~mantissa:Nat.(of_uns 0x1_ffff_ffff_fffff);
 
-    create ~sign:Pos ~exponent:(Zint.of_sint Sint.(kv ~-1074L)) ~mantissa:Nat.(of_uns 0x1L);
-    create ~sign:Pos ~exponent:(Zint.of_sint Sint.(kv ~-1075L)) ~mantissa:Nat.(of_uns 0x1L);
+    create ~sign:Pos ~exponent:(Zint.of_sint Sint.(kv ~-1074)) ~mantissa:Nat.(of_uns 0x1);
+    create ~sign:Pos ~exponent:(Zint.of_sint Sint.(kv ~-1075)) ~mantissa:Nat.(of_uns 0x1);
   ] in
   List.iter rs ~f:(fun r ->
     let prec_s = function
@@ -61,11 +61,11 @@ let test () =
     |> Fmt.fmt "  to_r64 -> "
     |> Fmt.fmt (prec_s prec64)
     |> Fmt.fmt " "
-    |> Real.fmt ~precision:13L ~notation:Fmt.Normalized ~radix:Radix.Hex r64
+    |> Real.fmt ~precision:13 ~notation:Fmt.Normalized ~radix:Radix.Hex r64
     |> Fmt.fmt "\n  to_r32 -> "
     |> Fmt.fmt (prec_s prec32)
     |> Fmt.fmt " "
-    |> Real.fmt ~precision:6L ~notation:Fmt.Normalized ~radix:Radix.Hex r32
+    |> Real.fmt ~precision:6 ~notation:Fmt.Normalized ~radix:Radix.Hex r32
     |> Fmt.fmt "\n"
     |> ignore;
   )

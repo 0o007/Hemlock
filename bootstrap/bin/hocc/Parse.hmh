@@ -1056,7 +1056,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
       | true ->
         formatter
           |> Fmt.fmt "{\n"
-          |> Fmt.fmt ~pad:" " ~just:Fmt.Left ~width:(width + 4L) ""
+          |> Fmt.fmt ~pad:" " ~just:Fmt.Left ~width:(width + 4) ""
 
   and fmt_semi ~alt ~width formatter =
     match alt with
@@ -1064,7 +1064,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
       | true ->
         formatter
           |> Fmt.fmt "\n"
-          |> Fmt.fmt ~pad:" " ~just:Fmt.Left ~width:(width + 4L) ""
+          |> Fmt.fmt ~pad:" " ~just:Fmt.Left ~width:(width + 4) ""
 
   and fmt_rcurly ~alt ~width formatter =
     match alt with
@@ -1072,7 +1072,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
       | true ->
         formatter
           |> Fmt.fmt "\n"
-          |> Fmt.fmt ~pad:" " ~just:Fmt.Left ~width:(width + 2L) ""
+          |> Fmt.fmt ~pad:" " ~just:Fmt.Left ~width:(width + 2) ""
           |> Fmt.fmt "}"
 
   and fmt_uident ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) uident formatter =
@@ -1086,7 +1086,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_uident uident formatter
 
   and fmt_precs_tl ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) precs_tl formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match precs_tl with
       | PrecsTlUident {uident; precs_tl} ->
         formatter |> Fmt.fmt "PrecsTlUident "
@@ -1101,7 +1101,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_precs_tl precs_tl formatter
 
   and fmt_precs ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) precs formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match precs with
       | Precs {uident; precs_tl} ->
         formatter |> Fmt.fmt "Precs "
@@ -1114,7 +1114,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_precs precs formatter
 
   and fmt_prec_rels ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) prec_rels formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match prec_rels with
       | PrecRelsPrecs {precs} ->
         formatter |> Fmt.fmt "PrecRelsPrecs "
@@ -1134,7 +1134,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
       | PrecTypeNonassoc -> formatter |> Fmt.fmt "PrecTypeNonassoc"
 
   and fmt_prec_set ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) prec_set formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match prec_set with
       | PrecSet {prec_type; prec_set; prec_rels} ->
         formatter |> Fmt.fmt "PrecSet "
@@ -1150,7 +1150,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
 
   and fmt_symbol_type_qualifier ?(alt=Fmt.alt_default) ?(width=Fmt.width_default)
   symbol_type_qualifier formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match symbol_type_qualifier with
       | SymbolTypeQualifier {cident; symbol_type_qualifier_tl} ->
         formatter |> Fmt.fmt "SymbolTypeQualifier "
@@ -1165,7 +1165,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
 
   and fmt_symbol_type ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) symbol_type
   formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match symbol_type with
       | SymbolType {symbol_type_qualifier; symbol_type} ->
         formatter |> Fmt.fmt "SymbolType "
@@ -1203,7 +1203,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_alias alias formatter
 
   and fmt_token_type ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) token formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match token with
       | TokenType {symbol_type; proto} ->
         formatter |> Fmt.fmt "TokenType "
@@ -1218,7 +1218,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_token_type token_type formatter
 
   and fmt_token ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) token formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match token with
       | Token {cident; alias; token_type; prec_ref} ->
         formatter |> Fmt.fmt "Token "
@@ -1255,7 +1255,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_sep sep formatter
 
   and fmt_codes_tl ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) codes_tl formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match codes_tl with
       | CodesTlSepCode {sep; code; codes_tl} ->
         formatter |> Fmt.fmt "CodesTlSepCode "
@@ -1271,7 +1271,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_codes codes_tl formatter
 
   and fmt_codes ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) codes formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match codes with
       | Codes {code; codes_tl} ->
         formatter |> Fmt.fmt "Codes "
@@ -1284,7 +1284,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_codes codes formatter
 
   and fmt_codes0 ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) codes0 formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match codes0 with
       | Codes0Codes {codes} ->
         formatter |> Fmt.fmt "Codes0Codes "
@@ -1297,7 +1297,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_codes codes formatter
 
   and fmt_delimited ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) delimited formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match delimited with
       | DelimitedBlock {indent; codes; dedent} ->
         formatter |> Fmt.fmt "DelimitedBlock "
@@ -1361,7 +1361,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
       | CodeToken {token} -> formatter |> Scan.Token.pp token
 
   and fmt_code_tl ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) code_tl formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match code_tl with
       | CodeTlDelimited {delimited; code_tl} ->
         formatter |> Fmt.fmt "CodeTlDelimited "
@@ -1383,7 +1383,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_code code_tl formatter
 
   and fmt_code ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) code formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match code with
       | CodeDelimited {delimited; code_tl} ->
         formatter |> Fmt.fmt "CodeDelimited "
@@ -1403,7 +1403,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_code code formatter
 
   and fmt_pattern_field ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) pattern_field formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match pattern_field with
       | PatternFieldBinding {binding} ->
         formatter |> Fmt.fmt "PatternFieldBinding "
@@ -1420,7 +1420,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
 
   and fmt_pattern_fields ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) pattern_fields
   formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match pattern_fields with
       | PatternFieldsOne {field} ->
         formatter |> Fmt.fmt "PatternFieldsOne "
@@ -1446,7 +1446,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
       | ModulePath -> formatter |> Fmt.fmt "ModulePath"
 
   and fmt_pattern ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) pattern formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match pattern with
       | PatternUscore ->
         formatter |> Fmt.fmt "PatternUscore"
@@ -1492,7 +1492,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_prod_param_symbol prod_param_symbol formatter
 
   and fmt_prod_param ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) prod_param formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match prod_param with
       | ProdParamBinding {binding; prod_param_symbol} ->
         formatter |> Fmt.fmt "ProdParamBinding "
@@ -1537,7 +1537,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
 
   and fmt_prod_params_tl ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) prod_params_tl
   formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match prod_params_tl with
       | ProdParamsTlProdParam {prod_param; prod_params_tl} ->
         formatter |> Fmt.fmt "ProdParamsTlProdParam "
@@ -1555,7 +1555,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_prod_params_tl prod_params_tl formatter
 
   and fmt_prod_params ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) prod_params formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match prod_params with
       | ProdParamsProdParam {prod_param; prod_params_tl} ->
         formatter |> Fmt.fmt "ProdParamsProdParam "
@@ -1568,7 +1568,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_prod_params prod_params formatter
 
   and fmt_prod_pattern ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) prod_pattern formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match prod_pattern with
       | ProdPatternParams {prod_params} ->
         formatter |> Fmt.fmt "ProdPatternParams "
@@ -1586,7 +1586,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_prod_pattern prod_pattern formatter
 
   and fmt_prod ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) prod formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match prod with
       | Prod {prod_pattern} ->
         formatter |> Fmt.fmt "Prod "
@@ -1597,7 +1597,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_prod prod formatter
 
   and fmt_prods_tl ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) prods_tl formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match prods_tl with
       | ProdsTlProd {prod; prods_tl} ->
         formatter |> Fmt.fmt "ProdsTlProd "
@@ -1612,7 +1612,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_prods_tl prods_tl formatter
 
   and fmt_prods ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) prods formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match prods with
       | ProdsProd {prod; prods_tl} ->
         formatter |> Fmt.fmt "ProdsProd "
@@ -1625,7 +1625,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_prods prods formatter
 
   and fmt_reduction ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) reduction formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match reduction with
       | Reduction {prods; code} ->
         formatter |> Fmt.fmt "Reduction "
@@ -1638,7 +1638,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_reduction reduction formatter
 
   and fmt_reductions_tl ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) reductions_tl formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match reductions_tl with
       | ReductionsTlReduction {reduction; reductions_tl} ->
         formatter |> Fmt.fmt "ReductionsTlReduction "
@@ -1653,7 +1653,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_reductions_tl reductions_tl formatter
 
   and fmt_reductions ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) reductions formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match reductions with
       | ReductionsReduction {reduction; reductions_tl} ->
         formatter |> Fmt.fmt "ReductionsReduction "
@@ -1671,7 +1671,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
       | NontermTypeStart -> formatter |> Fmt.fmt "NontermTypeStart"
 
   and fmt_nonterm ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) nonterm formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match nonterm with
       | NontermProds {nonterm_type; cident; prec_ref; prods} ->
         formatter |> Fmt.fmt "NontermProds "
@@ -1701,7 +1701,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_nonterm nonterm formatter
 
   and fmt_stmt ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) stmt formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match stmt with
       | StmtPrecSet {prec_set} ->
         formatter |> Fmt.fmt "StmtPrecSet "
@@ -1722,7 +1722,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_stmt stmt formatter
 
   and fmt_stmts_tl ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) stmts_tl formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match stmts_tl with
       | StmtsTl {stmt; stmts_tl} ->
         formatter |> Fmt.fmt "StmtsTl "
@@ -1737,7 +1737,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_stmts_tl stmts_tl formatter
 
   and fmt_stmts ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) stmts formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match stmts with
       | Stmts {stmt; stmts_tl} ->
         formatter |> Fmt.fmt "Stmts "
@@ -1750,7 +1750,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_stmts stmts formatter
 
   and fmt_hocc ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) hocc_ formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match hocc_ with
       | Hocc {hocc_; indent; stmts; dedent} ->
         formatter |> Fmt.fmt "Hocc "
@@ -1767,7 +1767,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_hocc hocc_ formatter
 
   and fmt_matter ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) matter formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match matter with
       | Matter {token; matter} ->
         formatter |> Fmt.fmt "Matter "
@@ -1782,7 +1782,7 @@ let rec pp_token_hocc (HOCC {token}) formatter =
     fmt_matter matter formatter
 
   and fmt_hmh ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) hmh formatter =
-    let width' = width + 4L in
+    let width' = width + 4 in
     match hmh with
       | Hmh {prelude; hocc_; postlude; eoi} ->
         formatter |> Fmt.fmt "Hmh "
@@ -1994,7 +1994,7 @@ let source_of_code code =
 let indentation_of_code hocc_block code =
     let min_comment_indentation = indentation_of_hocc_block hocc_block in
     match code with
-      | CodeDelimited _ -> min_comment_indentation + 4L
+      | CodeDelimited _ -> min_comment_indentation + 4
       | CodeCodeToken _ -> min_comment_indentation
 
 (* Find the base cursor for the postlude that preserves comments/whitespace that fall outside the

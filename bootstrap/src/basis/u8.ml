@@ -4,7 +4,7 @@ open RudimentsInt0
 module T = struct
   module U = struct
     type t = uns
-    let bit_length = 8L
+    let bit_length = 8
   end
   include U
   include Intnb.MakeU(U)
@@ -94,4 +94,4 @@ let like_of_i8_hlt = UI8.like_of_x_hlt
 let like_to_i8_hlt = UI8.like_to_x_hlt
 
 let of_char c =
-  Stdlib.(Int64.of_int (Char.code c))
+  Stdlib.(Char.code c)

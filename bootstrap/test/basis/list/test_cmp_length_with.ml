@@ -20,9 +20,9 @@ let test () =
         |> Fmt.fmt "cmp_length_with "
         |> (pp Uns.pp) list
         |> ignore;
-        Range.Uns.iter (0L =:< 4L) ~f:(fun limit ->
+        Range.Uns.iter (0 =:< 4) ~f:(fun limit ->
           File.Fmt.stdout
-          |> Fmt.fmt (if limit = 0L then ": " else ", ")
+          |> Fmt.fmt (if limit = 0 then ": " else ", ")
           |> ignore;
           test_cmp_length_with list limit;
         );
@@ -32,9 +32,9 @@ let test () =
   end in
   let lists = [
     [];
-    [0L];
-    [0L; 1L];
-    [0L; 1L; 2L]
+    [0];
+    [0; 1];
+    [0; 1; 2]
   ] in
   test_with_lists lists
 

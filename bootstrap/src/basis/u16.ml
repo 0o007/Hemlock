@@ -4,7 +4,7 @@ open RudimentsInt0
 module T = struct
   module U = struct
     type t = uns
-    let bit_length = 16L
+    let bit_length = 16
   end
   include U
   include Intnb.MakeU(U)

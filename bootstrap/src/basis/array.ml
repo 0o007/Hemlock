@@ -13,7 +13,7 @@ module T = struct
     Uns.extend_of_int (Stdlib.Array.length t)
 
   let range t =
-    0L =:< length t
+    0 =:< length t
 
   module Cursor = struct
     module T = struct
@@ -30,13 +30,13 @@ module T = struct
         Uns.cmp t0.index t1.index
 
       let hd array =
-        {array; index=0L}
+        {array; index=0}
 
       let tl array =
         {array; index=(length array)}
 
       let seek i t =
-        match Sint.(i < 0L) with
+        match Sint.(i < 0) with
         | true -> begin
             match (Uns.bits_of_sint Sint.(neg i)) > t.index with
             | true -> halt "Cannot seek before beginning of array"
@@ -49,10 +49,10 @@ module T = struct
           end
 
       let pred t =
-        seek (-1L) t
+        seek (-1) t
 
       let succ t =
-        seek 1L t
+        seek 1 t
 
       let lget t =
         get (Uns.pred t.index) t.array
@@ -133,7 +133,7 @@ module Seq = struct
   struct
     let to_array t =
       match T.length t with
-      | 0L -> [||]
+      | 0 -> [||]
       | l -> begin
           let rec fn t a i = begin
             match i = l with
@@ -147,7 +147,7 @@ module Seq = struct
           end in
           let elm0, t' = T.next t in
           let a = Stdlib.Array.make (Uns.trunc_to_int l) elm0 in
-          fn t' a 1L
+          fn t' a 1
         end
   end
 
@@ -156,13 +156,13 @@ module Seq = struct
     with type elm := T.elm = struct
     let to_array t =
       match T.length t with
-      | 0L -> [||]
+      | 0 -> [||]
       | l -> begin
           let rec fn t a i = begin
             let elm, t' = T.next t in
             let () = Stdlib.Array.set a (Uns.trunc_to_int i) elm in
             match i with
-            | 0L -> a
+            | 0 -> a
             | _ -> begin
                 let i' = Uns.pred i in
                 fn t' a i'
@@ -179,7 +179,7 @@ module Seq = struct
     with type 'a elm := 'a T.elm = struct
     let to_array t =
       match T.length t with
-      | 0L -> [||]
+      | 0 -> [||]
       | l -> begin
           let rec fn t a i = begin
             match i = l with
@@ -193,7 +193,7 @@ module Seq = struct
           end in
           let elm0, t' = T.next t in
           let a = Stdlib.Array.make (Uns.trunc_to_int l) elm0 in
-          fn t' a 1L
+          fn t' a 1
         end
   end
 
@@ -202,13 +202,13 @@ module Seq = struct
     with type 'a elm := 'a T.elm = struct
     let to_array t =
       match T.length t with
-      | 0L -> [||]
+      | 0 -> [||]
       | l -> begin
           let rec fn t a i = begin
             let elm, t' = T.next t in
             let () = Stdlib.Array.set a (Uns.trunc_to_int i) elm in
             match i with
-            | 0L -> a
+            | 0 -> a
             | _ -> begin
                 let i' = Uns.pred i in
                 fn t' a i'
@@ -217,8 +217,8 @@ module Seq = struct
           let elm, t' = T.next t in
           let a = Stdlib.Array.make (Uns.trunc_to_int l) elm in
           match l with
-          | 1L -> a
-          | _ -> fn t' a Uns.(l - 2L)
+          | 1 -> a
+          | _ -> fn t' a Uns.(l - 2)
         end
   end
 
@@ -227,7 +227,7 @@ module Seq = struct
     with type 'a elm := 'a T.elm = struct
     let to_array t =
       match T.length t with
-      | 0L -> [||]
+      | 0 -> [||]
       | l -> begin
           let rec fn t a i = begin
             match i = l with
@@ -241,7 +241,7 @@ module Seq = struct
           end in
           let elm0, t' = T.next t in
           let a = Stdlib.Array.make (Uns.trunc_to_int l) elm0 in
-          fn t' a 1L
+          fn t' a 1
         end
   end
 
@@ -251,7 +251,7 @@ module Seq = struct
     with type 'k value := 'k T.value = struct
     let to_array t =
       match T.length t with
-      | 0L -> [||]
+      | 0 -> [||]
       | l -> begin
           let rec fn t a i = begin
             match i = l with
@@ -265,7 +265,7 @@ module Seq = struct
           end in
           let kv0, t' = T.next t in
           let a = Stdlib.Array.make (Uns.trunc_to_int l) kv0 in
-          fn t' a 1L
+          fn t' a 1
         end
   end
 
@@ -280,7 +280,7 @@ module Seq = struct
   end with type ('a,'accum,'b) t := ('a,'accum,'b) T.t = struct
     let to_accum_array t ~init =
       match T.length t with
-      | 0L -> init, [||]
+      | 0 -> init, [||]
       | l -> begin
           let rec fn t accum a i = begin
             match i = l with
@@ -294,7 +294,7 @@ module Seq = struct
           end in
           let elm0, t', accum = T.next t init in
           let a = Stdlib.Array.make (Uns.trunc_to_int l) elm0 in
-          fn t' accum a 1L
+          fn t' accum a 1
         end
   end
 
@@ -309,7 +309,7 @@ module Seq = struct
   end with type ('a,'b,'accum,'c) t := ('a,'b,'accum,'c) T.t = struct
     let to_accum_array t ~init =
       match T.length t with
-      | 0L -> init, [||]
+      | 0 -> init, [||]
       | l -> begin
           let rec fn t accum a i = begin
             match i = l with
@@ -323,7 +323,7 @@ module Seq = struct
           end in
           let elm0, t', accum = T.next t init in
           let a = Stdlib.Array.make (Uns.trunc_to_int l) elm0 in
-          fn t' accum a 1L
+          fn t' accum a 1
         end
   end
 end
@@ -377,13 +377,13 @@ module Slice = struct
           Uns.cmp t0.index t1.index
 
         let hd slice =
-          {slice; index=0L}
+          {slice; index=0}
 
         let tl slice =
           {slice; index=(length slice)}
 
         let seek i t =
-          match Sint.(i < 0L) with
+          match Sint.(i < 0) with
           | true -> begin
               match (Uns.bits_of_sint Sint.(neg i)) > t.index with
               | true -> halt "Cannot seek before beginning of slice"
@@ -396,10 +396,10 @@ module Slice = struct
             end
 
         let pred t =
-          seek (-1L) t
+          seek (-1) t
 
         let succ t =
-          seek 1L t
+          seek 1 t
 
         let lget t =
           get (Uns.pred t.index) t.slice
@@ -424,7 +424,7 @@ module Slice = struct
     init ArrayInit.(to_array (init (Range.Uns.base range) (Range.Uns.length_hlt range) ~f))
 
   let is_empty t =
-    (length t) = 0L
+    (length t) = 0
 
   let set_inplace i elm t =
     Stdlib.Array.set (container t) (Uns.trunc_to_int ((base_index t) + i)) elm
@@ -453,7 +453,7 @@ module Slice = struct
       type 'a elm = 'a
 
       let init length sep slices =
-        {sep; slices; length; in_sep=false; index=0L}
+        {sep; slices; length; in_sep=false; index=0}
 
       let next t =
         let rec fn t = begin
@@ -466,7 +466,7 @@ module Slice = struct
                   let t' = {t with index=succ t.index} in
                   elm, t'
                 end
-              | false -> fn {t with slices=List.tl t.slices; in_sep=true; index=0L}
+              | false -> fn {t with slices=List.tl t.slices; in_sep=true; index=0}
             end
           | true -> begin
               match t.index < length t.sep with
@@ -475,7 +475,7 @@ module Slice = struct
                   let t' = {t with index=succ t.index} in
                   elm, t'
                 end
-              | false -> fn {t with in_sep=false; index=0L}
+              | false -> fn {t with in_sep=false; index=0}
             end
         end in
         fn t
@@ -489,13 +489,13 @@ module Slice = struct
 
   let join ?sep tlist =
     let sep, sep_len = match sep with
-      | None -> init [||], 0L
+      | None -> init [||], 0
       | Some sep -> sep, length sep
     in
-    let _, tlist_length = List.fold tlist ~init:(0L, 0L) ~f:(fun (i, accum) list ->
+    let _, tlist_length = List.fold tlist ~init:(0, 0) ~f:(fun (i, accum) list ->
       let i' = Uns.succ i in
       let sep_len' = match i with
-        | 0L -> 0L
+        | 0 -> 0
         | _ -> sep_len
       in
       let accum' = accum + sep_len' + (length list) in
@@ -507,31 +507,31 @@ module Slice = struct
     let length_t0 = length t0 in
     let length_t1 = length t1 in
     let length = length_t0 + length_t1 in
-    init_array (0L =:< length) ~f:(fun i ->
+    init_array (0 =:< length) ~f:(fun i ->
       if i < length_t0 then get i t0
       else get (i - length_t0) t1
     )
 
   let append elm t =
     let tlen = length t in
-    init_array (0L =:= tlen) ~f:(fun i ->
+    init_array (0 =:= tlen) ~f:(fun i ->
       if i < tlen then get i t
       else elm
     )
 
   let prepend elm t =
-    init_array (0L =:= length t) ~f:(fun i ->
-      if i = 0L then elm
+    init_array (0 =:= length t) ~f:(fun i ->
+      if i = 0 then elm
       else get (pred i) t
     )
 
   let insert i elm t =
-    if i = 0L then
+    if i = 0 then
       prepend elm t
     else begin
       let len = length t in
       if i < len then
-        init_array (0L =:= len) ~f:(fun index ->
+        init_array (0 =:= len) ~f:(fun index ->
           match Uns.cmp index i with
           | Lt -> get index t
           | Eq -> elm
@@ -543,21 +543,21 @@ module Slice = struct
 
   let remove i t =
     let len = length t in
-    assert (len > 0L);
+    assert (len > 0);
     match len with
-    | 1L ->
-      assert (i = 0L);
+    | 1 ->
+      assert (i = 0);
       init [||]
     | _ -> begin
-        if i = 0L then
-          pare (1L =:< len) t
+        if i = 0 then
+          pare (1 =:< len) t
         else if i < len then
-          init_array (0L =:< pred len) ~f:(fun index ->
+          init_array (0 =:< pred len) ~f:(fun index ->
             if index < i then get index t
             else get (succ index) t
           )
         else
-          pare (0L =:< i) t
+          pare (0 =:< i) t
       end
 
   let reduce ~f t =
@@ -567,8 +567,8 @@ module Slice = struct
       | false -> fn (Uns.succ i) (f accum (get i t))
     end in
     match length t with
-    | 0L -> None
-    | _ -> Some (fn 1L (get 0L t))
+    | 0 -> None
+    | _ -> Some (fn 1 (get 0 t))
 
   let reduce_hlt ~f t =
     match reduce ~f t with
@@ -597,20 +597,20 @@ module Slice = struct
     end in
     let len = length t in
     match len with
-    | 0L -> ()
-    | _ -> fn 0L (pred len)
+    | 0 -> ()
+    | _ -> fn 0 (pred len)
 
   let rev t =
     let l = length t in
-    init_array (0L =:< l) ~f:(fun i -> get (l - i - 1L) t)
+    init_array (0 =:< l) ~f:(fun i -> get (l - i - 1) t)
 
   (* Used directly for non-overlapping blits. *)
   let blit_ascending len i0 t0 i1 t1 =
-    Range.Uns.(iter (0L =:< len)) ~f:(fun i ->
+    Range.Uns.(iter (0 =:< len)) ~f:(fun i ->
       set_inplace (i1 + i) (get (i0 + i) t0) t1
     )
   let blit_descending len i0 t0 i1 t1 =
-    Range.Uns.(iter_right (0L =:< len)) ~f:(fun i ->
+    Range.Uns.(iter_right (0 =:< len)) ~f:(fun i ->
       set_inplace (i1 + i) (get (i0 + i) t0) t1
     )
 
@@ -619,8 +619,8 @@ module Slice = struct
     let len = length t0 in
     (* Choose direction such that overlapping ranges don't corrupt the source. *)
     match (base_index t0) < (base_index t1) with
-    | true -> blit_descending len 0L t0 0L t1
-    | false -> blit_ascending len 0L t0 0L t1
+    | true -> blit_descending len 0 t0 0 t1
+    | false -> blit_ascending len 0 t0 0 t1
 
   let is_sorted ?(strict=false) ~cmp t =
     let open Cmp in
@@ -638,8 +638,8 @@ module Slice = struct
         end
     end in
     match len with
-    | 0L -> true
-    | _ -> fn (get 0L t) 1L
+    | 0 -> true
+    | _ -> fn (get 0 t) 1
 
   type order =
     | Increasing
@@ -660,11 +660,11 @@ module Slice = struct
           match i = n with
           | true -> ()
           | false -> begin
-              set_inplace (i1 + i) (get (i0 + len - (i + 1L)) t0) t1;
+              set_inplace (i1 + i) (get (i0 + len - (i + 1)) t0) t1;
               fn (succ i) n
             end
         end in
-        fn 0L len
+        fn 0 len
       end in
       let merge_pair_oo ~cmp src run0 order0 run1 order1 dst = begin
         let rec fn ~cmp src run0 order0 run1 order1 dst run = begin
@@ -799,8 +799,8 @@ module Slice = struct
       end in
     let aux = copy t in
     let runs = match length t with
-      | 0L -> [{base=0L; past=0L}]
-      | _ -> select ~stable ~cmp (get 0L t) 0L 1L
+      | 0 -> [{base=0; past=0}]
+      | _ -> select ~stable ~cmp (get 0 t) 0 1
         Either None Either t aux []
     in
 
@@ -833,7 +833,7 @@ module Slice = struct
           match inplace with
           | true -> begin
               (* Odd number of sweeps performed; copy result back into t. *)
-              blit_ascending (length dst) 0L dst 0L src;
+              blit_ascending (length dst) 0 dst 0 src;
               src
             end
           | false -> dst
@@ -852,7 +852,7 @@ module Slice = struct
 
   let search_impl key ~cmp mode t =
     let open Cmp in
-    let base, past = 0L, length t in
+    let base, past = 0, length t in
     let rec fn ~base ~past = begin
       assert (base <= past);
       match (base = past) with
@@ -860,13 +860,13 @@ module Slice = struct
           (* Empty range. *)
           match mode with
           | Lt -> begin
-              match (base = 0L), (base = (length t)) with
+              match (base = 0), (base = (length t)) with
               | true, true -> None (* Empty; key < elms. *)
               | _, false -> begin (* At beginning, or interior. *)
                   match cmp key (get base t) with
                   | Lt -> begin (* At successor. *)
-                      match base = 0L with
-                      | true -> Some (Lt, 0L) (* At beginning; key < elms. *)
+                      match base = 0 with
+                      | true -> Some (Lt, 0) (* At beginning; key < elms. *)
                       | false -> Some (Gt, (Uns.pred base)) (* In interior; key > predecessor. *)
                     end
                   | Eq -> Some (Eq, base) (* base at leftmost match. *)
@@ -876,10 +876,10 @@ module Slice = struct
             end
           | Eq -> None (* No match. *)
           | Gt -> begin
-              match (base = 0L), (base = (length t)) with
+              match (base = 0), (base = (length t)) with
               | true, true -> None (* Empty; key > elms. *)
               | true, false ->
-                Some (Lt, 0L) (* At beginning; key < elms. *)
+                Some (Lt, 0) (* At beginning; key < elms. *)
               | false, _ -> begin (* In interior, or past end. *)
                   let probe = Uns.pred base in
                   match cmp key (get probe t) with
@@ -894,7 +894,7 @@ module Slice = struct
             end
         end
       | false -> begin
-          let mid = (base + past) / 2L in
+          let mid = (base + past) / 2 in
           match (cmp key (get mid t)), mode with
           | Lt, _
           | Eq, Lt -> fn ~base ~past:mid
@@ -917,10 +917,10 @@ module Slice = struct
     search_impl key ~cmp Cmp.Gt t
 
   let map ~f t =
-    init_array (0L =:< length t) ~f:(fun i -> f (get i t))
+    init_array (0 =:< length t) ~f:(fun i -> f (get i t))
 
   let mapi ~f t =
-    init_array (0L =:< length t) ~f:(fun i -> f i (get i t))
+    init_array (0 =:< length t) ~f:(fun i -> f i (get i t))
 
   module SliceFoldiMap = struct
     module T = struct
@@ -933,7 +933,7 @@ module Slice = struct
       }
 
       let init slice ~f length =
-        {slice; f; length; index=0L}
+        {slice; f; length; index=0}
 
       let length t =
         t.length
@@ -969,11 +969,11 @@ module Slice = struct
               | false -> fn i' (get i' t)
             end in
             fn i (get i t)
-          ) (count ~f t)) ~init:0L in
+          ) (count ~f t)) ~init:0 in
     init t'
 
   let filteri ~f t =
-    let n = foldi t ~init:0L ~f:(fun i accum elm ->
+    let n = foldi t ~init:0 ~f:(fun i accum elm ->
       match f i elm with
       | false -> accum
       | true -> Uns.succ accum
@@ -988,7 +988,7 @@ module Slice = struct
             end in
             fn i (get i t)
           ) n)
-        ~init:0L in
+        ~init:0 in
     init t'
 
   let foldi2_until ~init ~f t0 t1 =
@@ -1004,7 +1004,7 @@ module Slice = struct
           | false -> fn (Uns.succ i) accum'
         end
     end in
-    fn 0L init
+    fn 0 init
 
   let fold2_until ~init ~f t0 t1 =
     foldi2_until ~init ~f:(fun _ accum a b -> f accum a b) t0 t1
@@ -1025,7 +1025,7 @@ module Slice = struct
           fn (succ i) n
         end
     end in
-    fn 0L (length t0)
+    fn 0 (length t0)
 
   let iteri2 ~f t0 t1 =
     assert ((length t0) = (length t1));
@@ -1037,15 +1037,15 @@ module Slice = struct
           fn (succ i) n
         end
     end in
-    fn 0L (length t0)
+    fn 0 (length t0)
 
   let map2 ~f t0 t1 =
     assert ((length t0) = (length t1));
-    init_array (0L =:< length t0) ~f:(fun i -> f (get i t0) (get i t1))
+    init_array (0 =:< length t0) ~f:(fun i -> f (get i t0) (get i t1))
 
   let mapi2 ~f t0 t1 =
     assert ((length t0) = (length t1));
-    init_array (0L =:< length t0) ~f:(fun i -> f i (get i t0) (get i t1))
+    init_array (0 =:< length t0) ~f:(fun i -> f i (get i t0) (get i t1))
 
   module SliceFoldi2Map = struct
     module T = struct
@@ -1058,7 +1058,7 @@ module Slice = struct
       }
 
       let init slice0 slice1 ~f =
-        {slice0; slice1; f; index=0L}
+        {slice0; slice1; f; index=0}
 
       let length t =
         length t.slice0
@@ -1098,13 +1098,13 @@ module Slice = struct
           match alt with
           | false -> begin
               match i with
-              | 0L -> formatter
+              | 0 -> formatter
               | _ -> formatter |> Fmt.fmt "; "
             end
           | true -> begin
               formatter
               |> Fmt.fmt "\n"
-              |> Fmt.fmt ~pad:" " ~just:Fmt.Left ~width:Uns.(width + 4L) ""
+              |> Fmt.fmt ~pad:" " ~just:Fmt.Left ~width:Uns.(width + 4) ""
             end
         )
         |> fmt_a elm
@@ -1115,7 +1115,7 @@ module Slice = struct
       | true -> begin
           formatter
           |> Fmt.fmt "\n"
-          |> Fmt.fmt ~pad:" " ~just:Fmt.Left ~width:Uns.(width + 2L) ""
+          |> Fmt.fmt ~pad:" " ~just:Fmt.Left ~width:Uns.(width + 2) ""
         end
     )
     |> Fmt.fmt "|]"

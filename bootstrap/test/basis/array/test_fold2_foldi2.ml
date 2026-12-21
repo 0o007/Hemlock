@@ -9,14 +9,14 @@ let test () =
     |> Fmt.fmt " "
     |> (fmt Uns.fmt) uarr1
     |> ignore;
-    let accum = fold2 uarr0 uarr1 ~init:0L ~f:(fun accum elm0 elm1 ->
+    let accum = fold2 uarr0 uarr1 ~init:0 ~f:(fun accum elm0 elm1 ->
       accum + elm0 + elm1
     ) in
     File.Fmt.stdout
     |> Fmt.fmt " -> fold2 "
     |> Uns.fmt accum
     |> ignore;
-    let accum = foldi2 uarr0 uarr1 ~init:0L
+    let accum = foldi2 uarr0 uarr1 ~init:0
         ~f:(fun i accum elm0 elm1 -> accum + i + elm0 + elm1 ) in
     File.Fmt.stdout
     |> Fmt.fmt " -> foldi2 "
@@ -25,8 +25,8 @@ let test () =
     |> ignore;
   end in
   test_fold2 [||] [||];
-  test_fold2 [|1L|] [|0L|];
-  test_fold2 [|3L; 2L|] [|1L; 0L|];
-  test_fold2 [|5L; 4L; 3L|] [|2L; 1L; 0L|]
+  test_fold2 [|1|] [|0|];
+  test_fold2 [|3; 2|] [|1; 0|];
+  test_fold2 [|5; 4; 3|] [|2; 1; 0|]
 
 let _ = test ()

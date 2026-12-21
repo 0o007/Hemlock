@@ -77,14 +77,14 @@ module TraceVal = struct
       formatter
       |> Ordmap.pp Lr1Itemset.pp t
 
-    let fmt_hr precs symbols ?(alt=false) ?(width=0L) t formatter =
+    let fmt_hr precs symbols ?(alt=false) ?(width=0) t formatter =
       formatter
       |> List.fmt ~alt ~width (fun (lr1item, lr1itemset) formatter ->
         formatter
         |> Fmt.fmt "(src="
         |> Lr1Item.pp_hr precs symbols lr1item
         |> Fmt.fmt ", dsts="
-        |> Lr1Itemset.fmt_hr ~alt ~width:(width + 4L) precs symbols lr1itemset
+        |> Lr1Itemset.fmt_hr ~alt ~width:(width + 4) precs symbols lr1itemset
       ) (Ordmap.to_alist t)
   end
   include T
@@ -168,21 +168,21 @@ let pp {isucc; state; traces} formatter =
   |> Fmt.fmt "{isucc index=" |> Uns.pp (State.index isucc)
   |> Fmt.fmt "; state index=" |> Uns.pp (State.index state)
   |> Fmt.fmt "; traces count="
-  |> Uns.pp (Ordmap.fold ~init:0L ~f:(fun accum (_, traceval) ->
+  |> Uns.pp (Ordmap.fold ~init:0 ~f:(fun accum (_, traceval) ->
     accum + (TraceVal.length traceval)) traces
   )
   |> Fmt.fmt "}"
 
-let fmt_hr precs symbols prods ?(alt=false) ?(width=0L)
+let fmt_hr precs symbols prods ?(alt=false) ?(width=0)
   {isucc; state; traces} formatter =
   formatter
   |> Fmt.fmt "{isucc index=" |> Uns.pp (State.index isucc)
   |> Fmt.fmt "; state index=" |> Uns.pp (State.index state)
   |> Fmt.fmt "; traces="
-  |> List.fmt ~alt ~width:(width + 4L) (fun (tracekey, traceval) formatter ->
+  |> List.fmt ~alt ~width:(width + 4) (fun (tracekey, traceval) formatter ->
     formatter
     |> Fmt.fmt "{tracekey=" |> TraceKey.pp_hr symbols prods tracekey
-    |> Fmt.fmt "; traceval=" |> TraceVal.fmt_hr precs symbols ~alt ~width:(width + 4L) traceval
+    |> Fmt.fmt "; traceval=" |> TraceVal.fmt_hr precs symbols ~alt ~width:(width + 4) traceval
     |> Fmt.fmt "}"
   ) (Ordmap.to_alist traces)
   |> Fmt.fmt "}"
@@ -295,7 +295,7 @@ let traces_of_ipred_state state leftmost_cache {traces=isucc_traces; _} =
             ~f:(fun (traces, leftmost_cache)
               (Lr1Item.{lr0item=Lr0Item.{prod; dot=isucc_dot}; _}, _isucc_isucc_lr1itemset) ->
               match isucc_dot with
-              | 0L -> (* The lane trace terminates at an attribution to the isucc's lr1item. *)
+              | 0 -> (* The lane trace terminates at an attribution to the isucc's lr1item. *)
                 traces, leftmost_cache
               | _ -> begin
                   let dot = pred isucc_dot in
@@ -306,7 +306,7 @@ let traces_of_ipred_state state leftmost_cache {traces=isucc_traces; _} =
                       (Lr1Item.init ~lr0item
                           ~follow:(Bitset.singleton symbol_index))
                       (match dot with
-                        | 0L -> State.(Lr1ItemsetClosure.added state.statenub.lr1itemsetclosure)
+                        | 0 -> State.(Lr1ItemsetClosure.added state.statenub.lr1itemsetclosure)
                         | _ -> State.(state.statenub.lr1itemsetclosure.kernel))
                   in
                   match lr1item_opt with
@@ -314,7 +314,7 @@ let traces_of_ipred_state state leftmost_cache {traces=isucc_traces; _} =
                     traces, leftmost_cache
                   | Some lr1item -> begin
                       let lr1itemset, leftmost_cache = match dot with
-                        | 0L -> begin
+                        | 0 -> begin
                             (* Search for kernel items that have the item's LHS symbol just past
                              * their dots and `symbol_index` in their follow sets. *)
                             let kernel, leftmost_cache =

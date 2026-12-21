@@ -110,7 +110,7 @@ module Builder = struct
       Map.insert_hlt ~k:name ~v:symbol_index names'
     ) names in
     let symbols' =
-      Array.init (0L =:< Ordmap.length symbols) ~f:(fun index ->
+      Array.init (0 =:< Ordmap.length symbols) ~f:(fun index ->
         let symbol = Ordmap.get_hlt index symbols in
         assert (Symbol.index symbol = index);
         symbol
@@ -140,7 +140,7 @@ let symbols_fold ~init ~f {symbols; _} =
   Array.fold ~init ~f symbols
 
 let tokens_fold ~init ~f {symbols; ntokens; _} =
-  Array.Slice.init ~range:(0L =:< ntokens) symbols
+  Array.Slice.init ~range:(0 =:< ntokens) symbols
   |> Array.Slice.fold ~init ~f
 
 let nonterms_fold ~init ~f {symbols; ntokens; _} =
@@ -179,7 +179,7 @@ let hocc_fmt precs (Symbol.{name; prec; alias; start; prods; _} as symbol) t for
       )
       |> Fmt.fmt " ::="
       |> Fmt.fmt (match Array.length prods with
-        | 1L -> ""
+        | 1 -> ""
         | _ -> "\n"
       )
       |> (fun formatter ->
@@ -187,12 +187,12 @@ let hocc_fmt precs (Symbol.{name; prec; alias; start; prods; _} as symbol) t for
         Array.fold ~init:formatter ~f:(fun formatter Prod.{rhs_indexes; prec; _} ->
           formatter
           |> Fmt.fmt (match Array.length prods with
-            | 1L -> ""
+            | 1 -> ""
             | _ -> "      |"
           )
           |> (fun formatter ->
             match Array.length rhs_indexes with
-            | 0L -> formatter |> Fmt.fmt " epsilon"
+            | 0 -> formatter |> Fmt.fmt " epsilon"
             | _ -> begin
                 Array.fold ~init:formatter ~f:(fun formatter rhs_index ->
                   let rhs_symbol = symbol_of_symbol_index rhs_index t in
@@ -230,7 +230,7 @@ let pp_prod_hr Prod.{lhs_index; rhs_indexes; _} t formatter =
   |> Fmt.fmt " ::="
   |> (fun formatter ->
     match Array.length rhs_indexes with
-    | 0L -> formatter |> Fmt.fmt " epsilon"
+    | 0 -> formatter |> Fmt.fmt " epsilon"
     | _ -> begin
         Array.fold ~init:formatter ~f:(fun formatter rhs_index ->
           let rhs_symbol = symbol_of_symbol_index rhs_index t in

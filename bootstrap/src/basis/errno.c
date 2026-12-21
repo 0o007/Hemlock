@@ -17,12 +17,12 @@ hm_basis_errno_to_string_get_length(value a_error) {
 
     int length = strlen(strerror(error));
 
-    return caml_copy_int64(length);
+    return Val_long(length);
 }
 
 CAMLprim value
 hm_basis_errno_to_string_inner(value a_n, value a_bytes, value a_error) {
-    size_t n = Int64_val(a_n);
+    size_t n = Long_val(a_n);
     uint8_t *bytes = (uint8_t *)Bytes_val(a_bytes);
     int error = error_of_value(a_error);
 

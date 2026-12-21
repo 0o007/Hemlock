@@ -4,22 +4,22 @@ module T = struct
   type t = string
 
   let blength t =
-    Stdlib.(Int64.of_int (String.length t))
+    Stdlib.(String.length t)
 
   let hash_fold t state =
     state
     |> Hash.State.Gen.init
     |> Hash.State.Gen.fold_u8 (blength t) ~f:(fun i ->
-      Stdlib.(Int64.of_int (Char.code (String.get t (Int64.to_int i))))
+      Stdlib.(Char.code (String.get t i))
     )
     |> Hash.State.Gen.fini
 
   let cmp t0 t1 =
     let open Cmp in
     let rel = Sint.extend_of_int (compare t0 t1) in
-    if Sint.(rel < 0L) then
+    if Sint.(rel < 0) then
       Lt
-    else if Sint.(rel = 0L) then
+    else if Sint.(rel = 0) then
       Eq
     else
       Gt
@@ -33,16 +33,16 @@ module T = struct
       }
 
       let init t =
-        {string=t; bindex=0L}
+        {string=t; bindex=0}
 
       let length t =
         (blength t.string) - t.bindex
 
       let next t =
         match length t with
-        | 0L -> None
+        | 0 -> None
         | _ -> begin
-            let b = Byte.of_char Stdlib.(String.get t.string (Int64.to_int t.bindex)) in
+            let b = Byte.of_char Stdlib.(String.get t.string t.bindex) in
             let t' = {t with bindex=(Uns.succ t.bindex)} in
             Some (b, t')
           end
@@ -74,7 +74,7 @@ include T
 include Identifiable.Make(T)
 
 let get bindex t =
-  Byte.narrow_of_sint_hlt (sint_of_int Stdlib.(Char.code (String.get t (Int64.to_int bindex))))
+  Byte.narrow_of_sint_hlt (sint_of_int Stdlib.(Char.code (String.get t bindex)))
 
 module B = struct
   let length = blength
@@ -111,7 +111,7 @@ module B = struct
     include Identifiable.Make(T)
 
     let hd string =
-      {string; index=0L}
+      {string; index=0}
 
     let tl string =
       {string; index=length string}
@@ -134,7 +134,7 @@ module B = struct
         {string; index}
       else begin
         let b:byte = get index string in
-        if Byte.((bit_and b (kv 0b11_000000L)) <> (kv 0b10_000000L)) then
+        if Byte.((bit_and b (kv 0b11_000000)) <> (kv 0b10_000000)) then
           {string; index}
         else
           halt "Not at code point boundary"
@@ -147,7 +147,7 @@ module B = struct
       else begin
         let rec fn index = begin
           let b = get index string in
-          match Byte.((bit_and b (kv 0b11_000000L)) <> (kv 0b10_000000L)) with
+          match Byte.((bit_and b (kv 0b11_000000)) <> (kv 0b10_000000)) with
           | true -> {string; index}
           | false -> fn (Uns.pred index)
         end in
@@ -165,15 +165,15 @@ module B = struct
       | true -> {t with index=t.index + offset}
 
     let seek offset t =
-      match Sint.(offset < kv 0L) with
+      match Sint.(offset < kv 0) with
       | true -> seek_rev (Uns.bits_of_sint (Sint.neg offset)) t
       | false -> seek_fwd (Uns.bits_of_sint offset) t
 
     let pred t =
-      seek_rev 1L t
+      seek_rev 1 t
 
     let succ t =
-      seek_fwd 1L t
+      seek_fwd 1 t
 
     let prev t =
       let t' = pred t in
@@ -187,7 +187,7 @@ module B = struct
 
     let lget t =
       match t.index with
-      | 0L -> halt "Out of bounds"
+      | 0 -> halt "Out of bounds"
       | _ -> get (Uns.pred t.index) t.string
 
     let rget t =
@@ -303,7 +303,7 @@ module CPre = struct
       B.Cursor.({string=t_string; index=t_bindex})
 
     let hd string =
-      {string; bindex=0L}
+      {string; bindex=0}
 
     let tl string =
       {string; bindex=blength string}
@@ -312,7 +312,7 @@ module CPre = struct
       t.string
 
     let rec seek_rev offset t =
-      match Uns.(offset = 0L) with
+      match Uns.(offset = 0) with
       | true -> t
       | false -> begin
           let t' = near (B.Cursor.init (Uns.pred t.bindex) t.string) in
@@ -321,12 +321,12 @@ module CPre = struct
         end
 
     let rec seek_fwd offset t =
-      match Sint.(offset = 0L) with
+      match Sint.(offset = 0) with
       | true -> t
       | false -> begin
           let b = get t.bindex t.string in
           let nbytes =
-            if Byte.(b <= (kv 0b0111_1111L)) then 1L
+            if Byte.(b <= (kv 0b0111_1111)) then 1
             else Byte.(bit_clz (bit_not b))
           in
           let t' = {t with bindex=t.bindex + nbytes} in
@@ -335,64 +335,64 @@ module CPre = struct
         end
 
     let seek offset t =
-      if Sint.(offset < 0L) then
+      if Sint.(offset < 0) then
         seek_rev (Uns.bits_of_sint Sint.(neg offset)) t
       else
         seek_fwd (Uns.bits_of_sint offset) t
 
     let pred t =
-      seek_rev 1L t
+      seek_rev 1 t
 
     let succ t =
-      seek_fwd 1L t
+      seek_fwd 1 t
 
     let prev t =
       let bindex = Uns.pred t.bindex in
       let b = Byte.extend_to_uns (get bindex t.string) in
-      if Uns.(b <= 0b0111_1111L) then (Codepoint.trunc_of_uns b), {t with bindex}
+      if Uns.(b <= 0b0111_1111) then (Codepoint.trunc_of_uns b), {t with bindex}
       else begin
         let rec fn string bindex u nbits = begin
           let b = Byte.extend_to_uns (get bindex string) in
-          match Uns.((bit_and b 0b11_000000L) <> 0b10_000000L) with
+          match Uns.((bit_and b 0b11_000000) <> 0b10_000000) with
           | true -> begin
-              let mask = bit_sr ~shift:(nbits/6L) 0x3fL in
+              let mask = bit_sr ~shift:(nbits/6) 0x3f in
               let bits = bit_and b mask in
               let u' = bit_or u (bit_sl ~shift:nbits bits) in
               (Codepoint.trunc_of_uns u'), {string; bindex}
             end
           | false -> begin
               let bindex' = Uns.pred bindex in
-              let bits = bit_and b 0b00_111111L in
+              let bits = bit_and b 0b00_111111 in
               let u' = bit_or (bit_sl ~shift:nbits bits) u in
-              let nbits' = nbits + 6L in
+              let nbits' = nbits + 6 in
               fn string bindex' u' nbits'
             end
         end in
         let bindex' = Uns.pred bindex in
-        let u = bit_and b 0b00_111111L in
-        let nbits = 6L in
+        let u = bit_and b 0b00_111111 in
+        let nbits = 6 in
         fn t.string bindex' u nbits
       end
 
     let next t =
       let b = Byte.extend_to_uns (get t.bindex t.string) in
       let bindex' = Uns.succ t.bindex in
-      if Uns.(b <= 0b0111_1111L) then (Codepoint.trunc_of_uns b), {t with bindex=bindex'}
+      if Uns.(b <= 0b0111_1111) then (Codepoint.trunc_of_uns b), {t with bindex=bindex'}
       else begin
         let rec fn u string bindex rem_bytes = begin
           match rem_bytes with
-          | 0L -> (Codepoint.trunc_of_uns u), {string; bindex}
+          | 0 -> (Codepoint.trunc_of_uns u), {string; bindex}
           | _ -> begin
               let b = Byte.extend_to_uns (get bindex string) in
-              let bits = bit_and b 0b00_111111L in
-              let u' = bit_or (bit_sl ~shift:6L u) bits in
+              let bits = bit_and b 0b00_111111 in
+              let u' = bit_or (bit_sl ~shift:6 u) bits in
               let bindex' = Uns.succ bindex in
               fn u' string bindex' (Uns.pred rem_bytes)
             end
         end in
         let nbytes = Byte.(bit_clz (bit_not (trunc_of_uns b))) in
-        let b0_nbits = 7L - nbytes in
-        let b0_mask = (bit_sl ~shift:b0_nbits 1L) - 1L in
+        let b0_nbits = 7 - nbytes in
+        let b0_mask = (bit_sl ~shift:b0_nbits 1) - 1 in
         let u = bit_and b b0_mask in
         fn u t.string bindex' (Uns.pred nbytes)
       end
@@ -478,7 +478,7 @@ module CPre = struct
       | true -> cindex
       | false -> fn (Cursor.succ cursor) (Uns.succ cindex)
     end in
-    fn (Cursor.hd t) 0L
+    fn (Cursor.hd t) 0
 end
 
 module Seq = struct
@@ -494,7 +494,7 @@ module Seq = struct
       let to_string t =
         let len = T.length t in
         match len with
-        | 0L -> ""
+        | 0 -> ""
         | _ -> begin
             let tmut = ref t in
             let rem_bytes = ref [] in
@@ -517,7 +517,7 @@ module Seq = struct
                   Stdlib.Char.chr (int_of_sint (Byte.extend_to_sint b))
                 end
             ) in
-            assert (Uns.((List.length !rem_bytes) = 0L));
+            assert (Uns.((List.length !rem_bytes) = 0));
             s
           end
     end
@@ -527,13 +527,13 @@ module Seq = struct
       let to_string t =
         let len = T.length t in
         match len with
-        | 0L -> ""
+        | 0 -> ""
         | _ -> begin
             (* Stdlib.String.init_rev doesn't exist, so accumulate the codepoints in order to
              * manually reverse them. *)
             let rec fn t cps = begin
               match T.length t with
-              | 0L -> cps
+              | 0 -> cps
               | _ -> begin
                   let cp, t' = T.next t in
                   assert (Uns.((Codepoint.Utf8.length_of_codepoint cp) + (T.length t') =
@@ -564,7 +564,7 @@ module Seq = struct
                   Stdlib.Char.chr (int_of_sint (Byte.extend_to_sint b))
                 end
             ) in
-            assert (Uns.((List.length !rem_bytes) = 0L));
+            assert (Uns.((List.length !rem_bytes) = 0));
             s
           end
     end
@@ -576,13 +576,13 @@ module Seq = struct
       let to_string t =
         let len = T.length t in
         match len with
-        | 0L -> ""
+        | 0 -> ""
         | _ -> begin
             let tmut = ref t in
             let slice_str = ref "" in
-            let slice_base = ref 0L in
-            let slice_ind = ref 0L in
-            let slice_len = ref 0L in
+            let slice_base = ref 0 in
+            let slice_ind = ref 0 in
+            let slice_len = ref 0 in
             let s = Stdlib.String.init (Uns.trunc_to_int len) (fun _ ->
               let rec fn () = begin
                 match Uns.(!slice_ind = !slice_len) with
@@ -595,7 +595,7 @@ module Seq = struct
 
                     slice_str := CPre.Slice.container slice;
                     slice_base := slice_base';
-                    slice_ind := 0L;
+                    slice_ind := 0;
                     slice_len := slice_len';
                     fn ()
                   end
@@ -617,13 +617,13 @@ module Seq = struct
       let to_string t =
         let len = T.length t in
         match len with
-        | 0L -> ""
+        | 0 -> ""
         | _ -> begin
             (* Stdlib.String.init_rev doesn't exist, so accumulate the strings in order to manually
              * reverse them. *)
             let rec fn t slices = begin
               match T.length t with
-              | 0L -> slices
+              | 0 -> slices
               | _ -> begin
                   let slice, t' = T.next t in
                   let slices' = slice :: slices in
@@ -633,9 +633,9 @@ module Seq = struct
             let slices = ref (fn t []) in
 
             let slice_str = ref "" in
-            let slice_base = ref 0L in
-            let slice_ind = ref 0L in
-            let slice_len = ref 0L in
+            let slice_base = ref 0 in
+            let slice_ind = ref 0 in
+            let slice_len = ref 0 in
             let s = Stdlib.String.init (Uns.trunc_to_int len) (fun _ ->
               let rec fn () = begin
                 match Uns.(!slice_ind = !slice_len) with
@@ -650,7 +650,7 @@ module Seq = struct
                     slices := slices';
                     slice_str := CPre.Slice.container slice;
                     slice_base := slice_base';
-                    slice_ind := 0L;
+                    slice_ind := 0;
                     slice_len := slice_len';
                     fn ()
                   end
@@ -764,7 +764,7 @@ module C = struct
     end
 
     let blength_of_crange crange ~f =
-      Range.Uns.fold crange ~init:0L ~f:(fun nbytes cindex ->
+      Range.Uns.fold crange ~init:0 ~f:(fun nbytes cindex ->
         let codepoint = f cindex in
         let cp_nbytes = Codepoint.Utf8.length_of_codepoint codepoint in
         nbytes + cp_nbytes
@@ -778,7 +778,7 @@ module C = struct
       of_string StringOfIndexed.(to_string (init ~f blength (Range.Uns.base crange)))
 
     let of_codepoint codepoint =
-      init (0L =:< 1L) ~f:(fun _ -> codepoint)
+      init (0 =:< 1) ~f:(fun _ -> codepoint)
 
     module StringOfListCommon = struct
       type t = {
@@ -813,7 +813,7 @@ module C = struct
     end
 
     let blength_of_list codepoints =
-      List.fold codepoints ~init:0L ~f:(fun nbytes cp ->
+      List.fold codepoints ~init:0 ~f:(fun nbytes cp ->
         let cp_nbytes = Codepoint.Utf8.length_of_codepoint cp in
         nbytes + cp_nbytes
       )
@@ -833,7 +833,7 @@ module C = struct
       of_string StringOfListRev.(to_string (init codepoints_rev blength))
 
     let of_array ?blength codepoints =
-      init ?blength (0L =:< (Array.length codepoints)) ~f:(fun i ->
+      init ?blength (0 =:< (Array.length codepoints)) ~f:(fun i ->
         Array.get i codepoints
       )
 
@@ -850,7 +850,7 @@ module C = struct
           {
             f;
             cursor=base slice;
-            cindex=0L;
+            cindex=0;
             blength
           }
 
@@ -872,7 +872,7 @@ module C = struct
     end
 
     let blength_of_map t ~f =
-      foldi t ~init:(0L, false) ~f:(fun i (blength, modified) codepoint ->
+      foldi t ~init:(0, false) ~f:(fun i (blength, modified) codepoint ->
         let codepoint' = f i codepoint in
         let modified' = modified || Codepoint.(codepoint' <> codepoint) in
         (blength + (Codepoint.Utf8.length_of_codepoint codepoint')), modified'
@@ -938,7 +938,7 @@ module C = struct
             match t.source with
             | Sep -> begin
                 match t.sep_length with
-                | 0L -> fn {t with source=Str}
+                | 0 -> fn {t with source=Str}
                 | _ -> begin
                     let blength' = t.blength - t.sep_length in
                     t.sep, {t with source=Str; blength=blength'}
@@ -960,35 +960,35 @@ module C = struct
     end
 
     let join ?(sep=(of_string "")) slices =
-      let _, blength = List.fold slices ~init:(0L, 0L)
+      let _, blength = List.fold slices ~init:(0, 0)
         ~f:(fun (i, len) slice ->
           let i' = Uns.succ i in
           let sep_len = match i with
-            | 0L -> 0L
+            | 0 -> 0
             | _ -> CPre.Slice.blength sep
           in
           let len' = sep_len + len + (CPre.Slice.blength slice) in
           i', len'
         ) in
       match (length sep), (List.length slices) with
-      | _, 0L -> of_string ""
-      | 0L, 1L -> List.hd slices
+      | _, 0 -> of_string ""
+      | 0, 1 -> List.hd slices
       | _ -> of_string (StringJoin.to_string (StringJoin.init sep slices blength))
 
     let join_rev ?(sep=(of_string "")) slices_rev =
-      let slices, blength = List.fold slices_rev ~init:([], 0L)
+      let slices, blength = List.fold slices_rev ~init:([], 0)
         ~f:(fun (slices, len) slice ->
           let slices' = slice :: slices in
           let sep_len = match slices with
-            | [] -> 0L
+            | [] -> 0
             | _ -> CPre.Slice.blength sep
           in
           let len' = sep_len + len + (CPre.Slice.blength slice) in
           slices', len'
         ) in
       match (length sep), (List.length slices) with
-      | _, 0L -> of_string ""
-      | 0L, 1L -> List.hd slices
+      | _, 0 -> of_string ""
+      | 0, 1 -> List.hd slices
       | _ -> of_string (StringJoin.to_string (StringJoin.init sep slices blength))
 
     let join_map ?sep ~f t =
@@ -1101,7 +1101,7 @@ module C = struct
       }
 
       let cursori_hd t =
-        cursori_init (Cursor.hd t.p) 0L
+        cursori_init (Cursor.hd t.p) 0
 
       let cursori_tl t =
         cursori_init (Cursor.tl t.p) (Array.length t.pi)
@@ -1132,11 +1132,11 @@ module C = struct
             end
         end in
         let pi = match m.index with
-          | 0L -> [||]
+          | 0 -> [||]
           | _ -> begin
-              let k = cursori_init (Cursor.hd slice) 0L in
+              let k = cursori_init (Cursor.hd slice) 0 in
               let q = cursori_succ k in
-              let pi = Array.init (0L =:< m.index) ~f:(fun _ -> k) in
+              let pi = Array.init (0 =:< m.index) ~f:(fun _ -> k) in
               compute_pi ~p:slice ~k ~q ~pi
             end
         in
@@ -1163,7 +1163,7 @@ module C = struct
                 (string in_)) in
               let matches' = cursor :: matches in
               let nmatches' = Uns.succ nmatches in
-              match may_overlap, Uns.(m.index = 0L), Cursor.(i = past) with
+              match may_overlap, Uns.(m.index = 0), Cursor.(i = past) with
               (* Empty pattern; terminate scanning or advance i to avoid multiple matches at the
                * same position. *)
               | _, true, true -> List.rev matches'
@@ -1208,10 +1208,10 @@ module C = struct
         end in
         let q = cursori_hd t in
         let i = base in_ in
-        fn ~q ~i [] 0L
+        fn ~q ~i [] 0
 
       let find ~in_ t =
-        let cursors = find_impl ~max_matches:1L ~may_overlap:false ~in_ t in
+        let cursors = find_impl ~max_matches:1 ~may_overlap:false ~in_ t in
         match cursors with
         | [] -> None
         | cursor :: [] -> Some cursor
@@ -1354,7 +1354,7 @@ module C = struct
         | true -> cursor
         | false -> fn (Cursor.succ cursor) (Uns.succ i) n
       end in
-      let past = fn base 0L n in
+      let past = fn base 0 n in
       of_cursors ~base ~past
 
     let suffix n t =
@@ -1364,7 +1364,7 @@ module C = struct
         | true -> cursor
         | false -> fn (Cursor.pred cursor) (Uns.succ i) n
       end in
-      let base = fn past 0L n in
+      let base = fn past 0 n in
       of_cursors ~base ~past
 
     let chop_prefix ~prefix t =
@@ -1841,7 +1841,7 @@ let to_string ?(alt=Fmt.alt_default) ?(pretty=Fmt.pretty_default) s =
   | true, true -> begin
       let pad_nl_pre s = begin
         match length s with
-        | 0L -> ""
+        | 0 -> ""
         | _ -> begin
             match C.Cursor.(rget (hd s)) with
             | cp when Codepoint.(cp = of_char '\n') -> "\n"
@@ -1850,7 +1850,7 @@ let to_string ?(alt=Fmt.alt_default) ?(pretty=Fmt.pretty_default) s =
       end in
       let pad_nl_suf s = begin
         match length s with
-        | 0L -> ""
+        | 0 -> ""
         | _ -> begin
             match C.Cursor.(lget (tl s)) with
             | cp when Codepoint.(cp = of_char '\n') -> "\n"
@@ -1895,7 +1895,7 @@ let fmt ?pad ?just ?alt ?width ?pretty s formatter =
 module Fmt = struct
   let empty : (module Fmt.Formatter) =
     (module struct
-      let batch_count = 128L
+      let batch_count = 128
       type t = {
         batch_rem: uns;
         elms: string list;
@@ -1903,7 +1903,7 @@ module Fmt = struct
       let state = {batch_rem=batch_count; elms=[]}
       let fmt s {batch_rem; elms} =
         match batch_rem with
-        | 0L -> begin
+        | 0 -> begin
             (* Join a batch of inputs to limit list and per string overheads. *)
             let batch, elms' = List.rev_split batch_count elms in
             {batch_rem=pred batch_count; elms=s :: (join batch) :: elms'}

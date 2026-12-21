@@ -64,13 +64,13 @@ module T = struct
     (module Cmper.SMono with type t = 'k and type cmper_witness = 'cmp)
 
   let nnodes = function
-    | Empty -> 0L
-    | Leaf _ -> 1L
+    | Empty -> 0
+    | Leaf _ -> 1
     | Node {l=_; k=_; v=_; n; h=_; r=_} -> n
 
   let height = function
-    | Empty -> 0L
-    | Leaf _ -> 1L
+    | Empty -> 0
+    | Leaf _ -> 1
     | Node {l=_; k=_; v=_; n=_; h; r=_} -> h
 
   let leaf_init (k, v) =
@@ -80,7 +80,7 @@ module T = struct
     match l, r with
     | Empty, Empty -> leaf_init (k, v)
     | _, _ -> begin
-        let n = (nnodes l) + 1L + (nnodes r) in
+        let n = (nnodes l) + 1 + (nnodes r) in
         let h = succ (max (height l) (height r)) in
         Node {l; k; v; n; h; r}
       end
@@ -89,7 +89,7 @@ module T = struct
     nnodes t.root
 
   let is_empty t =
-    (length t) = 0L
+    (length t) = 0
 
   (* Path to node. Incapable of expressing "no path". Seek operations are incremental, such that
    * complete tree traversal is ϴ(n). *)
@@ -132,7 +132,7 @@ module T = struct
       | Empty -> not_reached ()
 
     let init index ordmap =
-      descend ~index 0L ordmap.root []
+      descend ~index 0 ordmap.root []
 
     let index = function
       | [] -> not_reached ()
@@ -176,10 +176,10 @@ module T = struct
       seek_nth ((index t) + offset) t
 
     let pred t =
-      seek_left 1L t
+      seek_left 1 t
 
     let succ t =
-      seek_right 1L t
+      seek_right 1 t
 
     let kv = function
       | [] -> not_reached ()
@@ -211,20 +211,20 @@ module T = struct
 
       let hd ordmap =
         let rpath_opt = match length ordmap with
-          | 0L -> None
-          | _ -> Some (Path.init 0L ordmap)
+          | 0 -> None
+          | _ -> Some (Path.init 0 ordmap)
         in
-        {ordmap; index=0L; lpath_opt=None; rpath_opt}
+        {ordmap; index=0; lpath_opt=None; rpath_opt}
 
       let seek i t =
-        match Sint.cmp i (Sint.kv 0L) with
+        match Sint.cmp i (Sint.kv 0) with
         | Lt -> begin
             let u = (Uns.bits_of_sint Sint.(neg i)) in
             match Uns.cmp t.index u with
             | Lt -> halt "Cannot seek before beginning of ordered map"
             | Eq -> begin
                 {t with
-                  index=0L;
+                  index=0;
                   lpath_opt=None;
                   rpath_opt=Some (Path.seek_left (pred u) (Option.value_hlt t.lpath_opt))
                 }
@@ -393,10 +393,10 @@ let nth_opt i t =
     | Empty -> None
     | Leaf {k; v} -> Some (k, v)
     | Node {l=Empty; k; v; n=_; h=_; r} -> begin
-        match Uns.cmp i 0L with
+        match Uns.cmp i 0 with
         | Lt -> not_reached ()
         | Eq -> Some (k, v)
-        | Gt -> fn (i - 1L) r
+        | Gt -> fn (i - 1) r
       end
     | Node {l; k; v; n=_; h=_; r=Empty} -> begin
         let l_n = nnodes l in
@@ -410,7 +410,7 @@ let nth_opt i t =
         match Uns.cmp i l_n with
         | Lt -> fn i l
         | Eq -> Some (k, v)
-        | Gt -> fn (i - l_n - 1L) r
+        | Gt -> fn (i - l_n - 1) r
       end
   in
   fn i t.root
@@ -427,7 +427,7 @@ let search_impl a cmper mode node =
     match mode with
     | Lt -> begin
         match base with
-        | 0L -> Some (Lt, 0L)
+        | 0 -> Some (Lt, 0)
         | _ -> Some (Gt, pred index)
       end
     | Eq -> None
@@ -439,7 +439,7 @@ let search_impl a cmper mode node =
     | Eq -> None
     | Gt -> begin
         match past - index with
-        | 1L -> Some (Gt, index)
+        | 1 -> Some (Gt, index)
         | _ -> Some (Lt, succ index)
       end
   end in
@@ -455,7 +455,7 @@ let search_impl a cmper mode node =
     | Node {l; k; v=_; n=_; h=_; r} -> begin
         let index = match l with
           | Empty -> base
-          | Leaf _ -> base + 1L
+          | Leaf _ -> base + 1
           | Node {l=_; k=_; v=_; n; h=_; r=_} -> base + n
         in
         match cmper.cmp a k with
@@ -472,7 +472,7 @@ let search_impl a cmper mode node =
           end
       end
   in
-  fn a cmper mode ~base:0L ~past:(nnodes node) node
+  fn a cmper mode ~base:0 ~past:(nnodes node) node
 
 let psearch a t =
   search_impl a t.cmper Cmp.Lt t.root
@@ -496,28 +496,28 @@ module SeqPoly3Fold2 = struct
 
   let init ordmap =
     match length ordmap with
-    | 0L -> {cursor_opt=None}
+    | 0 -> {cursor_opt=None}
     | _ -> {cursor_opt=Some (Cursor.hd ordmap)}
 
   let index t =
     match t.cursor_opt with
-    | None -> 0L
+    | None -> 0
     | Some cursor -> Cursor.index cursor
 
   let length t =
     match t.cursor_opt with
-    | None -> 0L
+    | None -> 0
     | Some cursor -> (length (Cursor.container cursor)) - (index t)
 
   let next t =
-    assert (length t > 0L);
+    assert (length t > 0);
     let cursor = Option.value_hlt t.cursor_opt in
     let (k, v) = Cursor.rget cursor in
     let cursor' = Cursor.succ cursor in
     (k, v), {cursor_opt=Some cursor'}
 
   let next_opt t =
-    match (length t > 0L) with
+    match (length t > 0) with
     | false -> None
     | true -> Some (next t)
 
@@ -575,7 +575,7 @@ let expose = function
 let join l kv r =
   let rec join_left_tall l kv r = begin
     let ll, l_kv, lr = expose l in
-    match (height lr) <= (height r) + 1L with
+    match (height lr) <= (height r) + 1 with
     | true -> begin
         match (max (height lr) (height r)) <= (height ll) with
         | true -> node_init ll l_kv (node_init lr kv r)
@@ -586,7 +586,7 @@ let join l kv r =
       end
     | false -> begin
         let lr' = join_left_tall lr kv r in
-        match (height lr') <= (height ll) + 1L with
+        match (height lr') <= (height ll) + 1 with
         | true -> node_init ll l_kv lr'
         | false -> begin
             let n0, lr_kv', n1 = expose lr' in
@@ -596,7 +596,7 @@ let join l kv r =
   end in
   let rec join_right_tall l kv r = begin
     let rl, r_kv, rr = expose r in
-    match (height rl) <= (height l) + 1L with
+    match (height rl) <= (height l) + 1 with
     | true -> begin
         match (max (height l) (height rl)) <= (height rr) with
         | true -> node_init (node_init l kv rl) r_kv rr
@@ -607,7 +607,7 @@ let join l kv r =
       end
     | false -> begin
         let rl' = join_right_tall l kv rl in
-        match (height rl') <= (height rr) + 1L with
+        match (height rl') <= (height rr) + 1 with
         | true -> node_init rl' r_kv rr
         | false -> begin
             let n0, rl_kv', n1 = expose rl' in
@@ -617,7 +617,7 @@ let join l kv r =
   end in
   let lh = height l in
   let rh = height r in
-  match (lh > rh + 1L), (lh + 1L < rh) with
+  match (lh > rh + 1), (lh + 1 < rh) with
   | true, _ -> join_left_tall l kv r
   | _, true -> join_right_tall l kv r
   | false, false -> node_init l kv r
@@ -1149,7 +1149,7 @@ let filteri ~f t =
         | false -> join2 l' r'
       end
   end in
-  {t with root=fn ~f 0L t.root}
+  {t with root=fn ~f 0 t.root}
 
 let mapi ~f t =
   let rec fn ~f base = function
@@ -1166,7 +1166,7 @@ let mapi ~f t =
         join l' (k, v2) r'
       end
   in
-  {t with root=fn ~f 0L t.root}
+  {t with root=fn ~f 0 t.root}
 
 let foldi_map ~init ~f t =
   let rec fn ~f accum base = function
@@ -1183,7 +1183,7 @@ let foldi_map ~init ~f t =
         accum, join l' (k, v2) r'
       end
   in
-  let accum, root = fn ~f init 0L t.root in
+  let accum, root = fn ~f init 0 t.root in
   accum, {t with root}
 
 let filteri_map ~f t =
@@ -1203,7 +1203,7 @@ let filteri_map ~f t =
         | None -> join2 l' r'
       end
   in
-  {t with root=fn ~f 0L t.root}
+  {t with root=fn ~f 0 t.root}
 
 let partition_tf ~f t =
   let rec fn ~f node = begin
@@ -1243,7 +1243,7 @@ let partitioni_tf ~f t =
         | false -> (join2 t_l' t_r'), (join f_l' (k, v) f_r')
       end
   end in
-  let t_root, f_root = fn ~f 0L t.root in
+  let t_root, f_root = fn ~f 0 t.root in
   {t with root=t_root}, {t with root=f_root}
 
 let partition_map ~f t =
@@ -1284,7 +1284,7 @@ let partitioni_map ~f t =
         | Second v3 -> (join2 a_l' a_r'), (join b_l' (k, v3) b_r')
       end
   in
-  let a_root, b_root = fn ~f 0L t.root in
+  let a_root, b_root = fn ~f 0 t.root in
   {t with root=a_root}, {t with root=b_root}
 
 let kreduce ~f t =
@@ -1343,9 +1343,9 @@ let fmt_internals ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) fmt_v t form
   let fmt_sep ~alt ~width ?(edge=false) formatter = begin
     formatter
     |> Fmt.fmt (match alt, edge with true, _ -> "\n" | false, false -> "; " | false, true -> "")
-    |> Fmt.fmt ~width:(match alt with true -> width | false -> 0L) ""
+    |> Fmt.fmt ~width:(match alt with true -> width | false -> 0) ""
   end in
-  let indent = 4L in
+  let indent = 4 in
   let rec fmt_node ~alt ~width node formatter = begin
     let width' = width + indent in
     formatter
@@ -1370,7 +1370,7 @@ let fmt_internals ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) fmt_v t form
         |> Fmt.fmt "n=" |> Uns.pp n |> fmt_sep ~alt ~width:width''
         |> Fmt.fmt "h=" |> Uns.pp h |> fmt_sep ~alt ~width:width''
         |> Fmt.fmt "r=" |> fmt_node ~alt ~width:width'' r
-        |> fmt_sep ~alt ~width:(width' + (indent / 2L)) ~edge:true
+        |> fmt_sep ~alt ~width:(width' + (indent / 2)) ~edge:true
         |> Fmt.fmt "}"
     )
   end in
@@ -1379,7 +1379,7 @@ let fmt_internals ?(alt=Fmt.alt_default) ?(width=Fmt.width_default) fmt_v t form
   |> Fmt.fmt "Ordmap {"
   |> fmt_sep ~alt ~width:width' ~edge:true
   |> Fmt.fmt "root=" |> fmt_node ~alt ~width t.root
-  |> fmt_sep ~alt ~width:(width + (indent / 2L)) ~edge:true
+  |> fmt_sep ~alt ~width:(width + (indent / 2)) ~edge:true
   |> Fmt.fmt "}"
 
 let validate t =
@@ -1403,11 +1403,11 @@ let validate t =
               assert (Cmp.is_lt (t.cmper.cmp k r_k));
             end
         in
-        assert (n = (nnodes l) + 1L + (nnodes r));
+        assert (n = (nnodes l) + 1 + (nnodes r));
         let lh = height l in
         let rh = height r in
         assert (h = succ (max lh rh));
-        assert ((max lh rh) - (min lh rh) < 2L);
+        assert ((max lh rh) - (min lh rh) < 2);
       end
   in
   fn t.root

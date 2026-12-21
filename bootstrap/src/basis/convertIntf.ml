@@ -114,6 +114,21 @@ module type UI = sig
       the {!type:x} range. *)
 end
 
+(** Word-bridged integer type interface, used for conversions between integer types no wider than 64
+    bits and multi-word integer types. *)
+module type IW = sig
+  type t
+
+  include IntnbIntf.S with type t := t
+
+  val trunc_of_word: u64 -> t
+  (** [trunc_of_word w] converts the least significant bits of [w] to a {!type:t} value. *)
+
+  val extend_to_word: t -> u64
+  (** [extend_to_word t] converts [t] to a 64-bit word, sign-extended if {!type:t} is signed and
+      zero-extended otherwise. *)
+end
+
 (** Conversion function interface for an integer type smaller than [uns]/[sint] of/to [uns]/[sint].
 *)
 module type Nb = sig
@@ -134,7 +149,7 @@ module type Nb = sig
   (** [narrow_of_sint_hlt x] converts [x] to an equivalent {!type:t} value, or halts if [x] is
       outside the {!type:t} range. *)
 
-  val kv: int64 -> t
+  val kv: int -> t
   (** Create constant value. This is a stopgap solution for the lack of bitwidth-specific literals.
   *)
 

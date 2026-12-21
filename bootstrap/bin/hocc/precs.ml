@@ -12,7 +12,7 @@ let empty = {
 }
 
 let length {prec_sets; _} =
-  Ordmap.fold ~init:0L ~f:(fun nprecs (_prec_index, PrecSet.{names; _}) ->
+  Ordmap.fold ~init:0 ~f:(fun nprecs (_prec_index, PrecSet.{names; _}) ->
     nprecs + (Array.length names)
   ) prec_sets
 

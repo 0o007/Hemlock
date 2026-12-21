@@ -1,0 +1,2 @@
+bit_not 0x0000_0000_0000_0000 -> 0x7fff_ffff_ffff_ffff
+bit_not 0x7fff_ffff_ffff_ffff -> 0x0000_0000_0000_0000

@@ -84,7 +84,7 @@ let rev_dedup ?length ~cmp t =
   | _ :: _ -> begin
       let arr = Array.of_list ?length t in
       Array.sort_inplace ~stable:true arr ~cmp;
-      let i = 0L in
+      let i = 0 in
       fn (Array.get i arr) [] arr (Uns.succ i)
     end
 

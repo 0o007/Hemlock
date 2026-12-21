@@ -3,29 +3,24 @@ open RudimentsFunctions
 
 module T = struct
   module U = struct
-    type t = uns
+    type t = sint
 
     let hash_fold t state =
       Hash.State.Gen.init state
-      |> Hash.State.Gen.fold_u64 1L ~f:(fun _ -> t)
+      |> Hash.State.Gen.fold_u64 1 ~f:(fun _ -> Int64.of_int t)
       |> Hash.State.Gen.fini
 
     let cmp t0 t1 =
-      let open Cmp in
-      let rel = Int64.compare t0 t1 in
-      if Stdlib.(rel < 0) then Lt
-      else if Stdlib.(rel = 0) then Eq
-      else Gt
+      Intnb.native_icmp t0 t1
 
-    let zero = Int64.zero
+    let zero = 0
 
-    let one = Int64.one
+    let one = 1
 
     let to_string ?(sign=Fmt.sign_default) ?(alt=Fmt.alt_default) ?(zpad=Fmt.zpad_default)
       ?(width=Fmt.width_default) ?(radix=Fmt.radix_default) ?(pretty=Fmt.pretty_default) t =
       let rec fn accum ndigits is_neg t = begin
-        match Stdlib.(Int64.(unsigned_compare t 0L) = 0)
-              && Stdlib.(not zpad || (ndigits >= (Int64.to_int width))) with
+        match Stdlib.(t = 0) && Stdlib.(not zpad || (ndigits >= width)) with
         | true -> begin
             (match sign, is_neg with
               | Implicit, false -> ""
@@ -48,24 +43,26 @@ module T = struct
           end
         | _ -> begin
             let divisor, group = match radix with
-              | Bin -> 2L, 8
-              | Oct -> 8L, 3
-              | Dec -> 10L, 3
-              | Hex -> 16L, 4
+              | Bin -> 2, 8
+              | Oct -> 8, 3
+              | Dec -> 10, 3
+              | Hex -> 16, 4
             in
             let sep = match alt && Stdlib.(ndigits > 0) && Stdlib.((ndigits mod group) = 0) with
               | true -> ["_"]
               | false -> []
             in
             let digit = Stdlib.String.init 1 (fun _ ->
-              (Stdlib.String.get "0123456789abcdef" Int64.(to_int (unsigned_rem t divisor)))) in
-            let t' = Int64.unsigned_div t divisor in
+              (Stdlib.String.get "0123456789abcdef" (Intnb.native_urem t divisor))) in
+            let t' = Intnb.native_udiv t divisor in
             fn (digit :: (sep @ accum)) Stdlib.(succ ndigits) is_neg t'
           end
       end in
-      match Stdlib.((Int64.compare t 0L) < 0) with
+      (* The magnitude of [min_value] is not representable, but its negation is bitwise identical
+       * to the unsigned magnitude, so digit extraction uses unsigned division. *)
+      match Stdlib.(t < 0) with
       | false -> fn [] 0 false t
-      | true -> fn [] 0 true (Int64.neg t)
+      | true -> fn [] 0 true (Stdlib.( ~- ) t)
 
     let fmt ?pad ?just ?sign ?alt ?zpad ?width ?radix ?pretty t formatter =
       Fmt.fmt ?pad ?just ?width (to_string ?sign ?alt ?zpad ?width ?radix ?pretty t) formatter
@@ -77,16 +74,39 @@ module T = struct
   include Identifiable.Make(U)
   include Cmpable.MakeZero(U)
 
+  (* Native comparison operators, which are much faster than those derived from [cmp]. *)
+  module NativeCmp = struct
+    let ( >= ) (t0:t) (t1:t) =
+      Stdlib.(t0 >= t1)
+
+    let ( <= ) (t0:t) (t1:t) =
+      Stdlib.(t0 <= t1)
+
+    let ( = ) (t0:t) (t1:t) =
+      Stdlib.(t0 = t1)
+
+    let ( > ) (t0:t) (t1:t) =
+      Stdlib.(t0 > t1)
+
+    let ( < ) (t0:t) (t1:t) =
+      Stdlib.(t0 < t1)
+
+    let ( <> ) (t0:t) (t1:t) =
+      Stdlib.(t0 <> t1)
+  end
+  include NativeCmp
+
   let of_string s =
-    Int64.of_string s
+    Stdlib.int_of_string s
 
   let of_real r =
     match Float.classify_float r with
     | FP_normal -> begin
-        match Stdlib.(Float.(compare r (-0x1p63)) <= 0), Stdlib.(Float.(compare r 0x1p63) >= 0) with
-        | true, _ -> Int64.min_int
-        | false, false -> Int64.of_float r
-        | _, true -> Int64.max_int
+        match Stdlib.(Float.(compare r (Stdlib.float_of_int Stdlib.min_int)) <= 0),
+          Stdlib.(Float.(compare r (Stdlib.(~-. (float_of_int Stdlib.min_int)))) >= 0) with
+        | true, _ -> Stdlib.min_int
+        | false, false -> Stdlib.int_of_float r
+        | _, true -> Stdlib.max_int
       end
     | FP_subnormal
     | FP_zero
@@ -94,50 +114,59 @@ module T = struct
     | FP_nan -> halt "Not a number"
 
   let to_real t =
-    Int64.to_float t
+    Stdlib.float_of_int t
 
   let of_uns u =
     u
 
-  let min_value = Int64.min_int
+  let min_value = Stdlib.min_int
 
-  let max_value = Int64.max_int
+  let max_value = Stdlib.max_int
 
-  let succ = U64.succ
+  let succ t =
+    Stdlib.(t + 1)
 
-  let pred = U64.pred
+  let pred t =
+    Stdlib.(t - 1)
 
-  let bit_and = U64.bit_and
+  let bit_and t0 t1 =
+    Stdlib.(t0 land t1)
 
-  let bit_or = U64.bit_or
+  let bit_or t0 t1 =
+    Stdlib.(t0 lor t1)
 
-  let bit_xor = U64.bit_xor
+  let bit_xor t0 t1 =
+    Stdlib.(t0 lxor t1)
 
-  let bit_not = U64.bit_not
+  let bit_not t =
+    Stdlib.lnot t
 
-  let bit_sl = U64.bit_sl
+  let bit_sl ~shift t =
+    Stdlib.(t lsl shift)
 
   let bit_sr ~shift t =
-    Int64.(shift_right t (to_int shift))
+    Stdlib.(t asr shift)
 
-  let ( + ) = U64.( + )
+  let ( + ) t0 t1 =
+    Stdlib.(t0 + t1)
 
-  let ( - ) = U64.( - )
+  let ( - ) t0 t1 =
+    Stdlib.(t0 - t1)
 
-  let ( * ) = U64.( * )
+  let ( * ) t0 t1 =
+    Stdlib.(t0 * t1)
 
   let ( / ) t0 t1 =
-    Int64.div t0 t1
+    Stdlib.(t0 / t1)
 
   let ( % ) t0 t1 =
-    Int64.rem t0 t1
+    Stdlib.(t0 mod t1)
 
   let ( ** ) t0 t1 =
     (* Decompose the exponent to limit algorithmic complexity. *)
-    let neg, n = if t1 < 0L then
-        true, Int64.neg t1
-      else
-        false, t1
+    let neg, n = match t1 < 0 with
+      | true -> true, Stdlib.( ~- ) t1
+      | false -> false, t1
     in
     let rec fn r p n = begin
       match n = zero with
@@ -149,28 +178,28 @@ module T = struct
             | false -> r * p
           in
           let p' = p * p in
-          let n' = bit_sr ~shift:1L n in
+          let n' = bit_sr ~shift:1 n in
           fn r' p' n'
         end
     end in
-    let r = fn 1L t0 n in
+    let r = fn 1 t0 n in
     match neg with
     | false -> r
     | true -> one / r
 
   let ( // ) t0 t1 =
-    (to_real t0) /. (to_real t1)
+    Stdlib.((to_real t0) /. (to_real t1))
 
-  let bit_pop = U64.bit_pop
+  let bit_pop = Intnb.native_bit_pop
 
-  let bit_clz = U64.bit_clz
+  let bit_clz = Intnb.native_bit_clz
 
-  let bit_ctz = U64.bit_ctz
+  let bit_ctz = Intnb.native_bit_ctz
 
   module V = struct
     type nonrec t = t
 
-    let bit_length = 64L
+    let bit_length = Sys.int_size
 
     let cmp = cmp
     let zero = zero
@@ -184,11 +213,14 @@ module T = struct
   end
   include Intnb.MakeDerived(V)
 
+  (* Restore the native comparison operators shadowed by [Intnb.MakeDerived]. *)
+  include NativeCmp
+
   let abs t =
-    Int64.abs t
+    Stdlib.abs t
 
   let neg t =
-    Int64.neg t
+    Stdlib.( ~- ) t
 
   let ( ~+ ) t =
     t
@@ -196,26 +228,63 @@ module T = struct
   let ( ~- ) t =
     neg t
 
-  let neg_one = Int64.minus_one
+  let neg_one = (-1)
 
   let kv k =
     k
 
   let extend_of_int x =
-    Int64.of_int x
+    x
 
   let trunc_to_int t =
-    Int64.to_int t
+    t
 
   let narrow_to_int_opt t =
-    match Stdlib.(t < (Int64.of_int Int.min_int) || t > (Int64.of_int Int.max_int)) with
-    | true -> None
-    | false -> Some (Int64.to_int t)
+    Some t
 
   let narrow_to_int_hlt t =
-    match narrow_to_int_opt t with
+    t
+
+  let trunc_of_i64 x =
+    Int64.to_int x
+
+  let extend_to_i64 t =
+    Int64.of_int t
+
+  let narrow_of_i64_opt x =
+    let t = trunc_of_i64 x in
+    match Stdlib.(Int64.compare (extend_to_i64 t) x = 0) with
+    | false -> None
+    | true -> Some t
+
+  let narrow_of_i64_hlt x =
+    match narrow_of_i64_opt x with
     | None -> halt "Lossy conversion"
-    | Some x -> x
+    | Some t -> t
+
+  let trunc_of_u64 u =
+    Int64.to_int u
+
+  let narrow_of_u64_opt u =
+    let t = trunc_of_u64 u in
+    match Stdlib.(t >= 0 && Int64.compare (Int64.of_int t) u = 0) with
+    | false -> None
+    | true -> Some t
+
+  let widen_to_u64_opt t =
+    match Stdlib.(t < 0) with
+    | true -> None
+    | false -> Some (Int64.of_int t)
+
+  let narrow_of_u64_hlt u =
+    match narrow_of_u64_opt u with
+    | None -> halt "Lossy conversion"
+    | Some t -> t
+
+  let widen_to_u64_hlt t =
+    match widen_to_u64_opt t with
+    | None -> halt "Lossy conversion"
+    | Some u -> u
 
   let narrow_of_signed x =
     x

@@ -19,10 +19,10 @@ let test () =
     |> ignore
   end in
   let e = Slice.init [||] in
-  let a = Slice.init [|U8.kv 0L|] in
-  let b = Slice.init [|U8.kv 1L|] in
-  let c = Slice.init [|U8.kv 2L|] in
-  let d = Slice.init [|U8.kv 3L|] in
+  let a = Slice.init [|U8.kv 0|] in
+  let b = Slice.init [|U8.kv 1|] in
+  let c = Slice.init [|U8.kv 2|] in
+  let d = Slice.init [|U8.kv 3|] in
   test [];
   test [e];
   test [e; e];

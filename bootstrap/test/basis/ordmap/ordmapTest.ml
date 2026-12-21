@@ -30,7 +30,7 @@ let of_karray ks =
   )
 
 let vsum v =
-  Bitset.fold ~init:0L ~f:(fun sum elm ->
+  Bitset.fold ~init:0 ~f:(fun sum elm ->
     sum + elm
   ) v
 

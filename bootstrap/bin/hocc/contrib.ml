@@ -45,7 +45,7 @@ module T = struct
             Ordset.foldi ~init:formatter ~f:(fun i formatter prod_index ->
               let prod = Prods.prod_of_prod_index prod_index prods in
               formatter
-              |> Fmt.fmt (match i with 0L -> "" | _ -> "; ")
+              |> Fmt.fmt (match i with 0 -> "" | _ -> "; ")
               |> Fmt.fmt "Reduce ["
               |> Symbols.pp_prod_hr prod symbols
               |> Fmt.fmt "]"
@@ -117,8 +117,8 @@ let resolve precs symbols prods symbol_index t =
     | Some PrecSet.{assoc; _} -> assoc
   end in
   match length t with
-  | 0L
-  | 1L -> t
+  | 0
+  | 1 -> t
   | _ -> begin
       (* Compute the subset of actions with maximal precedence, if any. Disjoint precedences are
        * incomparable, i.e. there is no maximal precedence in the presence of disjoint precedences.
@@ -170,8 +170,8 @@ let resolve precs symbols prods symbol_index t =
             end
         ) t.reduce in
       match length max_prec_contrib with
-      | 0L -> t
-      | 1L -> max_prec_contrib
+      | 0 -> t
+      | 1 -> max_prec_contrib
       | _ -> begin
           (* Determine whether the subset of actions with maximal precedence has homogeneous
            * associativity. *)
@@ -192,13 +192,13 @@ let resolve precs symbols prods symbol_index t =
               | None -> begin
                   (* Resolve a singleton. *)
                   match length max_prec_contrib with
-                  | 1L -> max_prec_contrib (* Not reached due to earlier length check. *)
+                  | 1 -> max_prec_contrib (* Not reached due to earlier length check. *)
                   | _ -> t
                 end
               | Some Left -> begin
                   (* Resolve a single reduce action. *)
                   match Ordset.length max_prec_contrib.reduce with
-                  | 1L -> {max_prec_contrib with shift=false}
+                  | 1 -> {max_prec_contrib with shift=false}
                   | _ -> t
                 end
               | Some Right -> begin

@@ -12,7 +12,7 @@ let print_matches matches =
           | Some c -> Uns.((C.Cursor.bindex c) < (C.Cursor.bindex cursor))
         );
         let offset = match prev with
-          | None -> (C.Cursor.bindex cursor) + 2L
+          | None -> (C.Cursor.bindex cursor) + 2
           | Some c -> (C.Cursor.bindex cursor) - (C.Cursor.bindex c)
         in
         File.Fmt.stdout

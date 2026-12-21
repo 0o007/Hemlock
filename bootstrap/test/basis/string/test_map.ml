@@ -9,14 +9,14 @@ let test () =
   |> Basis.Fmt.fmt "map: "
   |> pp s
   |> Basis.Fmt.fmt " -> "
-  |> pp (map s ~f:(fun cp -> Codepoint.trunc_of_uns ((Codepoint.extend_to_uns cp) - 32L)))
+  |> pp (map s ~f:(fun cp -> Codepoint.trunc_of_uns ((Codepoint.extend_to_uns cp) - 32)))
   |> Basis.Fmt.fmt "\nmapi: "
   |> pp s
   |> Basis.Fmt.fmt " -> "
   |> pp (mapi s ~f:(fun i cp ->
-    match (bit_and i 0x1L) with
-    | 0L -> cp
-    | 1L -> Codepoint.trunc_of_uns ((Codepoint.extend_to_uns cp) - 32L)
+    match (bit_and i 0x1) with
+    | 0 -> cp
+    | 1 -> Codepoint.trunc_of_uns ((Codepoint.extend_to_uns cp) - 32)
     | _ -> not_reached ()
   ))
   |> Basis.Fmt.fmt "\ntr: "

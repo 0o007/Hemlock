@@ -3,7 +3,7 @@ open! Basis
 open U16
 
 let pp_x x formatter =
-  formatter |> fmt ~alt:true ~zpad:true ~width:4L ~radix:Radix.Hex ~pretty:true x
+  formatter |> fmt ~alt:true ~zpad:true ~width:4 ~radix:Radix.Hex ~pretty:true x
 
 let test () =
   let fn x y formatter = begin
@@ -47,15 +47,15 @@ let test () =
     |> Fmt.fmt "\n"
   end in
   File.Fmt.stdout
-  |> fn (kv 0L) (kv 0x8000L)
+  |> fn (kv 0) (kv 0x8000)
   |> Fmt.fmt "\n"
-  |> fn (kv 0L) (kv 0xffffL)
+  |> fn (kv 0) (kv 0xffff)
   |> Fmt.fmt "\n"
-  |> fn (kv 0x8000L) (kv 0xffffL)
-  |> fn2 (kv 0x7ffeL) (kv 0x7fffL) (kv 0x8001L)
-  |> fn2 (kv 0x7fffL) (kv 0x7fffL) (kv 0x8001L)
-  |> fn2 (kv 0x8000L) (kv 0x7fffL) (kv 0x8001L)
-  |> fn2 (kv 0x8001L) (kv 0x7fffL) (kv 0x8001L)
-  |> fn2 (kv 0x8002L) (kv 0x7fffL) (kv 0x8001L)
+  |> fn (kv 0x8000) (kv 0xffff)
+  |> fn2 (kv 0x7ffe) (kv 0x7fff) (kv 0x8001)
+  |> fn2 (kv 0x7fff) (kv 0x7fff) (kv 0x8001)
+  |> fn2 (kv 0x8000) (kv 0x7fff) (kv 0x8001)
+  |> fn2 (kv 0x8001) (kv 0x7fff) (kv 0x8001)
+  |> fn2 (kv 0x8002) (kv 0x7fff) (kv 0x8001)
 
 let _ = test ()

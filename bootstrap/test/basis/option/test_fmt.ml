@@ -5,7 +5,7 @@ open Option
 let test () =
   File.Fmt.stdout
   |> Fmt.fmt "Some 42 -> "
-  |> (fmt Uns.pp) (Some 42L)
+  |> (fmt Uns.pp) (Some 42)
   |> Fmt.fmt "\nNone -> "
   |> (fmt Uns.pp) None
   |> Fmt.fmt "\n"

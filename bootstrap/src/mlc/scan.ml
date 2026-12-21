@@ -460,7 +460,7 @@ module Token = struct
           |> Fmt.fmt "Tok_r64 {source="
           |> Source.Slice.pp source
           |> Fmt.fmt "; r64="
-          |> Rendition.pp Real.(fmt ~alt:true ~radix:Radix.Hex ~precision:13L
+          |> Rendition.pp Real.(fmt ~alt:true ~radix:Radix.Hex ~precision:13
               ~notation:Fmt.Normalized) r64
           |> Fmt.fmt "}"
         end
@@ -769,7 +769,7 @@ let rec next t =
         | Tok_codepoint {source; codepoint} -> begin
             match codepoint with
             | Constant cp -> begin
-                match Codepoint.(cp < kv 0x100L) with
+                match Codepoint.(cp < kv 0x100) with
                 | true -> Tok_char {source; char=codepoint}
                 | false -> Tok_char {
                   source;

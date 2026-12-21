@@ -6,7 +6,7 @@ open Ordmap
 let test () =
   let test arr = begin
     let ordmap = of_karray arr in
-    let sum, ordmap' = fold_map ordmap ~init:0L ~f:(fun accum (_k, v) ->
+    let sum, ordmap' = fold_map ordmap ~init:0 ~f:(fun accum (_k, v) ->
       (accum + (vsum v)), Bitset.to_nat v
     ) in
     let arr' = to_array ordmap' in
@@ -19,8 +19,8 @@ let test () =
     |> Fmt.fmt "\n"
     |> ignore
   end in
-  Range.Uns.iter (0L =:< 7L) ~f:(fun n ->
-    let arr = Array.init (0L =:< n) ~f:(fun i -> i) in
+  Range.Uns.iter (0 =:< 7) ~f:(fun n ->
+    let arr = Array.init (0 =:< n) ~f:(fun i -> i) in
     test arr
   )
 

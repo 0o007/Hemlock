@@ -22,7 +22,7 @@ let generate_txt conf io Spec.{algorithm; precs; symbols; prods; states; _} =
     |> (fun formatter ->
       Bitset.foldi ~init:formatter ~f:(fun i formatter symbol_index ->
         formatter
-        |> (fun formatter -> match i with 0L -> formatter | _ -> formatter |> Fmt.fmt ", ")
+        |> (fun formatter -> match i with 0 -> formatter | _ -> formatter |> Fmt.fmt ", ")
         |> pp_symbol_index symbol_index
       ) symbol_set
     )
@@ -42,7 +42,7 @@ let generate_txt conf io Spec.{algorithm; precs; symbols; prods; states; _} =
     |> Fmt.fmt " ::="
     |> (fun formatter ->
       match Array.length rhs_indexes with
-      | 0L -> formatter |> Fmt.fmt " epsilon"
+      | 0 -> formatter |> Fmt.fmt " epsilon"
       | _ -> begin
           Array.fold ~init:formatter ~f:(fun formatter rhs_index ->
             formatter
@@ -93,7 +93,7 @@ let generate_txt conf io Spec.{algorithm; precs; symbols; prods; states; _} =
       Array.foldi ~init:formatter ~f:(fun i formatter symbol_index ->
         formatter
         |> Fmt.fmt (match i with
-          | 0L -> ""
+          | 0 -> ""
           | _ -> ", "
         )
         |> pp_symbol_index symbol_index
@@ -142,7 +142,7 @@ let generate_txt conf io Spec.{algorithm; precs; symbols; prods; states; _} =
   let pp_contrib contrib formatter = begin
     assert (not (Contrib.mem_shift contrib));
     match Contrib.length contrib with
-    | 1L -> begin
+    | 1 -> begin
         let prod_index = Contrib.reduces contrib |> Ordset.choose_hlt in
         let prod = Prods.prod_of_prod_index prod_index prods in
         formatter
@@ -182,11 +182,11 @@ let generate_txt conf io Spec.{algorithm; precs; symbols; prods; states; _} =
   |> Fmt.fmt " grammar" |> Fmt.fmt "\n"
   |> Fmt.fmt "\n"
   |> (fun formatter -> match nprecs with
-    | 0L -> formatter
+    | 0 -> formatter
     | _ -> formatter
   )
   |> (fun formatter -> match nprecs with
-    | 0L -> formatter
+    | 0 -> formatter
     | _ ->
       formatter |> Fmt.fmt "Precedences"
       |> (fun formatter -> match (Conf.resolve conf) with
@@ -372,7 +372,7 @@ let generate_txt conf io Spec.{algorithm; precs; symbols; prods; states; _} =
               |> pp_symbol_index symbol_index |> Fmt.fmt " :"
               |> (fun formatter ->
                 match State.ActionSet.length action_set with
-                | 1L -> begin
+                | 1 -> begin
                     formatter
                     |> Fmt.fmt " "
                     |> pp_action symbol_index (State.ActionSet.choose_hlt action_set)
@@ -412,7 +412,7 @@ let generate_txt conf io Spec.{algorithm; precs; symbols; prods; states; _} =
         )
         |> (fun formatter ->
           match KernelAttribs.length statenub.kernel_attribs with
-          | 0L -> formatter
+          | 0 -> formatter
           | _ -> begin
               formatter
               |> Fmt.fmt "        Conflict contributions\n"
@@ -432,8 +432,8 @@ let generate_txt conf io Spec.{algorithm; precs; symbols; prods; states; _} =
                       ) attribs
                     |> Ordmap.fold ~init:formatter ~f:(fun formatter (symbol_index, attribs) ->
                       let sep, pad = match Attribs.length attribs with
-                        | 0L -> not_reached ()
-                        | 1L -> " ", ""
+                        | 0 -> not_reached ()
+                        | 1 -> " ", ""
                         | _ -> "\n", "                    "
                       in
                       formatter

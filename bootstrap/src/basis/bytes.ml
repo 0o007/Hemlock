@@ -11,13 +11,13 @@ module ArraySeq = struct
     type elm = byte
 
     let init slice =
-      {slice=String.C.Slice.to_bslice slice; bindex=0L}
+      {slice=String.C.Slice.to_bslice slice; bindex=0}
 
     let length t =
       String.B.Slice.length t.slice - t.bindex
 
     let next t =
-      assert (length t > 0L);
+      assert (length t > 0);
       let b = String.B.Slice.get t.bindex t.slice in
       let t' = {t with bindex=Uns.succ t.bindex} in
       b, t'
@@ -41,13 +41,13 @@ module Cursor = struct
       Uns.cmp t0.index t1.index
 
     let hd array =
-      {array; index=0L}
+      {array; index=0}
 
     let tl array =
       {array; index=(Array.length array)}
 
     let seek i t =
-      match Sint.(i < 0L) with
+      match Sint.(i < 0) with
       | true -> begin
           match (Uns.bits_of_sint Sint.(neg i)) > t.index with
           | true -> halt "Cannot seek before beginning of array"
@@ -60,10 +60,10 @@ module Cursor = struct
         end
 
     let pred t =
-      seek (Sint.kv (-1L)) t
+      seek (Sint.kv (-1)) t
 
     let succ t =
-      seek (Sint.kv 1L) t
+      seek (Sint.kv 1) t
 
     let lget t =
       Array.get (Uns.pred t.index) t.array
@@ -101,7 +101,7 @@ module CodepointSeq = struct
       (Cursor.index t.past) - (Cursor.index t.cursor)
 
     let next t =
-      match (length t) = 0L with
+      match (length t) = 0 with
       | true -> None
       | false -> begin
           let b, cursor' = Cursor.next t.cursor in
@@ -149,8 +149,8 @@ module StringSeq = struct
 
     let init ~on_invalid ~cursor ~past =
       let seq = CodepointSeq.init ~cursor ~past in
-      match vlength ~on_invalid seq 0L with
-      | Some vlength -> Some {on_invalid; seq; vlength; vindex=0L}
+      match vlength ~on_invalid seq 0 with
+      | Some vlength -> Some {on_invalid; seq; vlength; vindex=0}
       | None -> None
 
     let length t =
@@ -221,7 +221,7 @@ module Slice = struct
       type elm = byte
 
       let init length sep slices =
-        {sep; slices; length; in_sep=false; index=0L}
+        {sep; slices; length; in_sep=false; index=0}
 
       let next t =
         let rec fn t = begin
@@ -234,7 +234,7 @@ module Slice = struct
                   let t' = {t with index=succ t.index} in
                   elm, t'
                 end
-              | false -> fn {t with slices=List.tl t.slices; in_sep=true; index=0L}
+              | false -> fn {t with slices=List.tl t.slices; in_sep=true; index=0}
             end
           | true -> begin
               match t.index < length t.sep with
@@ -243,7 +243,7 @@ module Slice = struct
                   let t' = {t with index=succ t.index} in
                   elm, t'
                 end
-              | false -> fn {t with in_sep=false; index=0L}
+              | false -> fn {t with in_sep=false; index=0}
             end
         end in
         fn t
@@ -257,13 +257,13 @@ module Slice = struct
 
   let join ?sep tlist =
     let sep, sep_len = match sep with
-      | None -> init [||], 0L
+      | None -> init [||], 0
       | Some sep -> sep, length sep
     in
-    let _, tlist_length = List.fold tlist ~init:(0L, 0L) ~f:(fun (i, accum) list ->
+    let _, tlist_length = List.fold tlist ~init:(0, 0) ~f:(fun (i, accum) list ->
       let i' = Uns.succ i in
       let sep_len' = match i with
-        | 0L -> 0L
+        | 0 -> 0
         | _ -> sep_len
       in
       let accum' = accum + sep_len' + (length list) in

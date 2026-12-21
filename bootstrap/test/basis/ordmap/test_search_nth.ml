@@ -9,7 +9,7 @@ let test () =
     |> (fmt_internals Uns.pp) ordmap
     |> Fmt.fmt "\n"
     |> ignore;
-    Range.Uns.iter (0L =:= key_max) ~f:(fun probe ->
+    Range.Uns.iter (0 =:= key_max) ~f:(fun probe ->
       let open Cmp in
       File.Fmt.stdout
       |> Fmt.fmt "  "
@@ -53,10 +53,10 @@ let test () =
       |> ignore
     );
   end in
-  Range.Uns.iter (0L =:< 4L) ~f:(fun len ->
+  Range.Uns.iter (0 =:< 4) ~f:(fun len ->
     let ordmap = of_array (module Uns)
-      (Array.init (0L =:< len) ~f:(fun i -> let k = (i * 2L + 1L) in k, k * 10L)) in
-    let key_max = len * 2L in
+      (Array.init (0 =:< len) ~f:(fun i -> let k = (i * 2 + 1) in k, k * 10)) in
+    let key_max = len * 2 in
     test_search ordmap key_max
   )
 

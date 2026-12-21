@@ -30,15 +30,15 @@ let test () =
     |> Basis.Fmt.fmt ")\n"
     |> ignore
   end in
-  test_split ";a::bc;de;" (fun cp -> Codepoint.(cp = (kv (Int64.of_int (Char.code ':')))))
-    (Codepoint.kv 0x3aL);
-  test_split ":a::bc;de:" (fun cp -> Codepoint.(cp = (kv (Int64.of_int (Char.code ':')))))
-    (Codepoint.kv 0x3bL);
+  test_split ";a::bc;de;" (fun cp -> Codepoint.(cp = (kv (Char.code ':'))))
+    (Codepoint.kv 0x3a);
+  test_split ":a::bc;de:" (fun cp -> Codepoint.(cp = (kv (Char.code ':'))))
+    (Codepoint.kv 0x3b);
   test_split ":a::bc;de;" (fun cp ->
     match Codepoint.extend_to_uns cp with
-    | 0x3aL (* : *)
-    | 0x3bL (* ; *) -> true
+    | 0x3a (* : *)
+    | 0x3b (* ; *) -> true
     | _ -> false
-  ) (Codepoint.kv 0x3bL)
+  ) (Codepoint.kv 0x3b)
 
 let _ = test ()

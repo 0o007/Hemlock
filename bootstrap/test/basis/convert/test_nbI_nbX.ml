@@ -4,7 +4,7 @@ open! Basis
 let test () =
   File.Fmt.stdout
   |> (fun formatter ->
-    List.fold I16.([kv (-32768L); kv (-1L); kv 0L; kv 1L; kv 32767L]) ~init:formatter
+    List.fold I16.([kv (-32768); kv (-1); kv 0; kv 1; kv 32767]) ~init:formatter
       ~f:(fun formatter u ->
         formatter
         |> Fmt.fmt "extend_to_i32 "
@@ -16,7 +16,7 @@ let test () =
   )
   |> Fmt.fmt "\n"
   |> (fun formatter ->
-    List.fold I32.([kv (-32769L); kv (-32768L); kv (-1L); kv 0L; kv 1L; kv 32767L; kv 32768L])
+    List.fold I32.([kv (-32769); kv (-32768); kv (-1); kv 0; kv 1; kv 32767; kv 32768])
       ~init:formatter ~f:(fun formatter u ->
       formatter
       |> Fmt.fmt "trunc_of_i32/narrow_of_i32_opt "

@@ -5,16 +5,16 @@ open List
 let test () =
   let list_pairs = [
     ([], []);
-    ([10L], [100L]);
-    ([10L; 20L], [100L; 200L]);
-    ([10L; 20L; 30L], [100L; 200L; 300L]);
+    ([10], [100]);
+    ([10; 20], [100; 200]);
+    ([10; 20; 30], [100; 200; 300]);
   ] in
   let f i accum a b = begin
-    let sum = (b + a + i + 1L) in
+    let sum = (b + a + i + 1) in
     (accum + sum), sum
   end in
   iter list_pairs ~f:(fun (a, b) ->
-    let accum, c = foldi2_map a b ~init:0L ~f in
+    let accum, c = foldi2_map a b ~init:0 ~f in
     File.Fmt.stdout
     |> Fmt.fmt "    foldi2_map "
     |> (pp Uns.pp) a
@@ -27,7 +27,7 @@ let test () =
     |> Fmt.fmt "\n"
     |> ignore;
 
-    let accum, c = rev_foldi2_map a b ~init:0L ~f in
+    let accum, c = rev_foldi2_map a b ~init:0 ~f in
     File.Fmt.stdout
     |> Fmt.fmt "rev_foldi2_map "
     |> (pp Uns.pp) a

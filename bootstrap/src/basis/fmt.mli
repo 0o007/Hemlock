@@ -74,34 +74,34 @@ val alt_default: bool
 val zpad_default: bool
 (** Default zero-padding ([false]). *)
 
-val width_default: int64
+val width_default: int
 (** Default width ([0]). *)
 
 val pmode_default: pmode
 (** Default precision mode ([Limited]). *)
 
-val precision_bin_m_default: int64
+val precision_bin_m_default: int
 (** Default digits of [Normalized] precision to right of binary radix point ([52]). *)
 
-val precision_bin_a_default: int64
+val precision_bin_a_default: int
 (** Default digits of [RadixPoint] precision to right of binary radix point ([53]). *)
 
-val precision_oct_m_default: int64
+val precision_oct_m_default: int
 (** Default digits of [Normalized] precision to right of octal radix point ([18]). *)
 
-val precision_oct_a_default: int64
+val precision_oct_a_default: int
 (** Default digits of [RadixPoint] precision to right of octal radix point ([18]). *)
 
-val precision_dec_m_default: int64
+val precision_dec_m_default: int
 (** Default digits of [Normalized] precision to right of decimal radix point ([15]). *)
 
-val precision_dec_a_default: int64
+val precision_dec_a_default: int
 (** Default digits of [RadixPoint] precision to right of decimal radix point ([3]). *)
 
-val precision_hex_m_default: int64
+val precision_hex_m_default: int
 (** Default digits of [Normalized] precision to right of hexadecimal radix point ([13]). *)
 
-val precision_hex_a_default: int64
+val precision_hex_a_default: int
 (** Default digits of [RadixPoint] precision to right of hexadecimal radix point ([14]). *)
 
 val radix_default: Radix0.t
@@ -113,7 +113,7 @@ val notation_default: notation
 val pretty_default: bool
 (** Default pretty ([false]). *)
 
-val fmt: ?pad:string -> ?just:just -> ?width:int64 -> string -> (module Formatter)
+val fmt: ?pad:string -> ?just:just -> ?width:int -> string -> (module Formatter)
   -> (module Formatter)
 (** [fmt ~pad ~just ~width s formatter] creates a string based on [s] that is [~just]-justified with
     minimum [~pad]-padded [~width] and applies the result to [formatter]. *)

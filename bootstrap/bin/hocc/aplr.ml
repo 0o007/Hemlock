@@ -254,7 +254,7 @@ let test_pairs states remergeables isocore_set =
         inner states nmergeable remergeables isocore_set
       end
   end in
-  inner states 0L remergeables isocore_set
+  inner states 0 remergeables isocore_set
 
 let remergeable_search io isocores states =
   let io =
@@ -269,12 +269,12 @@ let remergeable_search io isocores states =
    * later on, whereas the converse — searching large subgraphs first — is of negligible benefit
    * to later searches of small subgraphs. *)
   let nmergeable, max_mergeable, remergeables =
-    Isocores.fold_non_singleton_isocore_sets ~init:(0L, 0L, Remergeables.empty)
+    Isocores.fold_non_singleton_isocore_sets ~init:(0, 0, Remergeables.empty)
       ~f:(fun (nmergeable, max_mergeable, remergeables) isocore_set0 ->
         let isocore_set_length = Ordset.length isocore_set0 in
         match isocore_set_length with
-        | 0L -> not_reached ()
-        | 1L -> nmergeable, max_mergeable, remergeables
+        | 0 -> not_reached ()
+        | 1 -> nmergeable, max_mergeable, remergeables
         | _ -> begin
             let max_mergeable = max_mergeable + (pred isocore_set_length) in
             let nmergeable_add, remergeables = test_pairs states remergeables isocore_set0 in
@@ -296,7 +296,7 @@ let remerge_states io symbols isocores states =
   let remergeable_index_map = Remergeables.index_map remergeables in
   let nremergeable = Ordmap.length remergeable_index_map in
   match nremergeable with
-  | 0L -> begin
+  | 0 -> begin
       let io = io.log |> Fmt.fmt "hocc: 0 remergeable states\n" |> Io.with_log io in
       io, isocores, states
     end
@@ -305,12 +305,12 @@ let remerge_states io symbols isocores states =
         io.log
         |> Fmt.fmt "hocc: Remerging " |> Uns.pp nremergeable |> Fmt.fmt " LR(1) state"
         |> (fun formatter ->
-          match nremergeable with 1L -> formatter | _ -> formatter |> Fmt.fmt "s"
+          match nremergeable with 1 -> formatter | _ -> formatter |> Fmt.fmt "s"
         )
         |> Fmt.fmt "\n"
         |> Io.with_log io
       in
-      let remaining_state_indexes = Range.Uns.fold (0L =:< Array.length states)
+      let remaining_state_indexes = Range.Uns.fold (0 =:< Array.length states)
         ~init:(Ordset.empty (module State.Index))
         ~f:(fun reachable_state_indexes i ->
           match Ordmap.mem i remergeable_index_map with
@@ -348,7 +348,7 @@ let remerge_states io symbols isocores states =
       let io =
         io.log
         |> Fmt.fmt "hocc: Reindexing " |> Uns.pp nremaining |> Fmt.fmt " LR(1) state"
-        |> (fun formatter -> match nremaining with 1L -> formatter | _ -> formatter |> Fmt.fmt "s")
+        |> (fun formatter -> match nremaining with 1 -> formatter | _ -> formatter |> Fmt.fmt "s")
         |> Io.with_log io
       in
       (* Create a new set of reindexed states. The states corresponding to `remaining_state_indexes`

@@ -12,7 +12,7 @@ let test () =
           | false -> None
           | true -> Some(state, succ state)
         end in
-        let t = init_indef ~f 0L in
+        let t = init_indef ~f 0 in
         File.Fmt.stdout
         |> Fmt.fmt "init_indef until "
         |> Uns.pp i
@@ -23,6 +23,6 @@ let test () =
         test_init_indef_up_to (succ i) n
       end
   end in
-  test_init_indef_up_to 0L 3L
+  test_init_indef_up_to 0 3
 
 let _ = test ()

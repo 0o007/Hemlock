@@ -24,8 +24,8 @@ type t = uns
 let bytes_of_slice slice =
   let base = (Bytes.Cursor.index (Bytes.Slice.base slice)) in
   let container = (Bytes.Slice.container slice) in
-  Stdlib.Bytes.init (Int64.to_int (Bytes.Slice.length slice)) (fun i ->
-    Char.chr (Uns.trunc_to_int (U8.extend_to_uns (Array.get (base + (Int64.of_int i)) container)))
+  Stdlib.Bytes.init (Bytes.Slice.length slice) (fun i ->
+    Char.chr (Uns.trunc_to_int (U8.extend_to_uns (Array.get (base + i) container)))
   )
 
 external stdin_inner: unit -> t = "hemlock_basis_file_stdin_inner"
@@ -46,40 +46,44 @@ let stderr =
 let fd t =
   t
 
-external user_data_decref: uns -> unit = "hemlock_basis_executor_user_data_decref"
-external complete_inner: uns -> sint = "hemlock_basis_executor_complete_inner"
+(* io_uring user data handle. The pointer is boxed so that a finalizer can be attached to it; the C
+ * stubs read the pointer from field 0. *)
+type user_data = {user_data: uns} [@@boxed] [@@warning "-69"]
+
+external user_data_decref: user_data -> unit = "hemlock_basis_executor_user_data_decref"
+external complete_inner: user_data -> sint = "hemlock_basis_executor_complete_inner"
 
 let register_user_data_finalizer user_data =
-  match user_data = 0L with
-  | true -> user_data
-  | false -> begin
-      let () = Stdlib.Gc.finalise user_data_decref user_data in
-      user_data
-    end
+  let t = {user_data} in
+  let () = match user_data = 0 with
+    | true -> ()
+    | false -> Stdlib.Gc.finalise user_data_decref t
+  in
+  t
 
 module Open = struct
   type file = t
-  type t = uns
+  type t = user_data
 
-  external submit_inner: Flag.t -> uns -> Stdlib.Bytes.t -> (sint * t) =
+  external submit_inner: Flag.t -> uns -> Stdlib.Bytes.t -> (sint * uns) =
     "hemlock_basis_file_open_submit_inner"
 
-  let submit ?(flag=Flag.R_O) ?(mode=0o660L) path =
+  let submit ?(flag=Flag.R_O) ?(mode=0o660) path =
     let path_bytes = bytes_of_slice (Path.to_bytes path) in
     let value, t = submit_inner flag mode path_bytes in
     let t = register_user_data_finalizer t in
-    match Sint.(value < kv 0L) with
+    match Sint.(value < kv 0) with
     | true -> Error (error_of_neg_errno value)
     | false -> Ok t
 
-  let submit_hlt ?(flag=Flag.R_O) ?(mode=0o660L) path =
+  let submit_hlt ?(flag=Flag.R_O) ?(mode=0o660) path =
     match submit ~flag ~mode path with
     | Error error -> halt (Errno.to_string error)
     | Ok t -> t
 
   let complete t =
     let value = complete_inner t in
-    match Sint.(value < 0L) with
+    match Sint.(value < 0) with
     | true -> Error (error_of_neg_errno value)
     | false -> Ok (Uns.bits_of_sint value)
 
@@ -99,14 +103,14 @@ let of_path_hlt ?flag ?mode path =
 
 module Close = struct
   type file = t
-  type t = uns
+  type t = user_data
 
-  external submit_inner: file -> (sint * t) = "hemlock_basis_file_close_submit_inner"
+  external submit_inner: file -> (sint * uns) = "hemlock_basis_file_close_submit_inner"
 
   let submit file =
     let value, t = submit_inner file in
     let t = register_user_data_finalizer t in
-    match Sint.(value < kv 0L) with
+    match Sint.(value < kv 0) with
     | true -> Error (error_of_neg_errno value)
     | false -> Ok t
 
@@ -117,7 +121,7 @@ module Close = struct
 
   let complete t =
     let value = complete_inner t in
-    match Sint.(value < kv 0L) with
+    match Sint.(value < kv 0) with
     | true -> Some (error_of_neg_errno value)
     | false -> None
 
@@ -137,34 +141,34 @@ let close_hlt t =
 
 module Read = struct
   type file = t
-  type inner = uns
+  type inner = user_data
   type t = {
     inner: inner;
     buffer: Bytes.Slice.t;
   }
 
-  let default_n = 1024L
+  let default_n = 1024
 
-  external submit_inner: uns -> file -> (sint * inner) = "hemlock_basis_file_read_submit_inner"
+  external submit_inner: uns -> file -> (sint * uns) = "hemlock_basis_file_read_submit_inner"
 
   let submit ?n ?buffer file =
     let n, buffer = begin
       match n with
       | None -> begin
           match buffer with
-          | None -> default_n, Bytes.Slice.init (Array.init (0L =:< default_n)
-            ~f:(fun _ -> Byte.kv 0L))
+          | None -> default_n, Bytes.Slice.init (Array.init (0 =:< default_n)
+            ~f:(fun _ -> Byte.kv 0))
           | Some buffer -> Bytes.Slice.length buffer, buffer
         end
       | Some n -> begin
           match buffer with
-          | None -> n, Bytes.Slice.init (Array.init (0L =:< n) ~f:(fun _ -> Byte.kv 0L))
+          | None -> n, Bytes.Slice.init (Array.init (0 =:< n) ~f:(fun _ -> Byte.kv 0))
           | Some buffer -> (Uns.min n (Bytes.Slice.length buffer)), buffer
         end
     end in
     let value, inner = submit_inner n file in
     let inner = register_user_data_finalizer inner in
-    match Sint.(value < kv 0L) with
+    match Sint.(value < kv 0) with
     | true -> Error (error_of_neg_errno value)
     | false -> Ok {inner; buffer}
 
@@ -178,15 +182,15 @@ module Read = struct
 
   let complete t =
     let base = Bytes.(Cursor.index (Slice.base t.buffer)) in
-    let bytes = Stdlib.Bytes.create (Int64.to_int (Bytes.Slice.length t.buffer)) in
+    let bytes = Stdlib.Bytes.create (Bytes.Slice.length t.buffer) in
     let value = complete_inner bytes t.inner in
-    match Sint.(value < kv 0L) with
+    match Sint.(value < kv 0) with
     | true -> Error (error_of_neg_errno value)
     | false -> begin
         let range = (base =:< (base + (Uns.bits_of_sint value))) in
         let container = Bytes.Slice.container t.buffer in
         Range.Uns.iter range ~f:(fun i ->
-          Array.set_inplace i (U8.of_char (Stdlib.Bytes.get bytes (Int64.to_int (i - base))))
+          Array.set_inplace i (U8.of_char (Stdlib.Bytes.get bytes (i - base)))
             container
         );
         Ok (Bytes.Slice.init ~range (Bytes.Slice.container t.buffer))
@@ -208,20 +212,20 @@ let read_hlt ?n ?buffer t =
 
 module Write = struct
   type file = t
-  type inner = uns
+  type inner = user_data
   type t = {
     inner: inner;
     buffer: Bytes.Slice.t;
   }
 
-  external submit_inner: Stdlib.Bytes.t -> file -> (sint * inner) =
+  external submit_inner: Stdlib.Bytes.t -> file -> (sint * uns) =
     "hemlock_basis_file_write_submit_inner"
 
   let submit buffer file =
     let bytes = bytes_of_slice buffer in
     let value, inner = submit_inner bytes file in
     let inner = register_user_data_finalizer inner in
-    match Sint.(value < kv 0L) with
+    match Sint.(value < kv 0) with
     | true -> Error (error_of_neg_errno value)
     | false -> Ok {inner; buffer}
 
@@ -232,7 +236,7 @@ module Write = struct
 
   let complete t =
     let value = complete_inner t.inner in
-    match Sint.(value < kv 0L) with
+    match Sint.(value < kv 0) with
     | true -> Error (error_of_neg_errno value)
     | false -> begin
         let base = Bytes.(Slice.base t.buffer |> Cursor.seek (Uns.bits_of_sint value)) in
@@ -249,7 +253,7 @@ end
 
 let write buffer t =
   let rec f buffer t = begin
-    match Bytes.Slice.length buffer = 0L with
+    match Bytes.Slice.length buffer = 0 with
     | true -> None
     | false -> begin
         match Write.submit buffer t with
@@ -265,7 +269,7 @@ let write buffer t =
 
 let write_hlt buffer t =
   let rec f buffer t = begin
-    match Bytes.Slice.length buffer = 0L with
+    match Bytes.Slice.length buffer = 0 with
     | true -> ()
     | false -> f Write.(submit_hlt buffer t |> complete_hlt) t
   end in
@@ -273,7 +277,7 @@ let write_hlt buffer t =
 
 let seek_base inner rel_off t =
   let value = inner rel_off t in
-  match Sint.(value < kv 0L) with
+  match Sint.(value < kv 0) with
   | false -> Ok (Uns.bits_of_sint value)
   | true -> Error (error_of_neg_errno value)
 
@@ -312,7 +316,7 @@ module Stream = struct
       match read file with
       | Error _ -> None
       | Ok buffer -> begin
-          match (Bytes.Slice.length buffer) > 0L with
+          match (Bytes.Slice.length buffer) > 0 with
           | false -> begin
               let _ = close file in
               None
@@ -347,7 +351,7 @@ module Stream = struct
 end
 
 module Fmt = struct
-  let bufsize_default = 4096L
+  let bufsize_default = 4096
 
   let of_t ?(bufsize=bufsize_default) t : (module Fmt.Formatter) =
     (module struct
@@ -368,8 +372,8 @@ module Fmt = struct
       let fmt s t =
         let slice = Bytes.Slice.of_string_slice (String.C.Slice.of_string s) in
         match Bytes.Slice.length slice, t.bufsize with
-        | 0L, _ -> t (* No-op. *)
-        | _, 0L -> begin
+        | 0, _ -> t (* No-op. *)
+        | _, 0 -> begin
             (* Unbuffered. *)
             write_hlt slice t.file;
             t
@@ -378,7 +382,7 @@ module Fmt = struct
             (* Initialize buf/pos if this is the first write. *)
             let () = match t.buf with
               | None -> begin
-                  let buf = Array.init (0L =:< bufsize) ~f:(fun _ -> U8.zero) in
+                  let buf = Array.init (0 =:< bufsize) ~f:(fun _ -> U8.zero) in
                   t.buf <- Some buf;
                   t.pos <- Some (Bytes.Cursor.hd buf)
                 end
@@ -412,7 +416,7 @@ module Fmt = struct
                         (Array.Slice.init ~range:slice_range (Bytes.Slice.container slice))
                         (Array.Slice.init ~range:buf_range buf);
                       (* Flush. *)
-                      write_hlt (Bytes.Slice.init ~range:(0L =:< t.bufsize) buf) t.file;
+                      write_hlt (Bytes.Slice.init ~range:(0 =:< t.bufsize) buf) t.file;
 
                       let slice' = Bytes.Slice.of_cursors ~base:slice_mid
                           ~past:(Bytes.Slice.past slice) in
@@ -428,8 +432,8 @@ module Fmt = struct
       let sync t =
         let () = match t.buf, t.pos with
           | Some buf, Some pos -> begin
-              if (Bytes.Cursor.index pos) > 0L then begin
-                write_hlt (Bytes.Slice.init ~range:(0L =:< Bytes.Cursor.index pos) buf) t.file;
+              if (Bytes.Cursor.index pos) > 0 then begin
+                write_hlt (Bytes.Slice.init ~range:(0 =:< Bytes.Cursor.index pos) buf) t.file;
                 t.pos <- Some (Bytes.Cursor.hd buf);
               end;
               ()
@@ -441,7 +445,7 @@ module Fmt = struct
 
   let stdout = of_t stdout
 
-  let stderr = of_t ~bufsize:0L stderr
+  let stderr = of_t ~bufsize:0 stderr
 
   let sink : (module Fmt.Formatter) =
     (module struct
@@ -461,7 +465,7 @@ end
 external setup_inner: unit -> sint = "hemlock_basis_executor_setup_inner"
 
 let () = begin
-  match setup_inner () = 0L with
+  match setup_inner () = 0 with
   | false -> halt "Setup failure"
   | true -> ()
 end

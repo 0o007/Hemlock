@@ -58,7 +58,7 @@ let init_ipreds states =
     ) states
   in
   (* Convert the map to an array, which is sufficient for all lookup needs. *)
-  Array.init (0L =:< Array.length states) ~f:(fun state_index ->
+  Array.init (0 =:< Array.length states) ~f:(fun state_index ->
     match Map.get state_index ipreds_map with
     | None -> Ordset.empty (module State.Index)
     | Some ipreds_set -> ipreds_set
@@ -66,7 +66,7 @@ let init_ipreds states =
 
 let init_isuccs ipreds =
   let isuccs_map =
-    Range.Uns.fold (0L =:< Array.length ipreds) ~init:(Map.empty (module State.Index))
+    Range.Uns.fold (0 =:< Array.length ipreds) ~init:(Map.empty (module State.Index))
       ~f:(fun isuccs_map state_index ->
         let ipred_indexes = ipreds_of_state_index_impl state_index ipreds in
         Ordset.fold ~init:isuccs_map ~f:(fun isuccs_map ipred_index ->
@@ -76,7 +76,7 @@ let init_isuccs ipreds =
           ) isuccs_map
         ) ipred_indexes
       ) in
-  Array.init (0L =:< Array.length ipreds) ~f:(fun state_index ->
+  Array.init (0 =:< Array.length ipreds) ~f:(fun state_index ->
     match Map.get state_index isuccs_map with
     | None -> Ordset.empty (module State.Index)
     | Some state_index_set -> state_index_set

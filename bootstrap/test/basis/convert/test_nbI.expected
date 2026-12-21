@@ -1,5 +1,5 @@
-extend_to_uns -32_768i16 -> 0xffff_ffff_ffff_8000
-extend_to_uns -1i16 -> 0xffff_ffff_ffff_ffff
+extend_to_uns -32_768i16 -> 0x7fff_ffff_ffff_8000
+extend_to_uns -1i16 -> 0x7fff_ffff_ffff_ffff
 extend_to_uns 0i16 -> 0x0000_0000_0000_0000
 extend_to_uns 1i16 -> 0x0000_0000_0000_0001
 extend_to_uns 32_767i16 -> 0x0000_0000_0000_7fff

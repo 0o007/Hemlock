@@ -8,25 +8,25 @@ let test () =
     | (x, y) :: pairs' -> begin
         File.Fmt.stdout
         |> Fmt.fmt "bit_{and,or,xor} "
-        |> fmt ~alt:true ~zpad:true ~width:4L ~radix:Radix.Hex ~pretty:true x
+        |> fmt ~alt:true ~zpad:true ~width:4 ~radix:Radix.Hex ~pretty:true x
         |> Fmt.fmt " "
-        |> fmt ~alt:true ~zpad:true ~width:4L ~radix:Radix.Hex ~pretty:true y
+        |> fmt ~alt:true ~zpad:true ~width:4 ~radix:Radix.Hex ~pretty:true y
         |> Fmt.fmt " -> "
-        |> fmt ~alt:true ~zpad:true ~width:4L ~radix:Radix.Hex ~pretty:true (bit_and x y)
+        |> fmt ~alt:true ~zpad:true ~width:4 ~radix:Radix.Hex ~pretty:true (bit_and x y)
         |> Fmt.fmt ", "
-        |> fmt ~alt:true ~zpad:true ~width:4L ~radix:Radix.Hex ~pretty:true (bit_or x y)
+        |> fmt ~alt:true ~zpad:true ~width:4 ~radix:Radix.Hex ~pretty:true (bit_or x y)
         |> Fmt.fmt ", "
-        |> fmt ~alt:true ~zpad:true ~width:4L ~radix:Radix.Hex ~pretty:true (bit_xor x y)
+        |> fmt ~alt:true ~zpad:true ~width:4 ~radix:Radix.Hex ~pretty:true (bit_xor x y)
         |> Fmt.fmt "\n"
         |> ignore;
         test_pairs pairs'
       end
   in
   let pairs = [
-    (kv 0L, kv 0L);
-    (kv 0xffffL, kv 0L);
-    (kv 0L, kv 0xffffL);
-    (kv 0xffffL, kv 0xffffL);
+    (kv 0, kv 0);
+    (kv 0xffff, kv 0);
+    (kv 0, kv 0xffff);
+    (kv 0xffff, kv 0xffff);
   ] in
   test_pairs pairs
 

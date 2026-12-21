@@ -5,11 +5,11 @@ open List
 let test () =
   let lists = [
     [];
-    [0L];
-    [0L; 1L];
+    [0];
+    [0; 1];
   ] in
   iter lists ~f:(fun l ->
-    Range.Uns.iter (0L =:= length l) ~f:(fun i ->
+    Range.Uns.iter (0 =:= length l) ~f:(fun i ->
       let f elm = (elm >= i) in
       let l0, l1 = split_until ~f l in
       let rl0, rl1 = rev_split_until ~f l in

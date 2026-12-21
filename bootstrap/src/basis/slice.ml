@@ -48,7 +48,7 @@ module MakeMonoIndex (Cursor : CursorIntf.SMonoIndex) :
 
   let init ?range container =
     match range with
-    | None -> {container; range=Range.Uns.(0L =:< Cursor.index (Cursor.tl container))}
+    | None -> {container; range=Range.Uns.(0 =:< Cursor.index (Cursor.tl container))}
     | Some r -> begin
         assert (
           let base = Range.Uns.base r in
@@ -134,7 +134,7 @@ module MakePolyIndex (Cursor : CursorIntf.SPolyIndex) :
 
   let init ?range container =
     match range with
-    | None -> {container; range=Range.Uns.(0L =:< Cursor.index (Cursor.tl container))}
+    | None -> {container; range=Range.Uns.(0 =:< Cursor.index (Cursor.tl container))}
     | Some r -> begin
         assert (
           let base = Range.Uns.base r in

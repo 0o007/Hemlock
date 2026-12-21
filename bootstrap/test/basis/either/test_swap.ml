@@ -17,8 +17,8 @@ let test () =
       end
   in
   let eithers = [
-    First 0L;
-    Second 0L;
+    First 0;
+    Second 0;
   ] in
   fn eithers
 

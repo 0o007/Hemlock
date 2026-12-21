@@ -244,7 +244,7 @@ let attribset_compat ~resolve precs symbols prods attribset =
         | true -> inner ~resolve symbols prods attrib0 attribset_seq_base attribset_seq_cur'
       end
   end in
-  match Ordset.length attribset <= 1L with
+  match Ordset.length attribset <= 1 with
   | true -> true
   | false -> begin
       let attrib0, attribset_seq = Ordset.Seq.init attribset |> Ordset.Seq.next in
@@ -338,7 +338,7 @@ let annotations_init ~resolve io precs symbols prods lalr_states =
       ~f:(fun (leftmost_cache, io, annotations) conflict_state ->
         match State.conflicts ~filter_pseudo_end:false conflict_state,
           State.has_conflict_attribs ~resolve precs symbols prods conflict_state with
-        | 0L, false -> leftmost_cache, io, annotations
+        | 0, false -> leftmost_cache, io, annotations
         | _, false -> begin
             let io = io.log |> Fmt.fmt "" |> Io.with_log io in
             leftmost_cache, io, annotations

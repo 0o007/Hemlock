@@ -10,8 +10,8 @@ module K = struct
 
     let hash_fold {conflict_state_index; symbol_index} state =
       state
-      |> Uns.hash_fold 1L |> StateIndex.hash_fold conflict_state_index
-      |> Uns.hash_fold 2L |> Symbol.Index.hash_fold symbol_index
+      |> Uns.hash_fold 1 |> StateIndex.hash_fold conflict_state_index
+      |> Uns.hash_fold 2 |> Symbol.Index.hash_fold symbol_index
 
     let cmp {conflict_state_index=csi0; symbol_index=s0}
       {conflict_state_index=csi1; symbol_index=s1} =
@@ -43,7 +43,7 @@ module T = struct
   let cmp t0 t1 =
     Ordmap.cmp (fun attrib0 attrib1 -> Attrib.cmp attrib0 attrib1) t0 t1
 
-  let fmt ?(alt=false) ?(width=0L) t formatter =
+  let fmt ?(alt=false) ?(width=0) t formatter =
     formatter
     |> Ordmap.fmt ~alt ~width (fun attrib formatter ->
       formatter |> Attrib.pp attrib
@@ -53,13 +53,13 @@ module T = struct
     formatter
     |> Ordmap.pp (fun attrib formatter -> formatter |> Attrib.pp attrib) t
 
-  let fmt_hr precs symbols prods ?(alt=false) ?(width=0L) t
+  let fmt_hr precs symbols prods ?(alt=false) ?(width=0) t
     formatter =
     let attrib_lst = Ordmap.fold_right ~init:[]
       ~f:(fun attrib_lst (_, attrib) -> attrib :: attrib_lst) t in
     formatter
     |> (fun formatter ->
-      List.fmt ~alt ~width (Attrib.fmt_hr precs symbols prods ~alt ~width:(width+4L)) attrib_lst
+      List.fmt ~alt ~width (Attrib.fmt_hr precs symbols prods ~alt ~width:(width+4)) attrib_lst
         formatter
     )
 end

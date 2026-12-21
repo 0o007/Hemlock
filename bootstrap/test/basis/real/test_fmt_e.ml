@@ -19,16 +19,16 @@ let test () =
         List.fold ~init:formatter [Fmt.Implicit; Fmt.Explicit; Fmt.Space] ~f:(fun formatter sign ->
           List.fold ~init:formatter [false; true] ~f:(fun formatter alt ->
             List.fold ~init:formatter [false; true] ~f:(fun formatter zpad ->
-              List.fold ~init:formatter [0L; 40L] ~f:(fun formatter width ->
+              List.fold ~init:formatter [0; 40] ~f:(fun formatter width ->
                 List.fold ~init:formatter [Fmt.Limited; Fmt.Fixed] ~f:(fun formatter pmode ->
-                  List.fold ~init:formatter [2L; 12L; 13L] ~f:(fun formatter precision ->
+                  List.fold ~init:formatter [2; 12; 13] ~f:(fun formatter precision ->
                     List.fold ~init:formatter [Fmt.Normalized; Fmt.RadixPoint; Fmt.Compact]
                       ~f:(fun formatter notation ->
                         List.fold ~init:formatter [Fmt.Left; Fmt.Center; Fmt.Right]
                           ~f:(fun formatter just ->
                             formatter
                             |> Fmt.fmt "["
-                            |> Fmt.fmt ~pad:"_" ~width:41L (
+                            |> Fmt.fmt ~pad:"_" ~width:41 (
                               String.Fmt.empty
                               |> fmt ~pad:"·" ~just ~sign ~alt ~zpad ~width ~pmode ~precision
                                 ~notation ~radix x
@@ -49,9 +49,9 @@ let test () =
                             )
                             |> Fmt.fmt (match alt with false -> "" | true -> "#")
                             |> Fmt.fmt (match zpad with false -> "" | true -> "0")
-                            |> (match width with 0L -> Fmt.fmt "" | _ -> Uns.fmt width)
+                            |> (match width with 0 -> Fmt.fmt "" | _ -> Uns.fmt width)
                             |> (match pmode, precision with
-                              | Fmt.Limited, 3L -> Fmt.fmt ""
+                              | Fmt.Limited, 3 -> Fmt.fmt ""
                               | _ -> (fun formatter ->
                                 formatter
                                 |> Fmt.fmt "."
@@ -107,7 +107,7 @@ let test () =
   in
   File.Fmt.stdout
   |> Fmt.fmt (match verbose with true -> output | false -> "")
-  |> Fmt.fmt (U128.to_string ~alt:true ~zpad:true ~width:32L ~radix:Radix.Hex ~pretty:true
+  |> Fmt.fmt (U128.to_string ~alt:true ~zpad:true ~width:32 ~radix:Radix.Hex ~pretty:true
       (Hash.State.empty |> String.hash_fold output |> Hash.t_of_state))
 
 let _ = test ()

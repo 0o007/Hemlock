@@ -7,7 +7,7 @@ let test () =
   let test arr = begin
     let ordmap = of_karray arr in
     let ordmap' = filter_map ordmap ~f:(fun (_k, v) ->
-      match (Bitset.choose_hlt v) % 2L = 0L with
+      match (Bitset.choose_hlt v) % 2 = 0 with
       | true -> Some (Bitset.to_nat v)
       | false -> None
     ) in
@@ -19,8 +19,8 @@ let test () =
     |> Fmt.fmt "\n"
     |> ignore
   end in
-  Range.Uns.iter (0L =:< 7L) ~f:(fun n ->
-    let arr = Array.init (0L =:< n) ~f:(fun i -> i) in
+  Range.Uns.iter (0 =:< 7) ~f:(fun n ->
+    let arr = Array.init (0 =:< n) ~f:(fun i -> i) in
     test arr
   )
 

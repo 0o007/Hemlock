@@ -436,8 +436,8 @@ binary_op_pad(bool signed_, bool pad, size_t (*rnw_of_anw_bnw)(size_t, size_t),
         anw = bnw = zu_max(anw, bnw);
     }
     size_t rnw = rnw_of_anw_bnw(anw, bnw);
-    size_t min_rnw = Int64_val(a_min_rnw);
-    size_t max_rnw = zu_min(rnw, Int64_val(a_max_rnw));
+    size_t min_rnw = Unsigned_long_val(a_min_rnw);
+    size_t max_rnw = zu_min(rnw, Unsigned_long_val(a_max_rnw));
 
     hm_word_t a[anw]; uarray_of_cbs(signed_, a_a, a, anw);
     hm_word_t b[bnw]; uarray_of_cbs(signed_, a_b, b, bnw);
@@ -459,8 +459,8 @@ unary_op(bool signed_, size_t (*rnw_of_anw)(size_t),
   value a_max_rnw) {
     size_t anw = oarray_length(a_a);
     size_t rnw = rnw_of_anw(anw);
-    size_t min_rnw = Int64_val(a_min_rnw);
-    size_t max_rnw = Int64_val(a_max_rnw);
+    size_t min_rnw = Unsigned_long_val(a_min_rnw);
+    size_t max_rnw = Unsigned_long_val(a_max_rnw);
 
     hm_word_t a[anw]; uarray_of_cbs(signed_, a_a, a, anw);
     hm_word_t r[rnw]; op(a, anw, r, rnw);
@@ -472,10 +472,10 @@ static value
 bit_shift_op(bool signed_, size_t (*rnw_of_shift_anw)(unsigned, size_t),
   void (*op)(unsigned, const hm_word_t *, size_t, hm_word_t *, size_t), value a_shift, value a_a,
   value a_min_rnw, value a_max_rnw) {
-    unsigned shift = Int64_val(a_shift);
+    unsigned shift = Unsigned_long_val(a_shift);
     size_t anw = oarray_length(a_a);
-    size_t min_rnw = Int64_val(a_min_rnw);
-    size_t max_rnw = Int64_val(a_max_rnw);
+    size_t min_rnw = Unsigned_long_val(a_min_rnw);
+    size_t max_rnw = Unsigned_long_val(a_max_rnw);
     if (min_rnw == max_rnw) {
         assert(anw == min_rnw);
         size_t nbits = anw * hm_bpw;
@@ -495,7 +495,7 @@ bit_count_op(unsigned (*op)(const hm_word_t *, size_t), value a_a) {
     hm_word_t a[nw];
     uarray_of_cbs(false, a_a, a, nw);
 
-    return caml_copy_int64(op(a, nw));
+    return Val_long(op(a, nw));
 }
 
 static void
@@ -1250,9 +1250,9 @@ hm_basis_intw_i_abs(value a_a, value a_min_rnw, value a_max_rnw) {
 
 static value
 of_real(bool signed_, value a_r, value a_min_rnw, value a_max_rnw) {
-    size_t min_rnw = Int64_val(a_min_rnw);
+    size_t min_rnw = Unsigned_long_val(a_min_rnw);
     // Results never need more than 1+1024 bits. Limit max_rnw as such to avoid stack overflow.
-    size_t max_rnw = zu_min(Int64_val(a_max_rnw), 1 + (1024 / hm_bpw));
+    size_t max_rnw = zu_min(Unsigned_long_val(a_max_rnw), 1 + (1024 / hm_bpw));
     size_t rnw = max_rnw;
     size_t nbits = rnw * hm_bpw;
     size_t sig_bits = rnw * hm_bpw - (signed_ ? 1 : 0);

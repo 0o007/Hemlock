@@ -26,13 +26,13 @@ let test () =
           let () = match cp with
             | cp when Codepoint.(cp = nl) -> begin
                 assert (Pos.line pos = Uns.succ line);
-                assert (Pos.col pos = 0L)
+                assert (Pos.col pos = 0)
               end
             | cp when Codepoint.(cp = ht) -> begin
                 let tabwidth = tabwidth (Cursor.container cursor) in
                 assert (Pos.line pos = line);
                 assert ((Pos.col pos) / tabwidth = Uns.succ (col / tabwidth));
-                assert (Pos.col pos % tabwidth = 0L);
+                assert (Pos.col pos % tabwidth = 0);
               end
             | _ -> begin
                 assert (Pos.line pos = line);
@@ -43,13 +43,13 @@ let test () =
           fwd_iter ~line:line' ~col:col' cursor'
         end
     end in
-    let tl = fwd_iter ~line:1L ~col:0L (Cursor.hd text) in
+    let tl = fwd_iter ~line:1 ~col:0 (Cursor.hd text) in
     let pos = Cursor.pos tl in
     File.Fmt.stdout |> Fmt.fmt "  pos tl = " |> Uns.pp (Pos.line pos) |> Fmt.fmt ":"
     |> Uns.fmt (Pos.col pos) |> Fmt.fmt "\n" |> ignore;
 
     let rec rev_iter ~line ~col cursor = begin
-      match Cursor.index cursor > 0L with
+      match Cursor.index cursor > 0 with
       | false -> cursor
       | true -> begin
           let cp, cursor' = Cursor.prev cursor in
@@ -61,7 +61,7 @@ let test () =
             | cp when Codepoint.(cp = ht) -> begin
                 let tabwidth = tabwidth (Cursor.container cursor) in
                 assert (Pos.line pos = line);
-                assert ((Pos.col (Cursor.pos cursor)) % tabwidth = 0L)
+                assert ((Pos.col (Cursor.pos cursor)) % tabwidth = 0)
               end
             | _ -> begin
                 assert (Pos.line pos = line);

@@ -22,12 +22,12 @@ let test () =
   end in
   let test_lists = [
     [];
-    [0L];
-    [0L; 1L];
-    [0L; 1L; 2L];
-    [0L; 1L; 62L; 63L];
-    [0L; 1L; 66L];
-    [0L; 1L; 66L; 91L];
+    [0];
+    [0; 1];
+    [0; 1; 2];
+    [0; 1; 62; 63];
+    [0; 1; 66];
+    [0; 1; 66; 91];
   ] in
   List.iter test_lists ~f:(fun ms ->
     test ms

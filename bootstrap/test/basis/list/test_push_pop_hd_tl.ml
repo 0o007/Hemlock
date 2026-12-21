@@ -26,9 +26,9 @@ let test () =
     |> ignore
   end in
   let lists = [
-    [0L];
-    [0L; 1L];
-    [0L; 1L; 2L];
+    [0];
+    [0; 1];
+    [0; 1; 2];
   ] in
   iter lists ~f:(fun lst -> test_pop_push lst)
 

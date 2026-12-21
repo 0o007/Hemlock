@@ -18,7 +18,7 @@ let test () =
     |> Basis.Fmt.fmt "\n"
     |> (fun formatter ->
       match C.length s with
-      | 0L -> formatter
+      | 0 -> formatter
       | _ -> begin
           formatter
           |> pp s
@@ -33,8 +33,8 @@ let test () =
     )
     |> (fun formatter ->
       match C.length s with
-      | 0L
-      | 1L -> formatter
+      | 0
+      | 1 -> formatter
       | _ ->
         formatter
         |> pp s

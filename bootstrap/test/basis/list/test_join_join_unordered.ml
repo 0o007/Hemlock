@@ -7,13 +7,13 @@ let test () =
     [];
 
     [[]];
-    [[0L; 1L]];
+    [[0; 1]];
 
     [[]; []];
-    [[0L; 1L]; [2L; 3L]];
+    [[0; 1]; [2; 3]];
 
     [[]; []; []];
-    [[0L; 1L]; [2L; 3L]; [4L; 5L]];
+    [[0; 1]; [2; 3]; [4; 5]];
   ] in
   iter list_lists ~f:(fun lists ->
     File.Fmt.stdout
@@ -28,14 +28,14 @@ let test () =
       fold lists ~init:formatter ~f:(fun formatter l -> formatter |> Fmt.fmt " " |> (pp Uns.pp) l)
     )
     |> Fmt.fmt " -> "
-    |> (pp Uns.pp) (join ~sep:[6L; 7L] lists)
+    |> (pp Uns.pp) (join ~sep:[6; 7] lists)
     (* Brittle test; change in conjunction with implementation. *)
     |> Fmt.fmt "\njoin_unordered ~sep:[6; 7]"
     |> (fun formatter ->
       fold lists ~init:formatter ~f:(fun formatter l -> formatter |> Fmt.fmt " " |> (pp Uns.pp) l)
     )
     |> Fmt.fmt " -> "
-    |> (pp Uns.pp) (join_unordered ~sep:[6L; 7L] lists)
+    |> (pp Uns.pp) (join_unordered ~sep:[6; 7] lists)
     |> Fmt.fmt "\n"
     |> ignore
   )

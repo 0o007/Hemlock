@@ -33,7 +33,7 @@ module T = struct
       Array.foldi ~init:formatter ~f:(fun i formatter symbol_index ->
         formatter
         |> Fmt.fmt (match i with
-          | 0L -> ""
+          | 0 -> ""
           | _ -> ", "
         )
         |> Symbol.pp_hr (Symbols.symbol_of_symbol_index symbol_index symbols)
@@ -93,11 +93,11 @@ let first ~symbol_of_symbol_index {lr0item; follow} =
     end
 
 let is_kernel_item {lr0item={prod; dot}; _} =
-  Uns.(dot > 0L) || (Prod.is_synthetic prod)
+  Uns.(dot > 0) || (Prod.is_synthetic prod)
 
 let is_accept {lr0item={prod={rhs_indexes; _}; dot}; follow} =
   Uns.(=) dot (Array.length rhs_indexes) &&
-  Uns.(=) (Bitset.length follow) 1L &&
+  Uns.(=) (Bitset.length follow) 1 &&
   Uns.(=) (Bitset.choose_hlt follow) Symbol.(pseudo_end.index)
 
 let follow_union symbol_indexes t =

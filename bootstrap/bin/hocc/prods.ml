@@ -15,7 +15,7 @@ module Builder = struct
     prod, Ordmap.insert_hlt ~k:index ~v:prod t
 
   let build t =
-    Array.init (0L =:< Ordmap.length t) ~f:(fun index -> Ordmap.get_hlt index t)
+    Array.init (0 =:< Ordmap.length t) ~f:(fun index -> Ordmap.get_hlt index t)
 end
 
 let length = Array.length
@@ -32,7 +32,7 @@ let hocc_fmt precs symbols Prod.{lhs_index; rhs_indexes; prec; _} formatter =
   |> Fmt.fmt " ::="
   |> (fun formatter ->
     match Array.length rhs_indexes with
-    | 0L -> formatter |> Fmt.fmt " epsilon"
+    | 0 -> formatter |> Fmt.fmt " epsilon"
     | _ -> begin
         Array.fold ~init:formatter ~f:(fun formatter rhs_index ->
           let rhs_symbol = Symbols.symbol_of_symbol_index rhs_index symbols in

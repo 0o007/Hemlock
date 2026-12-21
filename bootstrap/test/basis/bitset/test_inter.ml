@@ -18,23 +18,23 @@ let test () =
     let bitset0 = of_list ms0 in
     let bitset1 = of_list ms1 in
     let bitset = inter bitset0 bitset1 in
-    assert ((length bitset) = 0L);
+    assert ((length bitset) = 0);
   end in
   let test_lists = [
     [];
-    [0L];
-    [0L; 1L];
-    [0L; 1L; 2L];
-    [0L; 1L; 66L];
-    [0L; 1L; 66L; 91L];
+    [0];
+    [0; 1];
+    [0; 1; 2];
+    [0; 1; 66];
+    [0; 1; 66; 91];
   ] in
   let test_disjoint_list_pairs = [
-    ([], [0L]);
-    ([0L], [1L]);
-    ([0L], [1L; 2L]);
-    ([0L; 1L], [2L; 3L]);
-    ([0L; 1L], [2L; 3L; 4L]);
-    ([0L; 1L; 2L], [3L; 4L; 5L])
+    ([], [0]);
+    ([0], [1]);
+    ([0], [1; 2]);
+    ([0; 1], [2; 3]);
+    ([0; 1], [2; 3; 4]);
+    ([0; 1; 2], [3; 4; 5])
   ] in
   List.iteri test_lists ~f:(fun i ms0 ->
     List.iteri test_lists ~f:(fun j ms1 ->

@@ -5,9 +5,9 @@ open List
 let test () =
   let list_pairs = [
     ([], []);
-    ([0L; 1L], []);
-    ([0L; 1L], [2L; 3L]);
-    ([], [2L; 3L]);
+    ([0; 1], []);
+    ([0; 1], [2; 3]);
+    ([], [2; 3]);
   ] in
   iter list_pairs ~f:(fun (a, b) ->
     File.Fmt.stdout

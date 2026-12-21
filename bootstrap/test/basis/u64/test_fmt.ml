@@ -13,19 +13,19 @@ let test () =
     | x :: xs' -> begin
         List.fold ~init:(
           formatter
-          |> fmt ~alt:true ~zpad:true ~width:16L ~radix:Radix.Hex x
+          |> fmt ~alt:true ~zpad:true ~width:16 ~radix:Radix.Hex x
           |> Fmt.fmt "\n"
         ) [Radix.Bin; Radix.Oct; Radix.Dec; Radix.Hex] ~f:(fun formatter radix ->
           List.fold ~init:formatter [Fmt.Implicit; Fmt.Explicit; Fmt.Space]
             ~f:(fun formatter sign ->
               List.fold ~init:formatter [false; true] ~f:(fun formatter alt ->
                 List.fold ~init:formatter [false; true] ~f:(fun formatter zpad ->
-                  List.fold ~init:formatter [0L; 20L] ~f:(fun formatter width ->
+                  List.fold ~init:formatter [0; 20] ~f:(fun formatter width ->
                     List.fold ~init:formatter [Fmt.Left; Fmt.Center; Fmt.Right]
                       ~f:(fun formatter just ->
                         formatter
                         |> Fmt.fmt "["
-                        |> Fmt.fmt ~pad:"_" ~width:74L (
+                        |> Fmt.fmt ~pad:"_" ~width:74 (
                           String.Fmt.empty
                           |> fmt ~pad:"·" ~just ~sign ~alt ~zpad ~width ~radix x
                           |> Fmt.to_string
@@ -45,7 +45,7 @@ let test () =
                         )
                         |> Fmt.fmt (match alt with false -> "" | true -> "#")
                         |> Fmt.fmt (match zpad with false -> "" | true -> "0")
-                        |> (match width with 0L -> Fmt.fmt "" | _ -> fmt width)
+                        |> (match width with 0 -> Fmt.fmt "" | _ -> Uns.fmt width)
                         |> Fmt.fmt (
                           match radix with
                           | Radix.Bin -> "b"
@@ -76,7 +76,7 @@ let test () =
   in
   File.Fmt.stdout
   |> Fmt.fmt (match verbose with true -> output | false -> "")
-  |> Fmt.fmt (U128.to_string ~alt:true ~zpad:true ~width:32L ~radix:Radix.Hex ~pretty:true
+  |> Fmt.fmt (U128.to_string ~alt:true ~zpad:true ~width:32 ~radix:Radix.Hex ~pretty:true
       (Hash.State.empty |> String.hash_fold output |> Hash.t_of_state))
 
 let _ = test ()

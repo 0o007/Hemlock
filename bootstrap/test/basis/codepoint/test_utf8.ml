@@ -3,7 +3,7 @@ open! Basis
 open Codepoint
 
 let pp_uns_x u formatter =
-  formatter |> Uns.fmt ~alt:true ~zpad:true ~width:16L ~radix:Radix.Hex u
+  formatter |> Uns.fmt ~alt:true ~zpad:true ~width:16 ~radix:Radix.Hex u
 
 let pp_x cp formatter =
   formatter |> pp_uns_x (extend_to_uns cp)
@@ -23,7 +23,7 @@ let test () =
         |> Fmt.fmt ", codepoint'="
         |> pp_x codepoint'
         |> Fmt.fmt ", bytes="
-        |> List.pp (Byte.fmt ~alt:true ~zpad:true ~width:2L ~radix:Radix.Hex ~pretty:true) bytes
+        |> List.pp (Byte.fmt ~alt:true ~zpad:true ~width:2 ~radix:Radix.Hex ~pretty:true) bytes
         |> Fmt.fmt ", length="
         |> Uns.pp length
         |> Fmt.fmt "\n"
@@ -33,10 +33,10 @@ let test () =
   in
   let codepoints =
     [
-      (kv 0x3cL); (* < *)
-      (kv 0xabL); (* « *)
-      (kv 0x2021L); (* ‡ *)
-      (kv 0x10197L); (* 𐆗 *)
+      (kv 0x3c); (* < *)
+      (kv 0xab); (* « *)
+      (kv 0x2021); (* ‡ *)
+      (kv 0x10197); (* 𐆗 *)
     ]
   in
   test_codepoints codepoints

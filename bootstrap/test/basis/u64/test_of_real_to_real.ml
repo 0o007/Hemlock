@@ -12,7 +12,7 @@ let test () =
         |> Fmt.fmt "of_real "
         |> Real.fmt ~alt:true ~radix:Radix.Hex r
         |> Fmt.fmt " -> "
-        |> fmt ~alt:true ~zpad:true ~width:16L ~radix:Radix.Hex x
+        |> fmt ~alt:true ~zpad:true ~width:16 ~radix:Radix.Hex x
         |> Fmt.fmt "; to_real -> "
         |> Real.fmt ~alt:true ~radix:Radix.Hex (to_real x)
         |> Fmt.fmt "\n"
@@ -47,11 +47,11 @@ let test () =
         let r = to_real x in
         File.Fmt.stdout
         |> Fmt.fmt "to_real "
-        |> fmt ~alt:true ~zpad:true ~width:16L ~radix:Radix.Hex x
+        |> fmt ~alt:true ~zpad:true ~width:16 ~radix:Radix.Hex x
         |> Fmt.fmt " -> "
         |> Real.fmt ~alt:true ~radix:Radix.Hex r
         |> Fmt.fmt "; of_real -> "
-        |> fmt ~alt:true ~zpad:true ~width:16L ~radix:Radix.Hex (of_real r)
+        |> fmt ~alt:true ~zpad:true ~width:16 ~radix:Radix.Hex (of_real r)
         |> Fmt.fmt "\n"
         |> ignore;
         test_xs xs'

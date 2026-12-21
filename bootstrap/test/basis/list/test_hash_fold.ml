@@ -19,9 +19,9 @@ let test () =
   end in
   let lists = [
     [];
-    [0L];
-    [0L; 0L];
-    [0L; 1L]
+    [0];
+    [0; 0];
+    [0; 1]
   ] in
   fn lists
 

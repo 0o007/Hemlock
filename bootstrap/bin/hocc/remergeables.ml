@@ -49,7 +49,7 @@ let pp_core_rels {mergeable_sets; issn2statenub; _} formatter =
       let statenub = Map.get_hlt issn issn2statenub in
       let index = StateNub.index statenub in
       formatter
-      |> Fmt.fmt (match i with 0L -> "" | _ -> ",")
+      |> Fmt.fmt (match i with 0 -> "" | _ -> ",")
       |> StateNub.Index.pp index
     ) mergeable_set
   ) mergeable_sets
@@ -58,13 +58,13 @@ let pp_core_rels {mergeable_sets; issn2statenub; _} formatter =
   |> fun formatter -> List.fold ~init:formatter ~f:(fun formatter mergeable_set ->
     Bitset.foldi ~init:formatter ~f:(fun i formatter issn ->
       formatter
-      |> Fmt.fmt (match i with 0L -> "" | _ -> ",")
+      |> Fmt.fmt (match i with 0 -> "" | _ -> ",")
       |> Uns.pp issn
     ) mergeable_set
   ) mergeable_sets
   |> Fmt.fmt "}]"
 
-let fmt ?(alt=false) ?(width=0L) {cores_map; _} formatter =
+let fmt ?(alt=false) ?(width=0) {cores_map; _} formatter =
   let ord_core_rels =
     Map.fold ~init:(Ordmap.empty (module Uns))
       ~f:(fun ord_core_rels (_core, ({issn2statenub; _} as core_rels)) ->
@@ -83,7 +83,7 @@ let fmt ?(alt=false) ?(width=0L) {cores_map; _} formatter =
 let empty =
   {
     cores_map=Map.empty (module Lr0Itemset);
-    subgraph_size=0L;
+    subgraph_size=0;
     snapshot=Map.empty (module Lr0Itemset);
   }
 
@@ -251,10 +251,10 @@ let distinct spines ({snapshot; _} as t) =
           end
       ) spines
   in
-  {t with cores_map; subgraph_size=0L}
+  {t with cores_map; subgraph_size=0}
 
 let mergeable ({cores_map; _} as t) =
-  {t with subgraph_size=0L; snapshot=cores_map}
+  {t with subgraph_size=0; snapshot=cores_map}
 
 (* Return a map of state nub indexes, where keys are to be remerged into values. For each
  * remergeable set, mappings exist for all but the lowest-numbered state nub, and all the mappings

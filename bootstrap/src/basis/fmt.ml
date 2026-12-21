@@ -36,16 +36,16 @@ let just_default = Right
 let sign_default = Implicit
 let alt_default = false
 let zpad_default = false
-let width_default = 0L
+let width_default = 0
 let pmode_default = Limited
-let precision_bin_m_default = 52L
-let precision_bin_a_default = 53L
-let precision_oct_m_default = 18L
-let precision_oct_a_default = 18L
-let precision_dec_m_default = 15L
-let precision_dec_a_default = 3L
-let precision_hex_m_default = 13L
-let precision_hex_a_default = 14L
+let precision_bin_m_default = 52
+let precision_bin_a_default = 53
+let precision_oct_m_default = 18
+let precision_oct_a_default = 18
+let precision_dec_m_default = 15
+let precision_dec_a_default = 3
+let precision_hex_m_default = 13
+let precision_hex_a_default = 14
 let radix_default = Radix0.Dec
 let notation_default = Compact
 let pretty_default = false
@@ -66,10 +66,10 @@ let fmt ?(pad=pad_default) ?(just=just_default) ?(width=width_default) s
   (module struct
     type t = T.t
     let state = T.state |> T.fmt (
-      match Stdlib.(Int64.(unsigned_compare width (of_int (clength s))) <= 0) with
+      match Stdlib.((width lxor min_int) <= ((clength s) lxor min_int)) with
       | true -> s
       | _ -> begin
-          let npad = Stdlib.(Int64.(to_int width) - (clength s)) in
+          let npad = Stdlib.(width - (clength s)) in
           match just with
           | Left -> s ^ (padding npad pad)
           | Center -> begin

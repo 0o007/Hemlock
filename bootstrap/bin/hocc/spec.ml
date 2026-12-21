@@ -728,7 +728,7 @@ let symbols_init io precs symbols_builder hmh =
     end in
     let close_first symbols_builder = begin
       let fold_prod symbols_builder symbol prod = begin
-        let lr0item = Lr0Item.init ~prod ~dot:0L in
+        let lr0item = Lr0Item.init ~prod ~dot:0 in
         let lr1item = Lr1Item.init ~lr0item
             ~follow:(Bitset.singleton Symbol.(epsilon.index)) in
         let symbol_of_symbol_index = (fun symbol_index ->
@@ -749,7 +749,7 @@ let symbols_init io precs symbols_builder hmh =
     let close_follow symbols_builder = begin
       let fold_prod symbols_builder symbol prod = begin
         match Array.length Prod.(prod.rhs_indexes) with
-        | 0L -> symbols_builder, false
+        | 0 -> symbols_builder, false
         | _rhs_length -> begin
             Array.Slice.foldi (Array.Slice.init prod.rhs_indexes)
               ~init:(symbols_builder, false) ~f:(fun i (symbols_builder, merged) b_index ->
@@ -815,7 +815,7 @@ let symbols_init io precs symbols_builder hmh =
   let nprecs = Precs.length precs in
   let ntokens = Symbols.tokens_length symbols in
   let nnonterms = Symbols.nonterms_length symbols in
-  let nstarts = Symbols.nonterms_fold ~init:0L ~f:(fun nstarts (Symbol.{start; _} as symbol) ->
+  let nstarts = Symbols.nonterms_fold ~init:0 ~f:(fun nstarts (Symbol.{start; _} as symbol) ->
     match start && (not (Symbol.is_synthetic symbol)) with
     | false -> nstarts
     | true -> succ nstarts
@@ -825,28 +825,28 @@ let symbols_init io precs symbols_builder hmh =
     io.log
     |> Fmt.fmt "hocc: "
     |> Uns.pp nprecs |> Fmt.fmt " precedence"
-    |> (fun formatter -> match nprecs with 1L -> formatter | _ -> formatter |> Fmt.fmt "s")
+    |> (fun formatter -> match nprecs with 1 -> formatter | _ -> formatter |> Fmt.fmt "s")
 
     |> Fmt.fmt ", "
     |> Uns.pp ntokens |> Fmt.fmt " token"
-    |> (fun formatter -> match ntokens with 1L -> formatter | _ -> formatter |> Fmt.fmt "s")
+    |> (fun formatter -> match ntokens with 1 -> formatter | _ -> formatter |> Fmt.fmt "s")
 
     |> Fmt.fmt ", "
     |> Uns.pp nnonterms |> Fmt.fmt " non-terminal"
-    |> (fun formatter -> match nnonterms with 1L -> formatter | _ -> formatter |> Fmt.fmt "s")
+    |> (fun formatter -> match nnonterms with 1 -> formatter | _ -> formatter |> Fmt.fmt "s")
     |> Fmt.fmt " (" |> Uns.pp nstarts
     |> Fmt.fmt " start"
-    |> (fun formatter -> match nstarts with 1L -> formatter | _ -> formatter |> Fmt.fmt "s")
+    |> (fun formatter -> match nstarts with 1 -> formatter | _ -> formatter |> Fmt.fmt "s")
     |> Fmt.fmt ")"
 
     |> Fmt.fmt ", "
     |> Uns.pp nprods |> Fmt.fmt " production"
-    |> (fun formatter -> match nprods with 1L -> formatter | _ -> formatter |> Fmt.fmt "s")
+    |> (fun formatter -> match nprods with 1 -> formatter | _ -> formatter |> Fmt.fmt "s")
     |> Fmt.fmt "\n"
     |> Io.with_log io
   in
   let io = match nstarts with
-    | 0L -> begin
+    | 0 -> begin
         let io =
           io.err
           |> Fmt.fmt "hocc: Must specify at least one start symbol\n"
@@ -883,9 +883,9 @@ let rec isocores_init algorithm ~resolve io precs symbols prods callbacks =
           match Symbol.is_synthetic symbol with
           | false -> accum
           | true -> begin
-              assert (Uns.(=) (Array.length symbol.prods) 1L);
-              let prod = Array.get 0L symbol.prods in (* There can be only one. ⚔ *)
-              let dot = 0L in
+              assert (Uns.(=) (Array.length symbol.prods) 1);
+              let prod = Array.get 0 symbol.prods in (* There can be only one. ⚔ *)
+              let dot = 0 in
               let lr0item = Lr0Item.init ~prod ~dot in
               let lr1item = Lr1Item.init ~lr0item ~follow:symbol.follow in
               let goto = Lr1Itemset.singleton lr1item in
@@ -938,7 +938,7 @@ let rec isocores_init algorithm ~resolve io precs symbols prods callbacks =
               in
               let isocores_length = Isocores.length isocores in
               let io, reported_isocores_length =
-                match (isocores_length % 1000L) = 0L && isocores_length > reported_isocores_length
+                match (isocores_length % 1000) = 0 && isocores_length > reported_isocores_length
                 with
                 | false -> io, reported_isocores_length
                 | true -> begin
@@ -986,7 +986,7 @@ let rec isocores_init algorithm ~resolve io precs symbols prods callbacks =
   in
   let io, isocores =
     close_gotonubs io symbols prods ~gotonub_of_statenub_goto isocores ~workq
-      ~reported_isocores_length:0L in
+      ~reported_isocores_length:0 in
   let io = io.log |> Fmt.fmt "\n" |> Io.with_log io in
   io, isocores, gotonub_of_statenub_goto
 
@@ -995,7 +995,7 @@ and states_init io ~resolve precs symbols prods isocores ~gotonub_of_statenub_go
   let io =
     io.log
     |> Fmt.fmt "hocc: Generating " |> Uns.pp nstates |> Fmt.fmt " LR(1) state"
-    |> (fun formatter -> match nstates with 1L -> formatter | _ -> formatter |> Fmt.fmt "s")
+    |> (fun formatter -> match nstates with 1 -> formatter | _ -> formatter |> Fmt.fmt "s")
     |> Io.with_log io
   in
   let states_set =
@@ -1024,9 +1024,9 @@ and hmh_extract io hmh =
 
 and log_conflicts io ~resolve states =
   let conflicts, conflict_states =
-    Array.fold ~init:(0L, 0L) ~f:(fun (conflicts, conflict_states) state ->
+    Array.fold ~init:(0, 0) ~f:(fun (conflicts, conflict_states) state ->
       match State.conflicts ~filter_pseudo_end:false state with
-      | 0L -> conflicts, conflict_states
+      | 0 -> conflicts, conflict_states
       | x -> conflicts + x, succ conflict_states
     ) states
   in
@@ -1039,39 +1039,39 @@ and log_conflicts io ~resolve states =
       | true -> formatter |> Fmt.fmt " unresolvable"
     )
     |> Fmt.fmt " conflict"
-    |> (fun formatter -> match conflicts with 1L -> formatter | _ -> formatter |> Fmt.fmt "s")
+    |> (fun formatter -> match conflicts with 1 -> formatter | _ -> formatter |> Fmt.fmt "s")
     |> (fun formatter ->
       match conflicts with
-      | 0L -> formatter
+      | 0 -> formatter
       | _ -> begin
           formatter
           |> Fmt.fmt " in " |> Uns.pp conflict_states
           |> Fmt.fmt " state"
           |> (fun formatter ->
-            match conflict_states with 1L -> formatter | _ -> formatter |> Fmt.fmt "s"
+            match conflict_states with 1 -> formatter | _ -> formatter |> Fmt.fmt "s"
           )
         end
     )
-    |> (fun formatter -> match conflicts = 0L with
+    |> (fun formatter -> match conflicts = 0 with
       | true -> formatter
       | false -> begin
           let pseudo_end_conflicts =
             match Array.reduce ~f:Uns.(+)
               (Array.map ~f:(fun state -> Bool.to_uns (State.has_pseudo_end_conflict state)) states)
             with
-            | None -> 0L
+            | None -> 0
             | Some conflicts -> conflicts
           in
           let sr_conflicts =
             match Array.reduce ~f:Uns.(+)
               (Array.map ~f:(fun state -> State.sr_conflicts state) states) with
-            | None -> 0L
+            | None -> 0
             | Some conflicts -> conflicts
           in
           let rr_conflicts =
             match Array.reduce ~f:Uns.(+)
               (Array.map ~f:(fun state -> State.rr_conflicts state) states) with
-            | None -> 0L
+            | None -> 0
             | Some conflicts -> conflicts
           in
           formatter
@@ -1164,12 +1164,12 @@ and warn_unused io precs symbols prods states =
   let nonterms_nunused = (Symbols.nonterms_length symbols) - (Set.length nonterms_used) in
   let prods_nunused = (Prods.length prods) - (Set.length prods_used) in
   let io = match precs_nunused with
-    | 0L -> io
+    | 0 -> io
     | _ -> begin
         io.err
         |> Fmt.fmt "hocc: " |> Uns.pp precs_nunused |> Fmt.fmt " unused precedence"
         |> (fun formatter ->
-          match precs_nunused with 1L -> formatter | _ -> formatter |> Fmt.fmt "s"
+          match precs_nunused with 1 -> formatter | _ -> formatter |> Fmt.fmt "s"
         )
         |> Fmt.fmt ":\n"
         |> (fun formatter ->
@@ -1206,7 +1206,7 @@ and warn_unused io precs symbols prods states =
         io.err
         |> Fmt.fmt "hocc: " |> Uns.pp assoc_nunused |> Fmt.fmt " unused precedence set associativit"
         |> (fun formatter ->
-          match assoc_nunused with 1L -> formatter |> Fmt.fmt "y" | _ -> formatter |> Fmt.fmt "ies"
+          match assoc_nunused with 1 -> formatter |> Fmt.fmt "y" | _ -> formatter |> Fmt.fmt "ies"
         )
         |> Fmt.fmt ":\n"
         |> (fun formatter ->
@@ -1219,12 +1219,12 @@ and warn_unused io precs symbols prods states =
       end
   in
   let io = match tokens_nunused with
-    | 0L -> io
+    | 0 -> io
     | _ -> begin
         io.err
         |> Fmt.fmt "hocc: " |> Uns.pp tokens_nunused |> Fmt.fmt " unused token"
         |> (fun formatter ->
-          match tokens_nunused with 1L -> formatter | _ -> formatter |> Fmt.fmt "s"
+          match tokens_nunused with 1 -> formatter | _ -> formatter |> Fmt.fmt "s"
         )
         |> Fmt.fmt ":\n"
         |> (fun formatter ->
@@ -1252,7 +1252,7 @@ and warn_unused io precs symbols prods states =
         io.err
         |> Fmt.fmt "hocc: " |> Uns.pp prec_nunused |> Fmt.fmt " unused token precedence"
         |> (fun formatter ->
-          match prec_nunused with 1L -> formatter | _ -> formatter |> Fmt.fmt "s"
+          match prec_nunused with 1 -> formatter | _ -> formatter |> Fmt.fmt "s"
         )
         |> Fmt.fmt ":\n"
         |> (fun formatter ->
@@ -1265,12 +1265,12 @@ and warn_unused io precs symbols prods states =
       end
   in
   let io = match nonterms_nunused with
-    | 0L -> io
+    | 0 -> io
     | _ -> begin
         io.err
         |> Fmt.fmt "hocc: " |> Uns.pp nonterms_nunused |> Fmt.fmt " unused non-terminal"
         |> (fun formatter ->
-          match nonterms_nunused with 1L -> formatter | _ -> formatter |> Fmt.fmt "s"
+          match nonterms_nunused with 1 -> formatter | _ -> formatter |> Fmt.fmt "s"
         )
         |> Fmt.fmt ":\n"
         |> (fun formatter ->
@@ -1295,12 +1295,12 @@ and warn_unused io precs symbols prods states =
       end
   in
   let io = match prods_nunused with
-    | 0L -> io
+    | 0 -> io
     | _ -> begin
         io.err
         |> Fmt.fmt "hocc: " |> Uns.pp prods_nunused |> Fmt.fmt " unused production"
         |> (fun formatter ->
-          match prods_nunused with 1L -> formatter | _ -> formatter |> Fmt.fmt "s"
+          match prods_nunused with 1 -> formatter | _ -> formatter |> Fmt.fmt "s"
         )
         |> Fmt.fmt ":\n"
         |> (fun formatter ->
@@ -1333,7 +1333,7 @@ and warn_unused io precs symbols prods states =
         io.err
         |> Fmt.fmt "hocc: " |> Uns.pp prec_nunused |> Fmt.fmt " unused production precedence"
         |> (fun formatter ->
-          match prec_nunused with 1L -> formatter | _ -> formatter |> Fmt.fmt "s"
+          match prec_nunused with 1 -> formatter | _ -> formatter |> Fmt.fmt "s"
         )
         |> Fmt.fmt ":\n"
         |> (fun formatter ->
@@ -1393,5 +1393,5 @@ and init algorithm ~resolve ~gc ~remerge ~warn io hmh =
 let conflicts {states; _} =
   match Array.reduce ~f:Uns.(+)
     (Array.map ~f:(fun state -> State.conflicts ~filter_pseudo_end:false state) states) with
-  | None -> 0L
+  | None -> 0
   | Some conflicts -> conflicts

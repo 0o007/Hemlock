@@ -10,18 +10,18 @@ let test () =
       |> Fmt.fmt " "
       |> (fmt Uns.fmt) uarr1
     in
-    let accum = fold2_until uarr0 uarr1 ~init:0L
+    let accum = fold2_until uarr0 uarr1 ~init:0
         ~f:(fun accum elm0 elm1 ->
-          (accum + elm0 + elm1), (accum > 10L)
+          (accum + elm0 + elm1), (accum > 10)
         ) in
     let _ =
       File.Fmt.stdout
       |> Fmt.fmt " -> fold2_until "
       |> Uns.fmt accum
     in
-    let accum = foldi2_until uarr0 uarr1 ~init:0L
+    let accum = foldi2_until uarr0 uarr1 ~init:0
         ~f:(fun i accum elm0 elm1 ->
-          (accum + i + elm0 + elm1), ((i + 2L) >= (length uarr0))
+          (accum + i + elm0 + elm1), ((i + 2) >= (length uarr0))
         ) in
     let _ =
       File.Fmt.stdout
@@ -32,8 +32,8 @@ let test () =
     ()
   end in
   test_fold2_until [||] [||];
-  test_fold2_until [|1L|] [|0L|];
-  test_fold2_until [|3L; 2L|] [|1L; 0L|];
-  test_fold2_until [|5L; 4L; 3L|] [|2L; 1L; 0L|]
+  test_fold2_until [|1|] [|0|];
+  test_fold2_until [|3; 2|] [|1; 0|];
+  test_fold2_until [|5; 4; 3|] [|2; 1; 0|]
 
 let _ = test ()

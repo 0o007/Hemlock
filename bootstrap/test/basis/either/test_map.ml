@@ -10,15 +10,15 @@ let test () =
         |> Fmt.fmt "map "
         |> (pp Uns.pp Uns.pp) either
         |> Fmt.fmt " -> "
-        |> (pp Uns.pp Uns.pp) (map ~first:(fun x -> x + 2L) ~second:(fun x -> x + 4L) either)
+        |> (pp Uns.pp Uns.pp) (map ~first:(fun x -> x + 2) ~second:(fun x -> x + 4) either)
         |> Fmt.fmt "\n"
         |> ignore;
         fn eithers'
       end
   in
   let eithers = [
-    First 1L;
-    Second 2L;
+    First 1;
+    Second 2;
   ] in
   fn eithers
 

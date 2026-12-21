@@ -5,17 +5,17 @@ open List
 let test () =
   let lists = [
     [];
-    [0L];
-    [0L; 1L];
+    [0];
+    [0; 1];
 
-    [0L; 0L];
+    [0; 0];
 
-    [0L; 0L; 0L];
+    [0; 0; 0];
 
-    [0L; 0L; 1L; 1L];
-    [0L; 1L; 1L; 2L; 2L; 3L];
+    [0; 0; 1; 1];
+    [0; 1; 1; 2; 2; 3];
 
-    [0L; 0L; 0L; 0L];
+    [0; 0; 0; 0];
   ] in
   let eq x0 x1 = (x0 = x1) in
   iter lists ~f:(fun l ->

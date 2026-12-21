@@ -4,7 +4,7 @@ open Array
 
 let test () =
   let test_swap arr = begin
-    Range.Uns.iter (0L =:< length arr) ~f:(fun i ->
+    Range.Uns.iter (0 =:< length arr) ~f:(fun i ->
       Range.Uns.iter (i =:< length arr) ~f:(fun j ->
         let arr' = copy arr in
         File.Fmt.stdout
@@ -28,9 +28,9 @@ let test () =
       )
     )
   end in
-  test_swap [|0L|];
-  test_swap [|0L; 1L|];
-  test_swap [|0L; 1L; 2L|];
-  test_swap [|0L; 1L; 2L; 3L|]
+  test_swap [|0|];
+  test_swap [|0; 1|];
+  test_swap [|0; 1; 2|];
+  test_swap [|0; 1; 2; 3|]
 
 let _ = test ()

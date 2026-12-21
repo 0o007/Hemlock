@@ -10,7 +10,7 @@ let pp t formatter =
   )
 
 let to_uns = function
-  | Bin -> 2L
-  | Oct -> 8L
-  | Dec -> 10L
-  | Hex -> 16L
+  | Bin -> 2
+  | Oct -> 8
+  | Dec -> 10
+  | Hex -> 16

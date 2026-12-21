@@ -32,9 +32,9 @@ module State = struct
     let init state =
       {
         state;
-        nfolded=0L;
+        nfolded=0;
         rem=u128_zero;
-        nrem=0L;
+        nrem=0;
       }
 
     let rotl x r =
@@ -77,75 +77,75 @@ module State = struct
       let h2 = Int64.(add (mul h2 5L) 0x38495ab5L) in
 
       let state = u128_of_tup (h1, h2) in
-      {t with state; nfolded=Int64.(succ t.nfolded)}
+      {t with state; nfolded=Stdlib.succ t.nfolded}
 
     let fold_u128 n ~f t =
       let feed u t = begin
-        match t.nrem = 0L with
+        match Stdlib.(t.nrem = 0) with
         | true -> hash u t
         | false -> begin
             let u' = u128_bit_or t.rem (u128_bit_sl ~shift:t.nrem u) in
-            let rem = u128_bit_sr ~shift:Int64.(sub 16L t.nrem) u in
+            let rem = u128_bit_sr ~shift:Stdlib.(16 - t.nrem) u in
             let t' = {t with rem} in
             hash u' t'
           end
       end in
       let rec fn i n ~f t = begin
-        match i = n with
+        match Stdlib.(i = n) with
         | true -> t
-        | false -> fn Int64.(succ i) n ~f (feed (f i) t)
+        | false -> fn (Stdlib.succ i) n ~f (feed (f i) t)
       end in
-      fn 0L n ~f t
+      fn 0 n ~f t
 
     let fold_u64 n ~f t =
       let feed w t = begin
         let u = u128_of_tup (w, Int64.zero) in
-        match t.nrem >= 8L with
+        match Stdlib.(t.nrem >= 8) with
         | true -> begin
-            let u' = u128_bit_or t.rem (u128_bit_sl ~shift:Int64.(mul t.nrem 8L) u) in
+            let u' = u128_bit_or t.rem (u128_bit_sl ~shift:Stdlib.(t.nrem * 8) u) in
             let t' = {t with
-              rem=u128_bit_sr ~shift:Int64.(mul (sub 16L t.nrem) 8L) u;
-              nrem=Int64.(rem t.nrem 8L)
+              rem=u128_bit_sr ~shift:Stdlib.((16 - t.nrem) * 8) u;
+              nrem=Stdlib.(t.nrem mod 8)
             } in
             hash u' t'
           end
         | false -> begin
-            let rem = u128_bit_or t.rem (u128_bit_sl ~shift:Int64.(mul t.nrem 8L) u) in
-            {t with rem; nrem=Int64.(add t.nrem 8L)}
+            let rem = u128_bit_or t.rem (u128_bit_sl ~shift:Stdlib.(t.nrem * 8) u) in
+            {t with rem; nrem=Stdlib.(t.nrem + 8)}
           end
       end in
       let rec fn i n ~f t = begin
-        match i = n with
+        match Stdlib.(i = n) with
         | true -> t
-        | false -> fn Int64.(succ i) n ~f (feed (f i) t)
+        | false -> fn (Stdlib.succ i) n ~f (feed (f i) t)
       end in
-      fn 0L n ~f t
+      fn 0 n ~f t
 
     let fold_u8 n ~f t =
       let feed b t = begin
         let u = u128_of_tup Int64.(b, zero) in
-        match t.nrem = 15L with
+        match Stdlib.(t.nrem = 15) with
         | true -> begin
-            let u' = u128_bit_or t.rem (u128_bit_sl ~shift:120L u) in
-            let t' = {t with rem=u128_zero; nrem=0L} in
+            let u' = u128_bit_or t.rem (u128_bit_sl ~shift:120 u) in
+            let t' = {t with rem=u128_zero; nrem=0} in
             hash u' t'
           end
         | false -> begin
-            let rem = u128_bit_or t.rem (u128_bit_sl ~shift:Int64.(mul t.nrem 8L) u) in
-            {t with rem; nrem=Int64.(succ t.nrem)}
+            let rem = u128_bit_or t.rem (u128_bit_sl ~shift:Stdlib.(t.nrem * 8) u) in
+            {t with rem; nrem=Stdlib.succ t.nrem}
           end
       end in
       let rec fn i n ~f t = begin
-        match i = n with
+        match Stdlib.(i = n) with
         | true -> t
-        | false -> fn Int64.(succ i) n ~f (feed (Int64.logand (f i) 0xffL) t)
+        | false -> fn (Stdlib.succ i) n ~f (feed (Int64.of_int Stdlib.((f i) land 0xff)) t)
       end in
-      fn 0L n ~f t
+      fn 0 n ~f t
 
     let fini t =
       let fold_rem t = begin
-        let len = Int64.(add (mul t.nfolded 16L) t.nrem) in
-        match t.nrem > 0L with
+        let len = Int64.of_int Stdlib.((t.nfolded * 16) + t.nrem) in
+        match Stdlib.(t.nrem > 0) with
         | false -> t, len
         | true -> begin
             let h1, h2 = u128_to_tup t.state in
@@ -162,15 +162,15 @@ module State = struct
             let h1 = Int64.logxor h1 k1 in
 
             let state = u128_of_tup (h1, h2) in
-            {t with state; rem=u128_zero; nrem=0L}, len
+            {t with state; rem=u128_zero; nrem=0}, len
           end
       end in
       (* Append a byte to the hash input before hashing the remainder that indicates whether whether
        * bytes were folded. This assures that 0-length inputs permute the hash state, and in a way
        * that is distinct from non-empty inputs. *)
-      let t' = fold_u8 1L ~f:(fun _i ->
-        let did_fold = t.nrem > 0L || t.nfolded > 0L in
-        match did_fold with false -> 0L | true -> 1L
+      let t' = fold_u8 1 ~f:(fun _i ->
+        let did_fold = Stdlib.(t.nrem > 0 || t.nfolded > 0) in
+        match did_fold with false -> 0 | true -> 1
       ) t in
       let t'', len = fold_rem t' in
       let h1, h2 = u128_to_tup t''.state in

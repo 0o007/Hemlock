@@ -4,7 +4,7 @@ open! Basis
 let test () =
   File.Fmt.stdout
   |> (fun formatter ->
-    List.fold I16.([kv (-32768L); kv (-1L); kv 0L; kv 1L; kv 32767L]) ~init:formatter
+    List.fold I16.([kv (-32768); kv (-1); kv 0; kv 1; kv 32767]) ~init:formatter
       ~f:(fun formatter i ->
         formatter
         |> Fmt.fmt "extend_to_i512 "

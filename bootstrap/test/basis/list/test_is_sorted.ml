@@ -5,16 +5,16 @@ open List
 let test () =
   let lists = [
     [];
-    [0L];
-    [0L; 1L];
-    [0L; 1L; 2L];
+    [0];
+    [0; 1];
+    [0; 1; 2];
 
-    [0L; 0L];
-    [0L; 1L; 1L];
-    [0L; 1L; 2L; 2L];
+    [0; 0];
+    [0; 1; 1];
+    [0; 1; 2; 2];
 
-    [1L; 0L];
-    [0L; 2L; 1L]
+    [1; 0];
+    [0; 2; 1]
   ] in
   iter lists ~f:(fun l ->
     File.Fmt.stdout

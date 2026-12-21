@@ -22,7 +22,7 @@ let test () =
               ~f:(fun formatter notation ->
                 formatter
                 |> Fmt.fmt "["
-                |> Fmt.fmt ~pad:"_" ~width:5L (
+                |> Fmt.fmt ~pad:"_" ~width:5 (
                   String.Fmt.empty
                   |> fmt ~alt ~sign ~notation ~radix x
                   |> Fmt.to_string
@@ -66,7 +66,7 @@ let test () =
   in
   File.Fmt.stdout
   |> Fmt.fmt (match verbose with true -> output | false -> "")
-  |> Fmt.fmt (U128.to_string ~alt:true ~zpad:true ~width:32L ~radix:Radix.Hex ~pretty:true
+  |> Fmt.fmt (U128.to_string ~alt:true ~zpad:true ~width:32 ~radix:Radix.Hex ~pretty:true
       (Hash.State.empty |> String.hash_fold output |> Hash.t_of_state))
 
 let _ = test ()

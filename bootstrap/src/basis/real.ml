@@ -39,14 +39,14 @@ module T = struct
 
   let hash_fold t state =
     Hash.State.Gen.init state
-    |> Hash.State.Gen.fold_u64 1L ~f:(fun _ -> Int64.bits_of_float t)
+    |> Hash.State.Gen.fold_u64 1 ~f:(fun _ -> Int64.bits_of_float t)
     |> Hash.State.Gen.fini
 
   let cmp t0 t1 =
     let rel = Sint.extend_of_int (compare t0 t1) in
-    if Sint.(rel < 0L) then
+    if Sint.(rel < 0) then
       Cmp.Lt
-    else if Sint.(rel = 0L) then
+    else if Sint.(rel = 0) then
       Cmp.Eq
     else
       Cmp.Gt
@@ -58,18 +58,18 @@ module T = struct
     sint_of_int (int_of_float t)
 
   let create ~neg ~exponent ~mantissa =
-    assert Sint.(exponent >= (-1023L));
-    assert Sint.(exponent <= 1024L);
-    assert Uns.(mantissa <= 0xf_ffff_ffff_ffffL);
+    assert Sint.(exponent >= (-1023));
+    assert Sint.(exponent <= 1024);
+    assert Uns.(mantissa <= 0xf_ffff_ffff_ffff);
     let sign = match neg with
       | false -> Int64.zero
       | true -> Int64.one
     in
     let biased_exponent =
-      Int64.of_int (int_of_sint Sint.(exponent + 1023L)) in
+      Int64.of_int (int_of_sint Sint.(exponent + 1023)) in
     let bits =
       Int64.logor (Int64.shift_left sign 63)
-        (Int64.logor (Int64.shift_left biased_exponent 52) mantissa)
+        (Int64.logor (Int64.shift_left biased_exponent 52) (Int64.of_int mantissa))
     in
     Int64.float_of_bits bits
 
@@ -82,11 +82,11 @@ module T = struct
     let bits = Int64.bits_of_float t in
     let biased_exponent = sint_of_int (Int64.to_int (
       Int64.logand (Int64.shift_right_logical bits 52) 0x7ffL)) in
-    Sint.(biased_exponent - 1023L)
+    Sint.(biased_exponent - 1023)
 
   let mantissa t =
     let bits = Int64.bits_of_float t in
-    Int64.logand bits (Int64.of_int 0xf_ffff_ffff_ffff)
+    Int64.to_int (Int64.logand bits 0xf_ffff_ffff_ffffL)
 
   let m2x t =
     let f, x = frexp t in
@@ -560,14 +560,14 @@ module T = struct
   let fmt_zpadding ~alt ~zpad ~width ~group prefix suffix formatter =
     (* ndigits incorporates the digit that is in the suffix. *)
     let rec fn ~alt ~zpad ~group ~zpad_rem:zpad_rem ~accum ~ndigits = begin
-      match zpad, zpad_rem, Uns.(ndigits % group = 0L) with
+      match zpad, zpad_rem, Uns.(ndigits % group = 0) with
       | false, _, _
-      | _, 0L, _
-      | true, 1L, true -> String.join accum
+      | _, 0, _
+      | true, 1, true -> String.join accum
       | true, _, _ -> begin
-          let zpad_rem', pad = match alt && Uns.(ndigits % group = 0L) with
-            | true -> Uns.(zpad_rem - 2L), "0_"
-            | false -> Uns.(zpad_rem - 1L), "0"
+          let zpad_rem', pad = match alt && Uns.(ndigits % group = 0) with
+            | true -> Uns.(zpad_rem - 2), "0_"
+            | false -> Uns.(zpad_rem - 1), "0"
           in
           let accum' = pad :: accum in
           let ndigits' = succ ndigits in
@@ -579,7 +579,7 @@ module T = struct
     | false -> formatter
     | true -> begin
         let zpad_rem = Uns.(width - unpadded_length) in
-        Fmt.fmt (fn ~alt ~zpad ~group ~zpad_rem ~accum:[] ~ndigits:1L) formatter
+        Fmt.fmt (fn ~alt ~zpad ~group ~zpad_rem ~accum:[] ~ndigits:1) formatter
       end
 
   (* Accurate to ~15 decimal digits. *)
@@ -616,34 +616,34 @@ module T = struct
       let rec round_dl ~e ~carry dl = begin
         match carry, dl with
         | false, _ -> dl, e
-        | true, [] -> [1L], Sint.succ e
-        | true, 9L :: dl' -> begin
+        | true, [] -> [1], Sint.succ e
+        | true, 9 :: dl' -> begin
             let dl'', e' = round_dl ~e ~carry:true dl' in
-            (0L :: dl''), e'
+            (0 :: dl''), e'
           end
         | true, digit :: dl' -> begin
             let digit' = Uns.succ digit in
-            assert Uns.(digit < 10L);
+            assert Uns.(digit < 10);
             (digit' :: dl'), e
           end
       end in
       let e = Sint.of_real (floor (log abs_t)) in
       let max_digit = match notation with
         | Fmt.Normalized -> succ precision
-        | Fmt.RadixPoint -> Uns.bits_of_sint Sint.(max 0L (e + (succ (Uns.bits_to_sint precision))))
+        | Fmt.RadixPoint -> Uns.bits_of_sint Sint.(max 0 (e + (succ (Uns.bits_to_sint precision))))
         | Fmt.Compact -> not_reached ()
       in
       (* Create a list with an extra digit (half_ulp), which will be rounded. *)
-      let dl_unrounded = Range.Uns.fold Range.Uns.(0L =:= max_digit) ~init:[] ~f:(
+      let dl_unrounded = Range.Uns.fold Range.Uns.(0 =:= max_digit) ~init:[] ~f:(
         match classify abs_t with
-        | Zero -> (fun digits _ -> 0L :: digits)
+        | Zero -> (fun digits _ -> 0 :: digits)
         | Normal
         | Subnormal -> (fun digits i -> (compute_digit ~i ~e abs_t) :: digits)
         | Infinite
         | Nan -> not_reached ()
       ) in
       let dl_rounded, e' = match dl_unrounded with
-        | half_ulp :: dl_unrounded' -> round_dl ~e ~carry:Uns.(half_ulp >= 5L) dl_unrounded'
+        | half_ulp :: dl_unrounded' -> round_dl ~e ~carry:Uns.(half_ulp >= 5) dl_unrounded'
         | [] -> not_reached ()
       in
       (Array.of_list_rev dl_rounded), e'
@@ -662,7 +662,7 @@ module T = struct
             match Uns.(i = precision) with
             | true -> formatter
             | false -> begin
-                let sep = alt && Uns.(i % 3L = 0L) && Uns.(i > 0L) in
+                let sep = alt && Uns.(i % 3 = 0) && Uns.(i > 0) in
                 let i' = succ i in
                 formatter
                 |> Fmt.fmt (match sep with false -> "" | true -> "_")
@@ -676,10 +676,10 @@ module T = struct
             | Fmt.Limited -> begin
                 let rec compress ~precision ~digits = begin
                   match precision with
-                  | 0L -> precision
+                  | 0 -> precision
                   | _ -> begin
                       match digit precision digits with
-                      | 0L -> compress ~precision:(Uns.pred precision) ~digits
+                      | 0 -> compress ~precision:(Uns.pred precision) ~digits
                       | _ -> precision
                     end
                 end in
@@ -687,9 +687,9 @@ module T = struct
               end
           in
           formatter
-          |> Codepoint.fmt (codepoint_of_digit (digit 0L digits))
-          |> Fmt.fmt (match precision with 0L -> "" | _ -> ".")
-          |> fn ~alt ~digits ~precision ~i:0L
+          |> Codepoint.fmt (codepoint_of_digit (digit 0 digits))
+          |> Fmt.fmt (match precision with 0 -> "" | _ -> ".")
+          |> fn ~alt ~digits ~precision ~i:0
         )
         | Class.Infinite
         | Class.Nan -> not_reached ()
@@ -706,7 +706,7 @@ module T = struct
         | Class.Normal
         | Class.Subnormal -> (fun formatter ->
           formatter
-          |> fmt_sign Sint.(e < 0L) ~sign true
+          |> fmt_sign Sint.(e < 0) ~sign true
           |> Uns.fmt ~alt (Uns.bits_of_sint (Sint.abs e))
         )
         | Class.Infinite
@@ -719,7 +719,7 @@ module T = struct
         | false -> formatter
         | true -> begin
             formatter
-            |> Fmt.fmt (match alt && Uns.((((bits_of_sint e) - (pred i)) % 3L) = 0L) with
+            |> Fmt.fmt (match alt && Uns.((((bits_of_sint e) - (pred i)) % 3) = 0) with
               | true -> "_"
               | false -> ""
             )
@@ -728,12 +728,12 @@ module T = struct
           end
       end in
       formatter
-      |> (match Sint.(e < 0L) with
+      |> (match Sint.(e < 0) with
         | true -> Fmt.fmt "0"
         | false -> (fun formatter ->
           formatter
-          |> Codepoint.fmt (codepoint_of_digit (digit 0L digits))
-          |> fn ~digits ~e 1L
+          |> Codepoint.fmt (codepoint_of_digit (digit 0 digits))
+          |> fn ~digits ~e 1
         )
       )
     end in
@@ -745,11 +745,11 @@ module T = struct
             let pred_i = pred i in
             let digit_i = Sint.(Uns.bits_to_sint i + e) in
             formatter
-            |> Fmt.fmt (match alt && Uns.(pred_i > 0L) && Uns.(pred_i % 3L = 0L) with
+            |> Fmt.fmt (match alt && Uns.(pred_i > 0) && Uns.(pred_i % 3 = 0) with
               | true -> "_"
               | false -> ""
             )
-            |> (match Sint.(digit_i < 0L) with
+            |> (match Sint.(digit_i < 0) with
               | true -> Fmt.fmt "0"
               | false ->
                 Codepoint.fmt (codepoint_of_digit (digit Uns.(bits_of_sint digit_i) digits))
@@ -758,7 +758,7 @@ module T = struct
           end
       end in
       formatter
-      |> fn ~precision ~digits ~e 1L
+      |> fn ~precision ~digits ~e 1
     end in
     let fmt_denorm ~alt ~pmode ~precision ~digits ~e formatter = begin
       (* If using limited precision, reduce precision to omit any trailing zeros. *)
@@ -767,10 +767,10 @@ module T = struct
         | Fmt.Limited -> begin
             let rec compress ~precision ~digits = begin
               match precision with
-              | 0L -> precision
+              | 0 -> precision
               | _ -> begin
                   let digit_i = Sint.(Uns.bits_to_sint precision + e) in
-                  match Sint.(digit_i < 0L) || Uns.(=) (digit digit_i digits) 0L with
+                  match Sint.(digit_i < 0) || Uns.(=) (digit digit_i digits) 0 with
                   | true -> compress ~precision:(Uns.pred precision) ~digits
                   | false -> precision
                 end
@@ -809,7 +809,7 @@ module T = struct
         in
         String.Fmt.empty
         |> Fmt.fmt prefix
-        |> fmt_zpadding ~alt ~zpad ~width ~group:3L prefix suffix
+        |> fmt_zpadding ~alt ~zpad ~width ~group:3 prefix suffix
         |> Fmt.fmt suffix
         |> Fmt.to_string
       end
@@ -826,9 +826,9 @@ module T = struct
         | Class.Subnormal -> begin
             let rec fn ~alt ~plimited ~precision ~bits_per_digit ~group ~frac ~sig_bits ~ndigits
                 formatter = begin
-              let sep = alt && Uns.(ndigits % group = 0L) && Uns.(ndigits > 0L) in
+              let sep = alt && Uns.(ndigits % group = 0) && Uns.(ndigits > 0) in
               let ndigits' = succ ndigits in
-              match Uns.(ndigits = precision) || (plimited && Uns.(frac = 0L)), Uns.(sig_bits = 0L)
+              match Uns.(ndigits = precision) || (plimited && Uns.(frac = 0)), Uns.(sig_bits = 0)
               with
               | true, _ -> formatter
               | false, true -> begin
@@ -841,7 +841,7 @@ module T = struct
               | false, false -> begin
                   let sig_bits' = Uns.(sig_bits - bits_per_digit) in
                   let digit = Uns.bit_sr ~shift:sig_bits' frac in
-                  let mask = pred (bit_sl ~shift:sig_bits' 1L) in
+                  let mask = pred (bit_sl ~shift:sig_bits' 1) in
                   let frac' = bit_and frac mask in
                   formatter
                   |> Fmt.fmt (match sep with false -> "" | true -> "_")
@@ -863,8 +863,8 @@ module T = struct
               | Class.Infinite
               | Class.Nan -> not_reached ()
             )
-            |> Fmt.fmt (match plimited && Uns.(m = 0L) with false -> "." | true -> "")
-            |> fn ~alt ~plimited ~precision ~bits_per_digit ~group ~frac:m ~sig_bits ~ndigits:0L
+            |> Fmt.fmt (match plimited && Uns.(m = 0) with false -> "." | true -> "")
+            |> fn ~alt ~plimited ~precision ~bits_per_digit ~group ~frac:m ~sig_bits ~ndigits:0
           end
         | Class.Infinite
         | Class.Nan -> not_reached ()
@@ -880,7 +880,7 @@ module T = struct
         | Class.Normal
         | Class.Subnormal -> (fun formatter ->
           formatter
-          |> fmt_sign Sint.(e < 0L) ~sign true
+          |> fmt_sign Sint.(e < 0) ~sign true
           |> Uns.fmt ~alt (Uns.bits_of_sint (Sint.abs e))
         )
         | Class.Infinite
@@ -896,21 +896,21 @@ module T = struct
         | true -> begin
             (* Mask out trailing bits that won't be used so that in limited precision mode it is
              * trivial to recognize when no non-zero digits remain. *)
-            let ulp = (bit_sl ~shift:Uns.((sig_bits_norm - (precision * bits_per_digit))) 1L) in
-            let half_ulp = Uns.bit_sr ~shift:1L ulp in
+            let ulp = (bit_sl ~shift:Uns.((sig_bits_norm - (precision * bits_per_digit))) 1) in
+            let half_ulp = Uns.bit_sr ~shift:1 ulp in
             let rounded_mask = bit_not (pred ulp) in
             let m_rounded = Uns.(bit_and (m_norm + half_ulp) rounded_mask) in
             (* If rounding overflows, shift one bit out of the mantissa and correspondingly adjust
              * the exponent. *)
-            let mask = pred (bit_sl ~shift:sig_bits_norm 1L) in
+            let mask = pred (bit_sl ~shift:sig_bits_norm 1) in
             match (bit_and m_rounded mask) = m_rounded with
             | true -> m_rounded, e_norm
             | false -> begin
                 (* Rounding overflowed, so the resulting mantissa is zero because adding half_ulp
                  * can only overflow if all unrounded mantissa bits were ones. Increment the
                  * exponent. *)
-                assert Uns.((bit_and m_rounded mask) = 0L);
-                let m_overflowed = 0L in
+                assert Uns.((bit_and m_rounded mask) = 0);
+                let m_overflowed = 0 in
                 let e_overflowed = succ e_norm in
                 m_overflowed, e_overflowed
               end
@@ -933,28 +933,28 @@ module T = struct
      * is intentionally supported to simplify boundary condition logic. *)
     let bit ~class_ ~m ~sig_bits (i:sint) = begin
       match class_, i with
-      | Class.Zero, _ -> 0L
+      | Class.Zero, _ -> 0
       | Class.Normal, _
       | Class.Subnormal, _
-        when Sint.(i < 0L) -> 0L (* Preceding mantissa. *)
-      | Class.Normal, 0L
-      | Class.Subnormal, 0L -> 1L (* Implicit leading mantissa bit. *)
+        when Sint.(i < 0) -> 0 (* Preceding mantissa. *)
+      | Class.Normal, 0
+      | Class.Subnormal, 0 -> 1 (* Implicit leading mantissa bit. *)
       | Class.Normal, _
       | Class.Subnormal, _
-        when Uns.(sig_bits < (bits_of_sint i)) -> 0L (* Beyond explicit mantissa bits. *)
+        when Uns.(sig_bits < (bits_of_sint i)) -> 0 (* Beyond explicit mantissa bits. *)
       | Class.Normal, _
       | Class.Subnormal, _ -> begin
           assert Uns.(sig_bits >= (bits_of_sint i));
           let shift = Uns.(sig_bits - (bits_of_sint i)) in
-          Uns.bit_and (Uns.bit_sr ~shift m) 1L
+          Uns.bit_and (Uns.bit_sr ~shift m) 1
         end
       | Class.Infinite, _
       | Class.Nan, _ -> not_reached ()
     end in
     let digit ~class_ ~bits_per_digit ~m ~sig_bits ~msbit = begin
-      Range.Uns.fold (0L =:< bits_per_digit) ~init:0L ~f:(fun accum i ->
+      Range.Uns.fold (0 =:< bits_per_digit) ~init:0 ~f:(fun accum i ->
         Uns.(bit_or
-            (bit_sl ~shift:1L accum)
+            (bit_sl ~shift:1 accum)
             (bit ~class_ ~m ~sig_bits Sint.(msbit + (bits_to_sint i)))
         )
       )
@@ -969,13 +969,13 @@ module T = struct
       begin
         formatter
         |> (match nwhole with
-          | 0L -> Fmt.fmt "0"
+          | 0 -> Fmt.fmt "0"
           | _ -> (fun formatter ->
-            Range.Uns.fold (0L =:< nwhole) ~init:formatter ~f:(fun formatter i ->
+            Range.Uns.fold (0 =:< nwhole) ~init:formatter ~f:(fun formatter i ->
               let msbit = Sint.(msbit + (Uns.bits_to_sint (i * bits_per_digit))) in
               formatter
               |> Fmt.fmt (
-                match alt && Uns.(i > 0L) && Uns.((nwhole - i) % group = 0L) with
+                match alt && Uns.(i > 0) && Uns.((nwhole - i) % group = 0) with
                 | false -> ""
                 | true -> "_"
               )
@@ -987,7 +987,7 @@ module T = struct
     let fmt_part ~alt ~pmode ~precision ~class_ ~bits_per_digit ~group ~m ~sig_bits ~msbit
         formatter =
       begin
-        let dl = Range.Uns.fold (0L =:< precision) ~init:[] ~f:(fun digits i ->
+        let dl = Range.Uns.fold (0 =:< precision) ~init:[] ~f:(fun digits i ->
           let msbit = Sint.(msbit + (Uns.bits_to_sint (i * bits_per_digit))) in
           (digit ~class_ ~bits_per_digit ~m ~sig_bits ~msbit) :: digits
         ) in
@@ -997,7 +997,7 @@ module T = struct
               (* Discard trailing 0 digits. *)
               let rec fn = function
                 | [] -> []
-                | 0L :: dl' -> fn dl'
+                | 0 :: dl' -> fn dl'
                 | dl -> dl
               in
               fn dl
@@ -1006,7 +1006,7 @@ module T = struct
         Array.foldi digits ~init:formatter ~f:(fun i formatter digit ->
           formatter
           |> Fmt.fmt (
-            match alt && Uns.(i > 0L) && Uns.(i % group = 0L) with
+            match alt && Uns.(i > 0) && Uns.(i % group = 0) with
             | false -> ""
             | true -> "_"
           )
@@ -1017,11 +1017,11 @@ module T = struct
      * incorporated into the most significant non-zero digit. *)
     let nwhole_msbit ~class_ ~bits_per_digit ~e = begin
       match class_ with
-      | Class.Zero -> 0L, 0L
+      | Class.Zero -> 0, 0
       | Class.Normal
       | Class.Subnormal -> begin
-          match Sint.(e < 0L) with
-          | true -> 0L, (Sint.succ e)
+          match Sint.(e < 0) with
+          | true -> 0, (Sint.succ e)
           | false -> begin
               let nwhole = Uns.(((bits_of_sint e) + bits_per_digit) / bits_per_digit) in
               let msbit = Sint.(succ (e - (Uns.bits_to_sint (nwhole * bits_per_digit)))) in
@@ -1044,19 +1044,19 @@ module T = struct
         | false -> begin
             (* Mask out trailing bits that won't be used so that in limited precision mode it is
              * trivial to recognize when no non-zero digits remain. *)
-            let ulp = (bit_sl ~shift:Uns.(bits_of_sint Sint.(explicit_bits_max - lsbit)) 1L) in
-            let half_ulp = Uns.bit_sr ~shift:1L ulp in
+            let ulp = (bit_sl ~shift:Uns.(bits_of_sint Sint.(explicit_bits_max - lsbit)) 1) in
+            let half_ulp = Uns.bit_sr ~shift:1 ulp in
             let rounded_mask = bit_not (pred ulp) in
             let m_rounded = Uns.(bit_and (m_norm + half_ulp) rounded_mask) in
-            let mask = pred (bit_sl ~shift:sig_bits 1L) in
+            let mask = pred (bit_sl ~shift:sig_bits 1) in
             match (bit_and m_rounded mask) = m_rounded with
             | true -> m_rounded, nwhole_unrounded, msbit_unrounded
             | false -> begin
                 (* Rounding overflowed, so the resulting mantissa is zero because adding half_ulp
                  * can only overflow if all unrounded mantissa bits were ones. Increment the
                  * exponent and recompute whole/fractional digit layout. *)
-                assert Uns.((bit_and m_rounded mask) = 0L);
-                let m_overflowed = 0L in
+                assert Uns.((bit_and m_rounded mask) = 0);
+                let m_overflowed = 0 in
                 let e_overflowed = succ e_norm in
                 let nwhole_overflowed, msbit_overflowed = nwhole_msbit ~class_ ~bits_per_digit
                     ~e:e_overflowed in
@@ -1077,13 +1077,13 @@ module T = struct
     | Class.Zero as class_ -> begin
         let open Radix in
         let bits_per_digit, group = match radix with
-          | Bin -> 1L, 8L
-          | Oct -> 3L, 3L
+          | Bin -> 1, 8
+          | Oct -> 3, 3
           | Dec -> not_reached ()
-          | Hex -> 4L, 4L
+          | Hex -> 4, 4
         in
         (* Normalize subnormals. *)
-        let sig_bits = 52L in
+        let sig_bits = 52 in
         let m_norm, e_norm, sig_bits_norm = match class_ with
           | Class.Normal -> mantissa t, exponent t, sig_bits
           | Class.Subnormal -> begin
@@ -1091,13 +1091,15 @@ module T = struct
                * exponent. This transformation allows all subsequent operations on
                * {Normal,Subnormal} inputs to be coded identically. *)
               let m_subnormal = mantissa t in
-              let shift = Uns.(bit_clz m_subnormal - 11L) in
-              let mask = pred (bit_sl ~shift:sig_bits 1L) in
+              (* Shift the leading 1 bit to bit 52, the position of the implicit leading bit. *)
+              (* Shift the leading 1 bit to bit 52, the position of the implicit leading bit. *)
+              let shift = Uns.(sig_bits - floor_lg m_subnormal) in
+              let mask = pred (bit_sl ~shift:sig_bits 1) in
               let m = bit_and (bit_sl ~shift m_subnormal) mask in
-              let e = Sint.((-1022L) - shift) in
+              let e = Sint.((-1022) - shift) in
               m, e, sig_bits
             end
-          | Class.Zero -> 0L, 0L, 0L
+          | Class.Zero -> 0, 0, 0
           | Class.Infinite
           | Class.Nan -> not_reached ()
         in

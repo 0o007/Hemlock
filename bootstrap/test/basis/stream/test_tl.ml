@@ -7,7 +7,7 @@ let test () =
     match i <= n with
     | false -> ()
     | true -> begin
-        let t = init (0L =:< i) ~f:(fun i -> i) in
+        let t = init (0 =:< i) ~f:(fun i -> i) in
         let t' = tl t in
         File.Fmt.stdout
         |> Fmt.fmt "tl "
@@ -20,6 +20,6 @@ let test () =
       end
   end in
   (* halts if we start at 0 *)
-  test_tl_up_to 1L 4L
+  test_tl_up_to 1 4
 
 let _ = test ()

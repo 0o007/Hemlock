@@ -75,9 +75,9 @@ let init_synthetic_token ~index ~name ~alias =
   init_token ~index ~name ~stype:SymbolType.synthetic_implicit ~prec:None ~stmt:None
     ~alias:(Some alias) ~proto:None
 
-let epsilon = init_synthetic_token ~index:0L ~name:"EPSILON" ~alias:"ε"
+let epsilon = init_synthetic_token ~index:0 ~name:"EPSILON" ~alias:"ε"
 
-let pseudo_end = init_synthetic_token ~index:1L ~name:"PSEUDO_END" ~alias:"⊥"
+let pseudo_end = init_synthetic_token ~index:1 ~name:"PSEUDO_END" ~alias:"⊥"
 
 let init_nonterm ~index ~name ~stype ~prec ~stmt ~start ~prods =
   let stmt = match stmt with

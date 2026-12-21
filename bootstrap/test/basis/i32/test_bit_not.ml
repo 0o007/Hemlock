@@ -8,17 +8,17 @@ let test () =
     | x :: xs' -> begin
         File.Fmt.stdout
         |> Fmt.fmt "bit_not "
-        |> fmt ~alt:true ~zpad:true ~width:8L ~radix:Radix.Hex ~pretty:true x
+        |> fmt ~alt:true ~zpad:true ~width:8 ~radix:Radix.Hex ~pretty:true x
         |> Fmt.fmt " -> "
-        |> fmt ~alt:true ~zpad:true ~width:8L ~radix:Radix.Hex ~pretty:true (bit_not x)
+        |> fmt ~alt:true ~zpad:true ~width:8 ~radix:Radix.Hex ~pretty:true (bit_not x)
         |> Fmt.fmt "\n"
         |> ignore;
         test xs'
       end
   in
   let xs = [
-    kv 0L;
-    kv 0xffff_ffffL
+    kv 0;
+    kv 0xffff_ffff
   ] in
   test xs
 

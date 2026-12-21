@@ -7,14 +7,15 @@ let test () =
     match xs with
     | [] -> ()
     | x :: xs' -> begin
-        let sx = x in
+        let s = Sint.trunc_of_i64 x in
+        let sx = Sint.extend_to_i64 s in
         File.Fmt.stdout
         |> Fmt.fmt "to_sint "
-        |> fmt ~alt:true ~zpad:true ~width:16L ~radix:Radix.Hex ~pretty:true x
+        |> fmt ~alt:true ~zpad:true ~width:16 ~radix:Radix.Hex ~pretty:true x
         |> Fmt.fmt " -> "
-        |> Sint.fmt ~alt:true ~zpad:true ~width:16L ~radix:Radix.Hex ~pretty:true x
+        |> Sint.fmt ~alt:true ~zpad:true ~width:16 ~radix:Radix.Hex ~pretty:true s
         |> Fmt.fmt "; of_sint -> "
-        |> fmt ~alt:true ~zpad:true ~width:16L ~radix:Radix.Hex ~pretty:true sx
+        |> fmt ~alt:true ~zpad:true ~width:16 ~radix:Radix.Hex ~pretty:true sx
         |> Fmt.fmt "\n"
         |> ignore;
         test_xs xs'
@@ -24,8 +25,8 @@ let test () =
     zero;
     one;
     neg_one;
-    Sint.min_value;
-    Sint.max_value;
+    Sint.(extend_to_i64 min_value);
+    Sint.(extend_to_i64 max_value);
     min_value;
     max_value;
   ] in

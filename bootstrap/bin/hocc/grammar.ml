@@ -28,7 +28,7 @@ let generate_hocc io Spec.{precs; symbols; _} =
 
 let generate_yacc io Spec.{precs; symbols; _} =
   let io = io.log |> Fmt.fmt "hocc: Generating Yacc report\n" |> Io.with_log io in
-  let nstarts = Symbols.nonterms_fold ~init:0L ~f:(fun nstarts ({start; _} as symbol) ->
+  let nstarts = Symbols.nonterms_fold ~init:0 ~f:(fun nstarts ({start; _} as symbol) ->
     nstarts + (Bool.to_uns (start && not (Symbol.is_synthetic symbol)))
   ) symbols in
   io.yacc
@@ -81,8 +81,8 @@ let generate_yacc io Spec.{precs; symbols; _} =
   )
   |> (fun formatter ->
     match nstarts with
-    | 0L -> not_reached ()
-    | 1L -> formatter
+    | 0 -> not_reached ()
+    | 1 -> formatter
     | _ -> begin
         formatter
         |> Fmt.fmt "\n"
@@ -102,8 +102,8 @@ let generate_yacc io Spec.{precs; symbols; _} =
   |> Fmt.fmt "\n%%\n\n"
   |> (fun formatter ->
     match nstarts with
-    | 0L -> not_reached ()
-    | 1L -> begin
+    | 0 -> not_reached ()
+    | 1 -> begin
         formatter
         |> (fun formatter ->
           Symbols.nonterms_fold ~init:formatter ~f:(fun formatter ({name; start; _} as symbol) ->
@@ -166,7 +166,7 @@ let generate_yacc io Spec.{precs; symbols; _} =
                     formatter
                     |> (fun formatter ->
                       match Array.length rhs_indexes with
-                      | 0L -> begin
+                      | 0 -> begin
                           formatter |> Fmt.fmt "  /* empty */"
                           |> (fun formatter ->
                             match prec with
@@ -192,7 +192,7 @@ let generate_yacc io Spec.{precs; symbols; _} =
                       formatter
                       |> (fun formatter ->
                         match Array.length rhs_indexes with
-                        | 0L -> formatter
+                        | 0 -> formatter
                         | _ -> begin
                             formatter
                             |> (fun formatter ->

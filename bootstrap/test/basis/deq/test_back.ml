@@ -19,6 +19,6 @@ let test () =
         fn (succ i) n t'
       end
   end in
-  fn 0L 4L empty
+  fn 0 4 empty
 
 let _ = test ()

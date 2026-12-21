@@ -1,20 +1,20 @@
 type i64 = int64
 type u64 = int64
-type sint = int64
-type uns = int64
+type sint = int
+type uns = int
 type u128
 
 val uns_of_sint: sint -> uns
 (** Convert a signed integer to a bitwise identical unsigned integer. *)
 
 val sint_of_uns: uns -> sint
-(** Convert an unsigned integer to a bitwise identical unsigned integer. *)
+(** Convert an unsigned integer to a bitwise identical signed integer. *)
 
 val int_of_sint: sint -> int
-(** Convert a signed integer to a narrowed OCaml integer. *)
+(** Convert a signed integer to an OCaml integer. *)
 
 val sint_of_int: int -> sint
-(** Convert an OCaml integer to a widened signed integer. *)
+(** Convert an OCaml integer to a signed integer. *)
 
 val u128_init: f:(uns -> u64) -> u128
 (** [init ~f] initializes a {!type:u128}, where [f] provides the value for each element at given
