@@ -12,12 +12,14 @@ module T = struct
     |> Prod.hash_fold prod
     |> Uns.hash_fold dot
 
-  let cmp {prod=p0; dot=d0} {prod=p1; dot=d1} =
-    let open Cmp in
-    match Prod.cmp p0 p1 with
-    | Lt -> Lt
-    | Eq -> Uns.cmp d0 d1
-    | Gt -> Gt
+  let cmp {prod=Prod.{index=i0; _}; dot=d0} {prod=Prod.{index=i1; _}; dot=d1} =
+    match Uns.(i0 = i1) with
+    | true -> Uns.cmp d0 d1
+    | false -> begin
+        match Uns.(i0 < i1) with
+        | true -> Cmp.Lt
+        | false -> Cmp.Gt
+      end
 
   let pp {prod; dot} formatter =
     formatter
