@@ -584,7 +584,11 @@ let join l k v r =
   | false -> begin
       match rh > lh + 1 with
       | true -> join_right_tall l k v r
-      | false -> node_init l k v r
+      | false -> begin
+          match l, r with
+          | Empty, Empty -> leaf_init k v
+          | _, _ -> Node {l; k; v; n=(nnodes l) + 1 + (nnodes r); h=succ (max lh rh); r}
+        end
     end
 
 (* Join AVL trees (l, r) to form an AVL tree representing their union, where l's keys strictly
