@@ -146,6 +146,9 @@ let diff t0 t1 =
 let core t =
   Ordset.of_ordmap_keys t
 
+let core_subset t0 t1 =
+  Ordmap.subset ~vsubset:(fun _ _ _ -> true) t0 t1
+
 let is_start t =
   Ordmap.fold_until ~init:false ~f:(fun _ (Lr0Item.{dot; _}, _lr1item) ->
     let is_start = Uns.(dot = 0) in
