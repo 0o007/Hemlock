@@ -1,3 +1,5 @@
+; Dune runs these tests concurrently in the same directory, so each test that creates a file must
+; use a distinct path.
 (tests
  (names
   test_file

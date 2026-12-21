@@ -78,6 +78,11 @@ let test () =
     test_disjoint ms0 (List.rev ms1);
     test_disjoint (List.rev ms0) ms1;
     test_disjoint (List.rev ms0) (List.rev ms1);
-  )
+  );
+  (* Overlapping but unequal bitsets are not disjoint, whereas empty bitsets are. *)
+  assert (not (disjoint (of_list [0L; 1L]) (of_list [1L; 2L])));
+  assert (not (disjoint (of_list [0L; 66L; 91L]) (of_list [66L; 128L])));
+  assert (disjoint empty empty);
+  assert (disjoint empty (of_list [0L]))
 
 let _ = test ()
