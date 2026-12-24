@@ -12,7 +12,9 @@ def hocc_test(name: str, args: list[str], src: [str, None] = None, exit_code: in
     (e.g. `:<name>.gen[<name>.out]`), and test `:<name>`, which compares the generated files with
     expected files according to `compare`, a dict from each expected file to a generated file name.
     """
-    hocc = "$(exe //bin/hocc:hocc)"
+    # `exe_target` rather than `exe`, so that this tests the same `hocc` that `buck2 build` builds,
+    # instead of building another one for the execution platform.
+    hocc = "$(exe_target //bin/hocc:hocc)"
     out = name + ".out"
     run_in_dir(
         name = name + ".gen",

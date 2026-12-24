@@ -11,33 +11,22 @@ _OCAML_FLAGS = [
     "-g",
 ]
 
-# Build profiles, selected with e.g. `buck2 build -c hemlock.profile=release //...`. They mirror the dune
-# profiles that the former top-level `dune` file configured.
-_PROFILES = {
-    "dev": {
-        "c_flags": ["-O0", "-g"],
-        "ocamlopt_flags": [],
-        "opaque": True,
-    },
-    "release": {
-        "c_flags": [":standard", "-O3", "-g", "-DNDEBUG"],
-        "ocamlopt_flags": ["-O3", "-noassert"],
-        "opaque": False,
-    },
-}
-
-_PROFILE = read_root_config("hemlock", "profile", "dev")
-
-_FLAGS = _PROFILES.get(_PROFILE) or fail("Unknown `hemlock.profile`: {}; expected one of {}".format(
-    repr(_PROFILE),
-    sorted(_PROFILES.keys()),
-))
-
+# The flags for each build profile (see `root//build_defs:profile`) mirror the dune profiles that the
+# former top-level `dune` file configured.
 ocaml_toolchain(
     name = "ocaml",
-    c_flags = _FLAGS["c_flags"],
+    c_flags = select({
+        "root//build_defs:profile[dev]": ["-O0", "-g"],
+        "root//build_defs:profile[release]": [":standard", "-O3", "-g", "-DNDEBUG"],
+    }),
     ocaml_flags = _OCAML_FLAGS,
-    ocamlopt_flags = _FLAGS["ocamlopt_flags"],
-    opaque = _FLAGS["opaque"],
+    ocamlopt_flags = select({
+        "root//build_defs:profile[dev]": [],
+        "root//build_defs:profile[release]": ["-O3", "-noassert"],
+    }),
+    opaque = select({
+        "root//build_defs:profile[dev]": True,
+        "root//build_defs:profile[release]": False,
+    }),
     visibility = ["PUBLIC"],
 )

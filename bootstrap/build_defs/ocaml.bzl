@@ -79,6 +79,19 @@ def _group_sources(srcs: list[Artifact]) -> dict[str, dict[str, Artifact]]:
         entry[ext] = src
     return modules
 
+def _colocate(ctx: AnalysisContext, name: str, ml: [Artifact, None], mli: [Artifact, None]) -> (Artifact | None, Artifact | None):
+    """
+    Returns `ml` and `mli`, which are module `name`'s sources, as files that are in the same directory.
+
+    `ocamlopt` only checks an implementation against its interface if it finds the `.mli` file next to
+    the `.ml` file. Otherwise it infers an interface that exposes everything, and overwrites the
+    `.cmi` file that was compiled from the `.mli` file.
+    """
+    if ml == None or mli == None or (ml.is_source and mli.is_source and ml.short_path + "i" == mli.short_path):
+        return ml, mli
+    pair = ctx.actions.symlinked_dir("srcs/" + name, {ml.basename: ml, ml.basename + "i": mli})
+    return pair.project(ml.basename), pair.project(ml.basename + "i")
+
 def _ocamldep(ctx: AnalysisContext, tc, src: Artifact, kind: str) -> Artifact:
     """Declares an action that writes the names of the modules that `src` references."""
     out = _declare(ctx, "ocamldep/{}.d".format(src.basename))
@@ -165,8 +178,7 @@ def _compile(ctx: AnalysisContext, wrapper: [str, None], libs: list, private_mod
 
     modules = {}
     for name in sorted(sources.keys()):
-        ml = sources[name].get(".ml")
-        mli = sources[name].get(".mli")
+        ml, mli = _colocate(ctx, name, sources[name].get(".ml"), sources[name].get(".mli"))
         base = "objs/" + _uncapitalize(unit_name(name))
         modules[name] = struct(
             name = name,
@@ -267,11 +279,17 @@ def _compile(ctx: AnalysisContext, wrapper: [str, None], libs: list, private_mod
                     identifier = m.mli.short_path,
                 )
             if m.ml != None:
-                # With an `.mli`, `ocamlopt` finds the compiled interface through the search path.
-                # (OCaml 5's `-cmi-file` is not available in OCaml 4.14.)
+                # With an `.mli` next to the `.ml` (see `_colocate`), `ocamlopt` finds the compiled
+                # interface through the search path. (OCaml 5's `-cmi-file` is not available in OCaml
+                # 4.14.)
                 local_inputs = ([m.cmi] if m.mli != None else []) + inputs(deps[name])
                 outs = [outputs[x].as_output() for x in [m.o, m.cmt] + ([] if m.mli != None else [m.cmi])]
                 cmd = compile_cmd(local_inputs)
+                if m.mli != None:
+                    cmd.add(cmd_args(hidden = m.mli))
+                else:
+                    # Ignore any `.mli` that is next to the `.ml`, but not in `srcs`.
+                    cmd.add("-intf-suffix", ",nomli,")
                 cmd.add("-o", outputs[m.cmx].as_output(), "-c", "-impl", m.ml, cmd_args(hidden = local_inputs + outs))
                 ctx.actions.run(cmd, category = "ocaml_compile_impl", identifier = m.ml.short_path)
 
@@ -491,9 +509,9 @@ ocaml_test = rule(
     passes if it exits with 0 and, if `expected` is set, its standard output matches `expected`.
     """,
     attrs = {
-        "args": attrs.list(attrs.string(), default = [], doc = "Command-line arguments for the test."),
+        "args": attrs.list(attrs.arg(), default = [], doc = "Command-line arguments for the test."),
         "deps": _DEPS_ATTR,
-        "env": attrs.dict(attrs.string(), attrs.string(), default = {}, doc = "Environment variables for the test."),
+        "env": attrs.dict(attrs.string(), attrs.arg(), default = {}, doc = "Environment variables for the test."),
         "expected": attrs.option(attrs.source(), default = None, doc = "Expected standard output."),
         "labels": attrs.list(attrs.string(), default = []),
         "main": attrs.option(attrs.string(), default = None, doc = "Entry point module. Defaults to the capitalized target name."),

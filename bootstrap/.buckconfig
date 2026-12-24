@@ -29,7 +29,3 @@
 [project]
   # Ignore any leftover dune build directory.
   ignore = _build
-
-[hemlock]
-  # Build profile: `dev` or `release`. See `toolchains/BUCK`.
-  profile = dev

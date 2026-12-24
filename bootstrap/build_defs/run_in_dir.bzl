@@ -38,7 +38,7 @@ run_in_dir = rule(
     `:foo[foo.out]`.
     """,
     attrs = {
-        "cmd": attrs.list(attrs.arg(), doc = "Command to run; supports `$(exe ...)` and `$(location ...)`."),
+        "cmd": attrs.list(attrs.arg(), doc = "Command to run; supports `$(exe ...)`, `$(exe_target ...)`, and `$(location ...)`."),
         "env": attrs.dict(attrs.string(), attrs.arg(), default = {}, doc = "Environment variables for the command."),
         "exit_codes": attrs.list(attrs.int(), default = [0], doc = "Exit codes that indicate success."),
         "local_only": attrs.bool(default = False, doc = "Whether the command must run locally, e.g. because it uses Git."),

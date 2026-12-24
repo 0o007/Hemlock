@@ -1,3 +1,15 @@
+# Build profile, selected with e.g. `buck2 build -m release //...` (see the root `PACKAGE` file).
+# `toolchains//:ocaml` chooses its flags according to the profile.
+constraint(
+    name = "profile",
+    default = "dev",
+    values = [
+        "dev",
+        "release",
+    ],
+    visibility = ["PUBLIC"],
+)
+
 # Scripts that the rules in this package run.
 [
     export_file(

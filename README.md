@@ -68,8 +68,9 @@ docker compose run --build runtest
 ```
 
 Buck2 uses the OCaml tools on `PATH`, so if your shell does not set up the opam environment, run
-`opam exec -- buck2 ...` instead. The default `dev` build profile favors fast incremental builds;
-`buck2 build -c hemlock.profile=release //...` builds with optimizations instead.
+`opam exec -- buck2 ...` instead. Buck2's daemon keeps the `PATH` that it was started with, so run
+`buck2 kill` after switching to another opam switch. The default `dev` build profile favors fast
+incremental builds; `buck2 build -m release //...` builds with optimizations instead.
 
 Each directory with a `BUCK` file is a package, e.g. `//bin/hocc`, and `//...` means every target.
 For example, `buck2 run //bin/hocc:hocc -- -h` builds and runs `hocc`, `buck2 build //bin/hocc:hocc
