@@ -1,0 +1,12 @@
+load("//build_defs:ocaml.bzl", "ocaml_exe")
+
+ocaml_exe(
+    name = "mlc",
+    srcs = glob(["*.ml", "*.mli"]),
+    visibility = ["PUBLIC"],
+    deps = [
+        "//src/basis:basis",
+        "//src/hmc:hmc",
+        "//src/mlc:mlc",
+    ],
+)

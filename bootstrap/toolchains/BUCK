@@ -1,0 +1,32 @@
+load("@root//build_defs:ocaml_toolchain.bzl", "ocaml_toolchain")
+
+# Flags for every OCaml compilation, matching what dune used for this project (`dune printenv`).
+_OCAML_FLAGS = [
+    "-w",
+    "@1..3@5..28@30..39@43@46..47@49..57@61..62@67@69-40",
+    "-strict-sequence",
+    "-strict-formats",
+    "-short-paths",
+    "-keep-locs",
+    "-g",
+]
+
+# The flags for each build profile (see `root//build_defs:profile`) mirror the dune profiles that the
+# former top-level `dune` file configured.
+ocaml_toolchain(
+    name = "ocaml",
+    c_flags = select({
+        "root//build_defs:profile[dev]": ["-O0", "-g"],
+        "root//build_defs:profile[release]": [":standard", "-O3", "-g", "-DNDEBUG"],
+    }),
+    ocaml_flags = _OCAML_FLAGS,
+    ocamlopt_flags = select({
+        "root//build_defs:profile[dev]": [],
+        "root//build_defs:profile[release]": ["-O3", "-noassert"],
+    }),
+    opaque = select({
+        "root//build_defs:profile[dev]": True,
+        "root//build_defs:profile[release]": False,
+    }),
+    visibility = ["PUBLIC"],
+)

@@ -1,0 +1,40 @@
+load("//build_defs:ocaml.bzl", "ocaml_c_stubs", "ocaml_lib")
+
+ocaml_lib(
+    name = "basis",
+    srcs = glob(["*.ml", "*.mli"]),
+    private_modules = [
+        "convert",
+        "convertIntf",
+    ],
+    stubs = [
+        ":stubs",
+        ":stubs_pic",
+    ],
+    visibility = ["PUBLIC"],
+)
+
+ocaml_c_stubs(
+    name = "stubs",
+    srcs = [
+        "entropy.c",
+        "errno.c",
+        "intnb.c",
+        "intw.c",
+        "u64.c",
+    ],
+    headers = glob(["*.h"]),
+)
+
+ocaml_c_stubs(
+    name = "stubs_pic",
+    srcs = [
+        "executor.c",
+        "file.c",
+        "ioring.c",
+        "os.c",
+    ],
+    # Replaces, rather than extends, the profile's flags, as in the former dune build.
+    flags = ["-fPIC"],
+    headers = glob(["*.h"]),
+)

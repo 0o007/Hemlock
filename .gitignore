@@ -1,5 +1,6 @@
+bootstrap/buck-out/
+
+# Output of the former dune build.
 bootstrap/_build/
 
-bootstrap/**/.merlin
-bootstrap/Hemlock.install
 **/compose.override.yaml

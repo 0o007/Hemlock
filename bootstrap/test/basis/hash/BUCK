@@ -1,0 +1,11 @@
+load("//build_defs:ocaml.bzl", "ocaml_tests")
+
+ocaml_tests(
+    names = [
+        "test_empty_t_of_state",
+        "test_hash_fold_u128",
+        "test_hash_fold_u64",
+        "test_hash_fold_u8",
+    ],
+    deps = ["//src/basis:basis"],
+)
