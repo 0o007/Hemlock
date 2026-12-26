@@ -1,0 +1,7 @@
+# `-c hemlock.profile=release` selects the release profile's compiler flags; see
+# `build_defs/ocaml.bzl`.
+config_setting(
+    name = "release",
+    values = {"hemlock.profile": "release"},
+    visibility = ["PUBLIC"],
+)

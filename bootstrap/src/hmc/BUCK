@@ -1,0 +1,10 @@
+load("//build_defs:ocaml.bzl", "ocaml_wrapped_library")
+
+ocaml_wrapped_library(
+    name = "hmc",
+    srcs = glob([
+        "*.ml",
+        "*.mli",
+    ]),
+    deps = ["//src/basis:basis"],
+)

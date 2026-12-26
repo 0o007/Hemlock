@@ -4,13 +4,13 @@ module T = struct
   type t = string
 
   let blength t =
-    Stdlib.(Int64.of_int (String.length t))
+    Stdlib.(Int64.of_int (Stdlib.String.length t))
 
   let hash_fold t state =
     state
     |> Hash.State.Gen.init
     |> Hash.State.Gen.fold_u8 (blength t) ~f:(fun i ->
-      Stdlib.(Int64.of_int (Char.code (String.get t (Int64.to_int i))))
+      Stdlib.(Int64.of_int (Char.code (Stdlib.String.get t (Int64.to_int i))))
     )
     |> Hash.State.Gen.fini
 
@@ -42,7 +42,7 @@ module T = struct
         match length t with
         | 0L -> None
         | _ -> begin
-            let b = Byte.of_char Stdlib.(String.get t.string (Int64.to_int t.bindex)) in
+            let b = Byte.of_char Stdlib.(Stdlib.String.get t.string (Int64.to_int t.bindex)) in
             let t' = {t with bindex=(Uns.succ t.bindex)} in
             Some (b, t')
           end
@@ -74,7 +74,7 @@ include T
 include Identifiable.Make(T)
 
 let get bindex t =
-  Byte.narrow_of_sint_hlt (sint_of_int Stdlib.(Char.code (String.get t (Int64.to_int bindex))))
+  Byte.narrow_of_sint_hlt (sint_of_int Stdlib.(Char.code (Stdlib.String.get t (Int64.to_int bindex))))
 
 module B = struct
   let length = blength

@@ -36,7 +36,7 @@ See [compose.yaml](./compose.yaml) for documentation about customizing the dev i
 
 #### Native Prerequisites
 
-The bootstrap compiler depends on [OCaml](http://ocaml.org/) and the [Dune](https://dune.build/)
+The bootstrap compiler depends on [OCaml](http://ocaml.org/) and the [Buck2](https://buck2.build/)
 build system, as well as several ppx rewriters.  [opam](https://opam.ocaml.org/) is the recommended
 mechanism for installing and maintaining an OCaml development environment. To install the necessary
 dependencies into an existing opam repository, run
@@ -46,14 +46,18 @@ cd bootstrap
 opam install --deps-only .
 ```
 
+opam does not provide Buck2. [bootstrap/script/install_buck2.sh](bootstrap/script/install_buck2.sh)
+installs the release that the docker images use into `/usr/local/bin`, or see the [Buck2
+installation instructions](https://buck2.build/docs/getting_started/install/).
+
 ### Building
 
 To build the bootstrap `hmc` Hemlock compiler and invoke the test suite, run
 
 ```sh
 cd bootstrap
-dune build
-dune runtest
+buck2 build //...
+buck2 test //...
 ```
 
 or, via the docker services defined in bootstrap, run
@@ -63,16 +67,26 @@ docker compose run --build build
 docker compose run --build runtest
 ```
 
-See the [Dune documentation](https://dune.readthedocs.io/en/latest/) for more details on building
+Buck2 uses the OCaml tools on `PATH`, so if your shell does not set up the opam environment, run
+`opam exec -- buck2 ...` instead. The default `dev` build profile favors fast incremental builds;
+`buck2 build -c hemlock.profile=release //...` builds with optimizations instead.
+
+Each directory with a `BUCK` file is a package, e.g. `//bin/hocc`, and `//...` means every target.
+For example, `buck2 run //bin/hocc:hocc -- -h` builds and runs `hocc`, `buck2 build //bin/hocc:hocc
+--out hocc` copies the built `hocc` to `./hocc`, and `buck2 test //test/hocc/...` runs only the
+`hocc` tests. See the [Buck2 documentation](https://buck2.build/docs/) for more details on building
 and interacting with `hmc` via the build system.
 
-To build the bootstrap standard library documentation, run
+The build uses Buck2's built-in OCaml rules, and wraps libraries the way dune does: module `M` of
+library `Lib` compiles as `Lib__M`, and a generated alias module `Lib` exposes it as `Lib.M`. For
+example, `bootstrap/src/hmc/scan.ml` is `Hmc.Scan`. The built-in rules name a module after its
+file, so macro `ocaml_wrapped_library` in
+[bootstrap/build_defs/ocaml.bzl](bootstrap/build_defs/ocaml.bzl) compiles renamed copies of the
+sources (`hmc__Scan.ml`), whose line directives keep compiler messages pointing at the original
+files.
 
-```sh
-dune build @doc
-```
-
-Use a web browser to open the documentation at `_build/default/_doc/_html/index.html`.
+The Buck2 build does not yet generate the bootstrap standard library's odoc documentation, which
+`dune build @doc` used to.
 
 ### License
 

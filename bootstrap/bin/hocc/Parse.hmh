@@ -1,7 +1,7 @@
 (* To bootstrap the `hocc` parser, run one of the following commands:
  *
  * - Compilable (trivial update):
- *   dune exec -- hocc -v -w -ml -s Parse
+ *   buck2 run //bin/hocc:hocc -- -v -w -ml -s Parse
  * - Not compilable (use external `hocc`):
  *   hocc -v -w -ml -s Parse
  *)
