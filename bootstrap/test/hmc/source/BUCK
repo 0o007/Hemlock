@@ -1,0 +1,11 @@
+load("//build_defs:ocaml.bzl", "ocaml_tests")
+
+ocaml_tests(
+    names = [
+        "test_line_context",
+    ],
+    deps = [
+        "//src/basis:basis",
+        "//src/hmc:hmc",
+    ],
+)

@@ -1,0 +1,72 @@
+load("//build_defs:ocaml.bzl", "OCAML_ALIAS_WARNINGS", "OCAML_FLAGS", "OCAML_WARNINGS")
+
+# Module `M` is in file `basis__M.ml`, so it compiles as `Basis__M`. The library has private modules
+# (`Convert` and `ConvertIntf`), so it is split into three targets, as in Buck2's
+# `examples/with_prelude/ocaml/wrap/with-masking`:
+#
+# - `:basis__`: alias module `Basis__` (`basis__.ml`), which exposes every module `Basis__M` as
+#   `Basis__.M`.
+# - `:basis__imp`: the library's modules and C stubs. The modules are compiled with `-open Basis__`,
+#   so they can refer to each other as `M`.
+# - `:basis`: alias module `Basis` (`basis.ml`), which exposes the public modules as `Basis.M`.
+#
+# Keep `basis__.ml`, `basis.ml` and their `.mli`s in sync with the modules. Other libraries cannot
+# refer to `Basis.Convert`, but nothing stops them from referring to `Basis__Convert`.
+
+export_file(
+    name = "basis__.mli",
+    src = "basis__.mli",
+    visibility = [
+        ":basis__",
+        ":basis__imp",
+    ],
+)
+
+ocaml_library(
+    name = "basis__",
+    srcs = [
+        "basis__.ml",
+        ":basis__.mli",
+    ],
+    compiler_flags = OCAML_FLAGS + ["-no-alias-deps"],
+    visibility = [":basis__imp"],
+    warnings_flags = OCAML_ALIAS_WARNINGS,
+)
+
+ocaml_library(
+    name = "basis__imp",
+    srcs = glob(
+        [
+            "basis__*.ml*",
+            "*.c",
+            "*.h",
+        ],
+        exclude = ["basis__.ml*"],
+    ),
+    compiler_flags = OCAML_FLAGS + [
+        "-no-alias-deps",
+        "-open",
+        "Basis__",
+    ],
+    ocamldep_flags = [
+        "-open",
+        "Basis__",
+        "-map",
+        "$(location :basis__.mli)",
+    ],
+    visibility = [":basis"],
+    warnings_flags = OCAML_WARNINGS,
+    deps = [":basis__"],
+)
+
+ocaml_library(
+    name = "basis",
+    srcs = [
+        "basis.ml",
+        "basis.mli",
+    ],
+    compiler_flags = OCAML_FLAGS + ["-no-alias-deps"],
+    visibility = ["PUBLIC"],
+    warnings_flags = OCAML_ALIAS_WARNINGS,
+    deps = [":basis__imp"],
+)

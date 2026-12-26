@@ -46,7 +46,7 @@ jobs:
           tags: branchtaken/hemlock/bootstrap:latest
           target: latest
       - name: Run "build"
-        run: docker compose run build --verbose
+        run: docker compose run build
       - name: Run "runtest"
-        run: docker compose run runtest --verbose
+        run: docker compose run runtest
 
